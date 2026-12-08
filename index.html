@@ -1,0 +1,398 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#090713">
+<title>شعر یادت نره!</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{
+ --bg:#090713;--panel:#151126;--panel2:#201833;
+ --pink:#ff36bd;--purple:#a855f7;--blue:#25c8ff;
+ --text:#f7efff;--muted:#a99bb9;--green:#45e6a1;--red:#ff547c;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#30204c 0%,#100c1e 48%,#080610 100%);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;min-height:100vh}
+button,input{font:inherit}
+button{cursor:pointer;border:0}
+header{padding:22px 14px 14px;text-align:center}
+.logo{font-size:clamp(27px,7vw,42px);font-weight:900;color:#fff;text-shadow:0 0 12px var(--pink),0 0 28px var(--purple)}
+.sub{color:var(--muted);font-size:12px;margin-top:5px}
+.wrap{width:min(920px,94%);margin:auto;padding-bottom:35px}
+.panel{background:linear-gradient(145deg,#1b1530ee,#100d1cee);border:1px solid #6e3a9c66;border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 10px 35px #0005}
+h2{font-size:19px;margin:0 0 12px}
+h3{font-size:15px;margin:0 0 8px}
+.muted{color:var(--muted);font-size:12px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.btn{padding:12px 16px;border-radius:13px;background:linear-gradient(100deg,var(--purple),var(--pink));color:white;font-weight:800;box-shadow:0 4px 18px #a855f744}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.alt{background:#29213d;border:1px solid #594477;box-shadow:none}
+.btn.blue{background:linear-gradient(100deg,#087eb9,#27c9ff)}
+.btn.green{background:linear-gradient(100deg,#087b61,#42e5a0)}
+.btn.red{background:linear-gradient(100deg,#9b2856,#ff547c)}
+input{width:100%;padding:13px;border-radius:12px;border:1px solid #60447c;background:#0d0a18;color:white;outline:none}
+input:focus{border-color:var(--pink)}
+.player-input{margin:8px 0}
+.category{background:linear-gradient(140deg,#211832,#151022);border:1px solid #68418c;border-radius:15px;padding:13px}
+.cat-title{font-weight:800;color:#e6c6ff;margin-bottom:9px}
+.artist{display:flex;align-items:center;gap:8px;padding:8px 9px;border-radius:10px;background:#0d0a18;margin:6px 0;border:1px solid #ffffff0d;font-size:13px}
+.artist input{width:18px;height:18px;accent-color:var(--pink)}
+.artist.selected{border-color:var(--pink);background:#35152f}
+.artist.locked{opacity:.35}
+.pill{display:inline-block;padding:5px 10px;border-radius:30px;background:#ffffff12;color:#d9c4ee;font-size:11px}
+.stat{background:#0d0a18;padding:12px;border-radius:13px;text-align:center;flex:1;min-width:100px}
+.stat strong{display:block;color:var(--blue);font-size:20px}
+.progress{height:8px;background:#292039;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--pink));width:0;transition:.3s}
+.question{font-size:18px;font-weight:800;line-height:1.9;margin:15px 0}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.option{background:#211a34;border:1px solid #594477;color:white;border-radius:13px;padding:13px 8px;min-height:55px}
+.option:active{transform:scale(.98)}
+.option.correct{background:#07553e;border-color:var(--green)}
+.option.wrong{background:#651d39;border-color:var(--red)}
+.option:disabled{cursor:default}
+.hidden{display:none!important}
+.center{text-align:center}
+.big{font-size:32px;font-weight:900;color:var(--green)}
+.footer{text-align:center;color:#71677f;font-size:10px;margin:25px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#2b2040;padding:12px 20px;border:1px solid #a855f7;border-radius:13px;z-index:10;display:none}
+.ticket{background:#17112a;border:1px dashed var(--pink);padding:14px;border-radius:13px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">🎤 شعر یادت نره!</div>
+ <div class="sub">بازی موسیقی و خاطره‌ها | نسخه آزمایشی</div>
+</header>
+
+<main class="wrap">
+ <section id="home" class="panel">
+  <h2>🎶 به مسابقه خوش آمدی</h2>
+  <p class="muted">بازیکن‌ها را معرفی کنید و مسابقه را شروع کنید. هر بازیکن به‌صورت مستقل ۲۰ سؤال خواهد داشت.</p>
+  <div class="row">
+   <div class="stat"><strong>۱۰</strong>دسته موسیقی</div>
+   <div class="stat"><strong>۴۰</strong>خواننده</div>
+   <div class="stat"><strong>۲۰</strong>سؤال برای هر نفر</div>
+  </div>
+  <div style="margin-top:18px">
+   <label>تعداد بازیکنان</label>
+   <select id="playerCount" onchange="renderNames()" style="width:100%;padding:12px;background:#0d0a18;color:white;border:1px solid #60447c;border-radius:12px;margin-top:7px">
+    <option value="1">۱ بازیکن</option>
+    <option value="2" selected>۲ بازیکن</option>
+    <option value="3">۳ بازیکن</option>
+    <option value="4">۴ بازیکن</option>
+   </select>
+  </div>
+  <div id="names" style="margin-top:12px"></div>
+  <button class="btn" style="width:100%;margin-top:12px" onclick="startSetup()">شروع و انتخاب خواننده‌ها ←</button>
+ </section>
+
+ <section id="selection" class="hidden">
+  <div class="panel">
+   <div class="row">
+    <h2>🎧 انتخاب خواننده‌ها</h2>
+    <span class="pill" id="selectionPlayer"></span>
+   </div>
+   <p class="muted">از هر دسته دقیقاً دو خواننده انتخاب کن. در مجموع باید ۲۰ خواننده انتخاب شود.</p>
+   <div class="row">
+    <span id="selectionCount">۰ از ۲۰</span>
+    <span class="pill" id="categoryCount">۰ از ۱۰ دسته</span>
+   </div>
+   <div class="progress"><span id="selectionProgress"></span></div>
+  </div>
+  <div id="categories" class="grid"></div>
+  <div class="panel">
+   <button class="btn" id="confirmSelection" style="width:100%" disabled onclick="confirmPlayerSelection()">تأیید انتخاب‌ها و ادامه</button>
+  </div>
+ </section>
+
+ <section id="quiz" class="hidden">
+  <div class="panel">
+   <div class="row">
+    <span class="pill" id="quizPlayer"></span>
+    <span class="pill" id="quizCategory"></span>
+   </div>
+   <div class="row" style="margin-top:12px">
+    <div>سؤال <b id="qNumber">۱</b> از ۲۰</div>
+    <div>امتیاز: <b id="score">۰</b></div>
+   </div>
+   <div class="progress"><span id="quizProgress"></span></div>
+   <div class="center">
+    <div class="muted">خواننده این سؤال</div>
+    <h2 id="singerName" style="font-size:25px;color:#ff8cde;margin:10px 0"></h2>
+   </div>
+   <div class="question" id="questionText"></div>
+   <div class="options" id="options"></div>
+   <div id="feedback" class="center muted" style="margin-top:14px;min-height:25px"></div>
+   <button class="btn hidden" id="nextQuestion" style="width:100%;margin-top:12px" onclick="nextQuestion()">سؤال بعدی ←</button>
+  </div>
+ </section>
+
+ <section id="results" class="hidden">
+  <div class="panel center">
+   <div style="font-size:45px">🏆</div>
+   <h2>نتیجه مسابقه</h2>
+   <div id="resultPlayer" class="muted"></div>
+   <div class="big" id="finalScore">۰ از ۲۰</div>
+   <div style="font-size:23px;margin:8px" id="finalPrize">۰ تومان</div>
+   <p class="muted" id="resultMessage"></p>
+   <div class="row">
+    <div class="stat"><strong id="wallet">۰</strong>موجودی کیف پول</div>
+    <div class="stat"><strong id="correctRate">۰٪</strong>درصد پاسخ درست</div>
+   </div>
+   <button class="btn" style="width:100%;margin-top:15px" onclick="continueAfterResult()">ادامه ←</button>
+  </div>
+ </section>
+
+ <section id="shop" class="hidden">
+  <div class="panel">
+   <h2>🎟️ فروشگاه بلیت بخت‌آزمایی</h2>
+   <div class="row">
+    <span>موجودی فعلی</span>
+    <strong id="shopWallet" style="color:var(--green)">۰ تومان</strong>
+   </div>
+   <div class="ticket" style="margin-top:15px">
+    <h3>🎫 بلیت آزمایشی</h3>
+    <p class="muted">هر بلیت ۲۰٬۰۰۰ تومان پول مجازی</p>
+    <button class="btn" style="width:100%" onclick="buyTicket()">خرید بلیت</button>
+   </div>
+   <div id="ticketList" style="margin-top:15px"></div>
+   <button class="btn alt" style="width:100%;margin-top:15px" onclick="finishGame()">بازگشت به صفحه اصلی</button>
+  </div>
+ </section>
+</main>
+<div class="footer">شعر یادت نره! • نسخه آزمایشی • پول‌ها کاملاً مجازی هستند</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const categories=[
+ {name:"۱. پاپ نوستالژی مردانه",artists:[
+  ["داریوش",["دستای تو","بوی گندم","جنگل"]],
+  ["ابی",["شب","خلیج","نازنین"]],
+  ["ستار",["گل بارون","همسفر","دختر دریا"]],
+  ["عارف",["سلطان قلب‌ها","گل سنگ","عشق"]]
+ ]},
+ {name:"۲. پاپ نوستالژی زنانه",artists:[
+  ["گوگوش",["من و گنجشکای خونه","طلاق","دو پنجره"]],
+  ["هایده",["سوغاتی","گل سنگم","روز عید"]],
+  ["مهستی",["دل تنگم","بیا بیا","آشیانه"]],
+  ["حمیرا",["صبر ایوب","گل مریم","بهار بهار"]]
+ ]},
+ {name:"۳. پاپ دهه ۷۰ و ۸۰",artists:[
+  ["معین",["کعبه","هوس","پرچین"]],
+  ["اندی",["دختر ایرونی","خداحافظ","یاران"]],
+  ["سیاوش قمیشی",["پرنده","قاب عکس","بارون"]],
+  ["شهرام شب‌پره",["دریا","خاطره","بگو"]]
+ ]},
+ {name:"۴. پاپ عاشقانه و احساسی",artists:[
+  ["ناصر عبداللهی",["ناخدا","رویای بارونی","عاشقانه"]],
+  ["فریدون آسرایی",["گل هیاهو","خاطرات","غریبه"]],
+  ["رضا صادقی",["مشکی","وایسا دنیا","درد"]],
+  ["حمید حامی",["دلم گرفت","پاییز","پرواز"]]
+ ]},
+ {name:"۵. پاپ دهه ۸۰ و ۹۰",artists:[
+  ["محسن یگانه",["بهت قول میدم","سکوت","نگاه"]],
+  ["محسن چاوشی",["کجایی","زندان","کولی"]],
+  ["احسان خواجه‌امیری",["احساس","بارون","خداحافظ"]],
+  ["بابک جهانبخش",["من هستم","هوا","عشق من"]]
+ ]},
+ {name:"۶. کلاسیک و ماندگار",artists:[
+  ["ویگن",["لاله‌زار","اسب آبی","بارون"]],
+  ["منوچهر سخایی",["کلاغ‌ها","آرزو","بهار"]],
+  ["آغاسی",["لب کارون","دلک","بچه‌های اهواز"]],
+  ["ناصر مسعودی",["گل پامچال","بنفشه گل","رعنا"]]
+ ]},
+ {name:"۷. سنتی و اصیل ایرانی",artists:[
+  ["محمدرضا شجریان",["مرغ سحر","بیداد","زبان آتش"]],
+  ["همایون شجریان",["آرایش غلیظ","چرا رفتی","با من صنما"]],
+  ["علیرضا قربانی",["ارغوان","هم‌گناه","شب دهم"]],
+  ["سالار عقیلی",["وطن","خوشه‌چین","دریا"]]
+ ]},
+ {name:"۸. راک و آلترناتیو",artists:[
+  ["فرهاد",["جمعه","مرد تنها","آینه‌ها"]],
+  ["فریدون فروغی",["نیاز","غیرقانونی","قوزک پا"]],
+  ["کاوه آفاق",["شال","حس خوب","عطر تو"]],
+  ["رضا یزدانی",["تهران","دستای تو","کافه نادری"]]
+ ]},
+ {name:"۹. رپ فارسی",artists:[
+  ["یاس",["سرباز وطن","از چی بگم","بغض یعنی"]],
+  ["هیچکس",["یه روز خوب میاد","اختلاف","دسته من نیست"]],
+  ["بهرام",["نامه‌ای به فرزندم","خودکشی","ساز"]],
+  ["حسین (تهی)",["رقص اندام","من و تو","بزن قدش"]]
+ ]},
+ {name:"۱۰. پاپ زنانه",artists:[
+  ["لیلا فروهر",["جونی جونم","همسفر","دل ای دل"]],
+  ["شکیلا",["زندگی","پرواز","قصه عشق"]],
+  ["هنگامه",["عاشق شدم","دیوونه","خاطره"]],
+  ["شهرزاد سپانلو",["صبح","دریا","پرواز"]]
+ ]}
+];
+
+let players=[],playerIndex=0,selection={},selectedArtists=[],questions=[],qIndex=0,score=0,answered=false;
+let wallet=JSON.parse(localStorage.getItem("shereWallet")||"{}");
+let ticketData=JSON.parse(localStorage.getItem("shereTickets")||"{}");
+const $=id=>document.getElementById(id);
+function show(id){["home","selection","quiz","results","shop"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function money(n){return n.toLocaleString("fa-IR")+" تومان"}
+function toast(t){$("toast").textContent=t;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",2200)}
+function renderNames(){
+ let n=+$("playerCount").value;
+ $("names").innerHTML=Array.from({length:n},(_,i)=>`<div class="player-input"><label>نام بازیکن ${i+1}</label><input id="pname${i}" maxlength="18" placeholder="نام بازیکن ${i+1}" value="${i===0?"بازیکن اول":i===1?"بازیکن دوم":""}"></div>`).join("");
+}
+renderNames();
+function startSetup(){
+ let n=+$("playerCount").value;
+ players=Array.from({length:n},(_,i)=>({name:$("pname"+i).value.trim()||"بازیکن "+(i+1),score:0,prize:0,answers:[]}));
+ playerIndex=0;selection={};prepareSelection();
+}
+function prepareSelection(){
+ selection={};
+ categories.forEach((c,i)=>selection[i]=[]);
+ $("selectionPlayer").textContent="انتخاب برای: "+players[playerIndex].name;
+ renderCategories();show("selection");
+}
+function renderCategories(){
+ $("categories").innerHTML=categories.map((c,i)=>`
+ <div class="category">
+  <div class="cat-title">${c.name}</div>
+  <div class="muted">انتخاب: <b id="catcount${i}">۰</b> از ۲</div>
+  ${c.artists.map((a,j)=>`<label class="artist" id="artist${i}_${j}">
+   <input type="checkbox" onchange="toggleArtist(${i},${j},this.checked)">
+   <span>${a[0]}</span></label>`).join("")}
+ </div>`).join("");
+ updateSelection();
+}
+function toggleArtist(ci,ai,checked){
+ let arr=selection[ci];
+ if(checked){
+  if(arr.length>=2){event.target.checked=false;toast("از هر دسته فقط دو خواننده می‌توانی انتخاب کنی");return}
+  arr.push(ai);
+ }else selection[ci]=arr.filter(x=>x!==ai);
+ updateSelection();
+}
+function updateSelection(){
+ let total=Object.values(selection).reduce((a,b)=>a+b.length,0);
+ let cats=Object.values(selection).filter(a=>a.length===2).length;
+ $("selectionCount").textContent=total.toLocaleString("fa-IR")+" از ۲۰";
+ $("categoryCount").textContent=cats.toLocaleString("fa-IR")+" از ۱۰ دسته";
+ $("selectionProgress").style.width=(total/20*100)+"%";
+ $("confirmSelection").disabled=total!==20;
+ categories.forEach((c,i)=>{
+  $("catcount"+i).textContent=selection[i].length.toLocaleString("fa-IR");
+  c.artists.forEach((a,j)=>{
+   let el=$("artist"+i+"_"+j),cb=el.querySelector("input");
+   cb.checked=selection[i].includes(j);
+   el.classList.toggle("selected",cb.checked);
+   cb.disabled=!cb.checked&&selection[i].length>=2;
+  });
+ });
+}
+function confirmPlayerSelection(){
+ selectedArtists=[];
+ categories.forEach((c,ci)=>selection[ci].forEach(ai=>{
+  selectedArtists.push({category:c.name,name:c.artists[ai][0],songs:c.artists[ai][1]});
+ }));
+ // هر بازیکن دقیقاً ۲۰ خواننده از ۱۰ دسته انتخاب کرده است.
+ if(selectedArtists.length!==20)return;
+ buildQuestions();qIndex=0;score=0;players[playerIndex].score=0;showQuestion();
+}
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function buildQuestions(){
+ questions=shuffle(selectedArtists).map(artist=>{
+  let correct=artist.songs[Math.floor(Math.random()*artist.songs.length)];
+  let all=categories.flatMap(c=>c.artists.flatMap(a=>a[1])).filter(s=>s!==correct);
+  let opts=shuffle([correct,...shuffle(all).slice(0,3)]);
+  return {artist,correct,opts};
+ });
+}
+function showQuestion(){
+ answered=false;
+ let q=questions[qIndex];
+ $("quizPlayer").textContent=players[playerIndex].name;
+ $("quizCategory").textContent=q.artist.category;
+ $("qNumber").textContent=(qIndex+1).toLocaleString("fa-IR");
+ $("score").textContent=score.toLocaleString("fa-IR");
+ $("quizProgress").style.width=(qIndex/20*100)+"%";
+ $("singerName").textContent=q.artist.name;
+ $("questionText").textContent="کدام گزینه یکی از آهنگ‌های این خواننده است؟";
+ $("feedback").textContent="یک گزینه را انتخاب کن.";
+ $("nextQuestion").classList.add("hidden");
+ $("options").innerHTML=q.opts.map((o,i)=>`<button class="option" onclick="answer(${i})">${o}</button>`).join("");
+ show("quiz");
+}
+function answer(index){
+ if(answered)return;answered=true;
+ let q=questions[qIndex],buttons=[...$("options").children];
+ let chosen=q.opts[index],correct=chosen===q.correct;
+ buttons.forEach((b,i)=>{
+  b.disabled=true;
+  if(q.opts[i]===q.correct)b.classList.add("correct");
+  else if(i===index)b.classList.add("wrong");
+ });
+ if(correct){score++;$("feedback").innerHTML="<span style='color:var(--green)'>آفرین! پاسخ درست بود 🎉</span>"}
+ else $("feedback").innerHTML=`<span style="color:var(--red)">پاسخ درست: ${q.correct}</span>`;
+ players[playerIndex].answers.push({singer:q.artist.name,correct});
+ $("score").textContent=score.toLocaleString("fa-IR");
+ $("nextQuestion").textContent=qIndex===19?"پایان مسابقه ←":"سؤال بعدی ←";
+ $("nextQuestion").classList.remove("hidden");
+}
+function nextQuestion(){
+ qIndex++;
+ if(qIndex<20){showQuestion();return}
+ finishPlayer();
+}
+function prizeFor(s){
+ if(s>=20)return 200000;
+ if(s>=15)return 150000;
+ if(s>=10)return 100000;
+ if(s>=5)return 50000;
+ return 0;
+}
+function finishPlayer(){
+ let p=players[playerIndex];p.score=score;p.prize=prizeFor(score);
+ wallet[p.name]=(wallet[p.name]||0)+p.prize;
+ localStorage.setItem("shereWallet",JSON.stringify(wallet));
+ $("resultPlayer").textContent=p.name;
+ $("finalScore").textContent=score.toLocaleString("fa-IR")+" از ۲۰";
+ $("finalPrize").textContent=money(p.prize);
+ $("wallet").textContent=money(wallet[p.name]||0);
+ $("correctRate").textContent=Math.round(score/20*100).toLocaleString("fa-IR")+"٪";
+ $("resultMessage").textContent=p.prize?"جایزه به کیف پول مجازی اضافه شد.":"برای دریافت جایزه باید حداقل ۵ پاسخ درست داشته باشی.";
+ show("results");
+}
+function continueAfterResult(){
+ if(playerIndex<players.length-1){
+  playerIndex++;prepareSelection();
+ }else{
+  renderShop();show("shop");
+ }
+}
+function renderShop(){
+ let p=players[playerIndex];
+ $("shopWallet").textContent=money(wallet[p.name]||0);
+ $("ticketList").innerHTML=(ticketData[p.name]||[]).length?
+  "<h3>بلیت‌های خریداری‌شده</h3>"+ticketData[p.name].map((t,i)=>`<div class="ticket" style="margin:7px 0">🎟️ بلیت ${i+1} — شماره ${t.number}<div class="muted">${t.status}</div></div>`).join(""):"<p class='muted'>هنوز بلیتی خریداری نشده است.</p>";
+}
+function buyTicket(){
+ let p=players[playerIndex],balance=wallet[p.name]||0;
+ if(balance<20000){toast("موجودی کافی نیست");return}
+ wallet[p.name]=balance-20000;
+ let number=Math.floor(100000+Math.random()*900000);
+ ticketData[p.name]=ticketData[p.name]||[];
+ ticketData[p.name].push({number,status:"در انتظار قرعه‌کشی آزمایشی"});
+ localStorage.setItem("shereWallet",JSON.stringify(wallet));
+ localStorage.setItem("shereTickets",JSON.stringify(ticketData));
+ renderShop();toast("بلیت آزمایشی خریداری شد!");
+}
+function finishGame(){
+ show("home");
+ $("names").innerHTML="";
+ renderNames();
+}
+</script>
+</body>
+</html>
