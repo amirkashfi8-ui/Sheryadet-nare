@@ -3,487 +3,468 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#090713">
-<title>سینما کوییز | نسخه ویژه</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#090b13">
+<title>MAFIA EMPIRE</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap');
-:root{--bg:#090713;--pink:#ff36bd;--purple:#a855f7;--blue:#25c8ff;--green:#45e6a1;--red:#ff547c}
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{
+ --bg:#090b13;--panel:#111522;--panel2:#171d2d;--line:#283047;
+ --text:#edf0fa;--muted:#8c96ae;--gold:#e7b957;--red:#ed5268;
+ --green:#42d6a0;--blue:#55b8ff;--purple:#b18aff;
+}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 50% -10%,#30204c,#100c1e 48%,#080610);color:#f7efff;font-family:Vazirmatn,Tahoma,sans-serif;min-height:100vh}
-button,input,select{font:inherit}
-button{cursor:pointer;border:0}
-.wrap{width:min(900px,94%);margin:auto;padding-bottom:35px}
-header{text-align:center;padding:24px 12px 12px}
-.logo{font-size:clamp(28px,7vw,43px);font-weight:900;text-shadow:0 0 12px var(--pink),0 0 28px var(--purple)}
-.sub{font-size:12px;color:#a99bb9;margin-top:5px}
-.panel{background:linear-gradient(145deg,#1b1530ee,#100d1cee);border:1px solid #6e3a9c66;border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 10px 35px #0005}
-h2{font-size:19px;margin:0 0 12px}
-.muted{color:#a99bb9;font-size:12px}
-.stats{display:flex;gap:8px;margin:16px 0}
-.stat{background:#0d0a18;padding:12px;border-radius:13px;text-align:center;flex:1;min-width:80px}
-.stat strong{display:block;color:var(--blue);font-size:20px}
-.btn{padding:12px 16px;border-radius:13px;background:linear-gradient(100deg,var(--purple),var(--pink));color:white;font-weight:800;box-shadow:0 4px 18px #a855f744}
-.btn:disabled{opacity:.35}
-input,select{width:100%;padding:12px;border-radius:12px;border:1px solid #60447c;background:#0d0a18;color:white;outline:none;margin-top:6px}
-.player{margin:10px 0}
-.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
-.choice{background:#211a34;border:1px solid #594477;color:white;border-radius:13px;padding:14px 8px;min-height:60px}
-.choice.correct{background:#07553e;border-color:var(--green)}
-.choice.wrong{background:#651d39;border-color:var(--red)}
-.choice:disabled{cursor:default}
-.progress{height:8px;background:#292039;border-radius:20px;overflow:hidden;margin:12px 0}
-.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--pink));transition:.3s}
-.question{font-size:19px;font-weight:800;line-height:2;margin:18px 0}
-.hidden{display:none!important}
-.center{text-align:center}
-.big{font-size:34px;color:var(--green);font-weight:900}
-.pill{padding:5px 10px;border-radius:30px;background:#ffffff12;color:#d9c4ee;font-size:11px}
-.timer{display:inline-flex;align-items:center;gap:7px;background:#35152f;border:1px solid var(--pink);padding:7px 15px;border-radius:30px;font-weight:900}
-.timer strong{font-size:23px;color:#ff6acb;min-width:20px}
-.timer.danger{border-color:var(--red);animation:pulse .5s infinite alternate}
-@keyframes pulse{to{box-shadow:0 0 18px #ff547c}}
-.footer{text-align:center;color:#71677f;font-size:10px;margin:25px}
-@media(max-width:520px){.panel{padding:14px}.choices{grid-template-columns:1fr}}
+body{margin:0;background:radial-gradient(ellipse at top,#171d30 0,#090b13 58%);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;min-height:100vh}
+button{font-family:inherit;cursor:pointer;border:0;color:var(--text)}
+.app{max-width:1100px;margin:auto;padding:12px 12px 95px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 4px 18px}
+.logo{font-size:20px;font-weight:900;letter-spacing:1px;color:var(--gold)}
+.logo small{display:block;color:var(--muted);font-size:10px;letter-spacing:3px}
+.day{font-size:11px;color:var(--muted);text-align:left}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.stat{background:linear-gradient(145deg,#171e30,#101522);border:1px solid var(--line);border-radius:13px;padding:10px 8px;min-width:0}
+.stat span{font-size:10px;color:var(--muted);display:block}
+.stat b{font-size:15px;display:block;margin-top:3px;white-space:nowrap}
+.gold{color:var(--gold)}.green{color:var(--green)}.red{color:var(--red)}.blue{color:var(--blue)}
+.panel{background:linear-gradient(145deg,rgba(23,29,45,.98),rgba(14,18,29,.98));border:1px solid var(--line);border-radius:17px;padding:14px;margin-bottom:12px;box-shadow:0 12px 35px #0003}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.section-title h2{font-size:15px;margin:0}
+.section-title small{font-size:10px;color:var(--muted)}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;position:fixed;z-index:10;bottom:0;left:0;right:0;background:#0b0e18ed;border-top:1px solid var(--line);padding:9px max(8px,calc((100vw - 700px)/2)) calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(16px)}
+.tab{background:transparent;color:var(--muted);border-radius:10px;padding:8px 2px;font-size:10px}
+.tab span{display:block;font-size:18px;margin-bottom:2px}
+.tab.active{background:#242b40;color:var(--gold)}
+.page{display:none}.page.active{display:block}
+.hero{background:linear-gradient(110deg,#282037,#151b2d 70%);border:1px solid #55415b;border-radius:16px;padding:16px;margin-bottom:12px;position:relative;overflow:hidden}
+.hero:after{content:"♛";position:absolute;left:15px;top:-18px;font-size:95px;color:#ffffff0b}
+.hero h1{font-size:19px;margin:0 0 5px}.hero p{font-size:11px;color:#c1c4d2;margin:0;max-width:80%;line-height:2}
+.btn{padding:9px 13px;border-radius:10px;background:#28334b;font-size:11px;font-weight:700}
+.btn.goldbtn{background:linear-gradient(120deg,#e7b957,#b98532);color:#17120a}
+.btn.danger{background:#572536;color:#ffdce2}.btn.greenbtn{background:#174d41;color:#b8ffe5}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.map{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.district{background:linear-gradient(145deg,#202a3d,#151b29);border:1px solid #34405a;border-radius:12px;padding:10px 7px;text-align:center;min-height:104px;position:relative}
+.district.owned{border-color:#b98b42;background:linear-gradient(145deg,#393020,#1d1b20)}
+.district.enemy{border-color:#8c3549}
+.district.selected{outline:2px solid var(--gold);background:#333047}
+.district .emoji{font-size:22px}.district strong{display:block;font-size:11px;margin:3px 0}
+.district small{display:block;color:var(--muted);font-size:9px}
+.district .flag{position:absolute;top:5px;left:6px;font-size:9px}
+.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.info{background:#0e1421;border:1px solid var(--line);border-radius:11px;padding:10px}
+.info small{color:var(--muted);font-size:10px;display:block}
+.info b{font-size:13px}
+.list{display:grid;gap:8px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#101624;border:1px solid #273149;padding:11px;border-radius:12px}
+.item-main{min-width:0}.item-main b{font-size:12px;display:block}.item-main small{font-size:10px;color:var(--muted);display:block;margin-top:3px;line-height:1.7}
+.item-actions{display:flex;flex-direction:column;gap:5px;align-items:flex-end}
+.item-actions .btn{white-space:nowrap;padding:7px 9px}
+.progress{height:6px;background:#252d40;border-radius:10px;overflow:hidden;margin-top:6px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#9b7438,#f0c86c)}
+.log{display:grid;gap:7px;max-height:300px;overflow:auto}
+.log-entry{font-size:11px;line-height:1.8;padding:8px 10px;background:#101624;border-right:3px solid var(--blue);border-radius:7px;color:#c9d0df}
+.log-entry.warn{border-color:var(--red)}.log-entry.good{border-color:var(--green)}.log-entry.goldlog{border-color:var(--gold)}
+input,select{background:#0c1220;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:9px;font-family:inherit;width:100%;margin:5px 0}
+.notice{color:var(--muted);font-size:10px;line-height:1.9}
+.empty{padding:20px;text-align:center;color:var(--muted);font-size:12px}
+.modal-bg{display:none;position:fixed;inset:0;background:#000b;z-index:30;align-items:center;justify-content:center;padding:16px}
+.modal-bg.show{display:flex}
+.modal{background:#151c2c;border:1px solid #46506a;border-radius:17px;padding:17px;width:100%;max-width:430px;max-height:85vh;overflow:auto}
+.modal h3{margin:0 0 10px;font-size:16px}.modal p{font-size:12px;line-height:2;color:#c1c9d9}
+.close{float:left;background:#30394e;padding:5px 10px;border-radius:8px}
+@media(min-width:700px){.map{grid-template-columns:repeat(4,1fr)}.app{padding-top:20px}.stats{gap:12px}.stat{padding:14px}.stat b{font-size:19px}}
 </style>
 </head>
 <body>
+<div class="app">
 <header>
-<div class="logo">🎬 سینما کوییز</div>
-<div class="sub">مسابقه بزرگ فیلم و سریال | ایرانی و خارجی</div>
+ <div class="logo">MAFIA EMPIRE<small>THE CITY IS YOURS</small></div>
+ <div class="day" id="dayLabel">روز اول<br>شهر مهرگان</div>
 </header>
 
-<main class="wrap">
-<section id="home" class="panel">
-<h2>🍿 به مسابقه سینما خوش آمدی</h2>
-<p class="muted">هر بازیکن ۲۰ سؤال چهارگزینه‌ای دارد. برای هر سؤال فقط ۱۰ ثانیه فرصت داری!</p>
 <div class="stats">
-<div class="stat"><strong>۲</strong>دسته اصلی</div>
-<div class="stat"><strong id="bankCount">۰</strong>سؤال بانک</div>
-<div class="stat"><strong>۱۰</strong>ثانیه هر سؤال</div>
+ <div class="stat"><span>💰 سرمایه</span><b class="gold" id="money">۵۰۰٬۰۰۰</b></div>
+ <div class="stat"><span>📈 درآمد روزانه</span><b class="green" id="income">۰</b></div>
+ <div class="stat"><span>👥 اعضای خانواده</span><b id="membersCount">۴</b></div>
+ <div class="stat"><span>👑 نفوذ</span><b class="blue" id="influence">۱۲</b></div>
 </div>
-<label>تعداد بازیکنان</label>
-<select id="playerCount" onchange="renderNames()">
-<option value="1">۱ بازیکن</option>
-<option value="2" selected>۲ بازیکن</option>
-<option value="3">۳ بازیکن</option>
-<option value="4">۴ بازیکن</option>
-</select>
-<div id="names"></div>
-<button class="btn" style="width:100%;margin-top:14px" onclick="startGame()">شروع مسابقه ←</button>
+
+<section class="page active" id="page-city">
+ <div class="hero">
+  <h1>به مهرگان خوش آمدی</h1>
+  <p>شهر در دست خانواده‌های قدرتمند است. از یک کسب‌وکار کوچک شروع کن، نفوذت را گسترش بده و امپراتوری خودت را بساز.</p>
+  <div class="actions">
+   <button class="btn goldbtn" onclick="nextDay()">☀️ پایان روز و دریافت درآمد</button>
+   <button class="btn" onclick="showPage('economy')">مدیریت کسب‌وکار</button>
+  </div>
+ </div>
+ <div class="panel">
+  <div class="section-title"><h2>🗺️ نقشه شهر مهرگان</h2><small>برای مشاهده جزئیات انتخاب کن</small></div>
+  <div class="map" id="cityMap"></div>
+ </div>
+ <div class="panel" id="districtDetails">
+  <div class="empty">یک منطقه از نقشه را انتخاب کن.</div>
+ </div>
+ <div class="panel">
+  <div class="section-title"><h2>📡 اخبار شهر</h2><small>گزارش اتفاقات</small></div>
+  <div class="log" id="news"></div>
+ </div>
 </section>
 
-<section id="setup" class="panel hidden">
-<h2>🎞️ انتخاب دسته</h2>
-<div class="pill" id="setupPlayer"></div>
-<p class="muted">دسته سؤال‌ها را انتخاب کن.</p>
-<div class="choices">
-<button class="choice" onclick="chooseCategory('ir')">🇮🇷 فیلم و سریال ایرانی</button>
-<button class="choice" onclick="chooseCategory('world')">🌍 فیلم و سریال خارجی</button>
-</div>
-<p class="muted" id="remaining"></p>
+<section class="page" id="page-economy">
+ <div class="panel">
+  <div class="section-title"><h2>🏢 امپراتوری اقتصادی</h2><small>دارایی‌ها و تجارت</small></div>
+  <div class="info-grid">
+   <div class="info"><small>ارزش تقریبی امپراتوری</small><b class="gold" id="empireValue">۵۰۰٬۰۰۰ تومان</b></div>
+   <div class="info"><small>هزینه روزانه</small><b class="red" id="expenses">۰ تومان</b></div>
+  </div>
+ </div>
+ <div class="panel">
+  <div class="section-title"><h2>کسب‌وکارهای تو</h2><small>خرید و ارتقا</small></div>
+  <div class="list" id="businessList"></div>
+ </div>
+ <div class="panel">
+  <div class="section-title"><h2>🛒 بازار سرمایه‌گذاری</h2><small>کسب‌وکار جدید بخر</small></div>
+  <div class="list" id="marketList"></div>
+ </div>
 </section>
 
-<section id="quiz" class="panel hidden">
-<div style="display:flex;justify-content:space-between;gap:8px">
-<span class="pill" id="quizPlayer"></span>
-<span class="pill" id="quizCategory"></span>
-</div>
-<div style="display:flex;justify-content:space-between;margin-top:12px">
-<span>سؤال <b id="qNumber">۱</b> از ۲۰</span>
-<span>امتیاز: <b id="score">۰</b></span>
-</div>
-<div class="progress"><span id="bar"></span></div>
-<div class="center" style="margin:12px">
-<span class="timer" id="timerBox">⏱️ <strong id="timer">۱۰</strong> ثانیه</span>
-</div>
-<div class="question" id="question"></div>
-<div class="choices" id="options"></div>
-<div class="center muted" id="feedback" style="margin-top:14px;min-height:25px"></div>
-<button class="btn hidden" id="next" style="width:100%;margin-top:12px" onclick="nextQuestion()">سؤال بعدی ←</button>
+<section class="page" id="page-family">
+ <div class="panel">
+  <div class="section-title"><h2>👥 خانواده تو</h2><small>وفاداری، مهارت و مدیریت</small></div>
+  <div class="list" id="familyList"></div>
+ </div>
+ <div class="panel">
+  <div class="section-title"><h2>دعوت به خانواده</h2><small>استخدام نیروی جدید</small></div>
+  <div class="list" id="hireList"></div>
+ </div>
 </section>
 
-<section id="results" class="panel center hidden">
-<div style="font-size:45px">🏆</div>
-<h2>نتیجه بازیکن</h2>
-<div class="muted" id="resultName"></div>
-<div class="big" id="finalScore"></div>
-<div style="font-size:22px;margin:8px" id="prize"></div>
-<p class="muted" id="message"></p>
-<button class="btn" style="width:100%;margin-top:12px" onclick="continueGame()">ادامه ←</button>
+<section class="page" id="page-rivals">
+ <div class="panel">
+  <div class="section-title"><h2>⚔️ خانواده‌های رقیب</h2><small>رقابت بر سر قدرت شهر</small></div>
+  <div class="list" id="rivalList"></div>
+ </div>
+ <div class="panel">
+  <div class="section-title"><h2>🕶️ مأموریت‌های مخفی</h2><small>اقدامات داستانی با ریسک بالا</small></div>
+  <p class="notice">مأموریت‌ها کاملاً داستانی و انتزاعی‌اند. نتیجه ممکن است موفقیت، شکست یا افزایش سوءظن باشد.</p>
+  <div class="list" id="missionList"></div>
+ </div>
 </section>
 
-<section id="end" class="panel center hidden">
-<div style="font-size:48px">🎉</div>
-<h2>مسابقه تمام شد!</h2>
-<div id="leaderboard"></div>
-<button class="btn" style="width:100%;margin-top:15px" onclick="location.reload()">مسابقه جدید</button>
+<section class="page" id="page-more">
+ <div class="panel">
+  <div class="section-title"><h2>📜 مأموریت‌ها و اتفاقات</h2><small>فرصت‌های شهر</small></div>
+  <div id="eventBox"><div class="empty">فعلاً اتفاق ویژه‌ای وجود ندارد.</div></div>
+ </div>
+ <div class="panel">
+  <div class="section-title"><h2>💾 مدیریت ذخیره بازی</h2><small>اطلاعات روی همین دستگاه</small></div>
+  <div class="actions">
+   <button class="btn greenbtn" onclick="saveGame(true)">ذخیره دستی</button>
+   <button class="btn" onclick="exportSave()">خروجی پشتیبان</button>
+   <button class="btn" onclick="document.getElementById('importFile').click()">بازیابی پشتیبان</button>
+   <button class="btn danger" onclick="resetGame()">شروع بازی از اول</button>
+   <input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importSave(event)">
+  </div>
+  <p class="notice">ذخیره خودکار فعال است. پاک کردن داده‌های مرورگر ممکن است ذخیره را از بین ببرد؛ فایل پشتیبان را نگه دار.</p>
+ </div>
+ <div class="panel">
+  <div class="section-title"><h2>📊 وضعیت امپراتوری</h2></div>
+  <div class="info-grid" id="overview"></div>
+ </div>
 </section>
-</main>
-<div class="footer">سینما کوییز • جوایز مجازی هستند</div>
+</div>
+
+<nav class="tabs">
+ <button class="tab active" onclick="showPage('city',this)"><span>🗺️</span>شهر</button>
+ <button class="tab" onclick="showPage('economy',this)"><span>🏢</span>اقتصاد</button>
+ <button class="tab" onclick="showPage('family',this)"><span>👥</span>خانواده</button>
+ <button class="tab" onclick="showPage('rivals',this)"><span>⚔️</span>رقبا</button>
+ <button class="tab" onclick="showPage('more',this)"><span>📜</span>بیشتر</button>
+</nav>
+
+<div class="modal-bg" id="modal">
+ <div class="modal" id="modalContent"></div>
+</div>
 
 <script>
-const data={
-ir:[
-["جدایی نادر از سیمین","اصغر فرهادی","لیلا حاتمی"],
-["درباره الی","اصغر فرهادی","گلشیفته فراهانی"],
-["فروشنده","اصغر فرهادی","شهاب حسینی"],
-["چهارشنبه‌سوری","اصغر فرهادی","ترانه علیدوستی"],
-["ابد و یک روز","سعید روستایی","پیمان معادی"],
-["متری شیش و نیم","سعید روستایی","نوید محمدزاده"],
-["برادران لیلا","سعید روستایی","ترانه علیدوستی"],
-["شنای پروانه","محمد کارت","جواد عزتی"],
-["مغزهای کوچک زنگ‌زده","هومن سیدی","نوید محمدزاده"],
-["جنگ جهانی سوم","هومن سیدی","محسن تنابنده"],
-["مارمولک","کمال تبریزی","پرویز پرستویی"],
-["لیلی با من است","کمال تبریزی","پرویز پرستویی"],
-["آژانس شیشه‌ای","ابراهیم حاتمی‌کیا","پرویز پرستویی"],
-["به رنگ ارغوان","ابراهیم حاتمی‌کیا","حمید فرخ‌نژاد"],
-["ارتفاع پست","ابراهیم حاتمی‌کیا","حمید فرخ‌نژاد"],
-["گاو","داریوش مهرجویی","عزت‌الله انتظامی"],
-["هامون","داریوش مهرجویی","خسرو شکیبایی"],
-["مهمان مامان","داریوش مهرجویی","گلاب آدینه"],
-["سنتوری","داریوش مهرجویی","بهرام رادان"],
-["ناخدا خورشید","ناصر تقوایی","داریوش ارجمند"],
-["کاغذ بی‌خط","ناصر تقوایی","خسرو شکیبایی"],
-["باشو غریبه کوچک","بهرام بیضایی","سوسن تسلیمی"],
-["سگ‌کشی","بهرام بیضایی","مژده شمسایی"],
-["مادر","علی حاتمی","اکبر عبدی"],
-["هزاردستان","علی حاتمی","جمشید مشایخی"],
-["دلشدگان","علی حاتمی","امین تارخ"],
-["قیصر","مسعود کیمیایی","بهروز وثوقی"],
-["گوزن‌ها","مسعود کیمیایی","فرامرز قریبیان"],
-["داش آکل","مسعود کیمیایی","بهروز وثوقی"],
-["کلاه قرمزی و پسرخاله","ایرج طهماسب","حمید جبلی"],
-["اجاره‌نشین‌ها","داریوش مهرجویی","اکبر عبدی"],
-["طعم گیلاس","عباس کیارستمی","همایون ارشادی"],
-["خانه دوست کجاست؟","عباس کیارستمی","بابک احمدپور"],
-["بچه‌های آسمان","مجید مجیدی","بهره‌مند؟"],
-["رنگ خدا","مجید مجیدی","محسن رمضانی"],
-["باران","مجید مجیدی","حسین عابدینی"],
-["اخراجی‌ها","مسعود ده‌نمکی","اکبر عبدی"],
-["رسوایی","مسعود ده‌نمکی","اکبر عبدی"],
-["پایتخت","سیروس مقدم","محسن تنابنده"],
-["وضعیت سفید","حمید نعمت‌الله","عباس غزالی"],
-["شب‌های برره","مهران مدیری","سیامک انصاری"],
-["قهوه تلخ","مهران مدیری","سیامک انصاری"],
-["مرد هزارچهره","مهران مدیری","مهران مدیری"],
-["شهرزاد","حسن فتحی","ترانه علیدوستی"],
-["مدار صفر درجه","حسن فتحی","شهاب حسینی"],
-["یاغی","محمد کارت","علی شادمان"],
-["زخم کاری","محمدحسین مهدویان","جواد عزتی"],
-["پوست شیر","جمشید محمودی","هادی حجازی‌فر"],
-["می‌خواهم زنده بمانم","شهرام شاه‌حسینی","حامد بهداد"],
-["قورباغه","هومن سیدی","نوید محمدزاده"],
-["دفتر یادداشت","کیارش اسدی‌زاده","رضا عطاران"],
-["آکتور","نیما جاویدی","احمد مهران‌فر"],
-["نون خ","سعید آقاخانی","سعید آقاخانی"],
-["دودکش","محمدحسین لطیفی","هومن برق‌نورد"],
-["شب دهم","حسن فتحی","حسین یاری"],
-["مختارنامه","داوود میرباقری","فریبرز عرب‌نیا"],
-["امام علی","داوود میرباقری","داریوش ارجمند"]
-],
-world:[
-["The Godfather","فرانسیس فورد کاپولا","مارلون براندو"],
-["The Dark Knight","کریستوفر نولان","کریستین بیل"],
-["Inception","کریستوفر نولان","لئوناردو دی‌کاپریو"],
-["Interstellar","کریستوفر نولان","متیو مک‌کانهی"],
-["Titanic","جیمز کامرون","لئوناردو دی‌کاپریو"],
-["Avatar","جیمز کامرون","سم ورثینگتون"],
-["Pulp Fiction","کوئنتین تارانتینو","جان تراولتا"],
-["Kill Bill","کوئنتین تارانتینو","اوما تورمن"],
-["Forrest Gump","رابرت زمکیس","تام هنکس"],
-["Cast Away","رابرت زمکیس","تام هنکس"],
-["The Shawshank Redemption","فرانک دارابونت","تیم رابینز"],
-["The Green Mile","فرانک دارابونت","تام هنکس"],
-["The Matrix","واچوفسکی‌ها","کیانو ریوز"],
-["John Wick","چاد استاهلسکی","کیانو ریوز"],
-["Gladiator","ریدلی اسکات","راسل کرو"],
-["Alien","ریدلی اسکات","سیگورنی ویور"],
-["The Martian","ریدلی اسکات","مت دیمون"],
-["Joker","تاد فیلیپس","واکین فینیکس"],
-["The Hangover","تاد فیلیپس","بردلی کوپر"],
-["La La Land","دیمین شزل","رایان گاسلینگ"],
-["Whiplash","دیمین شزل","مایلز تلر"],
-["The Avengers","جاس ویدون","رابرت داونی جونیور"],
-["Iron Man","جان فاورو","رابرت داونی جونیور"],
-["Black Panther","رایان کوگلر","چادویک بوزمن"],
-["Spider-Man: No Way Home","جان واتس","تام هالند"],
-["Harry Potter","کریس کلمبوس","دنیل ردکلیف"],
-["The Lord of the Rings","پیتر جکسون","الیجاه وود"],
-["The Hobbit","پیتر جکسون","مارتین فریمن"],
-["Star Wars","جورج لوکاس","مارک همیل"],
-["Jurassic Park","استیون اسپیلبرگ","سم نیل"],
-["Jaws","استیون اسپیلبرگ","روی شایدر"],
-["Schindler's List","استیون اسپیلبرگ","لیام نیسون"],
-["Saving Private Ryan","استیون اسپیلبرگ","تام هنکس"],
-["E.T.","استیون اسپیلبرگ","هنری توماس"],
-["The Lion King","راجر آلرز","متیو برودریک"],
-["Toy Story","جان لستر","تام هنکس"],
-["Finding Nemo","اندرو استنتون","آلبرت بروکس"],
-["Up","پیت داکتر","اد اسنر"],
-["Coco","لی آنکریچ","آنتونی گونزالس"],
-["Frozen","کریس باک","کریستن بل"],
-["Shrek","اندرو آدامسون","مایک مایرز"],
-["Despicable Me","پیر کافین","استیو کارل"],
-["The Social Network","دیوید فینچر","جسی آیزنبرگ"],
-["Fight Club","دیوید فینچر","برد پیت"],
-["Se7en","دیوید فینچر","مورگان فریمن"],
-["Gone Girl","دیوید فینچر","بن افلک"],
-["The Wolf of Wall Street","مارتین اسکورسیزی","لئوناردو دی‌کاپریو"],
-["Goodfellas","مارتین اسکورسیزی","رابرت دنیرو"],
-["Taxi Driver","مارتین اسکورسیزی","رابرت دنیرو"],
-["The Departed","مارتین اسکورسیزی","مت دیمون"],
-["Breaking Bad","وینس گیلیگان","برایان کرانستون"],
-["Better Call Saul","وینس گیلیگان","باب ادنکیرک"],
-["Game of Thrones","دیوید بنیاف و دی.بی. وایس","امیلیا کلارک"],
-["Friends","دیوید کرین و مارتا کافمن","جنیفر آنیستون"],
-["The Office","گرگ دنیلز","استیو کارل"],
-["Sherlock","مارک گیتیس و استیون موفات","بندیکت کامبربچ"],
-["Dark","باران بو اودار","لوئیس هوفمان"],
-["Stranger Things","برادران دافر","میلی بابی براون"],
-["The Crown","پیتر مورگان","کلر فوی"],
-["The Walking Dead","فرانک دارابونت","اندرو لینکولن"],
-["Lost","جی.جی. آبرامز","متیو فاکس"],
-["House","دیوید شور","هیو لوری"],
-["The Last of Us","کریگ مازن و نیل دراکمن","پدرو پاسکال"],
-["Wednesday","آلفرد گاف و مایلز میلار","جنا اورتگا"],
-["The Queen's Gambit","اسکات فرانک","آنیا تیلور-جوی"],
-["Squid Game","هوانگ دونگ-هیوک","لی جونگ-جه"],
-["Money Heist","الکس پینا","آلوارو مورته"],
-["Peaky Blinders","استیون نایت","کیلین مورفی"],
-["The Boys","اریک کریپکی","کارل اربن"]
-]
-};
-
-// هر سؤال: متن | جواب صحیح | سه گزینه دیگر
-const extra={
-ir:[
-["در «جدایی نادر از سیمین» نام دختر خانواده چیست؟","ترمه","رعنا","ستاره","مینا"],
-["در «مارمولک» رضا مثقالی خود را به شکل چه کسی درمی‌آورد؟","روحانی","پزشک","معلم","پلیس"],
-["در «بچه‌های آسمان» موضوع اصلی داستان چیست؟","گم‌شدن کفش","سفر خانوادگی","مسابقه شنا","مهاجرت"],
-["شخصیت اصلی سریال «شهرزاد» چه نام دارد؟","شهرزاد","قمر","آذر","مهتاب"],
-["فیلم «طعم گیلاس» ساخته کیست؟","عباس کیارستمی","مجید مجیدی","جعفر پناهی","مسعود کیمیایی"],
-["نام خانوادگی خانواده اصلی سریال «پایتخت» چیست؟","معمولی","نقی‌پور","ساده","آب‌پرور"],
-["فیلم «گاو» اقتباسی از داستان کدام نویسنده است؟","غلامحسین ساعدی","صادق هدایت","جلال آل‌احمد","هوشنگ گلشیری"],
-["نقش مختار ثقفی در سریال «مختارنامه» را چه کسی بازی می‌کند؟","فریبرز عرب‌نیا","امین تارخ","داریوش ارجمند","حامد بهداد"],
-["فیلم «اخراجی‌ها» در فضای کدام جنگ روایت می‌شود؟","جنگ ایران و عراق","جنگ جهانی دوم","جنگ ویتنام","جنگ کره"],
-["شخصیت کلاه‌قرمزی از چه نوع عروسکی است؟","عروسک دست‌گردان","عروسک خیمه‌شب‌بازی","ربات","شخصیت انیمیشنی"],
-["ژانر اصلی سریال «شب‌های برره» چیست؟","کمدی","پلیسی","تاریخی","علمی‌تخیلی"],
-["شخصیت اصلی «لیلی با من است» از اعزام به کجا می‌ترسد؟","جبهه","خارج از کشور","دادگاه","مدرسه"],
-["سریال «قهوه تلخ» با نام کدام هنرمند شناخته می‌شود؟","مهران مدیری","رامبد جوان","رضا عطاران","سروش صحت"],
-["موضوع محوری فیلم «متری شیش و نیم» چیست؟","قاچاق مواد مخدر","سرقت آثار باستانی","مسابقه اتومبیل‌رانی","فوتبال"],
-["شخصیت محوری فیلم «سنتوری» نوازنده کدام ساز است؟","سنتور","تار","کمانچه","پیانو"],
-["سریال «نون خ» بیشتر در کدام منطقه ایران می‌گذرد؟","کردستان","گیلان","خوزستان","هرمزگان"],
-["فیلم «باشو غریبه کوچک» درباره کودکی آواره از کدام جنگ است؟","جنگ ایران و عراق","جنگ جهانی اول","جنگ ویتنام","جنگ کره"],
-["فیلم «مهمان مامان» بیشتر در چه مکانی می‌گذرد؟","خانه یک خانواده","هتل","دانشگاه","ایستگاه قطار"],
-["سریال «زخم کاری» اقتباسی آزاد از کدام نمایشنامه است؟","مکبث","هملت","اتللو","شاه لیر"],
-["در «خانه دوست کجاست؟» احمد برای چه کاری راهی روستای همسایه می‌شود؟","پس دادن دفتر مشق","خرید نان","پیدا کردن توپ","دیدن دوستش"],
-["در فیلم «هامون» شخصیت اصلی چه نام دارد؟","حمید هامون","رضا","ناصر","محمود"],
-["سریال «هزاردستان» ساخته کدام کارگردان است؟","علی حاتمی","ناصر تقوایی","بهرام بیضایی","داریوش مهرجویی"],
-["فیلم «قیصر» در کدام ژانر شناخته می‌شود؟","درام جنایی","علمی‌تخیلی","موزیکال","انیمیشن"],
-["در سریال «مرد هزارچهره» شخصیت اصلی چه نام دارد؟","مسعود شصت‌چی","فرهاد","بهروز","کامران"],
-["در «پایتخت»، نام شخصیت اصلی خانواده چیست؟","نقی","ارسطو","بهتاش","رحمت"],
-["در فیلم «رنگ خدا»، شخصیت محمد چه ویژگی‌ای دارد؟","نابیناست","ناشنواست","نمی‌تواند راه برود","حافظه‌اش را از دست داده"],
-["در فیلم «اجاره‌نشین‌ها» اختلاف اصلی بر سر چیست؟","ساختمان و تعمیرات آن","ارث یک مزرعه","یک مسابقه","یک سفر"],
-["فیلم «آژانس شیشه‌ای» در چه فضایی شکل می‌گیرد؟","یک آژانس مسافرتی","یک بیمارستان","یک مدرسه","یک دادگاه"],
-["در سریال «شب دهم» کدام مناسبت نقش مهمی دارد؟","محرم","نوروز","شب یلدا","عید فطر"],
-["فیلم «درباره الی» با سفر گروهی به کدام منطقه آغاز می‌شود؟","شمال ایران","کیش","اصفهان","یزد"],
-["در «فروشنده» شغل شخصیت عماد چیست؟","معلم","پزشک","وکیل","راننده"],
-["فیلم «شنای پروانه» در کدام شهر روایت می‌شود؟","تهران","شیراز","تبریز","رشت"],
-["در «قورباغه» کدام بازیگر نقش اصلی را دارد؟","نوید محمدزاده","شهاب حسینی","پیمان معادی","رضا عطاران"],
-["شخصیت اصلی فیلم «مرد هزارچهره» به‌اشتباه وارد چه موقعیت‌هایی می‌شود؟","هویت‌های مختلف","مسابقات ورزشی","سفرهای فضایی","ماجراهای تاریخی"],
-["سریال «مدار صفر درجه» بیشتر در چه فضایی می‌گذرد؟","دوران جنگ جهانی دوم","دوران صفویه","دهه ۱۳۶۰","دوران معاصر"],
-["در «پایتخت»، ارسطو چه نسبتی با نقی دارد؟","پسرخاله","برادر","دایی","همکار"],
-["فیلم «گوزن‌ها» ساخته کدام کارگردان است؟","مسعود کیمیایی","عباس کیارستمی","مجید مجیدی","اصغر فرهادی"],
-["در «کلاه قرمزی و پسرخاله»، صداپیشه کلاه‌قرمزی کیست؟","حمید جبلی","ایرج طهماسب","مهران مدیری","محمدرضا هدایتی"],
-["در سریال «پوست شیر»، شخصیت نعیم پس از آزادی از زندان دنبال چیست؟","پیدا کردن دخترش","پیدا کردن گنج","رفتن به خارج","بازگشت به مدرسه"],
-["فیلم «مادر» ساخته کدام فیلم‌ساز است؟","علی حاتمی","داریوش مهرجویی","مسعود کیمیایی","ناصر تقوایی"],
-["در «اخراجی‌ها»، گروه اصلی داستان به کجا می‌روند؟","جبهه","دانشگاه","سفر خارجی","مسابقه فوتبال"],
-["فیلم «برادران لیلا» درباره کدام موضوع اجتماعی است؟","بحران اقتصادی خانواده","زندگی فضانوردان","مسابقه ورزشی","ماجرای تاریخی"],
-["در سریال «یاغی»، شخصیت اصلی چه نام دارد؟","جاوید","نقی","حشمت","رضا"],
-["فیلم «باران» ساخته کدام کارگردان است؟","مجید مجیدی","اصغر فرهادی","هومن سیدی","کمال تبریزی"],
-["در «شب‌های برره» شخصیت شیرفرهاد را چه کسی بازی می‌کند؟","سیامک انصاری","مهران مدیری","محمدرضا هدایتی","جواد رضویان"],
-["در فیلم «سگ‌کشی»، نویسنده و کارگردان کیست؟","بهرام بیضایی","عباس کیارستمی","ناصر تقوایی","علی حاتمی"],
-["سریال «وضعیت سفید» در چه دوره‌ای روایت می‌شود؟","سال‌های جنگ ایران و عراق","دوران قاجار","دهه ۱۳۴۰","دوران صفویه"],
-["در فیلم «دزد عروسک‌ها» شخصیت‌های اصلی با چه چیزی روبه‌رو می‌شوند؟","ماجرای جادوگر","مسابقه فوتبال","سفر فضایی","پرونده پلیسی"],
-["سریال «امام علی» ساخته کدام کارگردان است؟","داوود میرباقری","حسن فتحی","مجید مجیدی","محمدحسین مهدویان"],
-["در «سنتوری»، نام شخصیت اصلی چیست؟","علی","حمید","رضا","امیر"]
-],
-world:[
-["در «The Godfather» نام خانوادگی خانواده اصلی چیست؟","کورلئونه","بارزینی","تاتالیا","سولوزو"],
-["نام کشتی در فیلم «Titanic» چیست؟","تایتانیک","بریتانیک","المپیک","آتلانتیک"],
-["نام واقعی نئو در فیلم «The Matrix» چیست؟","توماس اندرسون","جان ویک","دیوید میلز","جک داوسون"],
-["نام مدرسه جادوگری در «Harry Potter» چیست؟","هاگوارتز","دورمسترانگ","بیوبَتون","آزکابان"],
-["نام پدر سیمبا در «The Lion King» چیست؟","موفاسا","اسکار","رافیکی","تیمون"],
-["شغل والتر وایت در آغاز «Breaking Bad» چیست؟","دبیر شیمی","پزشک","وکیل","کارآگاه"],
-["نام کافی‌شاپ معروف سریال «Friends» چیست؟","Central Perk","MacLaren's Pub","Monk's Café","Luke's Diner"],
-["خاندان استارک در «Game of Thrones» متعلق به کدام منطقه‌اند؟","شمال","دورن","ریچ","جزایر آهن"],
-["نام شهر اصلی سریال «Stranger Things» چیست؟","هاوکینز","ریوردیل","اسمالویل","دری"],
-["شرکت‌کنندگان «Squid Game» برای چه چیزی رقابت می‌کنند؟","جایزه نقدی بزرگ","قهرمانی ورزشی","پذیرش دانشگاه","گرفتن ویزا"],
-["فرودو باید در «The Lord of the Rings» چه چیزی را نابود کند؟","حلقه یگانه","شمشیر آراگورن","تاج گوندور","سنگ پالانتیر"],
-["پارک فیلم «Jurassic Park» با چه موجوداتی ساخته شده است؟","دایناسورها","اژدهایان","ماموت‌ها","ربات‌ها"],
-["نمو در انیمیشن «Finding Nemo» چه نوع ماهی است؟","ماهی دلقک","کوسه","لاک‌پشت","اسب دریایی"],
-["خانه کارل در انیمیشن «Up» با کمک چه چیزی پرواز می‌کند؟","بادکنک‌ها","بالگرد","هواپیما","موشک"],
-["خانواده شلبی در «Peaky Blinders» در کدام شهر فعالیت می‌کنند؟","بیرمنگام","لندن","لیورپول","منچستر"],
-["بث هارمون در «The Queen's Gambit» در چه زمینه‌ای نابغه است؟","شطرنج","پیانو","ریاضیات","تنیس"],
-["تهدید اصلی جهان سریال «The Walking Dead» چیست؟","زامبی‌ها","ربات‌ها","بیگانگان فضایی","هیولاهای دریایی"],
-["در فیلم «Jaws» تهدید اصلی ساحل چه حیوانی است؟","کوسه","نهنگ","تمساح","اختاپوس"],
-["انیمیشن «Coco» با کدام سنت مکزیکی ارتباط دارد؟","روز مردگان","سال نوی چینی","هالووین","روز استقلال"],
-["نام گروه ابرقهرمانان فیلم «The Avengers» چیست؟","انتقام‌جویان","چهار شگفت‌انگیز","نگهبانان کهکشان","مردان ایکس"],
-["در «Forrest Gump» شخصیت فارست چه جمله‌ای درباره زندگی می‌گوید؟","زندگی مثل یک جعبه شکلات است","همه چیز ممکن است","هرگز تسلیم نشو","زمان طلاست"],
-["در «Cast Away» نام توپ همراه شخصیت اصلی چیست؟","ویلسون","رابرت","چارلی","جورج"],
-["در «The Dark Knight» دشمن مشهور بتمن چه نام دارد؟","جوکر","لوکی","مگنیتو","ونوم"],
-["در «The Wizard of Oz» دوروتی به دنبال بازگشت به کجا است؟","خانه","مدرسه","قصر","جنگل"],
-["در «Home Alone» نام پسر جا مانده در خانه چیست؟","کوین","هری","پیتر","دنی"],
-["در «Pirates of the Caribbean» نام دزد دریایی مشهور چیست؟","جک اسپارو","ویلیام ترنر","دیو جونز","باربوسا"],
-["در «Mission: Impossible» شخصیت اصلی چه نام دارد؟","ایتن هانت","جیمز باند","جیسون بورن","جان مک‌کلین"],
-["در «Rocky» شخصیت اصلی در چه ورزشی فعالیت می‌کند؟","بوکس","کشتی","فوتبال","بسکتبال"],
-["در «The Truman Show» شخصیت ترومن چه چیزی را کشف می‌کند؟","زندگی‌اش برنامه تلویزیونی است","قدرت پرواز دارد","حافظه‌اش پاک شده","در آینده زندگی می‌کند"],
-["در «Inside Out» کدام شخصیت نماد شادی است؟","Joy","Fear","Anger","Sadness"],
-["در «Frozen» نام خواهر السا چیست؟","آنا","مری","سوفیا","لیلی"],
-["در «Shrek» شرک چه موجودی است؟","غول سبز","اژدها","ترول آبی","جادوگر"],
-["در «The Office» شخصیت مایکل اسکات مدیر کجاست؟","دفتر شرکت کاغذ","بیمارستان","مدرسه","ایستگاه پلیس"],
-["در «Sherlock» همراه و دوست مشهور شرلوک چه نام دارد؟","جان واتسون","جیم موریارتی","مایکرافت","لس‌ترید"],
-["در «Lost» بازماندگان در کجا گرفتار می‌شوند؟","جزیره","قطب شمال","کشتی","شهر زیرزمینی"],
-["در «House» دکتر هاوس در چه حوزه‌ای فعالیت می‌کند؟","پزشکی تشخیصی","جراحی قلب","دندان‌پزشکی","روان‌شناسی کودک"],
-["در «Wednesday» شخصیت ونزدی عضو کدام خانواده است؟","آدامز","وینچستر","بارکر","کنت"],
-["در «Money Heist» نام مستعار رهبر گروه چیست؟","پروفسور","سرهنگ","دکتر","کاپیتان"],
-["در «The Last of Us» شخصیت جوئل همراه چه کسی سفر می‌کند؟","الی","سارا","تس","مارلین"],
-["در «The Mandalorian» شخصیت کوچک محبوب چه نامی دارد؟","گروگو","یودا","چوباکا","آر تو"],
-["در «The Simpsons» نام پدر خانواده چیست؟","هومر","بارت","میل‌هاوس","ند"],
-["در «Modern Family» نام خانوادگی خانواده اصلی چیست؟","پریچت","سیمپسون","گریفین","دانفی"],
-["در «The Big Bang Theory» شلدون چه شغلی دارد؟","فیزیک‌دان","وکیل","پزشک","معمار"],
-["در «The Karate Kid» دانیل در چه ورزشی آموزش می‌بیند؟","کاراته","جودو","بوکس","تکواندو"],
-["در «The Terminator» آرنولد نقش چه نوع شخصیتی را بازی می‌کند؟","ربات انسان‌نما","پلیس واقعی","فضانورد","دانشمند"],
-["در «The Hunger Games» نام شخصیت اصلی چیست؟","کتنیس","هرمیون","آلیس","بئاتریس"],
-["در «The Maze Runner» شخصیت‌ها در چه مکانی گرفتارند؟","هزارتو","زیر دریا","فضاپیما","قلعه"],
-["در «The Revenant» شخصیت اصلی برای زنده ماندن با چه محیطی می‌جنگد؟","طبیعت وحشی و سرما","بیابان سوزان","جزیره گرمسیری","شهر شلوغ"],
-["در «The Grand Budapest Hotel» داستان در چه مکانی محوریت دارد؟","هتل","دانشگاه","بیمارستان","ایستگاه قطار"],
-["در «Black Panther» نام کشور خیالی داستان چیست؟","واکاندا","آتلانتیس","آسگارد","متروپلیس"]
-]
-};
-
-const questions={ir:[],world:[]};
-for(const key of Object.keys(data)){
-data[key].forEach((r,i)=>{
-const [title,director,actor]=r;
-questions[key].push({id:key+i+'d',q:'کارگردان «'+title+'» کیست؟',a:director});
-questions[key].push({id:key+i+'a',q:'کدام بازیگر در «'+title+'» ایفای نقش کرده است؟',a:actor});
-});
-}
-for(const key of Object.keys(extra)){
-extra[key].forEach((r,i)=>{
-questions[key].push({id:key+'x'+i,q:r[0],a:r[1],opts:r.slice(1)});
-});
-}
-
-let players=[],pIndex=0,used={ir:new Set(),world:new Set()},current=[],qi=0,score=0,category='',timer=null,seconds=10,answered=false;
 const $=id=>document.getElementById(id);
-const fa=n=>Number(n).toLocaleString('fa-IR');
-function show(id){['home','setup','quiz','results','end'].forEach(x=>$(x).classList.toggle('hidden',x!==id));}
-function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
-function renderNames(){
-let n=+$('playerCount').value;
-$('names').innerHTML=Array.from({length:n},(_,i)=>'<div class="player"><label>نام بازیکن '+fa(i+1)+'</label><input id="p'+i+'" maxlength="18" placeholder="بازیکن '+fa(i+1)+'" value="'+(i===0?'بازیکن اول':i===1?'بازیکن دوم':'')+'"></div>').join('');
+const fmt=n=>Math.floor(n).toLocaleString('fa-IR');
+const districts=[
+ {id:0,name:'بازار بزرگ',emoji:'🏬',type:'تجاری',price:180000,wealth:9},
+ {id:1,name:'محله قدیمی',emoji:'🏘️',type:'مسکونی',price:90000,wealth:5},
+ {id:2,name:'مرکز شهر',emoji:'🏙️',type:'اداری',price:260000,wealth:10},
+ {id:3,name:'منطقه صنعتی',emoji:'🏭',type:'صنعتی',price:150000,wealth:8},
+ {id:4,name:'بندر مهرگان',emoji:'🚢',type:'ترابری',price:220000,wealth:9},
+ {id:5,name:'محله اعیان‌نشین',emoji:'🏰',type:'لوکس',price:300000,wealth:10},
+ {id:6,name:'خیابان سینما',emoji:'🎭',type:'تفریحی',price:170000,wealth:8},
+ {id:7,name:'پایانه مرکزی',emoji:'🚌',type:'ترابری',price:130000,wealth:7},
+ {id:8,name:'شهرک مسکونی',emoji:'🏡',type:'مسکونی',price:110000,wealth:6},
+ {id:9,name:'راه‌آهن',emoji:'🚉',type:'ترابری',price:160000,wealth:8},
+ {id:10,name:'میدان آزادی',emoji:'⛲',type:'عمومی',price:200000,wealth:9},
+ {id:11,name:'حاشیه شهر',emoji:'🌆',type:'درحال‌توسعه',price:70000,wealth:4}
+];
+const businessTypes=[
+ {name:'کافه سنتی',emoji:'☕',cost:90000,income:12500,expense:2500},
+ {name:'رستوران ایرانی',emoji:'🍽️',cost:150000,income:19000,expense:5000},
+ {name:'هتل',emoji:'🏨',cost:260000,income:31000,expense:9000},
+ {name:'فروشگاه زنجیره‌ای',emoji:'🛍️',cost:180000,income:22000,expense:5500},
+ {name:'شرکت حمل‌ونقل',emoji:'🚚',cost:210000,income:26000,expense:7000},
+ {name:'کارخانه',emoji:'🏭',cost:320000,income:42000,expense:13000}
+];
+const rivalTemplates=[
+ {name:'خانواده رستگار',boss:'کامران رستگار',money:850000,influence:35,territories:[2,5,10],color:'red'},
+ {name:'خانواده شریفی',boss:'فرهاد شریفی',money:650000,influence:27,territories:[0,6,7],color:'red'},
+ {name:'خانواده افشار',boss:'نادر افشار',money:540000,influence:22,territories:[3,4,9],color:'red'}
+];
+function initialState(){
+ return {
+  day:1,money:500000,influence:12,selected:0,
+  districts:[1], businesses:[{id:1,name:'کافه سنتی',district:1,level:1,income:12500,expense:2500}],
+  family:[
+   {id:1,name:'امیر',role:'رئیس خانواده',loyalty:100,skill:90,salary:0},
+   {id:2,name:'فرهاد نادری',role:'معاون',loyalty:92,skill:82,salary:2500},
+   {id:3,name:'بهرام رستگار',role:'مدیر مالی',loyalty:88,skill:85,salary:2200},
+   {id:4,name:'رضا کیانی',role:'مدیر منطقه',loyalty:90,skill:76,salary:1800}
+  ],
+  rivals:JSON.parse(JSON.stringify(rivalTemplates)),
+  logs:[{text:'خانواده تو فعالیتش را در محله قدیمی مهرگان آغاز کرد.',type:'goldlog'}],
+  event:null,nextId:5,suspicion:0,missions:0
+ };
 }
-function startGame(){
-if(timer)clearInterval(timer);
-players=Array.from({length:+$('playerCount').value},(_,i)=>({name:$('p'+i).value.trim()||'بازیکن '+(i+1),score:0,prize:0}));
-pIndex=0;used={ir:new Set(),world:new Set()};setupPlayer();
+let S;
+try{S=JSON.parse(localStorage.getItem('mafiaEmpireSave'))||initialState()}catch(e){S=initialState()}
+function saveGame(manual=false){
+ localStorage.setItem('mafiaEmpireSave',JSON.stringify(S));
+ if(manual)toast('بازی ذخیره شد.');
 }
-function setupPlayer(){
-$('setupPlayer').textContent=players[pIndex].name;
-$('remaining').textContent='سؤال‌های باقی‌مانده: ایرانی '+fa(questions.ir.length-used.ir.size)+' | خارجی '+fa(questions.world.length-used.world.size);
-show('setup');
+function toast(msg){$('modalContent').innerHTML='<button class="close" onclick="closeModal()">✕</button><h3>پیام بازی</h3><p>'+msg+'</p>';$('modal').classList.add('show')}
+function closeModal(){$('modal').classList.remove('show')}
+function showPage(name,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ $('page-'+name).classList.add('active');
+ document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ else document.querySelectorAll('.tab')[['city','economy','family','rivals','more'].indexOf(name)].classList.add('active');
+ render();
 }
-function chooseCategory(cat){
-category=cat;
-let pool=shuffle(questions[cat].filter(q=>!used[cat].has(q.id)));
-if(pool.length<20){alert('سؤال کافی در این دسته باقی نمانده است. دسته دیگر را انتخاب کن.');return;}
-current=pool.slice(0,20);
-current.forEach(q=>used[cat].add(q.id));
-qi=0;score=0;showQuestion();
+function addLog(text,type=''){
+ S.logs.unshift({text,type});
+ S.logs=S.logs.slice(0,35);
 }
-function showQuestion(){
-if(timer)clearInterval(timer);
-answered=false;seconds=10;
-let q=current[qi];
-let pool=questions[category].map(x=>x.a).filter(x=>x!==q.a);
-let opts=q.opts?shuffle(q.opts):shuffle([q.a,...shuffle([...new Set(pool)]).slice(0,3)]);
-q.opts=opts;
-$('quizPlayer').textContent=players[pIndex].name;
-$('quizCategory').textContent=category==='ir'?'🇮🇷 ایرانی':'🌍 خارجی';
-$('qNumber').textContent=fa(qi+1);
-$('score').textContent=fa(score);
-$('bar').style.width=(qi/20*100)+'%';
-$('question').textContent=q.q;
-$('feedback').textContent='۱۰ ثانیه فرصت داری؛ سریع انتخاب کن!';
-$('next').classList.add('hidden');
-$('options').innerHTML=opts.map((o,i)=>'<button class="choice" onclick="answer('+i+')">'+o+'</button>').join('');
-$('timer').textContent=fa(seconds);
-$('timerBox').classList.remove('danger');
-show('quiz');
-timer=setInterval(()=>{
-seconds--;
-$('timer').textContent=fa(Math.max(0,seconds));
-if(seconds<=3)$('timerBox').classList.add('danger');
-if(seconds<=0){clearInterval(timer);timeExpired();}
-},1000);
+function getIncome(){return S.businesses.reduce((a,b)=>a+b.income*b.level,0)}
+function getExpenses(){return S.businesses.reduce((a,b)=>a+b.expense*b.level,0)+S.family.reduce((a,b)=>a+b.salary,0)}
+function empireValue(){return S.money+S.businesses.reduce((a,b)=>a+b.income*b.level*8,0)+S.districts.reduce((a,id)=>a+districts[id].price,0)}
+function nextDay(){
+ const net=getIncome()-getExpenses();
+ S.money+=net;
+ S.day++;
+ S.family.forEach(m=>{if(Math.random()<.08)m.loyalty=Math.max(25,m.loyalty-1)});
+ S.rivals.forEach(r=>{r.money+=Math.floor(6000+Math.random()*8000);if(Math.random()<.3)r.influence+=1});
+ if(Math.random()<.45)randomEvent();
+ if(Math.random()<.24)rivalMove();
+ addLog('روز '+fmt(S.day)+' آغاز شد. '+(net>=0?'سود خالص ':'زیان خالص ')+fmt(Math.abs(net))+' تومان.',net>=0?'good':'warn');
+ saveGame();render();
+ toast('روز '+fmt(S.day)+' آغاز شد.<br>تراز امروز: <b class="'+(net>=0?'green':'red')+'">'+fmt(net)+' تومان</b>');
 }
-function revealCorrect(q,buttons,selected){
-buttons.forEach((b,j)=>{
-b.disabled=true;
-if(q.opts[j]===q.a)b.classList.add('correct');
-else if(j===selected)b.classList.add('wrong');
-});
+function randomEvent(){
+ const events=[
+  {title:'پیشنهاد سرمایه‌گذار',desc:'یک سرمایه‌گذار محلی حاضر است در کسب‌وکار تو سرمایه‌گذاری کند.',yes:'دریافت ۳۰٬۰۰۰ تومان',action:()=>S.money+=30000},
+  {title:'مشکل مالیاتی',desc:'یکی از کسب‌وکارها با هزینه پیش‌بینی‌نشده روبه‌رو شده است.',yes:'پرداخت ۱۵٬۰۰۰ تومان',action:()=>S.money-=15000},
+  {title:'فرصت تجاری',desc:'یک فرصت مناسب برای گسترش تجارت پیدا شده است.',yes:'افزایش ۳ امتیاز نفوذ',action:()=>S.influence+=3},
+  {title:'اعتراض کارکنان',desc:'کارکنان یکی از مجموعه‌ها خواهان رسیدگی به شرایط کاری هستند.',yes:'پرداخت ۸٬۰۰۰ تومان',action:()=>S.money-=8000}
+ ];
+ S.event=events[Math.floor(Math.random()*events.length)];
+ addLog('اتفاق تازه: '+S.event.title,'goldlog');
 }
-function timeExpired(){
-if(answered)return;
-answered=true;
-let q=current[qi],buttons=[...$('options').children];
-revealCorrect(q,buttons,-1);
-$('feedback').innerHTML='<span style="color:var(--red)">⏰ زمان تمام شد! پاسخ درست: '+q.a+'</span>';
-$('next').textContent=qi===19?'پایان این بازیکن ←':'سؤال بعدی ←';
-$('next').classList.remove('hidden');
+function handleEvent(){
+ if(!S.event)return;
+ const e=S.event;
+ $('modalContent').innerHTML='<button class="close" onclick="closeModal()">✕</button><h3>📣 '+e.title+'</h3><p>'+e.desc+'</p><button class="btn goldbtn" onclick="acceptEvent()">'+e.yes+'</button> <button class="btn" onclick="declineEvent()">رد پیشنهاد</button>';
+ $('modal').classList.add('show');
 }
-function answer(i){
-if(answered)return;
-answered=true;
-if(timer)clearInterval(timer);
-let q=current[qi],buttons=[...$('options').children],correct=q.opts[i]===q.a;
-revealCorrect(q,buttons,i);
-if(correct){score++;$('feedback').innerHTML='<span style="color:var(--green)">درست گفتی! 🎉</span>';}
-else $('feedback').innerHTML='<span style="color:var(--red)">پاسخ درست: '+q.a+'</span>';
-$('score').textContent=fa(score);
-$('next').textContent=qi===19?'پایان این بازیکن ←':'سؤال بعدی ←';
-$('next').classList.remove('hidden');
+function acceptEvent(){if(!S.event)return;S.event.action();addLog('تصمیم تو درباره «'+S.event.title+'» اجرا شد.','good');S.event=null;saveGame();closeModal();render()}
+function declineEvent(){addLog('پیشنهاد ویژه را رد کردی.');S.event=null;saveGame();closeModal();render()}
+function rivalMove(){
+ const r=S.rivals[Math.floor(Math.random()*S.rivals.length)];
+ if(Math.random()<.5){r.influence+=2;addLog(r.name+' نفوذ خود را افزایش داد.','warn')}
+ else{r.money+=25000;addLog(r.name+' یک قرارداد اقتصادی جدید بست.')}
 }
-function nextQuestion(){
-if(timer)clearInterval(timer);
-qi++;
-if(qi<20){showQuestion();return;}
-let p=players[pIndex];p.score=score;
-p.prize=score>=20?200000:score>=15?150000:score>=10?100000:score>=5?50000:0;
-let w=JSON.parse(localStorage.getItem('cinemaWallet')||'{}');
-w[p.name]=(w[p.name]||0)+p.prize;
-localStorage.setItem('cinemaWallet',JSON.stringify(w));
-$('resultName').textContent=p.name;
-$('finalScore').textContent=fa(score)+' از ۲۰';
-$('prize').textContent=fa(p.prize)+' تومان جایزه مجازی';
-$('message').textContent=p.prize?'جایزه به کیف پول مجازی اضافه شد.':'برای دریافت جایزه حداقل ۵ پاسخ درست لازم است.';
-show('results');
+function render(){
+ $('money').textContent=fmt(S.money);
+ $('income').textContent=fmt(getIncome()-getExpenses());
+ $('membersCount').textContent=fmt(S.family.length);
+ $('influence').textContent=fmt(S.influence);
+ $('dayLabel').innerHTML='روز '+fmt(S.day)+'<br>شهر مهرگان';
+ $('empireValue').textContent=fmt(empireValue())+' تومان';
+ $('expenses').textContent=fmt(getExpenses())+' تومان';
+ renderMap();renderDistrict();renderBusiness();renderFamily();renderRivals();renderMissions();renderLogs();
+ $('overview').innerHTML=[
+ ['مناطق تحت کنترل',S.districts.length+' از ۱۲'],['کسب‌وکارها',S.businesses.length],
+ ['مأموریت‌های مخفی',S.missions],['میزان سوءظن',S.suspicion+'٪']
+ ].map(x=>'<div class="info"><small>'+x[0]+'</small><b>'+x[1]+'</b></div>').join('');
+ $('eventBox').innerHTML=S.event?'<div class="item"><div class="item-main"><b>'+S.event.title+'</b><small>'+S.event.desc+'</small></div><button class="btn goldbtn" onclick="handleEvent()">بررسی</button></div>':'<div class="empty">فعلاً اتفاق ویژه‌ای وجود ندارد. برای جلو رفتن زمان، پایان روز را بزن.</div>';
 }
-function continueGame(){
-pIndex++;
-if(pIndex<players.length)setupPlayer();
-else{
-$('leaderboard').innerHTML=players.slice().sort((a,b)=>b.score-a.score).map((p,i)=>'<div style="display:flex;justify-content:space-between;padding:12px;border-bottom:1px solid #ffffff18"><b>'+fa(i+1)+'. '+p.name+'</b><span>'+fa(p.score)+' از ۲۰</span></div>').join('');
-show('end');
+function ownerOf(id){
+ if(S.districts.includes(id))return 'خانواده تو';
+ const r=S.rivals.find(x=>x.territories.includes(id));
+ return r?r.name:'آزاد';
 }
+function renderMap(){
+ $('cityMap').innerHTML=districts.map(d=>{
+  const own=ownerOf(d.id),cls=own==='خانواده تو'?'owned':own==='آزاد'?'':'enemy';
+  return '<button class="district '+cls+' '+(S.selected===d.id?'selected':'')+'" onclick="selectDistrict('+d.id+')"><span class="flag">'+(own==='خانواده تو'?'👑':own==='آزاد'?'▫️':'⚑')+'</span><div class="emoji">'+d.emoji+'</div><strong>'+d.name+'</strong><small>'+own+'</small></button>';
+ }).join('');
 }
-$('bankCount').textContent=fa(questions.ir.length+questions.world.length);
-renderNames();
+function selectDistrict(id){S.selected=id;renderMap();renderDistrict()}
+function renderDistrict(){
+ const d=districts[S.selected],own=ownerOf(d.id);
+ const owned=own==='خانواده تو',free=own==='آزاد';
+ const price=d.price;
+ $('districtDetails').innerHTML='<div class="section-title"><h2>'+d.emoji+' '+d.name+'</h2><small>'+d.type+'</small></div>'+
+ '<div class="info-grid"><div class="info"><small>ارزش منطقه</small><b>'+fmt(price)+' تومان</b></div><div class="info"><small>وضعیت مالکیت</small><b>'+own+'</b></div><div class="info"><small>ظرفیت اقتصادی</small><b>'+d.wealth+'/۱۰</b></div><div class="info"><small>نفوذ خانواده تو</small><b>'+ (owned?'تحت کنترل':free?'قابل توسعه':'محدوده رقیب')+'</b></div></div>'+
+ (free?'<div class="actions"><button class="btn goldbtn" onclick="buyDistrict('+d.id+')">خرید منطقه — '+fmt(price)+' تومان</button></div>':owned?'<p class="notice">این منطقه تحت کنترل خانواده توست. می‌توانی در آن کسب‌وکار جدید راه‌اندازی کنی.</p>':'<p class="notice">این منطقه تحت کنترل یک خانواده رقیب است. برای گسترش نفوذ، ابتدا باید قدرت اقتصادی و نفوذ خودت را افزایش بدهی.</p>');
+}
+function buyDistrict(id){
+ const d=districts[id];if(S.money<d.price){toast('سرمایه کافی نداری.');return}
+ if(!confirm('خرید '+d.name+' به قیمت '+fmt(d.price)+' تومان؟'))return;
+ S.money-=d.price;S.districts.push(id);S.influence+=4;
+ addLog('منطقه '+d.name+' به قلمرو تو اضافه شد.','good');saveGame();render();
+}
+function renderBusiness(){
+ $('businessList').innerHTML=S.businesses.map(b=>'<div class="item"><div class="item-main"><b>🏢 '+b.name+' — سطح '+fmt(b.level)+'</b><small>منطقه: '+districts[b.district].name+'<br>درآمد: '+fmt(b.income*b.level)+' | هزینه: '+fmt(b.expense*b.level)+'</small><div class="progress"><i style="width:'+Math.min(100,b.level*20)+'%"></i></div></div><div class="item-actions"><button class="btn" onclick="upgradeBusiness('+b.id+')">ارتقا '+fmt(b.level*35000)+'</button></div></div>').join('')||'<div class="empty">هنوز کسب‌وکاری نداری.</div>';
+ $('marketList').innerHTML=businessTypes.map((b,i)=>'<div class="item"><div class="item-main"><b>'+b.emoji+' '+b.name+'</b><small>هزینه خرید: '+fmt(b.cost)+' تومان<br>درآمد پایه روزانه: '+fmt(b.income)+' تومان</small></div><div class="item-actions"><button class="btn goldbtn" onclick="buyBusiness('+i+')">خرید</button></div></div>').join('');
+}
+function buyBusiness(i){
+ const b=businessTypes[i];if(!S.districts.length){toast('ابتدا یک منطقه بخر.');return}
+ if(S.money<b.cost){toast('سرمایه کافی نیست.');return}
+ const options=S.districts.map(id=>({id,name:districts[id].name}));
+ $('modalContent').innerHTML='<button class="close" onclick="closeModal()">✕</button><h3>خرید '+b.name+'</h3><p>محل راه‌اندازی را انتخاب کن.</p><select id="businessDistrict">'+options.map(o=>'<option value="'+o.id+'">'+o.name+'</option>').join('')+'</select><button class="btn goldbtn" onclick="confirmBusiness('+i+')">تأیید خرید</button>';
+ $('modal').classList.add('show');
+}
+function confirmBusiness(i){
+ const b=businessTypes[i],id=Number($('businessDistrict').value);
+ if(S.money<b.cost){closeModal();toast('سرمایه کافی نیست.');return}
+ S.money-=b.cost;S.businesses.push({id:S.nextId++,name:b.name,district:id,level:1,income:b.income,expense:b.expense});
+ addLog('کسب‌وکار جدید «'+b.name+'» در '+districts[id].name+' افتتاح شد.','good');
+ saveGame();closeModal();render();
+}
+function upgradeBusiness(id){
+ const b=S.businesses.find(x=>x.id===id),cost=b.level*35000;
+ if(S.money<cost){toast('پول کافی برای ارتقا نداری.');return}
+ S.money-=cost;b.level++;S.influence+=1;
+ addLog(b.name+' به سطح '+b.level+' ارتقا پیدا کرد.','good');saveGame();render();
+}
+function renderFamily(){
+ $('familyList').innerHTML=S.family.map(m=>'<div class="item"><div class="item-main"><b>👤 '+m.name+'</b><small>'+m.role+'<br>وفاداری: '+m.loyalty+'٪ | مهارت: '+m.skill+'٪<br>حقوق روزانه: '+fmt(m.salary)+'</small><div class="progress"><i style="width:'+m.loyalty+'%"></i></div></div><div class="item-actions">'+(m.id!==1?'<button class="btn" onclick="rewardMember('+m.id+')">پاداش</button>':'<span class="gold">رئیس</span>')+'</div></div>').join('');
+ const candidates=[
+  {name:'سهراب زمانی',role:'مشاور',skill:78,salary:1600,cost:18000},
+  {name:'کامبیز بهرامی',role:'مدیر روابط',skill:73,salary:1900,cost:22000},
+  {name:'مهدی فرهمند',role:'مدیر کسب‌وکار',skill:82,salary:2400,cost:30000},
+  {name:'آرمان کیانی',role:'مدیر منطقه',skill:69,salary:1500,cost:16000}
+ ];
+ $('hireList').innerHTML=candidates.map((c,i)=>'<div class="item"><div class="item-main"><b>'+c.name+'</b><small>'+c.role+' | مهارت '+c.skill+'٪<br>هزینه جذب '+fmt(c.cost)+' تومان</small></div><div class="item-actions"><button class="btn goldbtn" onclick="hire('+i+')">استخدام</button></div></div>').join('');
+}
+function hire(i){
+ const c=[
+  {name:'سهراب زمانی',role:'مشاور',skill:78,salary:1600,cost:18000},
+  {name:'کامبیز بهرامی',role:'مدیر روابط',skill:73,salary:1900,cost:22000},
+  {name:'مهدی فرهمند',role:'مدیر کسب‌وکار',skill:82,salary:2400,cost:30000},
+  {name:'آرمان کیانی',role:'مدیر منطقه',skill:69,salary:1500,cost:16000}
+ ][i];
+ if(S.money<c.cost){toast('سرمایه کافی نیست.');return}
+ if(S.family.some(x=>x.name===c.name)){toast('این شخص قبلاً استخدام شده است.');return}
+ S.money-=c.cost;S.family.push({id:S.nextId++,name:c.name,role:c.role,skill:c.skill,loyalty:85,salary:c.salary});
+ addLog(c.name+' به خانواده پیوست.','good');saveGame();render();
+}
+function rewardMember(id){
+ const m=S.family.find(x=>x.id===id);if(S.money<10000){toast('سرمایه کافی نیست.');return}
+ S.money-=10000;m.loyalty=Math.min(100,m.loyalty+12);
+ addLog('با پرداخت پاداش، وفاداری '+m.name+' افزایش یافت.','good');saveGame();render();
+}
+function renderRivals(){
+ $('rivalList').innerHTML=S.rivals.map((r,i)=>'<div class="item"><div class="item-main"><b>⚑ '+r.name+'</b><small>رهبر: '+r.boss+'<br>سرمایه: '+fmt(r.money)+' تومان<br>نفوذ: '+r.influence+' | مناطق: '+r.territories.length+'</small></div><div class="item-actions"><button class="btn" onclick="negotiate('+i+')">مذاکره</button><button class="btn danger" onclick="challenge('+i+')">چالش نفوذ</button></div></div>').join('');
+}
+function negotiate(i){
+ const r=S.rivals[i];
+ if(S.money<12000){toast('برای مذاکره به ۱۲٬۰۰۰ تومان هزینه نیاز داری.');return}
+ S.money-=12000;
+ const chance=Math.min(.8,.35+S.influence/100);
+ if(Math.random()<chance){r.influence=Math.max(5,r.influence-3);S.influence+=2;addLog('مذاکره با '+r.name+' موفق بود؛ نفوذ تو افزایش یافت.','good');toast('مذاکره موفقیت‌آمیز بود.')}
+ else{addLog('مذاکره با '+r.name+' به نتیجه نرسید.','warn');toast('مذاکره شکست خورد.')}
+ saveGame();render();
+}
+function challenge(i){
+ const r=S.rivals[i];
+ if(S.influence<10){toast('برای چالش نفوذ حداقل ۱۰ امتیاز نفوذ لازم است.');return}
+ if(!confirm('با این اقدام، رقابت نفوذ با '+r.name+' آغاز می‌شود. ادامه می‌دهی؟'))return;
+ S.influence-=5;
+ const power=S.influence+S.family.length*3+Math.random()*20;
+ if(power>r.influence+Math.random()*25){
+  r.influence=Math.max(5,r.influence-5);S.influence+=8;
+  addLog('در رقابت نفوذ با '+r.name+' پیروز شدی.','good');toast('پیروزی! نفوذ تو افزایش یافت.');
+ }else{
+  S.money=Math.max(0,S.money-20000);r.influence+=2;
+  addLog('رقابت نفوذ با '+r.name' شکست خورد؛ هزینه‌ای پرداخت کردی.','warn');toast('رقابت را باختی و بخشی از سرمایه‌ات را از دست دادی.');
+ }
+ saveGame();render();
+}
+function renderMissions(){
+ $('missionList').innerHTML=[
+  {name:'عملیات نفوذ محرمانه',desc:'تلاش داستانی برای کاهش نفوذ یک رقیب.',cost:30000,risk:25},
+  {name:'حذف یک چهره بانفوذ از داستان',desc:'مأموریت روایی پرریسک علیه یک شخصیت خیالی؛ ممکن است پیامد سیاسی داشته باشد.',cost:55000,risk:40}
+ ].map((m,i)=>'<div class="item"><div class="item-main"><b>🕶️ '+m.name+'</b><small>'+m.desc+'<br>هزینه: '+fmt(m.cost)+' تومان | ریسک: '+m.risk+'٪</small></div><div class="item-actions"><button class="btn danger" onclick="mission('+i+')">آغاز</button></div></div>').join('');
+}
+function mission(i){
+ const data=[
+  {name:'عملیات نفوذ محرمانه',cost:30000,risk:25},
+  {name:'مأموریت حذف داستانی',cost:55000,risk:40}
+ ][i];
+ if(S.money<data.cost){toast('سرمایه کافی نیست.');return}
+ if(!confirm('این مأموریت داستانی ممکن است شکست بخورد یا سوءظن ایجاد کند. آغاز می‌کنی؟'))return;
+ S.money-=data.cost;S.missions++;
+ const success=Math.random()*100>(data.risk+S.suspicion*.3);
+ if(success){
+  const r=S.rivals[Math.floor(Math.random()*S.rivals.length)];
+  r.influence=Math.max(5,r.influence-5);
+  S.influence+=i===0?5:7;
+  addLog(data.name+' با موفقیت انجام شد؛ نفوذ یکی از رقبا کاهش یافت.','good');
+  toast('مأموریت موفق بود. نفوذ تو افزایش یافت.');
+ }else{
+  S.suspicion=Math.min(100,S.suspicion+15);
+  S.money=Math.max(0,S.money-10000);
+  S.rivals[Math.floor(Math.random()*S.rivals.length)].influence+=3;
+  addLog(data.name+' لو رفت و سوءظن شهر افزایش پیدا کرد.','warn');
+  toast('مأموریت شکست خورد؛ سوءظن شهر بالا رفت.');
+ }
+ saveGame();render();
+}
+function renderLogs(){
+ $('news').innerHTML=S.logs.slice(0,12).map(l=>'<div class="log-entry '+(l.type||'')+'">'+l.text+'</div>').join('');
+}
+function resetGame(){
+ if(!confirm('تمام پیشرفت این بازی پاک می‌شود. مطمئنی؟'))return;
+ S=initialState();saveGame();render();showPage('city');
+}
+function exportSave(){
+ const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mafia-empire-save.json';a.click();URL.revokeObjectURL(a.href);
+}
+function importSave(e){
+ const file=e.target.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const data=JSON.parse(reader.result);
+   if(!data.family||!data.districts||!data.rivals)throw Error();
+   S=data;saveGame();render();toast('فایل ذخیره با موفقیت بازیابی شد.');
+  }catch(err){toast('فایل ذخیره معتبر نیست.')}
+ };
+ reader.readAsText(file);e.target.value='';
+}
+render();
+if(S.event)setTimeout(handleEvent,500);
 </script>
 </body>
 </html>
