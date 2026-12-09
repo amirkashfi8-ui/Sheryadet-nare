@@ -1,24 +1,25 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>MARBLE MAYHEM | نبرد گوی‌های نئونی</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&display=swap" rel="stylesheet">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>زیر پوست تاریکی | اتاق فرار ترسناک</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --bg-dark: #060612;
-    --bg-panel: rgba(18, 18, 42, 0.72);
-    --border-glow: rgba(82, 245, 255, 0.28);
-    --cyan: #42f5ff;
-    --pink: #ff3b7f;
-    --gold: #ffd84d;
-    --purple: #9d4edd;
-    --green: #38ef7d;
-    --text-main: #f3f6ff;
-    --text-dim: #9aa4c8;
+    --bg-void: #050507;
+    --bg-charcoal: #0d0e12;
+    --bg-panel: rgba(13, 14, 19, 0.92);
+    --line-dim: rgba(255, 255, 255, 0.09);
+    --line-blood: rgba(158, 19, 34, 0.55);
+    --blood: #9e1322;
+    --blood-bright: #cf1d31;
+    --bone: #e2dfd7;
+    --ash: #8d8a84;
+    --amber-dim: #b5894c;
+    --ok: #3e8e63;
   }
 
   * {
@@ -27,2250 +28,1714 @@
     user-select: none;
   }
 
-  body {
+  html, body {
     margin: 0;
-    background: var(--bg-dark);
-    color: var(--text-main);
-    font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
-    overflow: hidden;
-    height: 100dvh;
-  }
-
-  /* پس‌زمینه متحرک منو */
-  #bgCanvas {
-    position: fixed;
-    inset: 0;
+    padding: 0;
     width: 100%;
     height: 100%;
-    z-index: 0;
-    pointer-events: none;
+    background: var(--bg-void);
+    color: var(--bone);
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    overflow: hidden;
   }
 
   #app {
     position: relative;
-    z-index: 1;
+    width: 100%;
     height: 100dvh;
     display: flex;
     flex-direction: column;
-    background: radial-gradient(circle at 50% 0%, rgba(72, 42, 165, 0.25), rgba(6, 6, 18, 0.85) 75%);
+    background: radial-gradient(circle at 50% 25%, #161114 0%, #050507 72%);
   }
 
-  header {
+  /* نوار بالایی وضعیت و کنترل صدا */
+  .topbar {
+    position: relative;
+    z-index: 20;
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    align-items: center;
-    padding: 12px 16px;
-    background: rgba(10, 10, 26, 0.78);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--border-glow);
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+    gap: 8px;
+    padding: 9px 12px;
+    background: rgba(8, 8, 11, 0.94);
+    border-bottom: 1px solid var(--line-dim);
   }
 
-  .brand {
+  .chapter-info {
     display: flex;
-    align-items: center;
-    gap: 10px;
+    flex-direction: column;
+    min-width: 0;
   }
 
-  .logo {
-    font-size: 20px;
-    font-weight: 900;
-    background: linear-gradient(90deg, #42f5ff, #b86bff, #ff4785);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    letter-spacing: 0.5px;
-    filter: drop-shadow(0 0 10px rgba(66, 245, 255, 0.45));
+  .chapter-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--bone);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
-  .rank-badge {
-    font-size: 11px;
-    font-weight: 700;
-    padding: 3px 9px;
-    border-radius: 20px;
-    background: rgba(157, 78, 221, 0.25);
-    border: 1px solid rgba(157, 78, 221, 0.6);
-    color: #e0aaff;
+  .chapter-sub {
+    font-size: 10.5px;
+    color: var(--ash);
   }
 
-  .coins-pill {
+  .top-actions {
     display: flex;
     align-items: center;
     gap: 6px;
-    background: rgba(255, 216, 77, 0.12);
-    border: 1px solid rgba(255, 216, 77, 0.45);
-    padding: 5px 12px;
-    border-radius: 20px;
-    color: var(--gold);
-    font-weight: 800;
-    font-size: 14px;
-    box-shadow: 0 0 14px rgba(255, 216, 77, 0.18);
+    flex-shrink: 0;
   }
 
-  main {
-    flex: 1;
-    overflow-y: auto;
-    padding: 16px;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(66, 245, 255, 0.3) transparent;
-  }
-
-  main::-webkit-scrollbar {
-    width: 5px;
-  }
-  main::-webkit-scrollbar-thumb {
-    background: rgba(66, 245, 255, 0.3);
-    border-radius: 10px;
-  }
-
-  h2 {
-    font-size: 18px;
-    font-weight: 800;
-    color: var(--cyan);
-    margin: 4px 0 8px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .sub {
-    color: var(--text-dim);
-    font-size: 12.5px;
-    line-height: 1.7;
-    margin: 0 0 14px;
-  }
-
-  button {
+  .btn {
     font-family: inherit;
-    color: var(--text-main);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    background: rgba(25, 25, 55, 0.85);
-    border-radius: 14px;
-    padding: 12px 14px;
-    cursor: pointer;
-    transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-    font-weight: 600;
-  }
-
-  button:hover {
-    border-color: rgba(66, 245, 255, 0.55);
-  }
-
-  button:active {
-    transform: scale(0.95);
-  }
-
-  .menuGrid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    margin-bottom: 14px;
-  }
-
-  .mode {
-    min-height: 142px;
-    text-align: right;
-    padding: 15px;
-    position: relative;
-    overflow: hidden;
-    border: 1px solid rgba(114, 102, 224, 0.45);
-    background: linear-gradient(145deg, rgba(34, 30, 78, 0.82), rgba(14, 14, 34, 0.9));
-    backdrop-filter: blur(10px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-
-  .mode::after {
-    content: '';
-    position: absolute;
-    top: -30%;
-    left: -30%;
-    width: 160%;
-    height: 160%;
-    background: radial-gradient(circle at top right, rgba(255, 255, 255, 0.08), transparent 60%);
-    pointer-events: none;
-  }
-
-  .mode:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 28px rgba(66, 245, 255, 0.22);
-    border-color: var(--cyan);
-  }
-
-  .mode-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .mode b {
-    font-size: 32px;
-    line-height: 1;
-    filter: drop-shadow(0 0 10px currentColor);
-  }
-
-  .mode-best {
-    font-size: 11px;
-    background: rgba(0, 0, 0, 0.4);
-    padding: 3px 8px;
-    border-radius: 10px;
-    color: var(--gold);
-    border: 1px solid rgba(255, 216, 77, 0.25);
-  }
-
-  .mode strong {
-    display: block;
-    font-size: 17px;
-    font-weight: 900;
-    margin: 8px 0 3px;
-    letter-spacing: 0.5px;
-  }
-
-  .mode span {
-    font-size: 11.5px;
-    color: var(--text-dim);
-    line-height: 1.4;
-  }
-
-  .pin { color: #ffcb54; }
-  .maze { color: #4df6ff; }
-  .demo { color: #ff557f; }
-  .surv { color: #c77dff; }
-
-  .panel {
-    background: var(--bg-panel);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(114, 102, 224, 0.35);
-    border-radius: 18px;
-    padding: 15px;
-    margin: 12px 0;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
-  }
-
-  .row {
-    display: flex;
-    gap: 9px;
-    align-items: stretch;
-    flex-wrap: wrap;
-  }
-
-  .row > * {
-    flex: 1;
-    min-width: 90px;
-  }
-
-  .nav-btn {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    padding: 12px 8px;
-    font-size: 13px;
-    background: rgba(30, 29, 66, 0.78);
-    border: 1px solid rgba(130, 120, 255, 0.25);
-  }
-
-  .nav-btn .ico {
-    font-size: 20px;
-  }
-
-  .action {
-    background: linear-gradient(110deg, #5a2eff, #b5179e);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    font-weight: 800;
-    box-shadow: 0 4px 18px rgba(157, 78, 221, 0.45);
-  }
-
-  .back {
-    width: 100%;
-    margin-top: 12px;
-    background: rgba(38, 38, 70, 0.9);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    font-weight: 700;
-  }
-
-  .item {
-    background: rgba(24, 23, 52, 0.85);
-    border: 1px solid rgba(90, 86, 165, 0.4);
-    border-radius: 15px;
-    padding: 13px;
-    margin: 10px 0;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .item-info {
-    flex: 1;
-  }
-
-  .item strong {
-    display: block;
-    font-size: 14.5px;
-    margin-bottom: 4px;
-    color: #fff;
-  }
-
-  .small {
     font-size: 12px;
-    color: var(--text-dim);
-    display: block;
-    line-height: 1.5;
-  }
-
-  .lvl-dots {
-    display: flex;
-    gap: 4px;
-    margin-top: 6px;
-  }
-
-  .lvl-dot {
-    width: 16px;
-    height: 5px;
-    border-radius: 4px;
-    background: rgba(255, 255, 255, 0.15);
-  }
-
-  .lvl-dot.filled {
-    background: var(--cyan);
-    box-shadow: 0 0 8px var(--cyan);
-  }
-
-  .active-card {
-    border-color: var(--cyan);
-    box-shadow: 0 0 16px rgba(66, 245, 255, 0.35);
-    background: linear-gradient(145deg, rgba(32, 54, 88, 0.9), rgba(16, 18, 42, 0.95));
-  }
-
-  /* محیط بازی */
-  #gameArea {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: #050510;
-    z-index: 10;
-    flex-direction: column;
-  }
-
-  #gameTop {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 8px 12px;
-    background: rgba(14, 14, 34, 0.92);
-    border-bottom: 1px solid rgba(66, 245, 255, 0.25);
-    gap: 8px;
-  }
-
-  .hud-pill {
-    background: rgba(255, 255, 255, 0.07);
-    padding: 5px 10px;
-    border-radius: 12px;
-    font-size: 13px;
     font-weight: 700;
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    color: var(--bone);
+    background: #14151b;
+    border: 1px solid var(--line-dim);
+    border-radius: 8px;
+    padding: 7px 10px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
   }
 
-  #canvasWrap {
+  .btn:hover {
+    border-color: rgba(226, 223, 215, 0.28);
+    background: #1b1c24;
+  }
+
+  .btn:active {
+    transform: scale(0.96);
+  }
+
+  .btn-blood {
+    background: rgba(158, 19, 34, 0.24);
+    border-color: var(--line-blood);
+    color: #f3d7da;
+  }
+
+  .btn-blood:hover {
+    background: rgba(158, 19, 34, 0.4);
+    border-color: var(--blood-bright);
+  }
+
+  .btn-active {
+    border-color: var(--amber-dim);
+    background: rgba(181, 137, 76, 0.18);
+    color: #f4dfb9;
+  }
+
+  /* محدوده اصلی صحنه و بوم نقاشی */
+  .stage-wrap {
     position: relative;
     flex: 1;
     width: 100%;
     overflow: hidden;
+    background: #040406;
   }
 
-  #gameCanvas {
+  #sceneCanvas {
     width: 100%;
     height: 100%;
     display: block;
     touch-action: none;
+    cursor: crosshair;
   }
 
-  /* دکمه‌های قدرت‌های فعال داخل بازی */
-  #inGamePowers {
+  /* لایه دانه فیلم و اتمسفر تاریک */
+  .film-grain {
     position: absolute;
-    top: 10px;
-    left: 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    z-index: 5;
+    inset: 0;
+    pointer-events: none;
+    z-index: 4;
+    opacity: 0.08;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.65) 0.6px, transparent 0.6px);
+    background-size: 3px 3px;
+    animation: grainShift 0.35s steps(2) infinite;
   }
 
-  .pwr-btn {
-    padding: 8px 11px;
-    border-radius: 12px;
-    font-size: 12px;
-    font-weight: 800;
-    background: rgba(18, 20, 48, 0.85);
-    border: 1px solid var(--cyan);
-    color: #fff;
-    box-shadow: 0 0 12px rgba(66, 245, 255, 0.3);
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    backdrop-filter: blur(6px);
+  @keyframes grainShift {
+    0% { transform: translate(0, 0); }
+    50% { transform: translate(-1px, 1px); }
+    100% { transform: translate(1px, -1px); }
   }
 
-  .pwr-btn.cooling {
-    opacity: 0.45;
-    border-color: #555;
-    box-shadow: none;
-  }
-
-  .pwr-btn.running {
-    border-color: var(--gold);
-    box-shadow: 0 0 15px var(--gold);
-    background: rgba(65, 50, 15, 0.9);
-  }
-
-  #notice {
-    font-size: 12px;
-    color: #cfd6f2;
-    text-align: center;
-    padding: 6px 10px;
-    background: rgba(12, 12, 28, 0.95);
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-  }
-
-  #controls {
+  /* زیرنویس / افکار درونی در پایین صحنه */
+  .subtitle-bar {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 10px;
+    z-index: 8;
+    pointer-events: none;
     display: flex;
     justify-content: center;
+  }
+
+  .subtitle-box {
+    max-width: 680px;
+    width: 100%;
+    text-align: center;
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: rgba(6, 6, 9, 0.86);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 2px solid var(--line-blood);
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: #dad6ce;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.85);
+    transition: opacity 0.2s ease;
+  }
+
+  /* کوله‌پشتی / نوار آیتم‌ها در پایین */
+  .inventory-dock {
+    position: relative;
+    z-index: 20;
+    background: #09090d;
+    border-top: 1px solid var(--line-dim);
+    padding: 8px 12px 10px;
+  }
+
+  .inv-header {
+    display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 10px 12px;
-    background: #0d0d22;
-    min-height: 64px;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 7px;
+    font-size: 11px;
+    color: var(--ash);
   }
 
-  #controls button {
-    flex: 1;
-    max-width: 210px;
-    font-size: 14px;
-    font-weight: 800;
+  .inv-list {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255,255,255,0.15) transparent;
   }
 
-  .flipper-btn {
-    background: linear-gradient(180deg, #28245e, #161438);
-    border: 1px solid rgba(66, 245, 255, 0.45);
-    padding: 14px !important;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  .inv-empty {
+    font-size: 11.5px;
+    color: #5f5d59;
+    padding: 8px 4px;
   }
 
-  .flipper-btn:active, .flipper-btn.pressed {
-    background: linear-gradient(180deg, #42f5ff, #0096c7);
-    color: #050510;
-    box-shadow: 0 0 20px rgba(66, 245, 255, 0.8);
-  }
-
-  #toast {
-    position: fixed;
-    bottom: 84px;
-    left: 50%;
-    transform: translateX(-50%) translateY(15px);
-    background: rgba(24, 20, 58, 0.95);
-    color: #fff;
-    padding: 10px 18px;
-    border-radius: 24px;
-    font-size: 13px;
+  .inv-item {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 11px;
+    border-radius: 8px;
+    background: #121319;
+    border: 1px solid var(--line-dim);
+    color: var(--bone);
+    font-family: inherit;
+    font-size: 12px;
     font-weight: 700;
-    opacity: 0;
-    pointer-events: none;
-    z-index: 30;
-    white-space: nowrap;
-    border: 1px solid var(--cyan);
-    box-shadow: 0 6px 24px rgba(66, 245, 255, 0.35);
-    transition: opacity 0.25s ease, transform 0.25s ease;
+    cursor: pointer;
+    transition: all 0.15s ease;
   }
 
-  #toast.show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
+  .inv-item:hover {
+    border-color: rgba(226, 223, 215, 0.3);
   }
 
-  /* دیالوگ سفارشی بجای confirm */
-  #modalOverlay {
+  .inv-item.selected {
+    border-color: var(--blood-bright);
+    background: rgba(158, 19, 34, 0.26);
+    box-shadow: 0 0 14px rgba(158, 19, 34, 0.35);
+  }
+
+  .inv-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--amber-dim);
+    box-shadow: 0 0 8px rgba(181, 137, 76, 0.6);
+  }
+
+  /* پنجره مدال برای بررسی یادداشت، تابلو برق، قفل رمزی و منو */
+  .modal-backdrop {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(4, 4, 14, 0.82);
-    backdrop-filter: blur(8px);
+    z-index: 40;
+    background: rgba(2, 2, 4, 0.84);
+    backdrop-filter: blur(4px);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-card {
+    width: 100%;
+    max-width: 430px;
+    max-height: 86dvh;
+    overflow-y: auto;
+    background: #0e0f14;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-top: 3px solid var(--blood-bright);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.95);
+  }
+
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line-dim);
+  }
+
+  .modal-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--bone);
+  }
+
+  .note-paper {
+    background: #171513;
+    border: 1px solid rgba(181, 137, 76, 0.25);
+    border-radius: 8px;
+    padding: 14px;
+    font-size: 13px;
+    line-height: 1.9;
+    color: #d8d1c5;
+    white-space: pre-line;
+  }
+
+  .blood-mark {
+    color: #e03c4e;
+    font-weight: 800;
+  }
+
+  /* کلیدهای تابلو فیوز */
+  .breakers-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin: 12px 0;
+  }
+
+  .breaker-switch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 14px 10px;
+    border-radius: 8px;
+    background: #14151c;
+    border: 1px solid var(--line-dim);
+    color: var(--ash);
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  .breaker-switch.on {
+    background: rgba(62, 142, 99, 0.18);
+    border-color: rgba(62, 142, 99, 0.7);
+    color: #b7ebd0;
+  }
+
+  .breaker-led {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #3a1419;
+  }
+
+  .breaker-switch.on .breaker-led {
+    background: #52d18c;
+    box-shadow: 0 0 10px #52d18c;
+  }
+
+  /* صفحه کلید رمزی */
+  .code-display {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 8px;
+    padding: 10px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    background: #07070a;
+    border: 1px solid var(--line-dim);
+    color: #f06473;
+    min-height: 48px;
+  }
+
+  .keypad-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .key-btn {
+    padding: 13px;
+    font-size: 16px;
+    font-weight: 800;
+    border-radius: 8px;
+    background: #15161e;
+    border: 1px solid var(--line-dim);
+    color: var(--bone);
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .key-btn:active {
+    background: rgba(158, 19, 34, 0.35);
+    border-color: var(--blood-bright);
+  }
+
+  .modal-feedback {
+    margin-top: 10px;
+    font-size: 12px;
+    min-height: 18px;
+    color: var(--ash);
+    text-align: center;
+  }
+
+  /* صفحه شروع و پایان بازی */
+  .overlay-screen {
+    position: fixed;
+    inset: 0;
     z-index: 50;
+    display: flex;
     align-items: center;
     justify-content: center;
     padding: 20px;
+    background: radial-gradient(circle at 50% 30%, rgba(110, 12, 24, 0.24), #040406 72%);
   }
 
-  .modal-box {
-    background: #151432;
-    border: 1px solid var(--cyan);
-    border-radius: 20px;
-    padding: 20px;
-    max-width: 340px;
+  .overlay-screen.hidden {
+    display: none;
+  }
+
+  .title-box {
+    max-width: 460px;
     width: 100%;
-    text-align: center;
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+    padding: 24px 20px;
+    border-radius: 14px;
+    background: rgba(11, 12, 16, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 3px solid var(--blood-bright);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.95);
+    text-align: right;
   }
 
-  @media (min-width: 720px) {
-    main {
-      max-width: 860px;
-      width: 100%;
-      margin: 0 auto;
-    }
-    .menuGrid {
-      grid-template-columns: repeat(4, 1fr);
-    }
+  .tag-horror {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #e25867;
+    background: rgba(158, 19, 34, 0.18);
+    border: 1px solid var(--line-blood);
+    padding: 3px 9px;
+    border-radius: 99px;
+    margin-bottom: 10px;
+  }
+
+  .game-name {
+    margin: 0 0 8px;
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--bone);
+    letter-spacing: -0.3px;
+  }
+
+  .game-desc {
+    margin: 0 0 18px;
+    font-size: 13px;
+    line-height: 1.85;
+    color: var(--ash);
+  }
+
+  .stack-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .stack-btns .btn {
+    padding: 11px 14px;
+    font-size: 13.5px;
+    text-align: center;
   }
 </style>
 </head>
 <body>
 
-<canvas id="bgCanvas"></canvas>
-
 <div id="app">
-  <header>
-    <div class="brand">
-      <div class="logo">MARBLE MAYHEM</div>
-      <span class="rank-badge" id="rankBadge">تازه‌کار</span>
+  <!-- نوار بالایی -->
+  <header class="topbar">
+    <div class="chapter-info">
+      <div class="chapter-title" id="uiRoomTitle">اتاق ۰۱ — اتاق بیمار</div>
+      <div class="chapter-sub" id="uiRoomStatus">برق قطع است · چراغ‌قوه دستی روشن</div>
     </div>
-    <div class="coins-pill">🪙 <span id="coins">0</span></div>
+    <div class="top-actions">
+      <button class="btn" id="btnFlashlight" title="تغییر حالت نور">🔦 نور</button>
+      <button class="btn" id="btnSound" title="قطع یا وصل صدا">🔊 صدا</button>
+      <button class="btn" id="btnMenu">☰ منو</button>
+    </div>
   </header>
 
-  <main id="home">
-    <h2>⚡ دنیای گوی‌های نئونی</h2>
-    <p class="sub">چهار میدان آرکید با فیزیک واقعی؛ گوی خود را ارتقا بده، قدرت‌ها را ترکیب کن و رکوردها را بشکن!</p>
-
-    <div class="menuGrid" id="modesGrid"></div>
-
-    <div class="panel">
-      <h2>🎮 مرکز فرماندهی بازیکن</h2>
-      <div class="row">
-        <button class="nav-btn" onclick="showPage('shop')"><span class="ico">🛒</span>فروشگاه و ارتقا</button>
-        <button class="nav-btn" onclick="showPage('marbles')"><span class="ico">🔮</span>کلکسیون گوی</button>
-        <button class="nav-btn" onclick="showPage('powers')"><span class="ico">⚡</span>قدرت‌های فعال</button>
-      </div>
-      <div class="row" style="margin-top: 9px;">
-        <button class="nav-btn" onclick="showPage('records')"><span class="ico">🏆</span>رکورد و دستاورد</button>
-        <button class="nav-btn" onclick="showPage('settings')"><span class="ico">⚙️</span>تنظیمات و صدا</button>
-      </div>
+  <!-- صحنه اصلی بازی -->
+  <main class="stage-wrap">
+    <canvas id="sceneCanvas"></canvas>
+    <div class="film-grain"></div>
+    <div class="subtitle-bar">
+      <div class="subtitle-box" id="uiSubtitle">صدای قطره چکیدن آب از جایی نزدیک می‌آید... هوا بوی زنگ و رطوبت می‌دهد.</div>
     </div>
   </main>
 
-  <main id="page" style="display:none"></main>
+  <!-- کوله‌پشتی آیتم‌ها -->
+  <section class="inventory-dock">
+    <div class="inv-header">
+      <span id="uiSelectedHint">آیتم انتخاب‌شده: هیچ‌کدام (روی آیتم بزن تا انتخاب یا بررسی شود)</span>
+      <button class="btn" id="btnInspectSelected" style="padding:4px 9px; font-size:11px; display:none;">🔍 بررسی آیتم</button>
+    </div>
+    <div class="inv-list" id="uiInventory">
+      <div class="inv-empty">هنوز چیزی برنداشته‌ای. بخش‌های مشکوک صحنه را لمس کن.</div>
+    </div>
+  </section>
 </div>
 
-<div id="gameArea">
-  <div id="gameTop">
-    <button onclick="leaveGame()" style="padding: 6px 12px; font-size: 13px;">✕ خروج</button>
-    <strong id="gameTitle" style="color: var(--cyan); font-size: 15px;">بازی</strong>
-    <div style="display:flex; gap:8px; align-items:center;">
-      <div class="hud-pill" id="hudExtra" style="color:#ff7aa2;">❤️ 3</div>
-      <div class="hud-pill" style="color:var(--gold);">🪙 <span id="gameCoins">0</span></div>
+<!-- پنجره معما و بررسی -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 class="modal-title" id="modalTitle">بررسی</h3>
+      <button class="btn" id="btnCloseModal" style="padding:5px 9px;">✕</button>
+    </div>
+    <div id="modalBody"></div>
+    <div class="modal-feedback" id="modalFeedback"></div>
+  </div>
+</div>
+
+<!-- صفحه شروع -->
+<div class="overlay-screen" id="startScreen">
+  <div class="title-box">
+    <span class="tag-horror">اتاق فرار روان‌شناختی · نسخه مرورگر</span>
+    <h1 class="game-name">زیر پوست تاریکی</h1>
+    <p class="game-desc">
+      در راهروها و اتاق‌های فراموش‌شده یک بخش قدیمی بیدار می‌شوی. هیچ موسیقی‌ای در کار نیست؛ فقط صدای نفس، لرزش فلز و رازهایی که در تاریکی پنهان شده‌اند. اشیای مشکوک را لمس کن، سرنخ‌ها را بخوان و راه خروج را پیدا کن.
+    </p>
+    <div class="stack-btns">
+      <button class="btn btn-blood" id="btnStartNew">شروع فصل اول (اتاق ۰۱ — اتاق بیمار)</button>
+      <button class="btn" id="btnContinueSave" style="display:none;">ادامه بازی ذخیره‌شده</button>
     </div>
   </div>
-
-  <div id="canvasWrap">
-    <canvas id="gameCanvas"></canvas>
-    <div id="inGamePowers"></div>
-  </div>
-
-  <div id="notice">برای شروع آماده‌ای؟</div>
-  <div id="controls"></div>
 </div>
 
-<div id="toast"></div>
-
-<div id="modalOverlay">
-  <div class="modal-box">
-    <h3 style="margin-top:0; color:var(--pink);">⚠️ هشدار بازنشانی</h3>
-    <p class="sub" style="margin-bottom:18px;">تمام سکه‌ها، گوی‌های بازشده، ارتقاها و رکوردها برای همیشه پاک خواهند شد. مطمئن هستید؟</p>
-    <div class="row">
-      <button onclick="closeModal()">انصراف</button>
-      <button class="action" style="background:linear-gradient(90deg,#e63946,#ff4d6d);" onclick="confirmReset()">بله، پاک شود</button>
+<!-- صفحه پایان موفقیت‌آمیز -->
+<div class="overlay-screen hidden" id="endScreen">
+  <div class="title-box">
+    <span class="tag-horror">پایان بخش دوم</span>
+    <h1 class="game-name">پله‌های سرد زیرزمین</h1>
+    <p class="game-desc">
+      درِ سنگین انتهای راهروی فرعی با صدای خش‌خش زنجیر کنار می‌رود. باد سردی از شکاف پله‌ها بالا می‌آید؛ اما صدای ضربان نامنظم پشت در، هنوز دنبالت می‌کند...
+    </p>
+    <div class="stack-btns">
+      <button class="btn btn-blood" id="btnPlayAgain">شروع مجدد از اتاق ۰۱</button>
     </div>
   </div>
 </div>
 
 <script>
-const $ = id => document.getElementById(id);
-
-/* =========================================================
-   1. موتور صوتی پیشرفته Web Audio API (بدون نیاز به فایل خارجی)
-   ========================================================= */
-class SoundEngine {
+/* ============================================================================
+   ۱. موتور صدای محیطی و دلهره‌آور (Web Audio API — بدون موسیقی یا صداپیشگی)
+   ============================================================================ */
+class HorrorAudioEngine {
   constructor() {
     this.ctx = null;
-    this.musicTimer = null;
-    this.step = 0;
+    this.muted = false;
+    this.droneStarted = false;
+    this.droneGain = null;
+    this.heartbeatTimer = null;
   }
 
-  init() {
+  ensureContext() {
     if (!this.ctx) {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (AudioCtx) this.ctx = new AudioCtx();
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) {
+        this.ctx = new AC();
+      }
     }
     if (this.ctx && this.ctx.state === 'suspended') {
-      this.ctx.resume();
+      this.ctx.resume().catch(() => {});
+    }
+    if (this.ctx && !this.droneStarted) {
+      this.startAmbientDrone();
+      this.startHeartbeatLoop();
     }
   }
 
-  playTone(freq, type = 'sine', duration = 0.12, vol = 0.15, slideFreq = null) {
-    if (!data.sound) return;
-    this.init();
-    if (!this.ctx) return;
+  setMuted(mute) {
+    this.muted = mute;
+    if (this.droneGain && this.ctx) {
+      this.droneGain.gain.setTargetAtTime(mute ? 0 : 0.055, this.ctx.currentTime, 0.15);
+    }
+  }
 
+  startAmbientDrone() {
+    if (!this.ctx || this.droneStarted) return;
+    this.droneStarted = true;
+
+    const now = this.ctx.currentTime;
+    this.droneGain = this.ctx.createGain();
+    this.droneGain.gain.setValueAtTime(this.muted ? 0 : 0.055, now);
+
+    // فیلتر پایین‌گذر تیره برای صدای باد و لرزش زیرزمینی
+    const lp = this.ctx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(135, now);
+
+    const osc1 = this.ctx.createOscillator();
+    osc1.type = 'sawtooth';
+    osc1.frequency.setValueAtTime(42, now);
+
+    const osc2 = this.ctx.createOscillator();
+    osc2.type = 'triangle';
+    osc2.frequency.setValueAtTime(43.7, now); // ایجاد ضربان دلهره‌آور خفیف
+
+    // نویز فیلترشده برای حس فضای بسته و سرد
+    const bufferSize = this.ctx.sampleRate * 2;
+    const noiseBuffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+    const data = noiseBuffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      data[i] = (Math.random() * 2 - 1) * 0.35;
+    }
+    const noise = this.ctx.createBufferSource();
+    noise.buffer = noiseBuffer;
+    noise.loop = true;
+
+    const noiseFilter = this.ctx.createBiquadFilter();
+    noiseFilter.type = 'bandpass';
+    noiseFilter.frequency.setValueAtTime(240, now);
+    noiseFilter.Q.setValueAtTime(1.8, now);
+
+    const noiseGain = this.ctx.createGain();
+    noiseGain.gain.setValueAtTime(0.16, now);
+
+    osc1.connect(lp);
+    osc2.connect(lp);
+    lp.connect(this.droneGain);
+
+    noise.connect(noiseFilter);
+    noiseFilter.connect(noiseGain);
+    noiseGain.connect(this.droneGain);
+
+    this.droneGain.connect(this.ctx.destination);
+
+    osc1.start(now);
+    osc2.start(now);
+    noise.start(now);
+  }
+
+  startHeartbeatLoop() {
+    if (this.heartbeatTimer) return;
+    this.heartbeatTimer = setInterval(() => {
+      if (this.muted || !this.ctx || this.ctx.state !== 'running') return;
+      const tension = gameState.tension || 0.25;
+      if (Math.random() < 0.22 + tension * 0.35) {
+        this.playHeartbeat(0.08 + tension * 0.09);
+      }
+    }, 1500);
+  }
+
+  playHeartbeat(volume = 0.12) {
+    if (this.muted || !this.ctx) return;
+    const now = this.ctx.currentTime;
+    [0, 0.17].forEach((offset, idx) => {
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'sine';
+      const startFreq = idx === 0 ? 64 : 54;
+      osc.frequency.setValueAtTime(startFreq, now + offset);
+      osc.frequency.exponentialRampToValueAtTime(26, now + offset + 0.13);
+
+      gain.gain.setValueAtTime(volume * (idx === 0 ? 1 : 0.72), now + offset);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.14);
+
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start(now + offset);
+      osc.stop(now + offset + 0.15);
+    });
+  }
+
+  playClick(pitch = 620) {
+    if (this.muted || !this.ctx) return;
     const now = this.ctx.currentTime;
     const osc = this.ctx.createOscillator();
     const gain = this.ctx.createGain();
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, now);
-    if (slideFreq) {
-      osc.frequency.exponentialRampToValueAtTime(Math.max(20, slideFreq), now + duration);
-    }
-
-    gain.gain.setValueAtTime(vol, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(pitch, now);
+    osc.frequency.exponentialRampToValueAtTime(pitch * 0.45, now + 0.05);
+    gain.gain.setValueAtTime(0.09, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
     osc.connect(gain);
     gain.connect(this.ctx.destination);
     osc.start(now);
-    osc.stop(now + duration);
+    osc.stop(now + 0.06);
   }
 
-  sfxCoin(combo = 1) {
-    const base = 780 + Math.min(combo * 45, 500);
-    this.playTone(base, 'sine', 0.09, 0.14, base * 1.45);
-    setTimeout(() => this.playTone(base * 1.5, 'triangle', 0.12, 0.1), 45);
+  playMetallicClick() {
+    if (this.muted || !this.ctx) return;
+    const now = this.ctx.currentTime;
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    osc.type = 'square';
+    osc.frequency.setValueAtTime(980, now);
+    osc.frequency.exponentialRampToValueAtTime(210, now + 0.045);
+    gain.gain.setValueAtTime(0.07, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+    osc.connect(gain);
+    gain.connect(this.ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.055);
   }
 
-  sfxBumper(combo = 1) {
-    const f = 260 + Math.min(combo * 30, 350);
-    this.playTone(f, 'triangle', 0.14, 0.2, f * 1.8);
-  }
-
-  sfxFlipper() {
-    this.playTone(150, 'sawtooth', 0.08, 0.12, 320);
-  }
-
-  sfxBrick(destroyed = false) {
-    if (destroyed) {
-      this.playTone(320, 'square', 0.14, 0.16, 90);
-      this.playTone(540, 'triangle', 0.12, 0.12, 820);
-    } else {
-      this.playTone(420, 'triangle', 0.07, 0.12, 260);
+  playFuseSpark() {
+    if (this.muted || !this.ctx) return;
+    const now = this.ctx.currentTime;
+    const bufferSize = Math.floor(this.ctx.sampleRate * 0.18);
+    const buf = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+    const ch = buf.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.35));
     }
+    const src = this.ctx.createBufferSource();
+    src.buffer = buf;
+
+    const hp = this.ctx.createBiquadFilter();
+    hp.type = 'highpass';
+    hp.frequency.setValueAtTime(1400, now);
+
+    const g = this.ctx.createGain();
+    g.gain.setValueAtTime(0.2, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+
+    src.connect(hp);
+    hp.connect(g);
+    g.connect(this.ctx.destination);
+    src.start(now);
   }
 
-  sfxExplosion() {
-    this.playTone(130, 'sawtooth', 0.35, 0.28, 28);
-    this.playTone(85, 'square', 0.3, 0.22, 22);
-  }
-
-  sfxPower() {
-    [440, 554, 659, 880].forEach((n, idx) => {
-      setTimeout(() => this.playTone(n, 'sine', 0.15, 0.14), idx * 55);
-    });
-  }
-
-  sfxHit() {
-    this.playTone(190, 'sawtooth', 0.22, 0.22, 55);
-  }
-
-  sfxWin() {
-    [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => {
-      setTimeout(() => this.playTone(n, 'triangle', 0.25, 0.18), i * 100);
-    });
-  }
-
-  sfxOver() {
-    [392, 349.23, 311.13, 261.63].forEach((n, i) => {
-      setTimeout(() => this.playTone(n, 'sawtooth', 0.25, 0.15), i * 130);
-    });
-  }
-
-  startMusic() {
-    if (this.musicTimer) return;
-    const notes = [110, 110, 130.81, 146.83, 110, 164.81, 146.83, 130.81];
-    this.musicTimer = setInterval(() => {
-      if (!data.music || !this.ctx || this.ctx.state !== 'running') return;
-      const freq = notes[this.step % notes.length];
-      const now = this.ctx.currentTime;
+  playDoorRattle() {
+    if (this.muted || !this.ctx) return;
+    const now = this.ctx.currentTime;
+    [0, 0.08, 0.17, 0.25].forEach((t, i) => {
       const osc = this.ctx.createOscillator();
       const gain = this.ctx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(freq, now);
-      gain.gain.setValueAtTime(0.045, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(115 - i * 14, now + t);
+      osc.frequency.exponentialRampToValueAtTime(42, now + t + 0.07);
+      gain.gain.setValueAtTime(0.14, now + t);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + t + 0.075);
       osc.connect(gain);
       gain.connect(this.ctx.destination);
+      osc.start(now + t);
+      osc.stop(now + t + 0.08);
+    });
+  }
+
+  playTenseStinger() {
+    if (this.muted || !this.ctx) return;
+    const now = this.ctx.currentTime;
+    // آکورد دلهره‌آور ناهماهنگ (tritone) بدون ملودی موسیقی
+    [185, 261.63, 370].forEach(freq => {
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(freq, now);
+      osc.frequency.linearRampToValueAtTime(freq * 0.94, now + 0.55);
+
+      const lp = this.ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(950, now);
+      lp.frequency.exponentialRampToValueAtTime(180, now + 0.55);
+
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.56);
+
+      osc.connect(lp);
+      lp.connect(gain);
+      gain.connect(this.ctx.destination);
       osc.start(now);
-      osc.stop(now + 0.23);
-      this.step++;
-    }, 260);
+      osc.stop(now + 0.58);
+    });
   }
+}
 
-  stopMusic() {
-    if (this.musicTimer) {
-      clearInterval(this.musicTimer);
-      this.musicTimer = null;
+const sfx = new HorrorAudioEngine();
+
+/* ============================================================================
+   ۲. تعریف آیتم‌ها، ترکیب‌ها و وضعیت بازی (قابل ذخیره در localStorage)
+   ============================================================================ */
+const STORAGE_KEY = 'under_dark_skin_save_v1';
+
+const ITEMS_CATALOG = {
+  screwdriver: {
+    id: 'screwdriver',
+    name: 'پیچ‌گوشتی زنگ‌زده',
+    desc: 'دسته پلاستیکی ترک‌خورده و نوک فلزی کمی خمیده دارد. برای باز کردن پیچ‌های شل یا درپوش‌ها مناسب است.'
+  },
+  fuse_blown: {
+    id: 'fuse_blown',
+    name: 'فیوز سوخته (۲۰A)',
+    desc: 'شیشه‌اش دودزده است و رشته داخلی آن قطع شده. در این وضعیت هیچ جریانی از آن عبور نمی‌کند.'
+  },
+  tinfoil: {
+    id: 'tinfoil',
+    name: 'ورق فویل آلومینیومی',
+    desc: 'تکه ورق ضخیم و چروک‌شده که از زیر تشک پیدا شده. می‌تواند به‌صورت موقت یک مسیر هادی بسازد.'
+  },
+  patched_fuse: {
+    id: 'patched_fuse',
+    name: 'فیوز وصله‌شده با فویل',
+    desc: 'با پیچاندن فویل دور بدنه فیوز سوخته، یک اتصال اضطراری ناپایدار ساخته‌ای. هنگام استفاده جرقه می‌زند.'
+  },
+  ward_note: {
+    id: 'ward_note',
+    name: 'برگه گزارش بخش ۳',
+    desc: 'روی کاغذ نم‌خورده نوشته شده:\n«چراغ‌های راهرو فقط وقتی کلیدهای ۱ و ۳ بالا باشند و ۲ پایین بماند روشن می‌مانند. رمز انبارِ زیرزمین را هم در پشت قابِ شکسته نوشتم؛ ولی تکه‌ایش محو شده...»'
+  },
+  corridor_key: {
+    id: 'corridor_key',
+    name: 'کلید برنجی تیره',
+    desc: 'کد «R-02» روی سر کلید حک شده. احتمالاً قفل درِ بین اتاق بیمار و راهروی فرعی را باز می‌کند.'
+  }
+};
+
+// ترکیب دو آیتم در کوله‌پشتی
+const ITEM_COMBINATIONS = [
+  {
+    a: 'fuse_blown',
+    b: 'tinfoil',
+    result: 'patched_fuse',
+    msg: 'ورق فویل را محکم دور فیوز سوخته پیچاندی. اتصال برقرار می‌شود، ولی امن نیست.'
+  }
+];
+
+function createDefaultState() {
+  return {
+    room: 'room1', // 'room1' | 'room2'
+    inventory: [],
+    selectedItem: null,
+    flashlightOn: true,
+    muted: false,
+    tension: 0.3,
+    flags: {
+      panelScrewRemoved: false,
+      panelOpen: false,
+      fuseInstalled: false,
+      breakers: [false, true, false], // هدف معما: [true, false, true] یعنی ۱ و ۳ روشن، ۲ خاموش
+      powerRestored: false,
+      room1DoorUnlocked: false,
+      wallClueRevealed: false,
+      exitCodeUnlocked: false,
+      escaped: false
     }
-  }
-}
-
-const audio = new SoundEngine();
-document.addEventListener('pointerdown', () => {
-  audio.init();
-  if (data.music) audio.startMusic();
-}, { once: true });
-
-/* =========================================================
-   2. داده‌ها، پوسته‌ها، ارتقاها و ذخیره‌سازی
-   ========================================================= */
-const MODES = [
-  { id: 'pinball', name: 'PINBALL', icon: '◉', cls: 'pin', desc: 'اهرم‌های نئونی، ضربه‌گیرهای زنجیره‌ای و ۳ جان' },
-  { id: 'maze', name: 'MAZE', icon: '⌘', cls: 'maze', desc: 'هزارتوی تصادفی با حسگر حرکت یا کنترل لمسی' },
-  { id: 'demolition', name: 'DEMOLITION', icon: '✹', cls: 'demo', desc: 'هدف‌گیری لیزری، آجرهای انفجاری و تخریب کامل' },
-  { id: 'survival', name: 'SURVIVAL', icon: '✦', cls: 'surv', desc: 'موج‌های بی‌پایان دشمنان هوشمند و امتیاز نزدیکی' }
-];
-
-const SKINS = [
-  { id: 0, name: 'شیشه‌ای سایبر', core: '#ffffff', main: '#36eaff', edge: '#0066ff', trail: 'rgba(54, 234, 255, 0.5)', price: 0 },
-  { id: 1, name: 'گدازه آتشین', core: '#fff3b0', main: '#ff5400', edge: '#9e0059', trail: 'rgba(255, 110, 30, 0.55)', price: 120 },
-  { id: 2, name: 'سلطنتی طلایی', core: '#ffffff', main: '#ffd60a', edge: '#b5651d', trail: 'rgba(255, 214, 10, 0.55)', price: 220 },
-  { id: 3, name: 'پلاسمای بنفش', core: '#f3d5ff', main: '#c77dff', edge: '#3c096c', trail: 'rgba(199, 125, 255, 0.55)', price: 320 },
-  { id: 4, name: 'ماتریکس زمردی', core: '#e8fff0', main: '#38ef7d', edge: '#0b522b', trail: 'rgba(56, 239, 125, 0.55)', price: 450 },
-  { id: 5, name: 'ستاره سرخ', core: '#ffe5ec', main: '#ff2a6d', edge: '#590d22', trail: 'rgba(255, 42, 109, 0.6)', price: 600 }
-];
-
-const UPGRADES = [
-  { id: 'trail', name: '✨ رد نور نئونی', desc: 'افزایش طول و درخشش دنباله گوی در تمام بازی‌ها', baseCost: 90, max: 5 },
-  { id: 'impact', name: '💥 موج انفجار', desc: 'افزایش قدرت ضربه و شعاع تخریب در برخوردها', baseCost: 120, max: 5 },
-  { id: 'coinBonus', name: '🪙 ضریب سکه', desc: 'افزایش ارزش سکه‌های جمع‌آوری‌شده در هر مرحله', baseCost: 150, max: 5 }
-];
-
-const POWERS_META = [
-  { id: 'magnet', name: '🧲 مغناطیس قوی', desc: 'جذب خودکار تمام سکه‌های اطراف به مدت ۸ ثانیه', price: 180, duration: 480, cooldown: 720 },
-  { id: 'shield', name: '🛡 سپر پلاسما', desc: 'محافظت کامل در برابر دشمنان و سقوط به مدت ۸ ثانیه', price: 220, duration: 480, cooldown: 840 },
-  { id: 'speed', name: '⚡ بیش‌سرعت ۲ برابر', desc: 'افزایش سرعت و دوبرابر کردن امتیاز کسب‌شده به مدت ۶ ثانیه', price: 200, duration: 360, cooldown: 780 },
-  { id: 'ghost', name: '👻 فاز شبح', desc: 'عبور بدون برخورد از موانع و دشمنان به مدت ۶ ثانیه', price: 260, duration: 360, cooldown: 900 }
-];
-
-let data = JSON.parse(localStorage.getItem('marbleMayhemV2') || 'null') || {};
-data.coins ??= 100; // هدیه شروع برای تست راحت‌تر
-data.totalCoins ??= 100;
-data.gamesPlayed ??= 0;
-data.skin ??= 0;
-data.unlockedSkins ??= [0];
-data.best ??= { pinball: 0, maze: 0, demolition: 0, survival: 0 };
-data.upgrades ??= { trail: 1, impact: 1, coinBonus: 1 };
-data.unlockedPowers ??= ['magnet'];
-data.equipped ??= ['magnet'];
-data.claimedAch ??= [];
-data.music ??= true;
-data.sound ??= true;
-
-function save() {
-  localStorage.setItem('marbleMayhemV2', JSON.stringify(data));
-  updateHUD();
-}
-
-function getRank() {
-  const totalBest = Object.values(data.best).reduce((a, b) => a + b, 0);
-  if (totalBest >= 2500) return 'افسانه نئون 👑';
-  if (totalBest >= 1200) return 'استاد گوی‌ها 🔥';
-  if (totalBest >= 500) return 'جنگجوی سایبری ⚡';
-  if (totalBest >= 150) return 'ماجراجو 🌟';
-  return 'تازه‌کار';
-}
-
-function updateHUD() {
-  $('coins').textContent = data.coins;
-  $('gameCoins').textContent = data.coins;
-  $('rankBadge').textContent = getRank();
-  renderHomeModes();
-}
-
-let toastTimer = null;
-function toast(msg) {
-  const el = $('toast');
-  el.textContent = msg;
-  el.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
-}
-
-function renderHomeModes() {
-  const grid = $('modesGrid');
-  if (!grid) return;
-  grid.innerHTML = MODES.map(m => `
-    <button class="mode" onclick="openGame('${m.id}')">
-      <div class="mode-top">
-        <b class="${m.cls}">${m.icon}</b>
-        <span class="mode-best">رکورد: ${data.best[m.id] || 0}</span>
-      </div>
-      <div>
-        <strong>${m.name}</strong>
-        <span>${m.desc}</span>
-      </div>
-    </button>
-  `).join('');
-}
-
-updateHUD();
-
-/* =========================================================
-   3. صفحات منو (فروشگاه، گوی‌ها، قدرت‌ها، رکوردها، تنظیمات)
-   ========================================================= */
-function showPage(p) {
-  audio.playTone(520, 'sine', 0.06, 0.08);
-  $('home').style.display = 'none';
-  $('page').style.display = 'block';
-  let html = '';
-
-  if (p === 'shop') {
-    html = `<h2>🛒 فروشگاه و ارتقای گوی</h2>
-            <p class="sub">قابلیت‌های دائمی گوی خود را ارتقا بده یا قدرت‌های ویژه جدید آزاد کن.</p>
-            <h3 style="font-size:14px; color:#b88cff; margin:12px 0 6px;">ارتقاهای دائمی (تا سطح ۵)</h3>`;
-    UPGRADES.forEach(u => {
-      const lvl = data.upgrades[u.id] || 1;
-      const isMax = lvl >= u.max;
-      const cost = u.baseCost * lvl;
-      let dots = '';
-      for (let i = 1; i <= u.max; i++) {
-        dots += `<span class="lvl-dot ${i <= lvl ? 'filled' : ''}"></span>`;
-      }
-      html += `
-        <div class="item">
-          <div class="item-info">
-            <strong>${u.name} <span style="color:var(--cyan); font-size:12px;">(سطح ${lvl}/${u.max})</span></strong>
-            <span class="small">${u.desc}</span>
-            <div class="lvl-dots">${dots}</div>
-          </div>
-          <button class="${isMax ? '' : 'action'}" onclick="buyUpgrade('${u.id}')" ${isMax ? 'disabled style="opacity:0.5"' : ''}>
-            ${isMax ? 'حداکثر ✓' : `🪙 ${cost}`}
-          </button>
-        </div>`;
-    });
-
-    html += `<h3 style="font-size:14px; color:#b88cff; margin:16px 0 6px;">قدرت‌های ویژه قابل خرید</h3>`;
-    POWERS_META.forEach(pw => {
-      const owned = data.unlockedPowers.includes(pw.id);
-      html += `
-        <div class="item">
-          <div class="item-info">
-            <strong>${pw.name}</strong>
-            <span class="small">${pw.desc}</span>
-          </div>
-          <button class="${owned ? '' : 'action'}" onclick="buyPower('${pw.id}', ${pw.price})">
-            ${owned ? 'آزاد شده ✓' : `🪙 ${pw.price}`}
-          </button>
-        </div>`;
-    });
-  }
-
-  if (p === 'marbles') {
-    html = `<h2>🔮 کلکسیون گوی‌ها</h2>
-            <p class="sub">گوی مورد علاقه‌ات را انتخاب کن یا با سکه گوی‌های کمیاب را آزاد کن.</p>
-            <div class="menuGrid">`;
-    SKINS.forEach(s => {
-      const unlocked = data.unlockedSkins.includes(s.id);
-      const selected = data.skin === s.id;
-      html += `
-        <button class="mode ${selected ? 'active-card' : ''}" onclick="selectOrBuySkin(${s.id})" style="min-height:135px;">
-          <div style="width:42px; height:42px; border-radius:50%; margin:0 auto 8px;
-                      background:radial-gradient(circle at 30% 30%, ${s.core}, ${s.main} 45%, ${s.edge});
-                      box-shadow:0 0 18px ${s.main}; border:2px solid rgba(255,255,255,0.5);"></div>
-          <strong style="text-align:center; font-size:14px;">${s.name}</strong>
-          <span style="text-align:center; display:block; color:${selected ? 'var(--cyan)' : unlocked ? 'var(--green)' : 'var(--gold)'}; font-weight:700;">
-            ${selected ? 'انتخاب شده ✓' : unlocked ? 'قابل انتخاب' : `🪙 ${s.price}`}
-          </span>
-        </button>`;
-    });
-    html += `</div>`;
-  }
-
-  if (p === 'powers') {
-    html = `<h2>⚡ تجهیز قدرت‌های فعال</h2>
-            <p class="sub">حداکثر ۳ قدرت را برای استفاده در حین بازی انتخاب کن (${data.equipped.length}/3 جایگاه پر شده).</p>`;
-    POWERS_META.forEach(pw => {
-      const unlocked = data.unlockedPowers.includes(pw.id);
-      const eq = data.equipped.includes(pw.id);
-      html += `
-        <div class="item ${eq ? 'active-card' : ''}">
-          <div class="item-info">
-            <strong>${pw.name}</strong>
-            <span class="small">${unlocked ? pw.desc : 'ابتدا این قدرت را از فروشگاه خریداری کن'}</span>
-          </div>
-          <button class="${eq ? 'action' : ''}" onclick="toggleEquip('${pw.id}')">
-            ${!unlocked ? 'قفل 🔒' : eq ? 'مجهز شده ✓' : 'انتخاب'}
-          </button>
-        </div>`;
-    });
-  }
-
-  if (p === 'records') {
-    const achievements = [
-      { id: 'first_play', title: 'اولین ورود به میدان', desc: 'حداقل ۱ دست بازی انجام بده', done: data.gamesPlayed >= 1, reward: 50 },
-      { id: 'coin_collector', title: 'شکارچی سکه', desc: 'در مجموع ۳۰۰ سکه جمع کن', done: data.totalCoins >= 300, reward: 100 },
-      { id: 'pin_master', title: 'قهرمان پین‌بال', desc: 'در PINBALL به امتیاز ۲۵۰ برس', done: (data.best.pinball || 0) >= 250, reward: 120 },
-      { id: 'surv_pro', title: 'بازمانده نئونی', desc: 'در SURVIVAL به امتیاز ۱۲۰ برس', done: (data.best.survival || 0) >= 120, reward: 150 }
-    ];
-
-    html = `<h2>🏆 رکوردها و دستاوردها</h2>
-            <div class="panel" style="display:grid; grid-template-columns:repeat(2,1fr); gap:10px; text-align:center;">
-              <div><span class="small">مجموع سکه‌های کسب‌شده</span><strong style="color:var(--gold); font-size:18px;">🪙 ${data.totalCoins}</strong></div>
-              <div><span class="small">تعداد بازی‌های انجام‌شده</span><strong style="color:var(--cyan); font-size:18px;">🎮 ${data.gamesPlayed}</strong></div>
-            </div>
-            <h3 style="font-size:14px; color:var(--cyan); margin:12px 0 6px;">بهترین امتیاز هر حالت</h3>`;
-    MODES.forEach(m => {
-      html += `<div class="item"><strong>${m.icon} ${m.name}</strong><span style="color:var(--gold); font-weight:800;">${data.best[m.id] || 0} امتیاز</span></div>`;
-    });
-
-    html += `<h3 style="font-size:14px; color:#b88cff; margin:14px 0 6px;">دستاوردها و جوایز</h3>`;
-    achievements.forEach(a => {
-      const claimed = data.claimedAch.includes(a.id);
-      html += `
-        <div class="item">
-          <div class="item-info">
-            <strong>${a.title}</strong>
-            <span class="small">${a.desc}</span>
-          </div>
-          <button class="${a.done && !claimed ? 'action' : ''}" onclick="claimAch('${a.id}', ${a.done}, ${a.reward})" ${claimed ? 'disabled style="opacity:0.5"' : ''}>
-            ${claimed ? 'دریافت شد ✓' : a.done ? `دریافت 🪙 ${a.reward}` : 'در جریان...'}
-          </button>
-        </div>`;
-    });
-  }
-
-  if (p === 'settings') {
-    html = `<h2>⚙️ تنظیمات بازی</h2>
-      <div class="item">
-        <div class="item-info"><strong>🎵 موسیقی پس‌زمینه سایبرپانک</strong><span class="small">ریتم آرام در حین بازی و منو</span></div>
-        <button class="${data.music ? 'action' : ''}" onclick="toggleSetting('music')">${data.music ? 'روشن 🔊' : 'خاموش 🔇'}</button>
-      </div>
-      <div class="item">
-        <div class="item-info"><strong>🔔 افکت‌های صوتی</strong><span class="small">صدای برخورد، سکه، انفجار و قدرت‌ها</span></div>
-        <button class="${data.sound ? 'action' : ''}" onclick="toggleSetting('sound')">${data.sound ? 'روشن 🔊' : 'خاموش 🔇'}</button>
-      </div>
-      <div class="item">
-        <div class="item-info"><strong>🗑 بازنشانی اطلاعات</strong><span class="small">حذف تمام سکه‌ها، گوی‌ها و رکوردهای ذخیره‌شده</span></div>
-        <button style="border-color:#ff4d6d; color:#ff758f;" onclick="openModal()">حذف اطلاعات</button>
-      </div>`;
-  }
-
-  $('page').innerHTML = html + `<button class="back" onclick="goHome()">⬅ بازگشت به منوی اصلی</button>`;
-}
-
-function goHome() {
-  audio.playTone(420, 'sine', 0.06, 0.08);
-  $('page').style.display = 'none';
-  $('home').style.display = 'block';
-  updateHUD();
-}
-
-function buyUpgrade(id) {
-  const u = UPGRADES.find(x => x.id === id);
-  const lvl = data.upgrades[id] || 1;
-  if (lvl >= u.max) return;
-  const cost = u.baseCost * lvl;
-  if (data.coins < cost) {
-    audio.sfxHit();
-    toast('سکه کافی نداری!');
-    return;
-  }
-  data.coins -= cost;
-  data.upgrades[id] = lvl + 1;
-  audio.sfxPower();
-  save();
-  showPage('shop');
-  toast(`${u.name} به سطح ${lvl + 1} ارتقا یافت!`);
-}
-
-function buyPower(id, price) {
-  if (data.unlockedPowers.includes(id)) {
-    toast('این قدرت قبلاً آزاد شده است');
-    return;
-  }
-  if (data.coins < price) {
-    audio.sfxHit();
-    toast('سکه کافی نداری!');
-    return;
-  }
-  data.coins -= price;
-  data.unlockedPowers.push(id);
-  if (data.equipped.length < 3) data.equipped.push(id);
-  audio.sfxPower();
-  save();
-  showPage('shop');
-  toast('قدرت جدید آزاد و مجهز شد!');
-}
-
-function selectOrBuySkin(id) {
-  const s = SKINS.find(x => x.id === id);
-  if (data.unlockedSkins.includes(id)) {
-    data.skin = id;
-    audio.playTone(620, 'triangle', 0.1, 0.12);
-    save();
-    showPage('marbles');
-    toast(`گوی «${s.name}» انتخاب شد`);
-    return;
-  }
-  if (data.coins < s.price) {
-    audio.sfxHit();
-    toast('سکه کافی برای خرید این گوی نداری!');
-    return;
-  }
-  data.coins -= s.price;
-  data.unlockedSkins.push(id);
-  data.skin = id;
-  audio.sfxWin();
-  save();
-  showPage('marbles');
-  toast(`گوی «${s.name}» خریداری شد!`);
-}
-
-function toggleEquip(id) {
-  if (!data.unlockedPowers.includes(id)) {
-    toast('ابتدا از فروشگاه خریداری کن');
-    return;
-  }
-  if (data.equipped.includes(id)) {
-    data.equipped = data.equipped.filter(x => x !== id);
-  } else {
-    if (data.equipped.length >= 3) {
-      toast('حداکثر ۳ قدرت می‌توانی هم‌زمان انتخاب کنی');
-      return;
-    }
-    data.equipped.push(id);
-  }
-  audio.playTone(540, 'sine', 0.08, 0.1);
-  save();
-  showPage('powers');
-}
-
-function claimAch(id, done, reward) {
-  if (!done || data.claimedAch.includes(id)) {
-    toast('هنوز شرایط این دستاورد کامل نشده است');
-    return;
-  }
-  data.claimedAch.push(id);
-  data.coins += reward;
-  data.totalCoins += reward;
-  audio.sfxWin();
-  save();
-  showPage('records');
-  toast(`🎉 ${reward} سکه جایزه دریافت کردی!`);
-}
-
-function toggleSetting(k) {
-  data[k] = !data[k];
-  if (k === 'music') {
-    data.music ? audio.startMusic() : audio.stopMusic();
-  }
-  save();
-  showPage('settings');
-}
-
-function openModal() { $('modalOverlay').style.display = 'flex'; }
-function closeModal() { $('modalOverlay').style.display = 'none'; }
-function confirmReset() {
-  localStorage.removeItem('marbleMayhemV2');
-  location.reload();
-}
-
-/* =========================================================
-   4. انیمیشن پس‌زمینه منو (گوی‌های شناور نئونی)
-   ========================================================= */
-const bgCanvas = $('bgCanvas');
-const bgCtx = bgCanvas.getContext('2d');
-let bgBalls = [];
-
-function initBg() {
-  bgCanvas.width = window.innerWidth;
-  bgCanvas.height = window.innerHeight;
-  bgBalls = Array.from({ length: 14 }, (_, i) => ({
-    x: Math.random() * bgCanvas.width,
-    y: Math.random() * bgCanvas.height,
-    vx: (Math.random() - 0.5) * 1.1,
-    vy: (Math.random() - 0.5) * 1.1,
-    r: 6 + Math.random() * 14,
-    c: SKINS[i % SKINS.length].main
-  }));
-}
-initBg();
-
-function animateBg() {
-  if ($('gameArea').style.display !== 'flex') {
-    bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
-    bgBalls.forEach(b => {
-      b.x += b.vx;
-      b.y += b.vy;
-      if (b.x < b.r || b.x > bgCanvas.width - b.r) b.vx *= -1;
-      if (b.y < b.r || b.y > bgCanvas.height - b.r) b.vy *= -1;
-      bgCtx.beginPath();
-      bgCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-      bgCtx.fillStyle = b.c;
-      bgCtx.globalAlpha = 0.16;
-      bgCtx.shadowBlur = 18;
-      bgCtx.shadowColor = b.c;
-      bgCtx.fill();
-      bgCtx.shadowBlur = 0;
-      bgCtx.globalAlpha = 1;
-    });
-  }
-  requestAnimationFrame(animateBg);
-}
-requestAnimationFrame(animateBg);
-
-/* =========================================================
-   5. هسته گیم‌پلی، فیزیک پیشرفته و افکت‌های Juice
-   ========================================================= */
-const canvas = $('gameCanvas');
-const ctx = canvas.getContext('2d');
-
-let W = 0, H = 0;
-let mode = '', running = false, gameOver = false, raf = 0, lastTime = 0, frame = 0;
-let score = 0, earnedCoins = 0, combo = 1, comboTimer = 0, lives = 3, stage = 1;
-let shakeTime = 0, shakeMag = 0;
-
-let ball = { x: 0, y: 0, vx: 0, vy: 0, r: 13, trail: [] };
-let objects = [];
-let particles = [];
-let shockwaves = [];
-let floatTexts = [];
-let mazeWalls = [];
-
-// وضعیت قدرت‌های فعال در بازی
-let activeEffects = { magnet: 0, shield: 0, speed: 0, ghost: 0 };
-let powerCooldowns = { magnet: 0, shield: 0, speed: 0, ghost: 0 };
-
-// کنترل‌ها
-let keys = { left: false, right: false };
-let tilt = { x: 0, y: 0 }, gyroActive = false;
-let pointerDown = false, pointerPos = { x: 0, y: 0 }, dragStart = null;
-let flippers = { leftAngle: 0.42, rightAngle: Math.PI - 0.42 };
-
-function resize() {
-  const rect = canvas.getBoundingClientRect();
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  W = rect.width;
-  H = rect.height;
-  canvas.width = W * dpr;
-  canvas.height = H * dpr;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-}
-window.addEventListener('resize', () => {
-  initBg();
-  if (running) resize();
-});
-
-function rand(min, max) { return Math.random() * (max - min) + min; }
-
-function addShake(mag = 6, time = 10) {
-  shakeMag = Math.max(shakeMag, mag);
-  shakeTime = Math.max(shakeTime, time);
-}
-
-function addFloatText(x, y, text, color = '#fff') {
-  floatTexts.push({ x, y, text, color, life: 42 });
-}
-
-function addShockwave(x, y, color, maxR = 55) {
-  const bonus = (data.upgrades.impact - 1) * 10;
-  shockwaves.push({ x, y, r: 6, maxR: maxR + bonus, color, life: 20 });
-}
-
-function addParticles(x, y, color, count = 10) {
-  for (let i = 0; i < count; i++) {
-    const ang = rand(0, Math.PI * 2);
-    const spd = rand(1.2, 4.8);
-    particles.push({
-      x, y,
-      vx: Math.cos(ang) * spd,
-      vy: Math.sin(ang) * spd,
-      life: rand(20, 36),
-      maxLife: 36,
-      color,
-      size: rand(2, 4.5)
-    });
-  }
-}
-
-function addScore(pts, x, y, color = '#42f5ff') {
-  const mult = activeEffects.speed > 0 ? 2 : 1;
-  const total = Math.round(pts * combo * mult);
-  score += total;
-  combo = Math.min(combo + 0.25, 5);
-  comboTimer = 140;
-  if (x !== undefined) {
-    addFloatText(x, y, `+${total}`, color);
-  }
-}
-
-function collectCoin(x, y) {
-  const val = data.upgrades.coinBonus || 1;
-  earnedCoins += val;
-  score += 10 * val;
-  audio.sfxCoin(combo);
-  addParticles(x, y, '#ffd84d', 8);
-  addFloatText(x, y, `+${val} 🪙`, '#ffd84d');
-}
-
-function renderInGamePowers() {
-  const box = $('inGamePowers');
-  box.innerHTML = data.equipped.map(pid => {
-    const meta = POWERS_META.find(p => p.id === pid);
-    const active = activeEffects[pid] > 0;
-    const cd = powerCooldowns[pid] > 0;
-    const label = active
-      ? `${meta.name.split(' ')[0]} ${Math.ceil(activeEffects[pid] / 60)}s`
-      : cd
-      ? `${meta.name.split(' ')[0]} (${Math.ceil(powerCooldowns[pid] / 60)}s)`
-      : meta.name.split(' ')[0];
-    return `<button class="pwr-btn ${active ? 'running' : cd ? 'cooling' : ''}" onclick="triggerPower('${pid}')">${label}</button>`;
-  }).join('');
-}
-
-function triggerPower(pid) {
-  if (!running || gameOver) return;
-  if (activeEffects[pid] > 0 || powerCooldowns[pid] > 0) return;
-  const meta = POWERS_META.find(p => p.id === pid);
-  activeEffects[pid] = meta.duration;
-  powerCooldowns[pid] = meta.cooldown;
-  audio.sfxPower();
-  addShockwave(ball.x, ball.y, '#42f5ff', 80);
-  addFloatText(ball.x, ball.y - 20, meta.name, '#42f5ff');
-  renderInGamePowers();
-}
-
-/* =========================================================
-   6. راه‌اندازی و منطق اختصاصی ۴ حالت بازی
-   ========================================================= */
-function openGame(m) {
-  mode = m;
-  score = 0;
-  earnedCoins = 0;
-  combo = 1;
-  comboTimer = 0;
-  lives = 3;
-  stage = 1;
-  frame = 0;
-  gameOver = false;
-  running = true;
-  objects = [];
-  particles = [];
-  shockwaves = [];
-  floatTexts = [];
-  mazeWalls = [];
-  activeEffects = { magnet: 0, shield: 0, speed: 0, ghost: 0 };
-  powerCooldowns = { magnet: 0, shield: 0, speed: 0, ghost: 0 };
-
-  $('home').style.display = 'none';
-  $('page').style.display = 'none';
-  $('gameArea').style.display = 'flex';
-  $('gameTitle').textContent = MODES.find(x => x.id === m).name;
-  $('controls').innerHTML = '';
-
-  resize();
-  renderInGamePowers();
-
-  if (m === 'pinball') setupPinball();
-  if (m === 'maze') setupMaze();
-  if (m === 'demolition') setupDemolition();
-  if (m === 'survival') setupSurvival();
-
-  cancelAnimationFrame(raf);
-  lastTime = performance.now();
-  raf = requestAnimationFrame(loop);
-}
-
-/* --- حالت اول: PINBALL --- */
-function setupPinball() {
-  $('hudExtra').innerHTML = `❤️ ${lives}`;
-  $('notice').textContent = 'دکمه‌های چپ و راست (یا کلیدهای جهت‌نما / لمس دو طرف صفحه) را برای زدن توپ نگه دار!';
-  $('controls').innerHTML = `
-    <button class="flipper-btn" id="btnFlipL">◀ اهرم چپ</button>
-    <button class="flipper-btn" id="btnFlipR">اهرم راست ▶</button>
-  `;
-  bindPinballButtons();
-  spawnPinballField();
-  resetPinballBall();
-}
-
-function bindPinballButtons() {
-  const bl = $('btnFlipL'), br = $('btnFlipR');
-  if (bl) {
-    bl.onpointerdown = e => { e.preventDefault(); if (!keys.left) audio.sfxFlipper(); keys.left = true; bl.classList.add('pressed'); };
-    bl.onpointerup = bl.onpointerleave = () => { keys.left = false; bl.classList.remove('pressed'); };
-  }
-  if (br) {
-    br.onpointerdown = e => { e.preventDefault(); if (!keys.right) audio.sfxFlipper(); keys.right = true; br.classList.add('pressed'); };
-    br.onpointerup = br.onpointerleave = () => { keys.right = false; br.classList.remove('pressed'); };
-  }
-}
-
-function resetPinballBall() {
-  ball = {
-    x: W * 0.5 + rand(-30, 30),
-    y: H * 0.22,
-    vx: rand(-2.5, 2.5),
-    vy: 1.5,
-    r: 12,
-    trail: []
   };
 }
 
-function spawnPinballField() {
-  objects = [];
-  // ضربه‌گیرهای دایره‌ای نئونی
-  const bumperSpots = [
-    { x: W * 0.32, y: H * 0.30, r: 22 },
-    { x: W * 0.68, y: H * 0.30, r: 22 },
-    { x: W * 0.50, y: H * 0.42, r: 26 },
-    { x: W * 0.26, y: H * 0.52, r: 18 },
-    { x: W * 0.74, y: H * 0.52, r: 18 }
-  ];
-  bumperSpots.forEach(b => objects.push({ ...b, type: 'bumper', pulse: 0 }));
+let gameState = createDefaultState();
 
-  // سکه‌های شناور
-  for (let i = 0; i < 6; i++) {
-    objects.push({
-      x: rand(W * 0.2, W * 0.8),
-      y: rand(H * 0.22, H * 0.62),
-      r: 8,
-      type: 'coin'
-    });
-  }
-}
-
-/* --- حالت دوم: MAZE (تولید هزارتوی قابل حل + ژیروسکوپ و لمس) --- */
-function setupMaze() {
-  $('hudExtra').innerHTML = `🏁 مرحله ${stage}`;
-  $('notice').textContent = 'گوشی را کج کن یا انگشتت را روی صفحه بکش تا گوی به پورتال سبز برسد!';
-  $('controls').innerHTML = gyroActive
-    ? `<button onclick="calibrateGyro()">🎯 تنظیم مرکز حسگر</button>`
-    : `<button class="action" onclick="enableGyro()">📱 فعال‌سازی حسگر حرکت (Gyro)</button>`;
-  generateSolvableMaze();
-}
-
-function generateSolvableMaze() {
-  mazeWalls = [];
-  objects = [];
-  const cols = Math.min(7 + stage, 11);
-  const rows = Math.min(9 + stage, 15);
-  const cw = W / cols;
-  const ch = H / rows;
-
-  // الگوریتم DFS برای ساخت هزارتوی واقعی و همیشه قابل حل
-  const grid = Array.from({ length: rows }, () =>
-    Array.from({ length: cols }, () => ({ visited: false, top: true, right: true, bottom: true, left: true }))
-  );
-
-  function carve(r, c) {
-    grid[r][c].visited = true;
-    const dirs = [
-      { dr: -1, dc: 0, w: 'top', opp: 'bottom' },
-      { dr: 0, dc: 1, w: 'right', opp: 'left' },
-      { dr: 1, dc: 0, w: 'bottom', opp: 'top' },
-      { dr: 0, dc: -1, w: 'left', opp: 'right' }
-    ].sort(() => Math.random() - 0.5);
-
-    for (const d of dirs) {
-      const nr = r + d.dr, nc = c + d.dc;
-      if (nr >= 0 && nr < rows && nc >= 0 && nc < cols && !grid[nr][nc].visited) {
-        grid[r][c][d.w] = false;
-        grid[nr][nc][d.opp] = false;
-        carve(nr, nc);
-      }
-    }
-  }
-  carve(0, 0);
-
-  const thick = 5;
-  for (let r = 0; r < rows; r++) {
-    for (let c = 0; c < cols; c++) {
-      const x = c * cw, y = r * ch;
-      if (grid[r][c].top && r > 0) mazeWalls.push({ x1: x, y1: y, x2: x + cw, y2: y, thick });
-      if (grid[r][c].left && c > 0) mazeWalls.push({ x1: x, y1: y, x2: x, y2: y + ch, thick });
-      // قرار دادن سکه در برخی خانه‌ها
-      if ((r !== 0 || c !== 0) && (r !== rows - 1 || c !== cols - 1) && Math.random() < 0.24) {
-        objects.push({ x: x + cw / 2, y: y + ch / 2, r: 7, type: 'coin' });
-      }
-    }
-  }
-
-  const ballR = Math.max(8, Math.min(cw, ch) * 0.24);
-  ball = { x: cw / 2, y: ch / 2, vx: 0, vy: 0, r: ballR, trail: [] };
-  objects.push({ x: W - cw / 2, y: H - ch / 2, r: ballR * 1.45, type: 'exit' });
-}
-
-async function enableGyro() {
+function saveGame() {
   try {
-    if (typeof DeviceOrientationEvent === 'undefined') throw Error('حسگر در این دستگاه پشتیبانی نمی‌شود');
-    if (typeof DeviceOrientationEvent.requestPermission === 'function') {
-      const res = await DeviceOrientationEvent.requestPermission();
-      if (res !== 'granted') throw Error('اجازه دسترسی به حسگر داده نشد');
-    }
-    window.addEventListener('deviceorientation', e => {
-      tilt.x = Math.max(-1, Math.min(1, (e.gamma || 0) / 28));
-      tilt.y = Math.max(-1, Math.min(1, (e.beta || 0) / 28));
-    });
-    gyroActive = true;
-    $('notice').textContent = 'حسگر فعال شد! گوشی را کج کن (کنترل لمسی هم هم‌زمان فعال است).';
-    $('controls').innerHTML = `<button onclick="calibrateGyro()">🎯 تنظیم مرکز حسگر</button>`;
-    toast('حسگر حرکت با موفقیت فعال شد');
-  } catch (err) {
-    toast('از کشیدن انگشت روی صفحه برای هدایت گوی استفاده کن');
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(gameState));
+  } catch (_) {}
+}
+
+function loadGame() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return false;
+    const parsed = JSON.parse(raw);
+    const def = createDefaultState();
+    gameState = {
+      ...def,
+      ...parsed,
+      flags: { ...def.flags, ...(parsed.flags || {}) }
+    };
+    return true;
+  } catch (_) {
+    return false;
   }
 }
 
-function calibrateGyro() {
-  tilt = { x: 0, y: 0 };
-  toast('مرکز حسگر صفر شد');
+function hasItem(id) {
+  return gameState.inventory.includes(id);
 }
 
-/* --- حالت سوم: DEMOLITION (هدف‌گیری لیزری و آجرهای انفجاری) --- */
-function setupDemolition() {
-  $('hudExtra').innerHTML = `🧱 موج ${stage}`;
-  $('notice').textContent = 'روی صفحه بکش تا خط لیزری هدف‌گیری ظاهر شود و رها کن تا گوی شلیک شود!';
-  $('controls').innerHTML = `<button onclick="recenterDemoBall()">🔄 بازگرداندن گوی به پایین</button>`;
-  spawnDemolitionStage();
+function giveItem(id, subtitleText) {
+  if (!hasItem(id)) {
+    gameState.inventory.push(id);
+    gameState.selectedItem = id;
+    sfx.playMetallicClick();
+    renderInventory();
+    saveGame();
+  }
+  if (subtitleText) setSubtitle(subtitleText);
 }
 
-function recenterDemoBall() {
-  ball.x = W / 2;
-  ball.y = H * 0.84;
-  ball.vx = 0;
-  ball.vy = 0;
-  toast('گوی آماده شلیک مجدد است');
+function removeItem(id) {
+  gameState.inventory = gameState.inventory.filter(x => x !== id);
+  if (gameState.selectedItem === id) {
+    gameState.selectedItem = null;
+  }
+  renderInventory();
+  saveGame();
 }
 
-function spawnDemolitionStage() {
-  objects = [];
-  const cols = 6;
-  const rows = Math.min(4 + stage, 7);
-  const padX = W * 0.08;
-  const gap = 6;
-  const bw = (W - padX * 2 - gap * (cols - 1)) / cols;
-  const bh = 22;
+/* ============================================================================
+   ۳. تعریف صحنه‌ها و نقاط تعاملی (Hotspots — مختصات نرمال ۰ تا ۱)
+   ============================================================================ */
+const ROOMS = {
+  room1: {
+    title: 'اتاق ۰۱ — اتاق بیمار',
+    getStatus: () => gameState.flags.powerRestored
+      ? 'برق اضطراری وصل است · درِ خروجی قابل بررسی است'
+      : 'برق قطع است · صدای قطره آب از گوشه اتاق می‌آید',
+    hotspots: [
+      {
+        id: 'bed_underside',
+        label: 'زیر تخت آهنی',
+        x: 0.14, y: 0.64, w: 0.24, h: 0.2,
+        onClick: handleBedHotspot
+      },
+      {
+        id: 'wall_scratch',
+        label: 'خراش‌های روی دیوار',
+        x: 0.25, y: 0.28, w: 0.22, h: 0.2,
+        onClick: handleWallClueHotspot
+      },
+      {
+        id: 'fuse_box',
+        label: 'جعبه فیوز دیواری',
+        x: 0.56, y: 0.34, w: 0.14, h: 0.22,
+        onClick: handleFuseBoxHotspot
+      },
+      {
+        id: 'nightstand',
+        label: 'میز کنار تخت',
+        x: 0.37, y: 0.62, w: 0.15, h: 0.18,
+        onClick: handleNightstandHotspot
+      },
+      {
+        id: 'door_to_hall',
+        label: 'درِ آهنی به راهرو',
+        x: 0.77, y: 0.24, w: 0.18, h: 0.58,
+        onClick: handleRoom1DoorHotspot
+      }
+    ]
+  },
 
-  for (let r = 0; r < rows; r++) {
-    for (let c = 0; c < cols; c++) {
-      const rnd = Math.random();
-      const isTNT = rnd < 0.14;
-      const hp = isTNT ? 1 : (rnd < 0.45 ? 2 : 1);
-      objects.push({
-        x: padX + c * (bw + gap) + bw / 2,
-        y: H * 0.14 + r * (bh + gap),
-        w: bw,
-        h: bh,
-        hp,
-        maxHp: hp,
-        isTNT,
-        type: 'brick'
-      });
-    }
-  }
-  ball = { x: W / 2, y: H * 0.84, vx: 0, vy: -6.5, r: 12, trail: [] };
-}
-
-/* --- حالت چهارم: SURVIVAL (هدایت روان با لمس و دشمنان هوشمند) --- */
-function setupSurvival() {
-  $('hudExtra').innerHTML = `⏱ 0s`;
-  $('notice').textContent = 'انگشتت را روی صفحه نگه دار و حرکت بده تا گوی به سمت آن پرواز کند!';
-  $('controls').innerHTML = `<button onclick="dashSurvival()">💨 پرش سریع (Dash)</button>`;
-  ball = { x: W / 2, y: H * 0.72, vx: 0, vy: 0, r: 13, trail: [] };
-  for (let i = 0; i < 4; i++) spawnSurvivalEnemy();
-}
-
-function spawnSurvivalEnemy() {
-  const isChaser = Math.random() < 0.35;
-  const edge = Math.floor(Math.random() * 4);
-  let x = rand(20, W - 20), y = 25;
-  if (edge === 1) { x = 20; y = rand(30, H * 0.5); }
-  if (edge === 2) { x = W - 20; y = rand(30, H * 0.5); }
-
-  objects.push({
-    x, y,
-    r: isChaser ? 13 : rand(14, 21),
-    vx: rand(-2.4, 2.4),
-    vy: rand(1.4, 3.0),
-    chaser: isChaser,
-    type: 'enemy'
-  });
-}
-
-function dashSurvival() {
-  if (!running || gameOver) return;
-  const ang = Math.atan2(pointerPos.y - ball.y, pointerPos.x - ball.x);
-  ball.vx += Math.cos(ang) * 9;
-  ball.vy += Math.sin(ang) * 9;
-  audio.sfxFlipper();
-  addParticles(ball.x, ball.y, '#42f5ff', 10);
-}
-
-/* =========================================================
-   7. رویدادهای ورودی لمسی و کیبورد
-   ========================================================= */
-window.addEventListener('keydown', e => {
-  if (e.key === 'ArrowLeft' || e.key === 'a') {
-    if (!keys.left && mode === 'pinball') audio.sfxFlipper();
-    keys.left = true;
-  }
-  if (e.key === 'ArrowRight' || e.key === 'd') {
-    if (!keys.right && mode === 'pinball') audio.sfxFlipper();
-    keys.right = true;
-  }
-});
-window.addEventListener('keyup', e => {
-  if (e.key === 'ArrowLeft' || e.key === 'a') keys.left = false;
-  if (e.key === 'ArrowRight' || e.key === 'd') keys.right = false;
-});
-
-canvas.addEventListener('pointerdown', e => {
-  if (!running || gameOver) return;
-  const rect = canvas.getBoundingClientRect();
-  const x = e.clientX - rect.left;
-  const y = e.clientY - rect.top;
-  pointerDown = true;
-  pointerPos = { x, y };
-  dragStart = { x, y };
-
-  if (mode === 'pinball') {
-    if (x < W / 2) {
-      if (!keys.left) audio.sfxFlipper();
-      keys.left = true;
-    } else {
-      if (!keys.right) audio.sfxFlipper();
-      keys.right = true;
-    }
-  }
-});
-
-canvas.addEventListener('pointermove', e => {
-  if (!running || gameOver) return;
-  const rect = canvas.getBoundingClientRect();
-  pointerPos = { x: e.clientX - rect.left, y: e.clientY - rect.top };
-});
-
-canvas.addEventListener('pointerup', () => {
-  if (mode === 'pinball') {
-    keys.left = false;
-    keys.right = false;
-  }
-  if (mode === 'demolition' && dragStart && pointerDown) {
-    const dx = dragStart.x - pointerPos.x;
-    const dy = dragStart.y - pointerPos.y;
-    const dist = Math.hypot(dx, dy);
-    if (dist > 15) {
-      const power = Math.min(dist * 0.085, 13.5);
-      const ang = Math.atan2(dy, dx);
-      ball.vx = Math.cos(ang) * power;
-      ball.vy = Math.sin(ang) * power;
-      audio.sfxFlipper();
-      addParticles(ball.x, ball.y, '#42f5ff', 8);
-    }
-  }
-  pointerDown = false;
-  dragStart = null;
-});
-
-/* =========================================================
-   8. به‌روزرسانی فیزیک و برخوردها
-   ========================================================= */
-function update(dt) {
-  frame++;
-  if (shakeTime > 0) shakeTime--;
-  if (comboTimer > 0) {
-    comboTimer--;
-    if (comboTimer === 0) combo = 1;
-  }
-
-  // کاهش زمان قدرت‌ها و کول‌داون‌ها
-  let hudDirty = false;
-  Object.keys(activeEffects).forEach(k => {
-    if (activeEffects[k] > 0) {
-      activeEffects[k]--;
-      if (activeEffects[k] % 60 === 0) hudDirty = true;
-    }
-    if (powerCooldowns[k] > 0) {
-      powerCooldowns[k]--;
-      if (powerCooldowns[k] % 60 === 0) hudDirty = true;
-    }
-  });
-  if (hudDirty) renderInGamePowers();
-
-  // افکت مغناطیس روی سکه‌ها
-  if (activeEffects.magnet > 0) {
-    objects.forEach(o => {
-      if (o.type === 'coin') {
-        const dx = ball.x - o.x, dy = ball.y - o.y;
-        const d = Math.hypot(dx, dy);
-        if (d < 220 && d > 1) {
-          o.x += (dx / d) * 6.5;
-          o.y += (dy / d) * 6.5;
+  room2: {
+    title: 'اتاق ۰۲ — راهروی فرعی',
+    getStatus: () => gameState.flags.exitCodeUnlocked
+      ? 'قفل رمزی باز شد · درِ زیرزمین نیمه‌باز است'
+      : 'راهروی باریک و نم‌خورده · قفل سه‌رقمی در انتهاست',
+    hotspots: [
+      {
+        id: 'back_to_room1',
+        label: 'بازگشت به اتاق بیمار',
+        x: 0.06, y: 0.32, w: 0.12, h: 0.48,
+        onClick: () => {
+          sfx.playMetallicClick();
+          gameState.room = 'room1';
+          setSubtitle('به اتاق بیمار برگشتی. هوای اینجا کمی گرم‌تر از راهروست.');
+          saveGame();
         }
+      },
+      {
+        id: 'wall_note_hall',
+        label: 'کاغذ چسبیده‌شده به لوله',
+        x: 0.33, y: 0.32, w: 0.16, h: 0.2,
+        onClick: handleHallNoteHotspot
+      },
+      {
+        id: 'pipe_valve',
+        label: 'شیر فلکه زنگ‌زده',
+        x: 0.22, y: 0.63, w: 0.16, h: 0.2,
+        onClick: handlePipeValveHotspot
+      },
+      {
+        id: 'exit_keypad_door',
+        label: 'درِ خروجی با قفل رمزی',
+        x: 0.66, y: 0.22, w: 0.24, h: 0.6,
+        onClick: handleExitKeypadHotspot
       }
-    });
+    ]
   }
+};
 
-  const speedMult = activeEffects.speed > 0 ? 1.35 : 1;
-
-  /* --- فیزیک PINBALL --- */
-  if (mode === 'pinball') {
-    ball.vy += 0.16 * dt;
-
-    // حرکت نرم زاویه اهرم‌ها
-    const targetL = keys.left ? -0.45 : 0.42;
-    const targetR = keys.right ? Math.PI + 0.45 : Math.PI - 0.42;
-    flippers.leftAngle += (targetL - flippers.leftAngle) * 0.45;
-    flippers.rightAngle += (targetR - flippers.rightAngle) * 0.45;
-
-    // دیواره‌های راهنمای پایین به سمت اهرم‌ها
-    const fy = H * 0.84;
-    const flen = W * 0.21;
-    const leftPivot = { x: W * 0.24, y: fy };
-    const rightPivot = { x: W * 0.76, y: fy };
-
-    collideLineSegment(0, H * 0.68, leftPivot.x, fy, 0.85);
-    collideLineSegment(W, H * 0.68, rightPivot.x, fy, 0.85);
-
-    // برخورد با اهرم چپ و راست
-    const lx2 = leftPivot.x + Math.cos(flippers.leftAngle) * flen;
-    const ly2 = leftPivot.y + Math.sin(flippers.leftAngle) * flen;
-    if (collideLineSegment(leftPivot.x, leftPivot.y, lx2, ly2, 1.05) && keys.left) {
-      ball.vy = -Math.max(Math.abs(ball.vy), 9.5);
-      ball.vx += 2.2;
-      addShake(5, 8);
-    }
-
-    const rx2 = rightPivot.x + Math.cos(flippers.rightAngle) * flen;
-    const ry2 = rightPivot.y + Math.sin(flippers.rightAngle) * flen;
-    if (collideLineSegment(rightPivot.x, rightPivot.y, rx2, ry2, 1.05) && keys.right) {
-      ball.vy = -Math.max(Math.abs(ball.vy), 9.5);
-      ball.vx -= 2.2;
-      addShake(5, 8);
-    }
-
-    // برخورد با بامپرها
-    objects.forEach(o => {
-      if (o.pulse > 0) o.pulse--;
-      if (o.type === 'bumper') {
-        const dx = ball.x - o.x, dy = ball.y - o.y;
-        const d = Math.hypot(dx, dy);
-        if (d < ball.r + o.r) {
-          const nx = dx / (d || 1), ny = dy / (d || 1);
-          const bounce = 7.5 + (data.upgrades.impact - 1) * 0.6;
-          ball.x = o.x + nx * (ball.r + o.r + 1);
-          ball.y = o.y + ny * (ball.r + o.r + 1);
-          ball.vx = nx * bounce;
-          ball.vy = ny * bounce;
-          o.pulse = 12;
-          audio.sfxBumper(combo);
-          addShake(4, 6);
-          addShockwave(o.x, o.y, '#ffcb54', 45);
-          addParticles(o.x, o.y, '#ffcb54', 8);
-          addScore(15, o.x, o.y - 12, '#ffcb54');
-        }
-      }
-    });
-
-    // سقوط توپ از پایین
-    if (ball.y > H + 25) {
-      if (activeEffects.shield > 0) {
-        ball.y = H - 30;
-        ball.vy = -10;
-        audio.sfxPower();
-        addFloatText(ball.x, ball.y, 'نجات با سپر!', '#42f5ff');
-      } else {
-        lives--;
-        $('hudExtra').innerHTML = `❤️ ${lives}`;
-        audio.sfxHit();
-        addShake(10, 16);
-        if (lives <= 0) {
-          finishGame(false);
-        } else {
-          toast(`یک جان از دست رفت! (${lives} باقی‌مانده)`);
-          resetPinballBall();
-        }
-      }
-    }
+/* --- تعامل‌های اتاق ۰۱ --- */
+function handleBedHotspot() {
+  if (!hasItem('tinfoil')) {
+    giveItem('tinfoil', 'زیر تشکِ نم‌خورده یک «ورق فویل آلومینیومی» پیدا کردی و برداشتی.');
+  } else {
+    setSubtitle('زیر تخت چیزی جز گردوغبار و زنگ‌زدگی فنرها نیست.');
   }
-
-  /* --- فیزیک MAZE --- */
-  if (mode === 'maze') {
-    if (gyroActive) {
-      ball.vx += tilt.x * 0.35 * speedMult;
-      ball.vy += tilt.y * 0.35 * speedMult;
-    }
-    if (pointerDown) {
-      const dx = pointerPos.x - ball.x;
-      const dy = pointerPos.y - ball.y;
-      const d = Math.hypot(dx, dy);
-      if (d > 4) {
-        ball.vx += (dx / d) * 0.32 * speedMult;
-        ball.vy += (dy / d) * 0.32 * speedMult;
-      }
-    }
-    ball.vx *= 0.91;
-    ball.vy *= 0.91;
-  }
-
-  /* --- فیزیک DEMOLITION --- */
-  if (mode === 'demolition') {
-    ball.vy += 0.03 * dt;
-    // محدودیت سرعت
-    const spd = Math.hypot(ball.vx, ball.vy);
-    if (spd > 14) {
-      ball.vx = (ball.vx / spd) * 14;
-      ball.vy = (ball.vy / spd) * 14;
-    }
-
-    // برخورد با آجرها
-    objects.forEach(o => {
-      if (o.type === 'brick' && !o.dead) {
-        if (collideRectBounce(o, activeEffects.ghost > 0)) {
-          damageBrick(o);
-        }
-      }
-    });
-
-    // کف زمین
-    if (ball.y > H - ball.r) {
-      ball.y = H - ball.r;
-      ball.vy = -Math.abs(ball.vy) * 0.88;
-      if (Math.abs(ball.vy) < 2.2) ball.vy = -4.5;
-    }
-
-    // بررسی اتمام مرحله
-    if (objects.filter(o => o.type === 'brick' && !o.dead).length === 0) {
-      stage++;
-      $('hudExtra').innerHTML = `🧱 موج ${stage}`;
-      audio.sfxWin();
-      addScore(100, W / 2, H / 2, '#38ef7d');
-      toast(`🎉 موج ${stage - 1} پاکسازی شد! ورود به موج ${stage}`);
-      spawnDemolitionStage();
-    }
-  }
-
-  /* --- فیزیک SURVIVAL --- */
-  if (mode === 'survival') {
-    if (pointerDown) {
-      const dx = pointerPos.x - ball.x;
-      const dy = pointerPos.y - ball.y;
-      ball.vx += dx * 0.018 * speedMult;
-      ball.vy += dy * 0.018 * speedMult;
-    }
-    ball.vx *= 0.92;
-    ball.vy *= 0.92;
-
-    if (frame % 60 === 0) {
-      const sec = Math.floor(frame / 60);
-      $('hudExtra').innerHTML = `⏱ ${sec}s`;
-      addScore(5);
-      if (sec % 7 === 0) spawnSurvivalEnemy();
-      if (sec % 4 === 0) {
-        objects.push({ x: rand(30, W - 30), y: rand(40, H - 40), r: 8, type: 'coin' });
-      }
-    }
-
-    objects.forEach(o => {
-      if (o.type === 'enemy' && !o.dead) {
-        if (o.chaser) {
-          const ang = Math.atan2(ball.y - o.y, ball.x - o.x);
-          o.vx += Math.cos(ang) * 0.08;
-          o.vy += Math.sin(ang) * 0.08;
-          const es = Math.hypot(o.vx, o.vy);
-          if (es > 3.1) { o.vx = (o.vx / es) * 3.1; o.vy = (o.vy / es) * 3.1; }
-        }
-        o.x += o.vx;
-        o.y += o.vy;
-        if (o.x < o.r || o.x > W - o.r) o.vx *= -1;
-        if (o.y < o.r || o.y > H - o.r) o.vy *= -1;
-
-        const d = Math.hypot(ball.x - o.x, ball.y - o.y);
-        if (d < ball.r + o.r) {
-          if (activeEffects.ghost > 0) return;
-          if (activeEffects.shield > 0) {
-            o.dead = true;
-            audio.sfxExplosion();
-            addShake(7, 10);
-            addParticles(o.x, o.y, '#ff386b', 14);
-            addScore(25, o.x, o.y, '#42f5ff');
-          } else {
-            audio.sfxHit();
-            addShake(12, 20);
-            finishGame(false);
-          }
-        }
-      }
-    });
-  }
-
-  // جابجایی گوی
-  ball.x += ball.vx * dt;
-  ball.y += ball.vy * dt;
-
-  // ثبت دنباله نور (Trail)
-  const maxTrail = 8 + (data.upgrades.trail || 1) * 4;
-  ball.trail.push({ x: ball.x, y: ball.y });
-  if (ball.trail.length > maxTrail) ball.trail.shift();
-
-  // برخورد با دیواره‌های محیط
-  if (ball.x < ball.r) { ball.x = ball.r; ball.vx = Math.abs(ball.vx) * 0.85; }
-  if (ball.x > W - ball.r) { ball.x = W - ball.r; ball.vx = -Math.abs(ball.vx) * 0.85; }
-  if (ball.y < ball.r) { ball.y = ball.r; ball.vy = Math.abs(ball.vy) * 0.85; }
-  if ((mode === 'maze' || mode === 'survival') && ball.y > H - ball.r) {
-    ball.y = H - ball.r;
-    ball.vy = -Math.abs(ball.vy) * 0.85;
-  }
-
-  // برخورد با دیوارهای هزارتو در حالت MAZE
-  if (mode === 'maze' && activeEffects.ghost <= 0) {
-    mazeWalls.forEach(w => {
-      collideLineSegment(w.x1, w.y1, w.x2, w.y2, 0.45);
-    });
-  }
-
-  // جمع‌آوری سکه‌ها و رسیدن به پورتال خروج
-  objects.forEach(o => {
-    if (o.dead) return;
-    if (o.type === 'coin' && Math.hypot(ball.x - o.x, ball.y - o.y) < ball.r + o.r + 4) {
-      o.dead = true;
-      collectCoin(o.x, o.y);
-    }
-    if (o.type === 'exit' && Math.hypot(ball.x - o.x, ball.y - o.y) < ball.r + o.r) {
-      stage++;
-      $('hudExtra').innerHTML = `🏁 مرحله ${stage}`;
-      audio.sfxWin();
-      addShockwave(o.x, o.y, '#38ef7d', 90);
-      addScore(80, o.x, o.y, '#38ef7d');
-      toast(`🚀 عالی بود! مرحله ${stage} آغاز شد`);
-      generateSolvableMaze();
-    }
-  });
-
-  objects = objects.filter(o => !o.dead);
-
-  // به‌روزرسانی ذرات، موج‌ها و متن‌های شناور
-  particles.forEach(p => { p.x += p.vx; p.y += p.vy; p.vx *= 0.96; p.vy *= 0.96; p.life--; });
-  particles = particles.filter(p => p.life > 0);
-
-  shockwaves.forEach(s => { s.r += (s.maxR - s.r) * 0.22; s.life--; });
-  shockwaves = shockwaves.filter(s => s.life > 0);
-
-  floatTexts.forEach(t => { t.y -= 0.9; t.life--; });
-  floatTexts = floatTexts.filter(t => t.life > 0);
 }
 
-function damageBrick(b) {
-  b.hp--;
-  if (b.isTNT) {
-    b.dead = true;
-    audio.sfxExplosion();
-    addShake(11, 15);
-    addShockwave(b.x, b.y, '#ff5400', 110);
-    addParticles(b.x, b.y, '#ff5400', 22);
-    addScore(40, b.x, b.y, '#ff9e00');
-    // انفجار آجرهای همسایه
-    const radius = 85 + (data.upgrades.impact - 1) * 14;
-    objects.forEach(other => {
-      if (other !== b && other.type === 'brick' && !other.dead) {
-        if (Math.hypot(other.x - b.x, other.y - b.y) < radius) {
-          other.dead = true;
-          earnedCoins += 1;
-          addParticles(other.x, other.y, '#ff4d85', 10);
-          addScore(15, other.x, other.y, '#ff4d85');
-        }
-      }
-    });
+function handleWallClueHotspot() {
+  gameState.flags.wallClueRevealed = true;
+  gameState.tension = Math.min(1, gameState.tension + 0.15);
+  sfx.playTenseStinger();
+  triggerCameraJitter(7);
+  saveGame();
+  openNoteModal(
+    'خراش‌های روی گچ دیوار',
+    `با تاباندن نور روی گچِ ترک‌خورده، خطوط نامنظم و تیره‌ای دیده می‌شود که با ناخن روی دیوار کشیده شده‌اند:\n\n<span class="blood-mark">«۷ - ۳ - ۹»</span>\n\nپایین‌تر با خط لرزان نوشته شده: «قفلِ درِ آخر... فرار نکن، فقط بشمار...»`
+  );
+  setSubtitle('روی دیوار با خط خراشیده عدد ۷ - ۳ - ۹ به چشم می‌خورد.');
+}
+
+function handleNightstandHotspot() {
+  if (!hasItem('screwdriver')) {
+    giveItem('screwdriver', 'در کشوی نیمه‌بازِ میز کنار تخت، یک «پیچ‌گوشتی زنگ‌زده» برداشتی.');
+  } else if (!hasItem('ward_note')) {
+    giveItem('ward_note', 'پشت کشو یک «برگه گزارش بخش ۳» پیدا کردی. برای خواندن آن روی آیتم بزن.');
+  } else {
+    setSubtitle('کشو خالی است. بوی کاغذ کهنه و رطوبت می‌دهد.');
+  }
+}
+
+function handleFuseBoxHotspot() {
+  const f = gameState.flags;
+
+  // اگر آیتم انتخاب‌شده پیچ‌گوشتی باشد و پیچ هنوز باز نشده باشد
+  if (!f.panelScrewRemoved && gameState.selectedItem === 'screwdriver') {
+    f.panelScrewRemoved = true;
+    f.panelOpen = true;
+    sfx.playMetallicClick();
+    saveGame();
+    openBreakerModal();
+    setSubtitle('پیچِ زنگ‌زده را با پیچ‌گوشتی باز کردی و درِ جعبه فیوز کنار رفت.');
     return;
   }
 
-  if (b.hp <= 0) {
-    b.dead = true;
-    audio.sfxBrick(true);
-    addShake(4, 6);
-    addParticles(b.x, b.y, '#ff4d85', 12);
-    addScore(20, b.x, b.y, '#ff758f');
-    if (Math.random() < 0.35) {
-      objects.push({ x: b.x, y: b.y, r: 7, type: 'coin' });
-    }
+  if (!f.panelOpen) {
+    sfx.playDoorRattle();
+    setSubtitle('درِ جعبه فیوز با یک پیچِ زنگ‌زده بسته شده. شاید ابزاری برای باز کردنش پیدا کنی.');
+    return;
+  }
+
+  // اگر فیوز سوخته هنوز برداشته نشده است
+  if (!f.fuseInstalled && !hasItem('fuse_blown') && !hasItem('patched_fuse')) {
+    giveItem('fuse_blown', 'جای فیوز خالی بود؛ یک «فیوز سوخته (۲۰A)» از کنار جعبه برداشتی.');
+    return;
+  }
+
+  // اگر فیوز وصله‌شده در دست یا کوله‌پشتی است و هنوز جا نخورده
+  if (!f.fuseInstalled && hasItem('patched_fuse')) {
+    f.fuseInstalled = true;
+    removeItem('patched_fuse');
+    sfx.playFuseSpark();
+    triggerCameraJitter(6);
+    saveGame();
+    openBreakerModal();
+    setSubtitle('فیوز وصله‌شده را جا زدی. جرقه کوچکی زد؛ حالا کلیدهای فیوز را تنظیم کن.');
+    return;
+  }
+
+  openBreakerModal();
+}
+
+function handleRoom1DoorHotspot() {
+  const f = gameState.flags;
+  if (f.room1DoorUnlocked) {
+    sfx.playMetallicClick();
+    gameState.room = 'room2';
+    gameState.tension = Math.min(1, gameState.tension + 0.2);
+    sfx.playTenseStinger();
+    setSubtitle('وارد «اتاق ۰۲ — راهروی فرعی» شدی. در پشت سرت با صدای سنگین بسته شد.');
+    saveGame();
+    return;
+  }
+
+  if (gameState.selectedItem === 'corridor_key') {
+    f.room1DoorUnlocked = true;
+    removeItem('corridor_key');
+    sfx.playMetallicClick();
+    triggerCameraJitter(5);
+    saveGame();
+    setSubtitle('کلید برنجی در قفل چرخید. درِ راهرو باز شد؛ دوباره لمس کن تا رد شوی.');
+    return;
+  }
+
+  sfx.playDoorRattle();
+  triggerCameraJitter(4);
+  if (hasItem('corridor_key')) {
+    setSubtitle('در قفل است. «کلید برنجی تیره» را از کوله‌پشتی انتخاب کن و روی در بزن.');
   } else {
-    audio.sfxBrick(false);
-    addParticles(b.x, b.y, '#ffd84d', 5);
-    addScore(5, b.x, b.y, '#ffd84d');
+    setSubtitle('دستگیره را تکان می‌دهی؛ در قفل است. جایی در همین اتاق باید کلید وجود داشته باشد.');
   }
 }
 
-function collideRectBounce(rect, passThrough = false) {
-  const hw = rect.w / 2, hh = rect.h / 2;
-  const closestX = Math.max(rect.x - hw, Math.min(ball.x, rect.x + hw));
-  const closestY = Math.max(rect.y - hh, Math.min(ball.y, rect.y + hh));
-  const dx = ball.x - closestX;
-  const dy = ball.y - closestY;
-  const distSq = dx * dx + dy * dy;
-
-  if (distSq < ball.r * ball.r) {
-    if (!passThrough) {
-      if (Math.abs(dx) > Math.abs(dy)) {
-        ball.vx = -ball.vx;
-        ball.x += dx > 0 ? 3 : -3;
-      } else {
-        ball.vy = -ball.vy;
-        ball.y += dy > 0 ? 3 : -3;
-      }
-    }
-    return true;
+/* --- تعامل‌های اتاق ۰۲ --- */
+function handleHallNoteHotspot() {
+  if (!hasItem('corridor_key')) {
+    giveItem('corridor_key', 'کنار کاغذِ چسبیده‌شده به لوله، یک «کلید برنجی تیره» آویزان بود؛ آن را برداشتی.');
   }
-  return false;
+  openNoteModal(
+    'کاغذ چسبیده‌شده به لوله آب',
+    `«اگر برق اتاق قبلی وصل شده باشد، قفلِ درِ خروجی زیرزمین با کد سه‌رقمی باز می‌شود.\n\nرقم اول همان عددی است که روی دیوارِ اتاق بیمار خراشیده شده بود.\nرقم دوم: ۱ + ۱\nرقم سوم: ۹`
+  );
+  setSubtitle('یادداشت روی لوله را خواندی. دقت کن که عددها چطور کنار هم قرار می‌گیرند.');
 }
 
-function collideLineSegment(x1, y1, x2, y2, restitution = 0.8) {
-  const dx = x2 - x1, dy = y2 - y1;
-  const lenSq = dx * dx + dy * dy;
-  let t = ((ball.x - x1) * dx + (ball.y - y1) * dy) / (lenSq || 1);
-  t = Math.max(0, Math.min(1, t));
-  const cx = x1 + t * dx, cy = y1 + t * dy;
-  const distX = ball.x - cx, distY = ball.y - cy;
-  const dist = Math.hypot(distX, distY);
-
-  if (dist < ball.r + 3) {
-    const nx = distX / (dist || 1), ny = distY / (dist || 1);
-    ball.x = cx + nx * (ball.r + 3.5);
-    ball.y = cy + ny * (ball.r + 3.5);
-    const dot = ball.vx * nx + ball.vy * ny;
-    if (dot < 0) {
-      ball.vx -= (1 + restitution) * dot * nx;
-      ball.vy -= (1 + restitution) * dot * ny;
-    }
-    return true;
-  }
-  return false;
+function handlePipeValveHotspot() {
+  sfx.playDoorRattle();
+  setSubtitle('شیر فلکه کاملاً زنگ زده و تکان نمی‌خورد. صدای جریان آب از پشت لوله‌ها می‌آید.');
 }
 
-/* =========================================================
-   9. رندر گرافیکی پیشرفته روی Canvas
-   ========================================================= */
-function draw() {
-  ctx.save();
-
-  // اعمال لرزش دوربین هنگام ضربه
-  if (shakeTime > 0) {
-    ctx.translate(rand(-shakeMag, shakeMag), rand(-shakeMag, shakeMag));
+function handleExitKeypadHotspot() {
+  if (gameState.flags.exitCodeUnlocked) {
+    gameState.flags.escaped = true;
+    sfx.playTenseStinger();
+    saveGame();
+    $('endScreen').classList.remove('hidden');
+    return;
   }
-
-  // پس‌زمینه تیره و شبکه سایبرپانک
-  ctx.fillStyle = '#060614';
-  ctx.fillRect(0, 0, W, H);
-
-  ctx.strokeStyle = 'rgba(66, 245, 255, 0.06)';
-  ctx.lineWidth = 1;
-  const gridStep = 36;
-  for (let x = 0; x < W; x += gridStep) {
-    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
-  }
-  for (let y = 0; y < H; y += gridStep) {
-    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
-  }
-
-  // رسم خط هدف‌گیری لیزری در حالت DEMOLITION
-  if (mode === 'demolition' && dragStart && pointerDown) {
-    const dx = dragStart.x - pointerPos.x;
-    const dy = dragStart.y - pointerPos.y;
-    const dist = Math.hypot(dx, dy);
-    if (dist > 15) {
-      const ang = Math.atan2(dy, dx);
-      const len = Math.min(dist * 1.4, 220);
-      ctx.save();
-      ctx.setLineDash([7, 7]);
-      ctx.strokeStyle = '#42f5ff';
-      ctx.lineWidth = 2.5;
-      ctx.shadowBlur = 10;
-      ctx.shadowColor = '#42f5ff';
-      ctx.beginPath();
-      ctx.moveTo(ball.x, ball.y);
-      ctx.lineTo(ball.x + Math.cos(ang) * len, ball.y + Math.sin(ang) * len);
-      ctx.stroke();
-      ctx.restore();
-    }
-  }
-
-  // رسم دیوارهای هزارتو در MAZE
-  if (mode === 'maze') {
-    ctx.save();
-    ctx.strokeStyle = '#5e60ce';
-    ctx.shadowBlur = 10;
-    ctx.shadowColor = '#4ea8de';
-    ctx.lineCap = 'round';
-    mazeWalls.forEach(w => {
-      ctx.lineWidth = w.thick;
-      ctx.beginPath();
-      ctx.moveTo(w.x1, w.y1);
-      ctx.lineTo(w.x2, w.y2);
-      ctx.stroke();
-    });
-    ctx.restore();
-  }
-
-  // رسم اشیای داخل بازی
-  objects.forEach(o => {
-    if (o.type === 'bumper') {
-      const r = o.r + (o.pulse || 0) * 0.45;
-      drawNeonCircle(o.x, o.y, r, '#ffcb54', '#ff7b00');
-      ctx.beginPath();
-      ctx.arc(o.x, o.y, r * 0.5, 0, Math.PI * 2);
-      ctx.strokeStyle = '#fff';
-      ctx.lineWidth = 2;
-      ctx.stroke();
-    }
-    if (o.type === 'brick') {
-      const c1 = o.isTNT ? '#ff5400' : o.hp > 1 ? '#b5179e' : '#ff4d6d';
-      const c2 = o.isTNT ? '#ffbd00' : o.hp > 1 ? '#7209b7' : '#c9184a';
-      ctx.save();
-      ctx.fillStyle = c1;
-      ctx.shadowBlur = 10;
-      ctx.shadowColor = c1;
-      roundRect(ctx, o.x - o.w / 2, o.y - o.h / 2, o.w, o.h, 6);
-      ctx.fill();
-      ctx.strokeStyle = c2;
-      ctx.lineWidth = 2;
-      ctx.stroke();
-      if (o.isTNT) {
-        ctx.fillStyle = '#fff';
-        ctx.font = 'bold 11px Vazirmatn, Tahoma';
-        ctx.textAlign = 'center';
-        ctx.fillText('TNT', o.x, o.y + 4);
-      }
-      ctx.restore();
-    }
-    if (o.type === 'enemy') {
-      drawNeonCircle(o.x, o.y, o.r, o.chaser ? '#ff2a6d' : '#ff7b00', '#590d22');
-    }
-    if (o.type === 'coin') {
-      const pulse = Math.sin(frame * 0.12) * 1.5;
-      drawNeonCircle(o.x, o.y, o.r + pulse, '#ffe45c', '#f77f00');
-    }
-    if (o.type === 'exit') {
-      const rot = frame * 0.05;
-      ctx.save();
-      ctx.translate(o.x, o.y);
-      ctx.rotate(rot);
-      ctx.strokeStyle = '#38ef7d';
-      ctx.shadowBlur = 18;
-      ctx.shadowColor = '#38ef7d';
-      ctx.lineWidth = 3;
-      ctx.strokeRect(-o.r * 0.7, -o.r * 0.7, o.r * 1.4, o.r * 1.4);
-      ctx.restore();
-      drawNeonCircle(o.x, o.y, o.r * 0.55, '#38ef7d', '#0b522b');
-    }
-  });
-
-  // رسم اهرم‌ها و راهنماها در PINBALL
-  if (mode === 'pinball') {
-    const fy = H * 0.84;
-    const flen = W * 0.21;
-    const leftPivot = { x: W * 0.24, y: fy };
-    const rightPivot = { x: W * 0.76, y: fy };
-
-    ctx.save();
-    ctx.strokeStyle = 'rgba(157, 78, 221, 0.7)';
-    ctx.lineWidth = 5;
-    ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(0, H * 0.68); ctx.lineTo(leftPivot.x, fy); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(W, H * 0.68); ctx.lineTo(rightPivot.x, fy); ctx.stroke();
-
-    // رسم دو اهرم متحرک
-    drawFlipper(leftPivot.x, leftPivot.y, flippers.leftAngle, flen);
-    drawFlipper(rightPivot.x, rightPivot.y, flippers.rightAngle, flen);
-    ctx.restore();
-  }
-
-  // رسم موج‌های انفجار (Shockwaves)
-  shockwaves.forEach(s => {
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-    ctx.strokeStyle = s.color;
-    ctx.globalAlpha = s.life / 20;
-    ctx.lineWidth = 3;
-    ctx.stroke();
-    ctx.restore();
-  });
-
-  // رسم دنباله نور گوی (Trail)
-  const skin = SKINS.find(s => s.id === data.skin) || SKINS[0];
-  ball.trail.forEach((pt, idx) => {
-    const ratio = (idx + 1) / ball.trail.length;
-    ctx.beginPath();
-    ctx.arc(pt.x, pt.y, ball.r * ratio * 0.85, 0, Math.PI * 2);
-    ctx.fillStyle = skin.trail;
-    ctx.globalAlpha = ratio * 0.45;
-    ctx.fill();
-  });
-  ctx.globalAlpha = 1;
-
-  // رسم گوی اصلی بازیکن
-  ctx.save();
-  if (activeEffects.ghost > 0) ctx.globalAlpha = 0.55;
-  const grad = ctx.createRadialGradient(ball.x - ball.r * 0.35, ball.y - ball.r * 0.35, 1, ball.x, ball.y, ball.r);
-  grad.addColorStop(0, skin.core);
-  grad.addColorStop(0.45, skin.main);
-  grad.addColorStop(1, skin.edge);
-
-  ctx.beginPath();
-  ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
-  ctx.fillStyle = grad;
-  ctx.shadowBlur = 20;
-  ctx.shadowColor = skin.main;
-  ctx.fill();
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.75)';
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
-  ctx.restore();
-
-  // هاله سپر انرژی
-  if (activeEffects.shield > 0) {
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(ball.x, ball.y, ball.r + 8 + Math.sin(frame * 0.2) * 2, 0, Math.PI * 2);
-    ctx.strokeStyle = '#42f5ff';
-    ctx.shadowBlur = 15;
-    ctx.shadowColor = '#42f5ff';
-    ctx.lineWidth = 2.5;
-    ctx.stroke();
-    ctx.restore();
-  }
-
-  // رسم ذرات
-  particles.forEach(p => {
-    ctx.save();
-    ctx.globalAlpha = p.life / p.maxLife;
-    ctx.fillStyle = p.color;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-  });
-
-  // رسم امتیازهای شناور
-  floatTexts.forEach(t => {
-    ctx.save();
-    ctx.globalAlpha = Math.min(1, t.life / 20);
-    ctx.fillStyle = t.color;
-    ctx.font = 'bold 14px Vazirmatn, Tahoma';
-    ctx.textAlign = 'center';
-    ctx.shadowBlur = 6;
-    ctx.shadowColor = '#000';
-    ctx.fillText(t.text, t.x, t.y);
-    ctx.restore();
-  });
-
-  // نمایش امتیاز و ضریب کمبو در بالای صفحه بازی
-  ctx.save();
-  ctx.fillStyle = '#fff';
-  ctx.font = '800 17px Vazirmatn, Tahoma';
-  ctx.textAlign = 'right';
-  ctx.fillText(`امتیاز: ${score}`, W - 14, 28);
-  if (combo > 1.1) {
-    ctx.fillStyle = '#ffd84d';
-    ctx.font = '800 14px Vazirmatn, Tahoma';
-    ctx.fillText(`کمبو x${combo.toFixed(1)}`, W - 14, 50);
-  }
-  ctx.restore();
-
-  ctx.restore();
+  openKeypadModal();
 }
 
-function drawNeonCircle(x, y, r, colorMain, colorEdge) {
-  ctx.save();
-  const g = ctx.createRadialGradient(x - r * 0.3, y - r * 0.3, 1, x, y, r);
-  g.addColorStop(0, '#fff');
-  g.addColorStop(0.4, colorMain);
-  g.addColorStop(1, colorEdge);
-  ctx.beginPath();
-  ctx.arc(x, y, r, 0, Math.PI * 2);
-  ctx.fillStyle = g;
-  ctx.shadowBlur = 15;
-  ctx.shadowColor = colorMain;
-  ctx.fill();
-  ctx.restore();
+/* ============================================================================
+   ۴. پنجره‌های معما و بررسی (Modal System)
+   ============================================================================ */
+const modalBackdrop = $('modalBackdrop');
+const modalTitle = $('modalTitle');
+const modalBody = $('modalBody');
+const modalFeedback = $('modalFeedback');
+
+function openModal(title, bodyHtml, feedback = '') {
+  modalTitle.textContent = title;
+  modalBody.innerHTML = bodyHtml;
+  modalFeedback.textContent = feedback;
+  modalBackdrop.classList.add('open');
 }
 
-function drawFlipper(x, y, angle, len) {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.rotate(angle);
-  ctx.fillStyle = '#42f5ff';
-  ctx.shadowBlur = 16;
-  ctx.shadowColor = '#42f5ff';
-  roundRect(ctx, -4, -6, len + 4, 12, 6);
-  ctx.fill();
-  ctx.restore();
+function closeModal() {
+  modalBackdrop.classList.remove('open');
 }
 
-function roundRect(ctx, x, y, w, h, r) {
-  ctx.beginPath();
-  ctx.moveTo(x + r, y);
-  ctx.arcTo(x + w, y, x + w, y + h, r);
-  ctx.arcTo(x + w, y + h, x, y + h, r);
-  ctx.arcTo(x, y + h, x, y, r);
-  ctx.arcTo(x, y, x + w, y, r);
-  ctx.closePath();
+$('btnCloseModal').addEventListener('click', closeModal);
+modalBackdrop.addEventListener('click', e => {
+  if (e.target === modalBackdrop) closeModal();
+});
+
+function openNoteModal(title, htmlContent) {
+  openModal(title, `<div class="note-paper">${htmlContent}</div>`);
 }
 
-/* =========================================================
-   10. پایان بازی و حلقه اصلی
-   ========================================================= */
-function finishGame(win) {
-  if (gameOver) return;
-  gameOver = true;
-  running = false;
+function inspectItem(itemId) {
+  const info = ITEMS_CATALOG[itemId];
+  if (!info) return;
+  sfx.playClick(680);
+  openModal(info.name, `<div class="note-paper">${info.desc}</div>`);
+}
 
-  win ? audio.sfxWin() : audio.sfxOver();
+function openBreakerModal() {
+  const f = gameState.flags;
+  let html = '';
 
-  const scoreBonus = Math.floor(score / 12);
-  const totalReward = scoreBonus + earnedCoins + (win ? 20 : 0);
-
-  data.coins += totalReward;
-  data.totalCoins += totalReward;
-  data.gamesPlayed += 1;
-  if (score > (data.best[mode] || 0)) {
-    data.best[mode] = score;
-    toast('🏆 رکورد جدید ثبت شد!');
+  if (!f.fuseInstalled) {
+    html = `
+      <p style="font-size:12.5px; color:var(--ash); line-height:1.7;">
+        جای فیوزِ اصلی خالی است و هیچ نوری روی کلیدها دیده نمی‌شود. باید یک فیوز سالم یا وصله‌شده در جعبه قرار بدهی.
+      </p>
+      <div style="margin-top:12px;">
+        ${hasItem('patched_fuse')
+          ? `<button class="btn btn-blood" style="width:100%;" onclick="installPatchedFuse()">جا زدن «فیوز وصله‌شده با فویل»</button>`
+          : `<div style="font-size:12px; color:#c48b8f;">هنوز فیوز مناسبی در کوله‌پشتی نداری.</div>`
+        }
+      </div>
+    `;
+    openModal('تابلو فیوز اضطراری', html);
+    return;
   }
-  save();
 
-  $('notice').innerHTML = `<strong style="color:${win ? 'var(--green)' : 'var(--pink)'};">${win ? 'پیروزی درخشان!' : 'پایان بازی!'}</strong> امتیاز نهایی: <b>${score}</b> | جایزه کل: <b style="color:var(--gold);">🪙 ${totalReward}</b>`;
-  $('controls').innerHTML = `
-    <button class="action" onclick="openGame('${mode}')">🔄 بازی مجدد</button>
-    <button onclick="leaveGame()">🏠 منوی اصلی</button>
+  html = `
+    <p style="font-size:12.5px; color:var(--ash); line-height:1.7; margin-top:0;">
+      فیوز وصله‌شده کمی جرقه می‌زند. کلیدها را طوری تنظیم کن که جریان اضطراری برقرار شود:
+    </p>
+    <div class="breakers-grid">
+      ${[0, 1, 2].map(idx => `
+        <button class="breaker-switch ${f.breakers[idx] ? 'on' : ''}" onclick="toggleBreaker(${idx})">
+          <span class="breaker-led"></span>
+          <span>کلید ۰${idx + 1}</span>
+          <span style="font-size:11px;">${f.breakers[idx] ? 'روشن (بالا)' : 'خاموش (پایین)'}</span>
+        </button>
+      `).join('')}
+    </div>
   `;
+
+  const fb = f.powerRestored
+    ? 'برق اضطراری روشن است؛ چراغ راهنمای درِ راهرو در تاریکی نمایان شد.'
+    : 'هنوز اتصال کامل برقرار نشده است...';
+
+  openModal('تابلو فیوز اضطراری', html, fb);
 }
 
-function loop(now) {
-  if (!running) return;
-  const dt = Math.min((now - lastTime) / 16.67, 2);
-  lastTime = now;
-  update(dt);
-  draw();
-  raf = requestAnimationFrame(loop);
+window.installPatchedFuse = function () {
+  if (!hasItem('patched_fuse')) return;
+  gameState.flags.fuseInstalled = true;
+  removeItem('patched_fuse');
+  sfx.playFuseSpark();
+  triggerCameraJitter(7);
+  saveGame();
+  openBreakerModal();
+  setSubtitle('فیوز وصله‌شده را جا زدی. صدای وزوز ضعیف برق بلند شد.');
+};
+
+window.toggleBreaker = function (idx) {
+  const f = gameState.flags;
+  f.breakers[idx] = !f.breakers[idx];
+  sfx.playMetallicClick();
+
+  // ترکیب صحیح: کلید ۱ روشن، کلید ۲ خاموش، کلید ۳ روشن => [true, false, true]
+  const solved = f.breakers[0] === true && f.breakers[1] === false && f.breakers[2] === true;
+  if (solved && !f.powerRestored) {
+    f.powerRestored = true;
+    sfx.playFuseSpark();
+    triggerCameraJitter(8);
+    setSubtitle('برق اضطراری وصل شد! درِ آهنیِ سمت راست حالا در نور کم‌رمق دیده می‌شود.');
+  } else if (!solved && f.powerRestored) {
+    f.powerRestored = false;
+  }
+
+  saveGame();
+  openBreakerModal();
+};
+
+let enteredCode = '';
+
+function openKeypadModal() {
+  enteredCode = '';
+  renderKeypadModal('');
 }
 
-function leaveGame() {
-  running = false;
-  cancelAnimationFrame(raf);
-  $('gameArea').style.display = 'none';
-  $('home').style.display = 'block';
-  updateHUD();
+function renderKeypadModal(msg) {
+  const masked = enteredCode.padEnd(3, '•');
+  const html = `
+    <div class="code-display">${masked}</div>
+    <div class="keypad-grid">
+      ${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `
+        <button class="key-btn" onclick="pressKeypad('${n}')">${n}</button>
+      `).join('')}
+      <button class="key-btn" onclick="clearKeypad()">پاک</button>
+      <button class="key-btn" onclick="pressKeypad('0')">0</button>
+      <button class="key-btn" style="border-color:var(--line-blood);" onclick="submitKeypad()">تأیید</button>
+    </div>
+  `;
+  openModal('قفل رمزی درِ زیرزمین', html, msg);
 }
+
+window.pressKeypad = function (digit) {
+  if (enteredCode.length >= 3) return;
+  enteredCode += digit;
+  sfx.playClick(740);
+  renderKeypadModal('');
+};
+
+window.clearKeypad = function () {
+  enteredCode = '';
+  sfx.playClick(420);
+  renderKeypadModal('ورودی پاک شد.');
+};
+
+window.submitKeypad = function () {
+  // رمز صحیح: ۷۲۹ (۷ از خراش دیوار + ۲ از ۱+۱ در یادداشت لوله + ۹ از یادداشت لوله)
+  if (enteredCode === '729') {
+    gameState.flags.exitCodeUnlocked = true;
+    sfx.playMetallicClick();
+    triggerCameraJitter(6);
+    saveGame();
+    closeModal();
+    setSubtitle('قفل با صدای کلیک فلزی باز شد! دوباره روی در بزن تا از زیرزمین خارج شوی.');
+  } else {
+    enteredCode = '';
+    sfx.playDoorRattle();
+    triggerCameraJitter(5);
+    renderKeypadModal('رمز اشتباه است. چراغ قرمز قفل چشمک زد.');
+  }
+};
+
+/* ============================================================================
+   ۵. کوله‌پشتی، زیرنویس و وضعیت رابط کاربری
+   ============================================================================ */
+const uiInventory = $('uiInventory');
+const uiSelectedHint = $('uiSelectedHint');
+const btnInspectSelected = $('btnInspectSelected');
+const uiSubtitle = $('uiSubtitle');
+
+function setSubtitle(text) {
+  uiSubtitle.textContent = text;
+}
+
+function renderInventory() {
+  const list = gameState.inventory;
+  if (!list.length) {
+    uiInventory.innerHTML = `<div class="inv-empty">هنوز چیزی برنداشته‌ای. بخش‌های مشکوک صحنه را لمس کن.</div>`;
+    uiSelectedHint.textContent = 'آیتم انتخاب‌شده: هیچ‌کدام';
+    btnInspectSelected.style.display = 'none';
+    return;
+  }
+
+  uiInventory.innerHTML = list.map(id => {
+    const item = ITEMS_CATALOG[id];
+    const selected = gameState.selectedItem === id;
+    return `
+      <button class="inv-item ${selected ? 'selected' : ''}" onclick="onInventoryClick('${id}')">
+        <span class="inv-dot"></span>
+        <span>${item ? item.name : id}</span>
+      </button>
+    `;
+  }).join('');
+
+  if (gameState.selectedItem && ITEMS_CATALOG[gameState.selectedItem]) {
+    uiSelectedHint.textContent = `انتخاب‌شده: ${ITEMS_CATALOG[gameState.selectedItem].name}`;
+    btnInspectSelected.style.display = 'inline-block';
+  } else {
+    uiSelectedHint.textContent = 'برای انتخاب یا ترکیب آیتم، روی آن بزن';
+    btnInspectSelected.style.display = 'none';
+  }
+}
+
+window.onInventoryClick = function (id) {
+  sfx.ensureContext();
+  // اگر آیتمی از قبل انتخاب شده و متفاوت از آیتم فعلی است، امکان ترکیب را بررسی کن
+  if (gameState.selectedItem && gameState.selectedItem !== id) {
+    const combo = ITEM_COMBINATIONS.find(
+      c => (c.a === gameState.selectedItem && c.b === id) || (c.a === id && c.b === gameState.selectedItem)
+    );
+    if (combo) {
+      removeItem(combo.a);
+      removeItem(combo.b);
+      giveItem(combo.result, combo.msg);
+      return;
+    }
+  }
+
+  if (gameState.selectedItem === id) {
+    // زدن مجدد روی آیتم انتخاب‌شده، آن را بررسی می‌کند
+    inspectItem(id);
+  } else {
+    gameState.selectedItem = id;
+    sfx.playClick(640);
+    renderInventory();
+    setSubtitle(`«${ITEMS_CATALOG[id].name}» انتخاب شد. دوباره بزن تا بررسی شود یا روی محل موردنظر لمس کن.`);
+  }
+};
+
+btnInspectSelected.addEventListener('click', () => {
+  if (gameState.selectedItem) inspectItem(gameState.selectedItem);
+});
+
+function updateTopBar() {
+  const rm = ROOMS[gameState.room] || ROOMS.room1;
+  $('uiRoomTitle').textContent = rm.title;
+  $('uiRoomStatus').textContent = rm.getStatus();
+  $('btnFlashlight').classList.toggle('btn-active', gameState.flashlightOn);
+  $('btnSound').textContent = gameState.muted ? '🔇 بی‌صدا' : '🔊 صدا';
+}
+
+/* ============================================================================
+   ۶. بوم نقاشی واقع‌گرایانه تیره، نور چراغ‌قوه و لرزش دوربین
+   ============================================================================ */
+const canvas = $('sceneCanvas');
+const ctx = canvas.getContext('2d');
+
+let viewW = 0, viewH = 0;
+let pointerNorm = { x: 0.55, y: 0.45 };
+let jitterPower = 0;
+let hoveredHotspotId = null;
+
+function triggerCameraJitter(strength = 6) {
+  jitterPower = Math.max(jitterPower, strength);
+}
+
+function resizeCanvas() {
+  const rect = canvas.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  viewW = Math.max(1, rect.width);
+  viewH = Math.max(1, rect.height);
+  canvas.width = Math.floor(viewW * dpr);
+  canvas.height = Math.floor(viewH * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+window.addEventListener('resize', resizeCanvas);
+
+function getHotspotAt(nx, ny) {
+  const rm = ROOMS[gameState.room] || ROOMS.room1;
+  for (let i = rm.hotspots.length - 1; i >= 0; i--) {
+    const h = rm.hotspots[i];
+    if (nx >= h.x && nx <= h.x + h.w && ny >= h.y && ny <= h.y + h.h) {
+      return h;
+    }
+  }
+  return null;
+}
+
+canvas.addEventListener('pointermove', e => {
+  const rect = canvas.getBoundingClientRect();
+  pointerNorm.x = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+  pointerNorm.y = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+  const hit = getHotspotAt(pointerNorm.x, pointerNorm.y);
+  hoveredHotspotId = hit ? hit.id : null;
+  canvas.style.cursor = hit ? 'pointer' : 'crosshair';
+});
+
+canvas.addEventListener('pointerdown', e => {
+  sfx.ensureContext();
+  const rect = canvas.getBoundingClientRect();
+  pointerNorm.x = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+  pointerNorm.y = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+
+  const hit = getHotspotAt(pointerNorm.x, pointerNorm.y);
+  if (hit && typeof hit.onClick === 'function') {
+    hit.onClick();
+    updateTopBar();
+  } else {
+    sfx.playClick(300);
+    setSubtitle('در این نقطه چیز خاصی به چشم نمی‌خورد...');
+  }
+});
+
+function drawRoomScene(timeSec) {
+  ctx.clearRect(0, 0, viewW, viewH);
+
+  // تنفس آرام دوربین + لرزش لحظه‌ای دلهره‌آور
+  const breatheX = Math.sin(timeSec * 0.9) * 2.5;
+  const breatheY = Math.cos(timeSec * 1.25) * 2.0;
+  let jx = 0, jy = 0;
+  if (jitterPower > 0.2) {
+    jx = (Math.random() * 2 - 1) * jitterPower;
+    jy = (Math.random() * 2 - 1) * jitterPower;
+    jitterPower *= 0.84;
+  }
+
+  ctx.save();
+  ctx.translate(breatheX + jx, breatheY + jy);
+
+  if (gameState.room === 'room1') {
+    drawRoom1(timeSec);
+  } else {
+    drawRoom2(timeSec);
+  }
+
+  // رسم نشانگر ظریف روی ناحیه تعاملی در صورت هاور/لمس
+  const rm = ROOMS[gameState.room] || ROOMS.room1;
+  rm.hotspots.forEach(h => {
+    const hx = h.x * viewW;
+    const hy = h.y * viewH;
+    const hw = h.w * viewW;
+    const hh = h.h * viewH;
+    const isHover = hoveredHotspotId === h.id;
+    if (isHover) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(207, 29, 49, 0.55)';
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([4, 4]);
+      ctx.strokeRect(hx, hy, hw, hh);
+      ctx.restore();
+    }
+  });
+
+  // لایه نور چراغ‌قوه و سایه سنگین اطراف (Vignette)
+  drawLightingOverlay(timeSec);
+
+  ctx.restore();
+}
+
+function drawRoom1(timeSec) {
+  const floorY = viewH * 0.76;
+
+  // دیوار تیره زغالی با گرادیان عمودی
+  const wallGrad = ctx.createLinearGradient(0, 0, 0, floorY);
+  wallGrad.addColorStop(0, '#070709');
+  wallGrad.addColorStop(0.55, '#131418');
+  wallGrad.addColorStop(1, '#0b0c0f');
+  ctx.fillStyle = wallGrad;
+  ctx.fillRect(-10, -10, viewW + 20, floorY + 20);
+
+  // کف بتنی سرد و ترک‌خورده
+  const floorGrad = ctx.createLinearGradient(0, floorY, 0, viewH);
+  floorGrad.addColorStop(0, '#121317');
+  floorGrad.addColorStop(1, '#050507');
+  ctx.fillStyle = floorGrad;
+  ctx.fillRect(-10, floorY, viewW + 20, viewH - floorY + 20);
+
+  // خط قرنیز دیوار و کف
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(0, floorY);
+  ctx.lineTo(viewW, floorY);
+  ctx.stroke();
+
+  // لکه‌های نم و رطوبت روی دیوار
+  ctx.fillStyle = 'rgba(20, 22, 26, 0.65)';
+  ctx.beginPath();
+  ctx.ellipse(viewW * 0.18, viewH * 0.24, viewW * 0.09, viewH * 0.14, 0.2, 0, Math.PI * 2);
+  ctx.fill();
+
+  // خراش‌های روی دیوار (Hotspot: wall_scratch)
+  const wx = 0.25 * viewW, wy = 0.28 * viewH, ww = 0.22 * viewW, wh = 0.2 * viewH;
+  ctx.strokeStyle = gameState.flags.wallClueRevealed ? 'rgba(185, 25, 42, 0.78)' : 'rgba(210, 205, 198, 0.22)';
+  ctx.lineWidth = 1.6;
+  for (let i = 0; i < 5; i++) {
+    ctx.beginPath();
+    ctx.moveTo(wx + ww * (0.2 + i * 0.14), wy + wh * 0.2);
+    ctx.lineTo(wx + ww * (0.16 + i * 0.15), wy + wh * 0.78);
+    ctx.stroke();
+  }
+
+  // تخت بیمارستانی آهنی سمت چپ (Hotspot: bed_underside)
+  const bx = 0.14 * viewW, by = 0.64 * viewH, bw = 0.24 * viewW, bh = 0.2 * viewH;
+  ctx.fillStyle = '#1b1d23';
+  ctx.fillRect(bx, by + bh * 0.35, bw, bh * 0.18); // تشک تیره
+  ctx.fillStyle = '#262932';
+  ctx.fillRect(bx, by, 7, bh); // پایه سر تخت
+  ctx.fillRect(bx + bw - 7, by + bh * 0.2, 7, bh * 0.8); // پایه پایین تخت
+  ctx.fillRect(bx + 12, by + bh * 0.55, bw - 24, 4); // میله زیر تخت
+
+  // میز کوچک کنار تخت (Hotspot: nightstand)
+  const nx = 0.37 * viewW, ny = 0.62 * viewH, nw = 0.15 * viewW, nh = 0.18 * viewH;
+  ctx.fillStyle = '#191a20';
+  ctx.fillRect(nx + 6, ny, nw - 12, nh * 0.68);
+  ctx.fillRect(nx + 10, ny + nh * 0.68, 5, nh * 0.32);
+  ctx.fillRect(nx + nw - 15, ny + nh * 0.68, 5, nh * 0.32);
+
+  // جعبه فیوز دیواری (Hotspot: fuse_box)
+  const fx = 0.56 * viewW, fy = 0.34 * viewH, fw = 0.14 * viewW, fh = 0.22 * viewH;
+  ctx.fillStyle = '#202229';
+  ctx.fillRect(fx, fy, fw, fh);
+  ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(fx, fy, fw, fh);
+
+  if (gameState.flags.panelOpen) {
+    ctx.fillStyle = '#0c0d11';
+    ctx.fillRect(fx + 5, fy + 5, fw - 10, fh - 10);
+    // نمایش وضعیت سه کلید داخل جعبه فیوز
+    gameState.flags.breakers.forEach((isOn, idx) => {
+      const sy = fy + 16 + idx * ((fh - 32) / 3);
+      ctx.fillStyle = isOn ? '#3e8e63' : '#7a1924';
+      ctx.fillRect(fx + fw * 0.3, sy, fw * 0.4, 8);
+    });
+  }
+
+  // درِ آهنی به راهرو (Hotspot: door_to_hall)
+  const dx = 0.77 * viewW, dy = 0.24 * viewH, dw = 0.18 * viewW, dh = 0.58 * viewH;
+  ctx.fillStyle = '#15161b';
+  ctx.fillRect(dx, dy, dw, dh);
+  ctx.strokeStyle = gameState.flags.powerRestored ? 'rgba(181, 137, 76, 0.45)' : 'rgba(255, 255, 255, 0.12)';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(dx, dy, dw, dh);
+
+  // چراغ کوچک وضعیت بالای در وقتی برق وصل شود
+  if (gameState.flags.powerRestored) {
+    const pulse = 0.55 + 0.45 * Math.sin(timeSec * 5);
+    ctx.fillStyle = gameState.flags.room1DoorUnlocked
+      ? `rgba(62, 142, 99, ${pulse})`
+      : `rgba(207, 29, 49, ${pulse})`;
+    ctx.beginPath();
+    ctx.arc(dx + dw * 0.5, dy - 10, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // دستگیره در
+  ctx.fillStyle = '#5c5852';
+  ctx.fillRect(dx + 12, dy + dh * 0.52, 12, 5);
+}
+
+function drawRoom2(timeSec) {
+  const floorY = viewH * 0.78;
+
+  // راهروی تنگ و پرسپکتیو
+  ctx.fillStyle = '#070709';
+  ctx.fillRect(-10, -10, viewW + 20, viewH + 20);
+
+  ctx.fillStyle = '#101115';
+  ctx.beginPath();
+  ctx.moveTo(viewW * 0.18, viewH * 0.16);
+  ctx.lineTo(viewW * 0.88, viewH * 0.2);
+  ctx.lineTo(viewW * 0.88, floorY);
+  ctx.lineTo(viewW * 0.18, floorY);
+  ctx.closePath();
+  ctx.fill();
+
+  // کف بتنی
+  ctx.fillStyle = '#0b0c0f';
+  ctx.fillRect(-10, floorY, viewW + 20, viewH - floorY + 20);
+
+  // درِ برگشت به اتاق بیمار در سمت راست/چپ (در RTL سمت چپ در مختصات canvas)
+  const bx = 0.06 * viewW, by = 0.32 * viewH, bw = 0.12 * viewW, bh = 0.48 * viewH;
+  ctx.fillStyle = '#14151a';
+  ctx.fillRect(bx, by, bw, bh);
+  ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+  ctx.strokeRect(bx, by, bw, bh);
+
+  // لوله‌های قطور در بالای راهرو و شیر فلکه
+  ctx.strokeStyle = '#22252c';
+  ctx.lineWidth = 7;
+  ctx.beginPath();
+  ctx.moveTo(viewW * 0.18, viewH * 0.25);
+  ctx.lineTo(viewW * 0.65, viewH * 0.25);
+  ctx.lineTo(viewW * 0.65, floorY);
+  ctx.stroke();
+
+  // شیر فلکه (Hotspot: pipe_valve)
+  const vx = 0.22 * viewW + 0.08 * viewW, vy = 0.63 * viewH + 0.1 * viewH;
+  ctx.strokeStyle = '#6e2329';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.arc(vx, vy, 13, 0, Math.PI * 2);
+  ctx.moveTo(vx - 13, vy); ctx.lineTo(vx + 13, vy);
+  ctx.moveTo(vx, vy - 13); ctx.lineTo(vx, vy + 13);
+  ctx.stroke();
+
+  // کاغذ روی لوله (Hotspot: wall_note_hall)
+  const nx = 0.33 * viewW, ny = 0.32 * viewH, nw = 0.16 * viewW, nh = 0.2 * viewH;
+  ctx.fillStyle = '#c8bfa8';
+  ctx.fillRect(nx + nw * 0.25, ny + nh * 0.25, nw * 0.45, nh * 0.5);
+
+  // درِ خروجی سنگین با صفحه کلید رمزی (Hotspot: exit_keypad_door)
+  const ex = 0.66 * viewW, ey = 0.22 * viewH, ew = 0.24 * viewW, eh = 0.6 * viewH;
+  ctx.fillStyle = '#17181f';
+  ctx.fillRect(ex, ey, ew, eh);
+  ctx.strokeStyle = gameState.flags.exitCodeUnlocked ? 'rgba(62, 142, 99, 0.75)' : 'rgba(207, 29, 49, 0.55)';
+  ctx.lineWidth = 2.2;
+  ctx.strokeRect(ex, ey, ew, eh);
+
+  // پنل کوچک قفل رمزی کنار در
+  ctx.fillStyle = '#0b0c10';
+  ctx.fillRect(ex - 22, ey + eh * 0.42, 18, 28);
+  const ledColor = gameState.flags.exitCodeUnlocked
+    ? '#47b878'
+    : (Math.sin(timeSec * 6) > 0 ? '#d92638' : '#420c12');
+  ctx.fillStyle = ledColor;
+  ctx.beginPath();
+  ctx.arc(ex - 13, ey + eh * 0.42 + 7, 3.5, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function drawLightingOverlay(timeSec) {
+  const lx = pointerNorm.x * viewW;
+  const ly = pointerNorm.y * viewH;
+
+  // سوسوی ظریف نور در محیط‌های تاریک
+  const flicker = 0.94 + 0.06 * Math.sin(timeSec * 19) * Math.cos(timeSec * 7.3);
+  const innerR = gameState.flashlightOn ? Math.min(viewW, viewH) * 0.12 * flicker : 24;
+  const outerR = gameState.flashlightOn ? Math.max(viewW, viewH) * 0.46 * flicker : Math.min(viewW, viewH) * 0.24;
+
+  const grad = ctx.createRadialGradient(lx, ly, innerR, lx, ly, outerR);
+  if (gameState.flashlightOn) {
+    grad.addColorStop(0, 'rgba(255, 244, 224, 0.04)');
+    grad.addColorStop(0.38, 'rgba(6, 6, 9, 0.42)');
+    grad.addColorStop(0.75, 'rgba(3, 3, 5, 0.88)');
+    grad.addColorStop(1, 'rgba(2, 2, 4, 0.96)');
+  } else {
+    grad.addColorStop(0, 'rgba(255, 255, 255, 0.01)');
+    grad.addColorStop(0.45, 'rgba(4, 4, 7, 0.86)');
+    grad.addColorStop(1, 'rgba(2, 2, 4, 0.98)');
+  }
+
+  ctx.fillStyle = grad;
+  ctx.fillRect(-30, -30, viewW + 60, viewH + 60);
+}
+
+/* ============================================================================
+   ۷. اتصال دکمه‌های منو، شروع مجدد و حلقه انیمیشن
+   ============================================================================ */
+$('btnFlashlight').addEventListener('click', () => {
+  sfx.ensureContext();
+  gameState.flashlightOn = !gameState.flashlightOn;
+  sfx.playMetallicClick();
+  updateTopBar();
+  saveGame();
+  setSubtitle(gameState.flashlightOn ? 'نور چراغ‌قوه را روشن کردی.' : 'چراغ‌قوه را خاموش کردی؛ فقط سایه‌ها باقی ماندند.');
+});
+
+$('btnSound').addEventListener('click', () => {
+  sfx.ensureContext();
+  gameState.muted = !gameState.muted;
+  sfx.setMuted(gameState.muted);
+  updateTopBar();
+  saveGame();
+});
+
+$('btnMenu').addEventListener('click', () => {
+  sfx.ensureContext();
+  sfx.playClick(500);
+  $('startScreen').classList.remove('hidden');
+});
+
+$('btnStartNew').addEventListener('click', () => {
+  sfx.ensureContext();
+  sfx.playMetallicClick();
+  gameState = createDefaultState();
+  saveGame();
+  renderInventory();
+  updateTopBar();
+  $('endScreen').classList.add('hidden');
+  $('startScreen').classList.add('hidden');
+  setSubtitle('به هوش می‌آیی. هوا سرد است و بوی فلز و رطوبت می‌دهد. نقاط مشکوک صحنه را لمس کن.');
+});
+
+$('btnContinueSave').addEventListener('click', () => {
+  sfx.ensureContext();
+  sfx.playClick(600);
+  renderInventory();
+  updateTopBar();
+  $('startScreen').classList.add('hidden');
+  setSubtitle('پیشرفت قبلی بارگذاری شد.');
+});
+
+$('btnPlayAgain').addEventListener('click', () => {
+  $('btnStartNew').click();
+});
+
+function initApp() {
+  resizeCanvas();
+  const hasSave = loadGame();
+  if (hasSave && !gameState.flags.escaped) {
+    $('btnContinueSave').style.display = 'block';
+  }
+  sfx.setMuted(gameState.muted);
+  renderInventory();
+  updateTopBar();
+
+  function frameLoop(now) {
+    drawRoomScene(now * 0.001);
+    requestAnimationFrame(frameLoop);
+  }
+  requestAnimationFrame(frameLoop);
+}
+
+initApp();
 </script>
 </body>
 </html>
