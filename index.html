@@ -3,468 +3,394 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<meta name="theme-color" content="#090b13">
-<title>MAFIA EMPIRE</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>MARBLE MAYHEM</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
-:root{
- --bg:#090b13;--panel:#111522;--panel2:#171d2d;--line:#283047;
- --text:#edf0fa;--muted:#8c96ae;--gold:#e7b957;--red:#ed5268;
- --green:#42d6a0;--blue:#55b8ff;--purple:#b18aff;
-}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at top,#171d30 0,#090b13 58%);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;min-height:100vh}
-button{font-family:inherit;cursor:pointer;border:0;color:var(--text)}
-.app{max-width:1100px;margin:auto;padding:12px 12px 95px}
-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 4px 18px}
-.logo{font-size:20px;font-weight:900;letter-spacing:1px;color:var(--gold)}
-.logo small{display:block;color:var(--muted);font-size:10px;letter-spacing:3px}
-.day{font-size:11px;color:var(--muted);text-align:left}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
-.stat{background:linear-gradient(145deg,#171e30,#101522);border:1px solid var(--line);border-radius:13px;padding:10px 8px;min-width:0}
-.stat span{font-size:10px;color:var(--muted);display:block}
-.stat b{font-size:15px;display:block;margin-top:3px;white-space:nowrap}
-.gold{color:var(--gold)}.green{color:var(--green)}.red{color:var(--red)}.blue{color:var(--blue)}
-.panel{background:linear-gradient(145deg,rgba(23,29,45,.98),rgba(14,18,29,.98));border:1px solid var(--line);border-radius:17px;padding:14px;margin-bottom:12px;box-shadow:0 12px 35px #0003}
-.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.section-title h2{font-size:15px;margin:0}
-.section-title small{font-size:10px;color:var(--muted)}
-.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;position:fixed;z-index:10;bottom:0;left:0;right:0;background:#0b0e18ed;border-top:1px solid var(--line);padding:9px max(8px,calc((100vw - 700px)/2)) calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(16px)}
-.tab{background:transparent;color:var(--muted);border-radius:10px;padding:8px 2px;font-size:10px}
-.tab span{display:block;font-size:18px;margin-bottom:2px}
-.tab.active{background:#242b40;color:var(--gold)}
-.page{display:none}.page.active{display:block}
-.hero{background:linear-gradient(110deg,#282037,#151b2d 70%);border:1px solid #55415b;border-radius:16px;padding:16px;margin-bottom:12px;position:relative;overflow:hidden}
-.hero:after{content:"♛";position:absolute;left:15px;top:-18px;font-size:95px;color:#ffffff0b}
-.hero h1{font-size:19px;margin:0 0 5px}.hero p{font-size:11px;color:#c1c4d2;margin:0;max-width:80%;line-height:2}
-.btn{padding:9px 13px;border-radius:10px;background:#28334b;font-size:11px;font-weight:700}
-.btn.goldbtn{background:linear-gradient(120deg,#e7b957,#b98532);color:#17120a}
-.btn.danger{background:#572536;color:#ffdce2}.btn.greenbtn{background:#174d41;color:#b8ffe5}
-.btn:disabled{opacity:.35;cursor:not-allowed}
-.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
-.map{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.district{background:linear-gradient(145deg,#202a3d,#151b29);border:1px solid #34405a;border-radius:12px;padding:10px 7px;text-align:center;min-height:104px;position:relative}
-.district.owned{border-color:#b98b42;background:linear-gradient(145deg,#393020,#1d1b20)}
-.district.enemy{border-color:#8c3549}
-.district.selected{outline:2px solid var(--gold);background:#333047}
-.district .emoji{font-size:22px}.district strong{display:block;font-size:11px;margin:3px 0}
-.district small{display:block;color:var(--muted);font-size:9px}
-.district .flag{position:absolute;top:5px;left:6px;font-size:9px}
-.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.info{background:#0e1421;border:1px solid var(--line);border-radius:11px;padding:10px}
-.info small{color:var(--muted);font-size:10px;display:block}
-.info b{font-size:13px}
-.list{display:grid;gap:8px}
-.item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#101624;border:1px solid #273149;padding:11px;border-radius:12px}
-.item-main{min-width:0}.item-main b{font-size:12px;display:block}.item-main small{font-size:10px;color:var(--muted);display:block;margin-top:3px;line-height:1.7}
-.item-actions{display:flex;flex-direction:column;gap:5px;align-items:flex-end}
-.item-actions .btn{white-space:nowrap;padding:7px 9px}
-.progress{height:6px;background:#252d40;border-radius:10px;overflow:hidden;margin-top:6px}
-.progress i{display:block;height:100%;background:linear-gradient(90deg,#9b7438,#f0c86c)}
-.log{display:grid;gap:7px;max-height:300px;overflow:auto}
-.log-entry{font-size:11px;line-height:1.8;padding:8px 10px;background:#101624;border-right:3px solid var(--blue);border-radius:7px;color:#c9d0df}
-.log-entry.warn{border-color:var(--red)}.log-entry.good{border-color:var(--green)}.log-entry.goldlog{border-color:var(--gold)}
-input,select{background:#0c1220;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:9px;font-family:inherit;width:100%;margin:5px 0}
-.notice{color:var(--muted);font-size:10px;line-height:1.9}
-.empty{padding:20px;text-align:center;color:var(--muted);font-size:12px}
-.modal-bg{display:none;position:fixed;inset:0;background:#000b;z-index:30;align-items:center;justify-content:center;padding:16px}
-.modal-bg.show{display:flex}
-.modal{background:#151c2c;border:1px solid #46506a;border-radius:17px;padding:17px;width:100%;max-width:430px;max-height:85vh;overflow:auto}
-.modal h3{margin:0 0 10px;font-size:16px}.modal p{font-size:12px;line-height:2;color:#c1c9d9}
-.close{float:left;background:#30394e;padding:5px 10px;border-radius:8px}
-@media(min-width:700px){.map{grid-template-columns:repeat(4,1fr)}.app{padding-top:20px}.stats{gap:12px}.stat{padding:14px}.stat b{font-size:19px}}
+body{margin:0;background:#080817;color:#fff;font-family:Tahoma,Arial;overflow:hidden}
+button{font-family:inherit;color:white;border:1px solid #444;background:#17172c;border-radius:12px;padding:12px;cursor:pointer}
+button:active{transform:scale(.96)}
+#app{height:100dvh;display:flex;flex-direction:column;background:radial-gradient(circle at 50% 20%,#24204c,#080817 65%)}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 15px;border-bottom:1px solid #35305e}
+.logo{font-size:21px;font-weight:900;color:#42f5ff;text-shadow:0 0 15px #00d9ff;letter-spacing:1px}
+.coins{color:#ffe45c;font-weight:bold}
+main{flex:1;overflow:auto;padding:15px}
+h2{font-size:19px;color:#58f5ff;margin:8px 0 15px}
+.sub{color:#aaa;font-size:12px;line-height:2}
+.menuGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mode{min-height:130px;text-align:right;padding:15px;position:relative;overflow:hidden;border:1px solid #474078;background:linear-gradient(135deg,#24214c,#111126);box-shadow:0 0 14px #211b54}
+.mode strong{display:block;font-size:18px;margin-bottom:12px}
+.mode span{font-size:12px;color:#bbb}
+.mode b{font-size:34px;display:block;margin-bottom:7px}
+.pin{color:#ffcb54}.maze{color:#4df6ff}.demo{color:#ff557f}.surv{color:#b88cff}
+.panel{background:#15152a;border:1px solid #34345b;border-radius:15px;padding:14px;margin:12px 0}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1}
+.small{font-size:12px;color:#aaa}
+.action{background:linear-gradient(100deg,#623cff,#a02eff);border:0;font-weight:bold}
+.back{background:#292943}
+#gameArea{display:none;position:fixed;inset:0;background:#080817;z-index:5;flex-direction:column}
+#gameTop{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;background:#111126}
+#gameCanvas{width:100%;flex:1;display:block;touch-action:none}
+#controls{display:flex;justify-content:space-around;gap:10px;padding:10px;background:#111126;min-height:65px}
+#controls button{flex:1;max-width:180px}
+#notice{font-size:11px;color:#b9b9d1;text-align:center;padding:4px}
+#toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#29234e;padding:10px 18px;border-radius:20px;display:none;z-index:20;white-space:nowrap;border:1px solid #6c5cff}
+.item{background:#1d1b36;border:1px solid #3c3965;border-radius:12px;padding:12px;margin:8px 0}
+.item strong{display:block;margin-bottom:7px}
+.item button{margin-top:8px}
+.active{border-color:#45f5ff;box-shadow:0 0 10px #13d5ff}
+#powerBar{display:flex;gap:7px}
+#powerBar button{font-size:11px;padding:8px}
+@media(min-width:700px){main{max-width:850px;width:100%;margin:auto}.menuGrid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
-<div class="app">
+<div id="app">
 <header>
- <div class="logo">MAFIA EMPIRE<small>THE CITY IS YOURS</small></div>
- <div class="day" id="dayLabel">روز اول<br>شهر مهرگان</div>
+ <div class="logo">MARBLE MAYHEM</div>
+ <div class="coins">🪙 <span id="coins">0</span></div>
 </header>
-
-<div class="stats">
- <div class="stat"><span>💰 سرمایه</span><b class="gold" id="money">۵۰۰٬۰۰۰</b></div>
- <div class="stat"><span>📈 درآمد روزانه</span><b class="green" id="income">۰</b></div>
- <div class="stat"><span>👥 اعضای خانواده</span><b id="membersCount">۴</b></div>
- <div class="stat"><span>👑 نفوذ</span><b class="blue" id="influence">۱۲</b></div>
-</div>
-
-<section class="page active" id="page-city">
- <div class="hero">
-  <h1>به مهرگان خوش آمدی</h1>
-  <p>شهر در دست خانواده‌های قدرتمند است. از یک کسب‌وکار کوچک شروع کن، نفوذت را گسترش بده و امپراتوری خودت را بساز.</p>
-  <div class="actions">
-   <button class="btn goldbtn" onclick="nextDay()">☀️ پایان روز و دریافت درآمد</button>
-   <button class="btn" onclick="showPage('economy')">مدیریت کسب‌وکار</button>
+<main id="home">
+ <h2>دنیای گوی‌ها</h2>
+ <p class="sub">چهار میدان متفاوت؛ یک گوی، یک مأموریت: رکورد بزن، سکه جمع کن و قدرت بگیر!</p>
+ <div class="menuGrid">
+  <button class="mode" onclick="openGame('pinball')"><b class="pin">◉</b><strong>PINBALL</strong><span>توپ، ضربه و امتیاز</span></button>
+  <button class="mode" onclick="openGame('maze')"><b class="maze">⌘</b><strong>MAZE</strong><span>فرار از هزارتو با ژیروسکوپ</span></button>
+  <button class="mode" onclick="openGame('demolition')"><b class="demo">✹</b><strong>DEMOLITION</strong><span>تخریب موانع و دیوارها</span></button>
+  <button class="mode" onclick="openGame('survival')"><b class="surv">✦</b><strong>SURVIVAL</strong><span>زنده ماندن در میدان خطر</span></button>
+ </div>
+ <div class="panel">
+  <h2>منوی بازیکن</h2>
+  <div class="row">
+   <button onclick="showPage('shop')">🛒 فروشگاه</button>
+   <button onclick="showPage('marbles')">🔮 گوی من</button>
+   <button onclick="showPage('powers')">⚡ قدرت‌ها</button>
+  </div>
+  <div class="row" style="margin-top:8px">
+   <button onclick="showPage('records')">🏆 رکوردها</button>
+   <button onclick="showPage('settings')">⚙️ تنظیمات</button>
   </div>
  </div>
- <div class="panel">
-  <div class="section-title"><h2>🗺️ نقشه شهر مهرگان</h2><small>برای مشاهده جزئیات انتخاب کن</small></div>
-  <div class="map" id="cityMap"></div>
- </div>
- <div class="panel" id="districtDetails">
-  <div class="empty">یک منطقه از نقشه را انتخاب کن.</div>
- </div>
- <div class="panel">
-  <div class="section-title"><h2>📡 اخبار شهر</h2><small>گزارش اتفاقات</small></div>
-  <div class="log" id="news"></div>
- </div>
-</section>
-
-<section class="page" id="page-economy">
- <div class="panel">
-  <div class="section-title"><h2>🏢 امپراتوری اقتصادی</h2><small>دارایی‌ها و تجارت</small></div>
-  <div class="info-grid">
-   <div class="info"><small>ارزش تقریبی امپراتوری</small><b class="gold" id="empireValue">۵۰۰٬۰۰۰ تومان</b></div>
-   <div class="info"><small>هزینه روزانه</small><b class="red" id="expenses">۰ تومان</b></div>
-  </div>
- </div>
- <div class="panel">
-  <div class="section-title"><h2>کسب‌وکارهای تو</h2><small>خرید و ارتقا</small></div>
-  <div class="list" id="businessList"></div>
- </div>
- <div class="panel">
-  <div class="section-title"><h2>🛒 بازار سرمایه‌گذاری</h2><small>کسب‌وکار جدید بخر</small></div>
-  <div class="list" id="marketList"></div>
- </div>
-</section>
-
-<section class="page" id="page-family">
- <div class="panel">
-  <div class="section-title"><h2>👥 خانواده تو</h2><small>وفاداری، مهارت و مدیریت</small></div>
-  <div class="list" id="familyList"></div>
- </div>
- <div class="panel">
-  <div class="section-title"><h2>دعوت به خانواده</h2><small>استخدام نیروی جدید</small></div>
-  <div class="list" id="hireList"></div>
- </div>
-</section>
-
-<section class="page" id="page-rivals">
- <div class="panel">
-  <div class="section-title"><h2>⚔️ خانواده‌های رقیب</h2><small>رقابت بر سر قدرت شهر</small></div>
-  <div class="list" id="rivalList"></div>
- </div>
- <div class="panel">
-  <div class="section-title"><h2>🕶️ مأموریت‌های مخفی</h2><small>اقدامات داستانی با ریسک بالا</small></div>
-  <p class="notice">مأموریت‌ها کاملاً داستانی و انتزاعی‌اند. نتیجه ممکن است موفقیت، شکست یا افزایش سوءظن باشد.</p>
-  <div class="list" id="missionList"></div>
- </div>
-</section>
-
-<section class="page" id="page-more">
- <div class="panel">
-  <div class="section-title"><h2>📜 مأموریت‌ها و اتفاقات</h2><small>فرصت‌های شهر</small></div>
-  <div id="eventBox"><div class="empty">فعلاً اتفاق ویژه‌ای وجود ندارد.</div></div>
- </div>
- <div class="panel">
-  <div class="section-title"><h2>💾 مدیریت ذخیره بازی</h2><small>اطلاعات روی همین دستگاه</small></div>
-  <div class="actions">
-   <button class="btn greenbtn" onclick="saveGame(true)">ذخیره دستی</button>
-   <button class="btn" onclick="exportSave()">خروجی پشتیبان</button>
-   <button class="btn" onclick="document.getElementById('importFile').click()">بازیابی پشتیبان</button>
-   <button class="btn danger" onclick="resetGame()">شروع بازی از اول</button>
-   <input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importSave(event)">
-  </div>
-  <p class="notice">ذخیره خودکار فعال است. پاک کردن داده‌های مرورگر ممکن است ذخیره را از بین ببرد؛ فایل پشتیبان را نگه دار.</p>
- </div>
- <div class="panel">
-  <div class="section-title"><h2>📊 وضعیت امپراتوری</h2></div>
-  <div class="info-grid" id="overview"></div>
- </div>
-</section>
+ <p class="sub">پیشرفت بازی روی همین دستگاه ذخیره می‌شود.</p>
+</main>
+<main id="page" style="display:none"></main>
 </div>
 
-<nav class="tabs">
- <button class="tab active" onclick="showPage('city',this)"><span>🗺️</span>شهر</button>
- <button class="tab" onclick="showPage('economy',this)"><span>🏢</span>اقتصاد</button>
- <button class="tab" onclick="showPage('family',this)"><span>👥</span>خانواده</button>
- <button class="tab" onclick="showPage('rivals',this)"><span>⚔️</span>رقبا</button>
- <button class="tab" onclick="showPage('more',this)"><span>📜</span>بیشتر</button>
-</nav>
-
-<div class="modal-bg" id="modal">
- <div class="modal" id="modalContent"></div>
+<div id="gameArea">
+ <div id="gameTop">
+  <button onclick="leaveGame()">✕ خروج</button>
+  <strong id="gameTitle">بازی</strong>
+  <span>🪙 <b id="gameCoins">0</b></span>
+ </div>
+ <canvas id="gameCanvas"></canvas>
+ <div id="notice">برای شروع آماده‌ای؟</div>
+ <div id="controls"></div>
 </div>
+<div id="toast"></div>
 
 <script>
 const $=id=>document.getElementById(id);
-const fmt=n=>Math.floor(n).toLocaleString('fa-IR');
-const districts=[
- {id:0,name:'بازار بزرگ',emoji:'🏬',type:'تجاری',price:180000,wealth:9},
- {id:1,name:'محله قدیمی',emoji:'🏘️',type:'مسکونی',price:90000,wealth:5},
- {id:2,name:'مرکز شهر',emoji:'🏙️',type:'اداری',price:260000,wealth:10},
- {id:3,name:'منطقه صنعتی',emoji:'🏭',type:'صنعتی',price:150000,wealth:8},
- {id:4,name:'بندر مهرگان',emoji:'🚢',type:'ترابری',price:220000,wealth:9},
- {id:5,name:'محله اعیان‌نشین',emoji:'🏰',type:'لوکس',price:300000,wealth:10},
- {id:6,name:'خیابان سینما',emoji:'🎭',type:'تفریحی',price:170000,wealth:8},
- {id:7,name:'پایانه مرکزی',emoji:'🚌',type:'ترابری',price:130000,wealth:7},
- {id:8,name:'شهرک مسکونی',emoji:'🏡',type:'مسکونی',price:110000,wealth:6},
- {id:9,name:'راه‌آهن',emoji:'🚉',type:'ترابری',price:160000,wealth:8},
- {id:10,name:'میدان آزادی',emoji:'⛲',type:'عمومی',price:200000,wealth:9},
- {id:11,name:'حاشیه شهر',emoji:'🌆',type:'درحال‌توسعه',price:70000,wealth:4}
-];
-const businessTypes=[
- {name:'کافه سنتی',emoji:'☕',cost:90000,income:12500,expense:2500},
- {name:'رستوران ایرانی',emoji:'🍽️',cost:150000,income:19000,expense:5000},
- {name:'هتل',emoji:'🏨',cost:260000,income:31000,expense:9000},
- {name:'فروشگاه زنجیره‌ای',emoji:'🛍️',cost:180000,income:22000,expense:5500},
- {name:'شرکت حمل‌ونقل',emoji:'🚚',cost:210000,income:26000,expense:7000},
- {name:'کارخانه',emoji:'🏭',cost:320000,income:42000,expense:13000}
-];
-const rivalTemplates=[
- {name:'خانواده رستگار',boss:'کامران رستگار',money:850000,influence:35,territories:[2,5,10],color:'red'},
- {name:'خانواده شریفی',boss:'فرهاد شریفی',money:650000,influence:27,territories:[0,6,7],color:'red'},
- {name:'خانواده افشار',boss:'نادر افشار',money:540000,influence:22,territories:[3,4,9],color:'red'}
-];
-function initialState(){
- return {
-  day:1,money:500000,influence:12,selected:0,
-  districts:[1], businesses:[{id:1,name:'کافه سنتی',district:1,level:1,income:12500,expense:2500}],
-  family:[
-   {id:1,name:'امیر',role:'رئیس خانواده',loyalty:100,skill:90,salary:0},
-   {id:2,name:'فرهاد نادری',role:'معاون',loyalty:92,skill:82,salary:2500},
-   {id:3,name:'بهرام رستگار',role:'مدیر مالی',loyalty:88,skill:85,salary:2200},
-   {id:4,name:'رضا کیانی',role:'مدیر منطقه',loyalty:90,skill:76,salary:1800}
-  ],
-  rivals:JSON.parse(JSON.stringify(rivalTemplates)),
-  logs:[{text:'خانواده تو فعالیتش را در محله قدیمی مهرگان آغاز کرد.',type:'goldlog'}],
-  event:null,nextId:5,suspicion:0,missions:0
- };
-}
-let S;
-try{S=JSON.parse(localStorage.getItem('mafiaEmpireSave'))||initialState()}catch(e){S=initialState()}
-function saveGame(manual=false){
- localStorage.setItem('mafiaEmpireSave',JSON.stringify(S));
- if(manual)toast('بازی ذخیره شد.');
-}
-function toast(msg){$('modalContent').innerHTML='<button class="close" onclick="closeModal()">✕</button><h3>پیام بازی</h3><p>'+msg+'</p>';$('modal').classList.add('show')}
-function closeModal(){$('modal').classList.remove('show')}
-function showPage(name,btn){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- $('page-'+name).classList.add('active');
- document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
- if(btn)btn.classList.add('active');
- else document.querySelectorAll('.tab')[['city','economy','family','rivals','more'].indexOf(name)].classList.add('active');
- render();
-}
-function addLog(text,type=''){
- S.logs.unshift({text,type});
- S.logs=S.logs.slice(0,35);
-}
-function getIncome(){return S.businesses.reduce((a,b)=>a+b.income*b.level,0)}
-function getExpenses(){return S.businesses.reduce((a,b)=>a+b.expense*b.level,0)+S.family.reduce((a,b)=>a+b.salary,0)}
-function empireValue(){return S.money+S.businesses.reduce((a,b)=>a+b.income*b.level*8,0)+S.districts.reduce((a,id)=>a+districts[id].price,0)}
-function nextDay(){
- const net=getIncome()-getExpenses();
- S.money+=net;
- S.day++;
- S.family.forEach(m=>{if(Math.random()<.08)m.loyalty=Math.max(25,m.loyalty-1)});
- S.rivals.forEach(r=>{r.money+=Math.floor(6000+Math.random()*8000);if(Math.random()<.3)r.influence+=1});
- if(Math.random()<.45)randomEvent();
- if(Math.random()<.24)rivalMove();
- addLog('روز '+fmt(S.day)+' آغاز شد. '+(net>=0?'سود خالص ':'زیان خالص ')+fmt(Math.abs(net))+' تومان.',net>=0?'good':'warn');
- saveGame();render();
- toast('روز '+fmt(S.day)+' آغاز شد.<br>تراز امروز: <b class="'+(net>=0?'green':'red')+'">'+fmt(net)+' تومان</b>');
-}
-function randomEvent(){
- const events=[
-  {title:'پیشنهاد سرمایه‌گذار',desc:'یک سرمایه‌گذار محلی حاضر است در کسب‌وکار تو سرمایه‌گذاری کند.',yes:'دریافت ۳۰٬۰۰۰ تومان',action:()=>S.money+=30000},
-  {title:'مشکل مالیاتی',desc:'یکی از کسب‌وکارها با هزینه پیش‌بینی‌نشده روبه‌رو شده است.',yes:'پرداخت ۱۵٬۰۰۰ تومان',action:()=>S.money-=15000},
-  {title:'فرصت تجاری',desc:'یک فرصت مناسب برای گسترش تجارت پیدا شده است.',yes:'افزایش ۳ امتیاز نفوذ',action:()=>S.influence+=3},
-  {title:'اعتراض کارکنان',desc:'کارکنان یکی از مجموعه‌ها خواهان رسیدگی به شرایط کاری هستند.',yes:'پرداخت ۸٬۰۰۰ تومان',action:()=>S.money-=8000}
- ];
- S.event=events[Math.floor(Math.random()*events.length)];
- addLog('اتفاق تازه: '+S.event.title,'goldlog');
-}
-function handleEvent(){
- if(!S.event)return;
- const e=S.event;
- $('modalContent').innerHTML='<button class="close" onclick="closeModal()">✕</button><h3>📣 '+e.title+'</h3><p>'+e.desc+'</p><button class="btn goldbtn" onclick="acceptEvent()">'+e.yes+'</button> <button class="btn" onclick="declineEvent()">رد پیشنهاد</button>';
- $('modal').classList.add('show');
-}
-function acceptEvent(){if(!S.event)return;S.event.action();addLog('تصمیم تو درباره «'+S.event.title+'» اجرا شد.','good');S.event=null;saveGame();closeModal();render()}
-function declineEvent(){addLog('پیشنهاد ویژه را رد کردی.');S.event=null;saveGame();closeModal();render()}
-function rivalMove(){
- const r=S.rivals[Math.floor(Math.random()*S.rivals.length)];
- if(Math.random()<.5){r.influence+=2;addLog(r.name+' نفوذ خود را افزایش داد.','warn')}
- else{r.money+=25000;addLog(r.name+' یک قرارداد اقتصادی جدید بست.')}
-}
-function render(){
- $('money').textContent=fmt(S.money);
- $('income').textContent=fmt(getIncome()-getExpenses());
- $('membersCount').textContent=fmt(S.family.length);
- $('influence').textContent=fmt(S.influence);
- $('dayLabel').innerHTML='روز '+fmt(S.day)+'<br>شهر مهرگان';
- $('empireValue').textContent=fmt(empireValue())+' تومان';
- $('expenses').textContent=fmt(getExpenses())+' تومان';
- renderMap();renderDistrict();renderBusiness();renderFamily();renderRivals();renderMissions();renderLogs();
- $('overview').innerHTML=[
- ['مناطق تحت کنترل',S.districts.length+' از ۱۲'],['کسب‌وکارها',S.businesses.length],
- ['مأموریت‌های مخفی',S.missions],['میزان سوءظن',S.suspicion+'٪']
- ].map(x=>'<div class="info"><small>'+x[0]+'</small><b>'+x[1]+'</b></div>').join('');
- $('eventBox').innerHTML=S.event?'<div class="item"><div class="item-main"><b>'+S.event.title+'</b><small>'+S.event.desc+'</small></div><button class="btn goldbtn" onclick="handleEvent()">بررسی</button></div>':'<div class="empty">فعلاً اتفاق ویژه‌ای وجود ندارد. برای جلو رفتن زمان، پایان روز را بزن.</div>';
-}
-function ownerOf(id){
- if(S.districts.includes(id))return 'خانواده تو';
- const r=S.rivals.find(x=>x.territories.includes(id));
- return r?r.name:'آزاد';
-}
-function renderMap(){
- $('cityMap').innerHTML=districts.map(d=>{
-  const own=ownerOf(d.id),cls=own==='خانواده تو'?'owned':own==='آزاد'?'':'enemy';
-  return '<button class="district '+cls+' '+(S.selected===d.id?'selected':'')+'" onclick="selectDistrict('+d.id+')"><span class="flag">'+(own==='خانواده تو'?'👑':own==='آزاد'?'▫️':'⚑')+'</span><div class="emoji">'+d.emoji+'</div><strong>'+d.name+'</strong><small>'+own+'</small></button>';
- }).join('');
-}
-function selectDistrict(id){S.selected=id;renderMap();renderDistrict()}
-function renderDistrict(){
- const d=districts[S.selected],own=ownerOf(d.id);
- const owned=own==='خانواده تو',free=own==='آزاد';
- const price=d.price;
- $('districtDetails').innerHTML='<div class="section-title"><h2>'+d.emoji+' '+d.name+'</h2><small>'+d.type+'</small></div>'+
- '<div class="info-grid"><div class="info"><small>ارزش منطقه</small><b>'+fmt(price)+' تومان</b></div><div class="info"><small>وضعیت مالکیت</small><b>'+own+'</b></div><div class="info"><small>ظرفیت اقتصادی</small><b>'+d.wealth+'/۱۰</b></div><div class="info"><small>نفوذ خانواده تو</small><b>'+ (owned?'تحت کنترل':free?'قابل توسعه':'محدوده رقیب')+'</b></div></div>'+
- (free?'<div class="actions"><button class="btn goldbtn" onclick="buyDistrict('+d.id+')">خرید منطقه — '+fmt(price)+' تومان</button></div>':owned?'<p class="notice">این منطقه تحت کنترل خانواده توست. می‌توانی در آن کسب‌وکار جدید راه‌اندازی کنی.</p>':'<p class="notice">این منطقه تحت کنترل یک خانواده رقیب است. برای گسترش نفوذ، ابتدا باید قدرت اقتصادی و نفوذ خودت را افزایش بدهی.</p>');
-}
-function buyDistrict(id){
- const d=districts[id];if(S.money<d.price){toast('سرمایه کافی نداری.');return}
- if(!confirm('خرید '+d.name+' به قیمت '+fmt(d.price)+' تومان؟'))return;
- S.money-=d.price;S.districts.push(id);S.influence+=4;
- addLog('منطقه '+d.name+' به قلمرو تو اضافه شد.','good');saveGame();render();
-}
-function renderBusiness(){
- $('businessList').innerHTML=S.businesses.map(b=>'<div class="item"><div class="item-main"><b>🏢 '+b.name+' — سطح '+fmt(b.level)+'</b><small>منطقه: '+districts[b.district].name+'<br>درآمد: '+fmt(b.income*b.level)+' | هزینه: '+fmt(b.expense*b.level)+'</small><div class="progress"><i style="width:'+Math.min(100,b.level*20)+'%"></i></div></div><div class="item-actions"><button class="btn" onclick="upgradeBusiness('+b.id+')">ارتقا '+fmt(b.level*35000)+'</button></div></div>').join('')||'<div class="empty">هنوز کسب‌وکاری نداری.</div>';
- $('marketList').innerHTML=businessTypes.map((b,i)=>'<div class="item"><div class="item-main"><b>'+b.emoji+' '+b.name+'</b><small>هزینه خرید: '+fmt(b.cost)+' تومان<br>درآمد پایه روزانه: '+fmt(b.income)+' تومان</small></div><div class="item-actions"><button class="btn goldbtn" onclick="buyBusiness('+i+')">خرید</button></div></div>').join('');
-}
-function buyBusiness(i){
- const b=businessTypes[i];if(!S.districts.length){toast('ابتدا یک منطقه بخر.');return}
- if(S.money<b.cost){toast('سرمایه کافی نیست.');return}
- const options=S.districts.map(id=>({id,name:districts[id].name}));
- $('modalContent').innerHTML='<button class="close" onclick="closeModal()">✕</button><h3>خرید '+b.name+'</h3><p>محل راه‌اندازی را انتخاب کن.</p><select id="businessDistrict">'+options.map(o=>'<option value="'+o.id+'">'+o.name+'</option>').join('')+'</select><button class="btn goldbtn" onclick="confirmBusiness('+i+')">تأیید خرید</button>';
- $('modal').classList.add('show');
-}
-function confirmBusiness(i){
- const b=businessTypes[i],id=Number($('businessDistrict').value);
- if(S.money<b.cost){closeModal();toast('سرمایه کافی نیست.');return}
- S.money-=b.cost;S.businesses.push({id:S.nextId++,name:b.name,district:id,level:1,income:b.income,expense:b.expense});
- addLog('کسب‌وکار جدید «'+b.name+'» در '+districts[id].name+' افتتاح شد.','good');
- saveGame();closeModal();render();
-}
-function upgradeBusiness(id){
- const b=S.businesses.find(x=>x.id===id),cost=b.level*35000;
- if(S.money<cost){toast('پول کافی برای ارتقا نداری.');return}
- S.money-=cost;b.level++;S.influence+=1;
- addLog(b.name+' به سطح '+b.level+' ارتقا پیدا کرد.','good');saveGame();render();
-}
-function renderFamily(){
- $('familyList').innerHTML=S.family.map(m=>'<div class="item"><div class="item-main"><b>👤 '+m.name+'</b><small>'+m.role+'<br>وفاداری: '+m.loyalty+'٪ | مهارت: '+m.skill+'٪<br>حقوق روزانه: '+fmt(m.salary)+'</small><div class="progress"><i style="width:'+m.loyalty+'%"></i></div></div><div class="item-actions">'+(m.id!==1?'<button class="btn" onclick="rewardMember('+m.id+')">پاداش</button>':'<span class="gold">رئیس</span>')+'</div></div>').join('');
- const candidates=[
-  {name:'سهراب زمانی',role:'مشاور',skill:78,salary:1600,cost:18000},
-  {name:'کامبیز بهرامی',role:'مدیر روابط',skill:73,salary:1900,cost:22000},
-  {name:'مهدی فرهمند',role:'مدیر کسب‌وکار',skill:82,salary:2400,cost:30000},
-  {name:'آرمان کیانی',role:'مدیر منطقه',skill:69,salary:1500,cost:16000}
- ];
- $('hireList').innerHTML=candidates.map((c,i)=>'<div class="item"><div class="item-main"><b>'+c.name+'</b><small>'+c.role+' | مهارت '+c.skill+'٪<br>هزینه جذب '+fmt(c.cost)+' تومان</small></div><div class="item-actions"><button class="btn goldbtn" onclick="hire('+i+')">استخدام</button></div></div>').join('');
-}
-function hire(i){
- const c=[
-  {name:'سهراب زمانی',role:'مشاور',skill:78,salary:1600,cost:18000},
-  {name:'کامبیز بهرامی',role:'مدیر روابط',skill:73,salary:1900,cost:22000},
-  {name:'مهدی فرهمند',role:'مدیر کسب‌وکار',skill:82,salary:2400,cost:30000},
-  {name:'آرمان کیانی',role:'مدیر منطقه',skill:69,salary:1500,cost:16000}
- ][i];
- if(S.money<c.cost){toast('سرمایه کافی نیست.');return}
- if(S.family.some(x=>x.name===c.name)){toast('این شخص قبلاً استخدام شده است.');return}
- S.money-=c.cost;S.family.push({id:S.nextId++,name:c.name,role:c.role,skill:c.skill,loyalty:85,salary:c.salary});
- addLog(c.name+' به خانواده پیوست.','good');saveGame();render();
-}
-function rewardMember(id){
- const m=S.family.find(x=>x.id===id);if(S.money<10000){toast('سرمایه کافی نیست.');return}
- S.money-=10000;m.loyalty=Math.min(100,m.loyalty+12);
- addLog('با پرداخت پاداش، وفاداری '+m.name+' افزایش یافت.','good');saveGame();render();
-}
-function renderRivals(){
- $('rivalList').innerHTML=S.rivals.map((r,i)=>'<div class="item"><div class="item-main"><b>⚑ '+r.name+'</b><small>رهبر: '+r.boss+'<br>سرمایه: '+fmt(r.money)+' تومان<br>نفوذ: '+r.influence+' | مناطق: '+r.territories.length+'</small></div><div class="item-actions"><button class="btn" onclick="negotiate('+i+')">مذاکره</button><button class="btn danger" onclick="challenge('+i+')">چالش نفوذ</button></div></div>').join('');
-}
-function negotiate(i){
- const r=S.rivals[i];
- if(S.money<12000){toast('برای مذاکره به ۱۲٬۰۰۰ تومان هزینه نیاز داری.');return}
- S.money-=12000;
- const chance=Math.min(.8,.35+S.influence/100);
- if(Math.random()<chance){r.influence=Math.max(5,r.influence-3);S.influence+=2;addLog('مذاکره با '+r.name+' موفق بود؛ نفوذ تو افزایش یافت.','good');toast('مذاکره موفقیت‌آمیز بود.')}
- else{addLog('مذاکره با '+r.name+' به نتیجه نرسید.','warn');toast('مذاکره شکست خورد.')}
- saveGame();render();
-}
-function challenge(i){
- const r=S.rivals[i];
- if(S.influence<10){toast('برای چالش نفوذ حداقل ۱۰ امتیاز نفوذ لازم است.');return}
- if(!confirm('با این اقدام، رقابت نفوذ با '+r.name+' آغاز می‌شود. ادامه می‌دهی؟'))return;
- S.influence-=5;
- const power=S.influence+S.family.length*3+Math.random()*20;
- if(power>r.influence+Math.random()*25){
-  r.influence=Math.max(5,r.influence-5);S.influence+=8;
-  addLog('در رقابت نفوذ با '+r.name+' پیروز شدی.','good');toast('پیروزی! نفوذ تو افزایش یافت.');
- }else{
-  S.money=Math.max(0,S.money-20000);r.influence+=2;
-  addLog('رقابت نفوذ با '+r.name' شکست خورد؛ هزینه‌ای پرداخت کردی.','warn');toast('رقابت را باختی و بخشی از سرمایه‌ات را از دست دادی.');
+const names={pinball:'PINBALL',maze:'MAZE',demolition:'DEMOLITION',survival:'SURVIVAL'};
+const colors=['#36eaff','#ff4e87','#ffe45c','#9c72ff','#52ff91','#ff873d'];
+let data=JSON.parse(localStorage.getItem('marbleMayhem')||'{}');
+data.coins??=0;data.color??=0;data.best??={};data.powers??=[];data.equipped??=[];data.unlocked??=[0];
+data.music??=true;data.sound??=true;
+function save(){localStorage.setItem('marbleMayhem',JSON.stringify(data));updateCoins()}
+function updateCoins(){$('coins').textContent=data.coins;$('gameCoins').textContent=data.coins}
+function toast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',1900)}
+updateCoins();
+
+function showPage(p){
+ $('home').style.display='none';$('page').style.display='block';
+ let html='';
+ if(p==='shop'){
+  html='<h2>🛒 فروشگاه MARBLE</h2><p class="sub">با سکه‌های بازی تجهیزات جدید بخر.</p>';
+  const items=[
+   ['گوی شیشه‌ای آبی','ظاهر درخشان و کلاسیک',0,'skin'],
+   ['رد نور نئونی','رد نور هنگام حرکت',100,'trail'],
+   ['ضربه انفجاری','افکت برخورد قدرتمند',150,'impact'],
+   ['مغناطیس','جذب سکه‌ها',200,'magnet'],
+   ['سپر انرژی','محافظت موقت',250,'shield'],
+   ['سرعت نور','افزایش سرعت حرکت',180,'speed'],
+   ['عبور شبح','عبور موقت از خطر',300,'ghost']
+  ];
+  items.forEach((it,i)=>html+=`<div class="item"><strong>${it[0]}</strong><span class="small">${it[1]}</span><br><span>قیمت: ${it[2]===0?'رایگان':it[2]+' سکه'}</span><br><button onclick="buyItem('${it[3]}',${it[2]})">${it[2]===0?'انتخاب':data.powers.includes(it[3])?'خریداری شده':'خرید'}</button></div>`);
  }
- saveGame();render();
-}
-function renderMissions(){
- $('missionList').innerHTML=[
-  {name:'عملیات نفوذ محرمانه',desc:'تلاش داستانی برای کاهش نفوذ یک رقیب.',cost:30000,risk:25},
-  {name:'حذف یک چهره بانفوذ از داستان',desc:'مأموریت روایی پرریسک علیه یک شخصیت خیالی؛ ممکن است پیامد سیاسی داشته باشد.',cost:55000,risk:40}
- ].map((m,i)=>'<div class="item"><div class="item-main"><b>🕶️ '+m.name+'</b><small>'+m.desc+'<br>هزینه: '+fmt(m.cost)+' تومان | ریسک: '+m.risk+'٪</small></div><div class="item-actions"><button class="btn danger" onclick="mission('+i+')">آغاز</button></div></div>').join('');
-}
-function mission(i){
- const data=[
-  {name:'عملیات نفوذ محرمانه',cost:30000,risk:25},
-  {name:'مأموریت حذف داستانی',cost:55000,risk:40}
- ][i];
- if(S.money<data.cost){toast('سرمایه کافی نیست.');return}
- if(!confirm('این مأموریت داستانی ممکن است شکست بخورد یا سوءظن ایجاد کند. آغاز می‌کنی؟'))return;
- S.money-=data.cost;S.missions++;
- const success=Math.random()*100>(data.risk+S.suspicion*.3);
- if(success){
-  const r=S.rivals[Math.floor(Math.random()*S.rivals.length)];
-  r.influence=Math.max(5,r.influence-5);
-  S.influence+=i===0?5:7;
-  addLog(data.name+' با موفقیت انجام شد؛ نفوذ یکی از رقبا کاهش یافت.','good');
-  toast('مأموریت موفق بود. نفوذ تو افزایش یافت.');
- }else{
-  S.suspicion=Math.min(100,S.suspicion+15);
-  S.money=Math.max(0,S.money-10000);
-  S.rivals[Math.floor(Math.random()*S.rivals.length)].influence+=3;
-  addLog(data.name+' لو رفت و سوءظن شهر افزایش پیدا کرد.','warn');
-  toast('مأموریت شکست خورد؛ سوءظن شهر بالا رفت.');
+ if(p==='marbles'){
+  html='<h2>🔮 شخصی‌سازی گوی</h2><p class="sub">رنگ گوی خودت را انتخاب کن.</p><div class="menuGrid">';
+  colors.forEach((c,i)=>html+=`<button class="mode ${data.color===i?'active':''}" onclick="setColor(${i})"><b style="color:${c}">●</b> رنگ ${i+1}${data.color===i?' ✓':''}</button>`);
+  html+='</div><div class="panel">گوی انتخابی: <span style="color:'+colors[data.color]+'">●</span></div>';
  }
- saveGame();render();
+ if(p==='powers'){
+  html='<h2>⚡ قدرت‌های ویژه</h2><p class="sub">حداکثر سه قدرت را برای بازی مجهز کن. قدرت‌ها را هنگام بازی فعال کن.</p>';
+  const all=[['magnet','🧲 مغناطیس'],['shield','🛡 سپر'],['speed','⚡ سرعت'],['ghost','👻 شبح']];
+  all.forEach(([id,n])=>html+=`<div class="item"><strong>${n}</strong><span class="small">${data.powers.includes(id)?'آزاد شده':'ابتدا از فروشگاه خریداری کن'}</span><br><button onclick="equip('${id}')">${data.equipped.includes(id)?'حذف از جایگاه':data.equipped.length>=3?'سه جایگاه پر است':'تجهیز قدرت'}</button></div>`);
+ }
+ if(p==='records'){
+  html='<h2>🏆 رکوردها</h2>';
+  Object.keys(names).forEach(k=>html+=`<div class="item"><strong>${names[k]}</strong>بهترین امتیاز: ${data.best[k]||0}</div>`);
+  html+=`<div class="panel">موجودی سکه: 🪙 ${data.coins}<br>قدرت‌های آزادشده: ${data.powers.length}</div>`;
+ }
+ if(p==='settings'){
+  html=`<h2>⚙️ تنظیمات</h2>
+  <div class="item">موسیقی بازی <button onclick="toggleSetting('music')">${data.music?'روشن':'خاموش'}</button></div>
+  <div class="item">افکت صوتی <button onclick="toggleSetting('sound')">${data.sound?'روشن':'خاموش'}</button></div>
+  <div class="item">پاک کردن تمام اطلاعات بازی<br><button onclick="resetGame()">حذف اطلاعات</button></div>
+  <p class="sub">برای کنترل MAZE، دسترسی حسگر حرکت گوشی لازم است.</p>`;
+ }
+ $('page').innerHTML=html+'<button class="back" onclick="goHome()">⬅ بازگشت به منو</button>';
 }
-function renderLogs(){
- $('news').innerHTML=S.logs.slice(0,12).map(l=>'<div class="log-entry '+(l.type||'')+'">'+l.text+'</div>').join('');
+function goHome(){$('page').style.display='none';$('home').style.display='block';updateCoins()}
+function buyItem(id,cost){
+ if(id==='skin'){toast('این گوی از ابتدا آزاد است');return}
+ if(data.powers.includes(id)){toast('قبلاً خریداری شده');return}
+ if(data.coins<cost){toast('سکه کافی نداری!');return}
+ data.coins-=cost;data.powers.push(id);save();showPage('shop');toast('خرید با موفقیت انجام شد!')
 }
-function resetGame(){
- if(!confirm('تمام پیشرفت این بازی پاک می‌شود. مطمئنی؟'))return;
- S=initialState();saveGame();render();showPage('city');
+function setColor(i){data.color=i;save();showPage('marbles')}
+function equip(id){
+ if(!data.powers.includes(id)){toast('اول قدرت را از فروشگاه بخر');return}
+ if(data.equipped.includes(id))data.equipped=data.equipped.filter(x=>x!==id);
+ else if(data.equipped.length<3)data.equipped.push(id);
+ else {toast('فقط سه جایگاه داری');return}
+ save();showPage('powers')
 }
-function exportSave(){
- const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
- const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mafia-empire-save.json';a.click();URL.revokeObjectURL(a.href);
+function toggleSetting(k){data[k]=!data[k];save();showPage('settings')}
+function resetGame(){if(confirm('تمام سکه‌ها و رکوردها پاک شوند؟')){localStorage.removeItem('marbleMayhem');location.reload()}}
+
+const canvas=$('gameCanvas'),ctx=canvas.getContext('2d');
+let W=0,H=0,mode='',running=false,raf=0,last=0;
+let ball={x:0,y:0,vx:0,vy:0,r:13};
+let score=0,earned=0,frame=0,objects=[],particles=[],maze=[],keys={},tilt={x:0,y:0};
+let pointer=0,gameOver=false,gyro=false,shieldTime=0;
+function resize(){
+ const r=canvas.getBoundingClientRect();
+ const d=Math.min(devicePixelRatio||1,2);
+ W=r.width;H=r.height;canvas.width=W*d;canvas.height=H*d;ctx.setTransform(d,0,0,d,0,0);
 }
-function importSave(e){
- const file=e.target.files[0];if(!file)return;
- const reader=new FileReader();
- reader.onload=()=>{
-  try{
-   const data=JSON.parse(reader.result);
-   if(!data.family||!data.districts||!data.rivals)throw Error();
-   S=data;saveGame();render();toast('فایل ذخیره با موفقیت بازیابی شد.');
-  }catch(err){toast('فایل ذخیره معتبر نیست.')}
- };
- reader.readAsText(file);e.target.value='';
+window.addEventListener('resize',resize);
+function rand(a,b){return Math.random()*(b-a)+a}
+function openGame(m){
+ mode=m;score=0;earned=0;frame=0;gameOver=false;running=true;objects=[];particles=[];
+ $('home').style.display='none';$('page').style.display='none';$('gameArea').style.display='flex';
+ $('gameTitle').textContent=names[m];$('controls').innerHTML='';
+ resize();ball={x:W/2,y:H*.78,vx:rand(-2,2),vy:-3,r:13};
+ if(m==='pinball'){
+  $('notice').textContent='نیمه چپ و راست صفحه را لمس کن تا اهرم‌ها حرکت کنند.';
+  $('controls').innerHTML='<button id="left">◀ چپ</button><button id="right">راست ▶</button>';
+  makePinball();
+  bindFlippers();
+ }
+ if(m==='maze'){
+  $('notice').textContent='گوشی را کج کن و گوی را به خروجی برسان. کنترل لمسی وجود ندارد.';
+  $('controls').innerHTML='<button class="action" onclick="enableGyro()">شروع و اجازه حسگر حرکت</button>';
+  makeMaze();
+ }
+ if(m==='demolition'){
+  $('notice').textContent='با لمس صفحه جهت حرکت را تعیین کن؛ دیوارها را خراب کن.';
+  $('controls').innerHTML='<button onclick="activatePower()">⚡ فعال‌سازی قدرت</button>';
+  makeDemolition();
+ }
+ if(m==='survival'){
+  $('notice').textContent='برای حرکت، محل موردنظر را روی زمین بازی لمس کن و از خطرها دور بمان.';
+  $('controls').innerHTML='<button onclick="activatePower()">⚡ فعال‌سازی قدرت</button>';
+  makeSurvival();
+ }
+ cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(loop);
 }
-render();
-if(S.event)setTimeout(handleEvent,500);
+function bindFlippers(){
+ let l=$('left'),r=$('right');
+ if(l){l.onpointerdown=()=>keys.left=true;l.onpointerup=()=>keys.left=false;l.onpointerleave=()=>keys.left=false}
+ if(r){r.onpointerdown=()=>keys.right=true;r.onpointerup=()=>keys.right=false;r.onpointerleave=()=>keys.right=false}
+}
+function makePinball(){
+ for(let i=0;i<8;i++)objects.push({x:rand(35,W-35),y:rand(H*.18,H*.65),r:rand(12,21),type:'bumper'});
+ for(let i=0;i<5;i++)objects.push({x:rand(25,W-25),y:rand(H*.2,H*.7),w:rand(25,60),h:8,type:'wall'});
+}
+function makeMaze(){
+ maze=[];let cols=9,rows=13,cw=W/cols,ch=H/rows;
+ for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+  if(Math.random()<.22 && !(x===0&&y===0) && !(x===cols-1&&y===rows-1))
+   maze.push({x:x*cw+cw/2,y:y*ch+ch/2,w:cw*.82,h:ch*.82});
+ }
+ ball={x:cw/2,y:ch/2,vx:0,vy:0,r:10};objects.push({x:W-cw/2,y:H-ch/2,r:17,type:'exit'});
+ for(let i=0;i<10;i++)objects.push({x:rand(25,W-25),y:rand(60,H-60),r:6,type:'coin'});
+}
+function makeDemolition(){
+ for(let y=0;y<5;y++)for(let x=0;x<6;x++)
+ objects.push({x:W*.16+x*(W*.115),y:H*.2+y*28,w:W*.09,h:21,hp:1+Math.floor(Math.random()*2),type:'brick'});
+ ball={x:W/2,y:H*.8,vx:2.8,vy:-4,r:13};
+}
+function makeSurvival(){
+ ball={x:W/2,y:H*.7,vx:0,vy:0,r:13};
+ for(let i=0;i<5;i++)objects.push({x:rand(25,W-25),y:rand(50,H*.5),r:rand(12,22),vx:rand(-2,2),vy:rand(1,2),type:'enemy'});
+}
+function activatePower(){
+ if(!data.equipped.length){toast('ابتدا از منوی قدرت‌ها یک قدرت تجهیز کن');return}
+ let p=data.equipped[Math.floor(Math.random()*data.equipped.length)];
+ if(p==='shield'){shieldTime=240;toast('سپر فعال شد')}
+ if(p==='speed'){ball.vx*=1.8;ball.vy*=1.8;toast('سرعت افزایش یافت')}
+ if(p==='magnet'){objects.forEach(o=>{if(o.type==='coin'){o.x=ball.x;o.y=ball.y}});toast('مغناطیس فعال شد')}
+ if(p==='ghost'){shieldTime=180;toast('حالت شبح فعال شد')}
+}
+async function enableGyro(){
+ try{
+  if(typeof DeviceOrientationEvent==='undefined')throw Error('حسگر در دسترس نیست');
+  if(typeof DeviceOrientationEvent.requestPermission==='function'){
+   const res=await DeviceOrientationEvent.requestPermission();
+   if(res!=='granted')throw Error('اجازه حسگر داده نشد');
+  }
+  window.addEventListener('deviceorientation',e=>{
+   tilt.x=Math.max(-1,Math.min(1,(e.gamma||0)/35));
+   tilt.y=Math.max(-1,Math.min(1,(e.beta||0)/35));
+  });
+  gyro=true;$('notice').textContent='حسگر فعال است؛ گوشی را به آرامی کج کن.';
+  $('controls').innerHTML='<button onclick="calibrateGyro()">تنظیم مرکز حسگر</button>';
+ }catch(e){$('notice').textContent='حسگر فعال نشد: '+e.message+' — با مرورگر سازگار و HTTPS امتحان کن.'}
+}
+function calibrateGyro(){tilt={x:0,y:0};toast('مرکز حسگر تنظیم شد')}
+canvas.addEventListener('pointerdown',e=>{
+ if(!running||gameOver)return;
+ const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+ if(mode==='demolition'){
+  ball.vx=(x-ball.x)*.025;ball.vy=(y-ball.y)*.025;
+  if(Math.abs(ball.vx)+Math.abs(ball.vy)<3)ball.vy=-4;
+ }
+ if(mode==='survival'){pointer=1;ball.vx=(x-ball.x)*.04;ball.vy=(y-ball.y)*.04}
+});
+canvas.addEventListener('pointerup',()=>pointer=0);
+function addParticles(x,y,c,n=8){
+ for(let i=0;i<n;i++)particles.push({x,y,vx:rand(-3,3),vy:rand(-3,3),life:30,color:c});
+}
+function circle(x,y,r,c){
+ ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=c;ctx.shadowBlur=14;ctx.shadowColor=c;ctx.fill();ctx.shadowBlur=0;
+}
+function drawBall(){
+ const c=colors[data.color];
+ let g=ctx.createRadialGradient(ball.x-5,ball.y-6,2,ball.x,ball.y,ball.r*1.5);
+ g.addColorStop(0,'#ffffff');g.addColorStop(.2,c);g.addColorStop(1,'#111126');
+ ctx.beginPath();ctx.arc(ball.x,ball.y,ball.r,0,Math.PI*2);ctx.fillStyle=g;ctx.shadowBlur=20;ctx.shadowColor=c;ctx.fill();ctx.shadowBlur=0;
+ ctx.strokeStyle='#ffffff88';ctx.lineWidth=2;ctx.stroke();
+}
+function draw(){
+ ctx.clearRect(0,0,W,H);
+ ctx.fillStyle='#0a0a1c';ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle='#20204a';ctx.lineWidth=1;
+ for(let x=0;x<W;x+=35){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}
+ for(let y=0;y<H;y+=35){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+ if(mode==='maze'){
+  ctx.fillStyle='#4b4a85';maze.forEach(o=>{ctx.fillRect(o.x-o.w/2,o.y-o.h/2,o.w,o.h);ctx.strokeStyle='#7b74ff';ctx.strokeRect(o.x-o.w/2,o.y-o.h/2,o.w,o.h)});
+ }
+ objects.forEach(o=>{
+  if(o.type==='bumper'){circle(o.x,o.y,o.r,'#ffb13b')}
+  if(o.type==='wall'){ctx.fillStyle='#a24dff';ctx.fillRect(o.x-o.w/2,o.y-o.h/2,o.w,o.h)}
+  if(o.type==='brick'){ctx.fillStyle=o.hp>1?'#ff477d':'#ff9b4b';ctx.fillRect(o.x-o.w/2,o.y-o.h/2,o.w,o.h);ctx.strokeStyle='#ffd2e0';ctx.strokeRect(o.x-o.w/2,o.y-o.h/2,o.w,o.h)}
+  if(o.type==='enemy')circle(o.x,o.y,o.r,'#ff386b');
+  if(o.type==='coin')circle(o.x,o.y,o.r,'#ffe45c');
+  if(o.type==='exit')circle(o.x,o.y,o.r,'#45ffac');
+ });
+ if(mode==='pinball'){
+  ctx.fillStyle='#ff4fa5';
+  ctx.fillRect(W*.25,H*.83, W*.18,9);
+  ctx.fillRect(W*.57,H*.83,W*.18,9);
+ }
+ if(shieldTime>0){ctx.beginPath();ctx.arc(ball.x,ball.y,ball.r+9,0,7);ctx.strokeStyle='#55f6ff';ctx.lineWidth=3;ctx.stroke()}
+ drawBall();
+ particles.forEach(p=>{ctx.globalAlpha=p.life/30;circle(p.x,p.y,3,p.color);ctx.globalAlpha=1});
+ ctx.fillStyle='white';ctx.font='bold 16px Tahoma';ctx.fillText('امتیاز: '+score,15,25);
+}
+function hit(o){
+ if(o.type==='coin'){score+=10;earned+=3;addParticles(o.x,o.y,'#ffe45c',10);o.dead=true}
+ if(o.type==='bumper'){score+=5;ball.vy=-Math.abs(ball.vy)-1;ball.vx+=rand(-2,2);addParticles(o.x,o.y,'#ffb13b')}
+ if(o.type==='brick'){o.hp--;score+=8;addParticles(o.x,o.y,'#ff4d85');if(o.hp<=0){o.dead=true;earned+=2}}
+ if(o.type==='exit'){score+=100;finish(true)}
+}
+function collideRect(o){
+ let nx=Math.max(o.x-o.w/2,Math.min(ball.x,o.x+o.w/2));
+ let ny=Math.max(o.y-o.h/2,Math.min(ball.y,o.y+o.h/2));
+ let dx=ball.x-nx,dy=ball.y-ny;
+ if(dx*dx+dy*dy<ball.r*ball.r){ball.vx=-ball.vx;ball.vy=-ball.vy;return true}
+ return false;
+}
+function update(dt){
+ frame++;if(shieldTime>0)shieldTime--;
+ if(mode==='maze'&&gyro){
+  ball.vx+=tilt.x*.25;ball.vy+=tilt.y*.25;
+  ball.vx*=.97;ball.vy*=.97;
+ }
+ if(mode==='pinball'){
+  ball.vy+=.12;
+  if(keys.left&&ball.y>H*.75){ball.vy=-7;ball.vx-=2;keys.left=false}
+  if(keys.right&&ball.y>H*.75){ball.vy=-7;ball.vx+=2;keys.right=false}
+ }
+ if(mode==='demolition')ball.vy+=.04;
+ if(mode==='survival'){
+  objects.filter(o=>o.type==='enemy').forEach(o=>{
+   o.x+=o.vx;o.y+=o.vy;
+   if(o.x<o.r||o.x>W-o.r)o.vx*=-1;
+   if(o.y<o.r||o.y>H*.65)o.vy*=-1;
+   let d=Math.hypot(ball.x-o.x,ball.y-o.y);
+   if(d<ball.r+o.r&&shieldTime<=0)finish(false);
+  });
+  if(frame%100===0){objects.push({x:rand(20,W-20),y:rand(30,H*.45),r:14,vx:rand(-2,2),vy:rand(1,2),type:'enemy'})}
+  if(frame%60===0)score++;
+ }
+ ball.x+=ball.vx;ball.y+=ball.vy;
+ if(mode!=='maze'){
+  if(ball.x<ball.r||ball.x>W-ball.r){ball.vx*=-.85;ball.x=Math.max(ball.r,Math.min(W-ball.r,ball.x))}
+  if(ball.y<ball.r){ball.vy=Math.abs(ball.vy)}
+ }
+ if(mode==='pinball'){
+  objects.forEach(o=>{
+   if(o.type==='bumper'&&Math.hypot(ball.x-o.x,ball.y-o.y)<ball.r+o.r)hit(o);
+   if(o.type==='wall')collideRect(o);
+  });
+  if(ball.y>H+30)finish(false);
+ }
+ if(mode==='demolition'){
+  objects.filter(o=>o.type==='brick'&&!o.dead).forEach(o=>{if(collideRect(o))hit(o)});
+  if(ball.y>H-ball.r){ball.y=H-ball.r;ball.vy=-Math.abs(ball.vy)*.85}
+  if(objects.filter(o=>o.type==='brick'&&!o.dead).length===0)finish(true);
+ }
+ if(mode==='maze'){
+  if(ball.x<ball.r||ball.x>W-ball.r)ball.vx*=-.5;
+  if(ball.y<ball.r||ball.y>H-ball.r)ball.vy*=-.5;
+  maze.forEach(o=>{
+   if(collideRect(o)){ball.x-=ball.vx;ball.y-=ball.vy;ball.vx*=-.3;ball.vy*=-.3}
+  });
+  objects.forEach(o=>{
+   if(o.type==='coin'&&!o.dead&&Math.hypot(ball.x-o.x,ball.y-o.y)<ball.r+o.r)hit(o);
+   if(o.type==='exit'&&Math.hypot(ball.x-o.x,ball.y-o.y)<ball.r+o.r)hit(o);
+  });
+ }
+ if(mode==='survival'&&(ball.y<ball.r||ball.y>H-ball.r)){ball.vy*=-.8;ball.y=Math.max(ball.r,Math.min(H-ball.r,ball.y))}
+ if(mode==='survival'){ball.vx*=.96;ball.vy*=.96}
+ objects=objects.filter(o=>!o.dead);
+ particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.life--});
+ particles=particles.filter(p=>p.life>0);
+ if(mode==='pinball'||mode==='demolition'){
+  if(frame%45===0)score+=1;
+ }
+}
+function finish(win){
+ if(gameOver)return;gameOver=true;running=false;
+ let bonus=Math.floor(score/10)+earned+(win?15:0);
+ data.coins+=bonus;data.best[mode]=Math.max(data.best[mode]||0,score);save();
+ $('notice').textContent=(win?'مرحله را بردی!':'بازی تمام شد!')+' امتیاز: '+score+' | جایزه: '+bonus+' سکه';
+ $('controls').innerHTML='<button class="action" onclick="openGame(mode)">دوباره بازی کن</button><button onclick="leaveGame()">منوی اصلی</button>';
+ toast('🪙 '+bonus+' سکه دریافت کردی');
+}
+function loop(t){
+ if(!running)return;
+ let dt=Math.min((t-last)/16.67,2);last=t;
+ update(dt);draw();
+ raf=requestAnimationFrame(loop);
+}
+function leaveGame(){
+ running=false;cancelAnimationFrame(raf);gyro=false;
+ $('gameArea').style.display='none';$('home').style.display='block';updateCoins();
+}
 </script>
 </body>
 </html>
