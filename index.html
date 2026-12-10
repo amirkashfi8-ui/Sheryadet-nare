@@ -4,9 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>مسابقه سینمایی | تورنمنت دو نفره و آزمون سینما</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Lalezar&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     /* =========================================================================
        LIVE COLOR THEMES (CSS Custom Properties)
@@ -78,7 +79,7 @@
       margin: 0;
       padding: 0;
       min-height: 100vh;
-      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      font-family: 'Vazirmatn', 'Inter', Tahoma, sans-serif;
       background-color: var(--bg);
       color: var(--text);
       background-image:
@@ -244,11 +245,6 @@
       box-shadow: 0 20px 44px -14px rgba(0, 0, 0, 0.9), 0 0 0 1px var(--accent2);
     }
 
-    .topic-hub-card:disabled {
-      opacity: 0.56;
-      cursor: not-allowed;
-    }
-
     .cinema-logo-box {
       width: 64px;
       height: 64px;
@@ -262,20 +258,7 @@
       flex-shrink: 0;
     }
 
-    .future-logo-box {
-      width: 64px;
-      height: 64px;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px dashed rgba(255, 255, 255, 0.24);
-      color: var(--muted);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    /* 8 Cinema Sub-Categories Grid */
+    /* Sub-Categories Grid */
     .cat-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -487,7 +470,7 @@
     </header>
 
     <!-- =======================================================================
-         SCREEN 1: 2-PLAYER 5-ROUND TURN-BASED TOURNAMENT (TOPIC HUB -> CINEMA)
+         SCREEN 1: 2-PLAYER 5-ROUND TURN-BASED TOURNAMENT
          ======================================================================= -->
     <section id="screen-tournament" style="display: flex; flex-direction: column; gap: 12px;">
       <div class="panel" style="padding: 14px; display: flex; flex-direction: column; gap: 11px;">
@@ -524,7 +507,7 @@
         </div>
 
         <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; font-size: 12px; color: var(--muted);">
-          <span>روی کارت <strong>«سینما»</strong> بزنید تا دسته‌های مسابقه باز شوند. هر دسته فقط یک‌بار برای هر بازیکن باز است.</span>
+          <span>یک موضوع را انتخاب کنید تا دسته‌های مسابقه باز شوند. هر دسته فقط یک‌بار برای هر بازیکن باز است.</span>
           <span class="num" id="bankSizeIndicator">۲۴۰ سوال بدون تکرار</span>
         </div>
       </div>
@@ -561,17 +544,47 @@
         </div>
         <div class="cat-grid" id="tournamentMusicCatGrid"></div>
       </div>
+
+      <!-- Expanded 5 Art & Literature Sub-Categories (Tournament) -->
+      <div id="tourArtSubView" class="hidden" style="display: flex; flex-direction: column; gap: 10px;">
+        <div class="panel" style="padding: 11px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
+          <div style="display: flex; align-items: center; gap: 9px;">
+            <span style="font-size: 20px;">📚</span>
+            <div>
+              <strong style="font-size: 14px;" class="accent-txt">دسته‌بندی‌های بخش ادبیات و هنر (۵ دسته)</strong>
+              <div style="font-size: 11px; color: var(--muted);">سوال ۱۰ هر دست امتیاز دوبل (×۲) دارد • هر بازیکن فقط یک‌بار می‌تواند یک دسته را انتخاب کند</div>
+            </div>
+          </div>
+          <button type="button" class="btn-ghost" onclick="window.toggleTopicHub('tournament', false)">→ بازگشت به موضوعات</button>
+        </div>
+        <div class="cat-grid" id="tournamentArtCatGrid"></div>
+      </div>
+
+      <!-- Expanded 5 General Knowledge Sub-Categories (Tournament) -->
+      <div id="tourGkSubView" class="hidden" style="display: flex; flex-direction: column; gap: 10px;">
+        <div class="panel" style="padding: 11px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
+          <div style="display: flex; align-items: center; gap: 9px;">
+            <span style="font-size: 20px;">🌐</span>
+            <div>
+              <strong style="font-size: 14px;" class="accent-txt">دسته‌بندی‌های بخش اطلاعات عمومی (۵ دسته)</strong>
+              <div style="font-size: 11px; color: var(--muted);">سوال ۱۰ هر دست امتیاز دوبل (×۲) دارد • هر بازیکن فقط یک‌بار می‌تواند یک دسته را انتخاب کند</div>
+            </div>
+          </div>
+          <button type="button" class="btn-ghost" onclick="window.toggleTopicHub('tournament', false)">→ بازگشت به موضوعات</button>
+        </div>
+        <div class="cat-grid" id="tournamentGkCatGrid"></div>
+      </div>
     </section>
 
     <!-- =======================================================================
-         SCREEN 2: SOLO QUICK PLAY (TOPIC HUB -> CINEMA / MUSIC)
+         SCREEN 2: SOLO QUICK PLAY
          ======================================================================= -->
     <section id="screen-solo" class="hidden" style="display: flex; flex-direction: column; gap: 12px;">
       <div class="panel" style="padding: 14px; display: flex; flex-direction: column; gap: 10px;">
         <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
           <div>
             <h2 class="display-title accent-txt" style="margin: 0; font-size: 22px;">بازی تک‌نفره سریع</h2>
-            <p style="margin: 2px 0 0; font-size: 12px; color: var(--muted);">بازیکن فعال را انتخاب کنید و وارد موضوع «سینما» شوید:</p>
+            <p style="margin: 2px 0 0; font-size: 12px; color: var(--muted);">بازیکن فعال را انتخاب کنید و وارد موضوع دلخواه شوید:</p>
           </div>
           <div style="display: flex; gap: 7px;">
             <button type="button" class="btn-primary" id="btnSoloPlayer1" onclick="window.setSoloPlayer('p1')">بازیکن اول</button>
@@ -612,6 +625,36 @@
         </div>
         <div class="cat-grid" id="soloMusicCatGrid"></div>
       </div>
+
+      <!-- Expanded 5 Art & Literature Sub-Categories (Solo) -->
+      <div id="soloArtSubView" class="hidden" style="display: flex; flex-direction: column; gap: 10px;">
+        <div class="panel" style="padding: 11px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
+          <div style="display: flex; align-items: center; gap: 9px;">
+            <span style="font-size: 20px;">📚</span>
+            <div>
+              <strong style="font-size: 14px;" class="accent-txt">دسته‌بندی‌های بخش ادبیات و هنر (۵ دسته)</strong>
+              <div style="font-size: 11px; color: var(--muted);">هر دسته برای هر بازیکن یک‌بار قابل انتخاب است • ۱۰ سوال بدون تکرار</div>
+            </div>
+          </div>
+          <button type="button" class="btn-ghost" onclick="window.toggleTopicHub('solo', false)">→ بازگشت به موضوعات</button>
+        </div>
+        <div class="cat-grid" id="soloArtCatGrid"></div>
+      </div>
+
+      <!-- Expanded 5 General Knowledge Sub-Categories (Solo) -->
+      <div id="soloGkSubView" class="hidden" style="display: flex; flex-direction: column; gap: 10px;">
+        <div class="panel" style="padding: 11px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
+          <div style="display: flex; align-items: center; gap: 9px;">
+            <span style="font-size: 20px;">🌐</span>
+            <div>
+              <strong style="font-size: 14px;" class="accent-txt">دسته‌بندی‌های بخش اطلاعات عمومی (۵ دسته)</strong>
+              <div style="font-size: 11px; color: var(--muted);">هر دسته برای هر بازیکن یک‌بار قابل انتخاب است • ۱۰ سوال بدون تکرار</div>
+            </div>
+          </div>
+          <button type="button" class="btn-ghost" onclick="window.toggleTopicHub('solo', false)">→ بازگشت به موضوعات</button>
+        </div>
+        <div class="cat-grid" id="soloGkCatGrid"></div>
+      </div>
     </section>
 
     <!-- =======================================================================
@@ -647,17 +690,14 @@
           <span style="font-size: 12px; font-weight: 800;" id="qPointDelta"></span>
         </div>
 
-        <!-- Question Text at Top -->
         <h2 id="qPrompt" style="margin: 0; font-size: 16px; line-height: 1.65; font-weight: 800;">
           در حال آماده‌سازی سوال...
         </h2>
 
-        <!-- Hint Box -->
         <div id="qHintPanel" class="hidden" style="padding: 9px 12px; border-radius: 12px; background: rgba(14, 165, 233, 0.14); border: 1px solid rgba(125, 211, 252, 0.35); font-size: 12px; color: #bae6fd;">
           💡 <span id="qHintText"></span>
         </div>
 
-        <!-- 2x2 Compact Answer Grid Directly Beneath Question -->
         <div class="options-grid" id="optionsContainer">
           <button type="button" class="opt-btn" data-opt="0" onclick="window.handleAnswer(0)">
             <span class="opt-tag">الف</span>
@@ -677,7 +717,6 @@
           </button>
         </div>
 
-        <!-- In-Game Abilities Bar -->
         <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.09);">
           <div style="display: flex; flex-wrap: wrap; gap: 7px;">
             <button type="button" class="btn-ghost num" id="btnAb5050" onclick="window.useFiftyFifty()">✂️ حذف دو گزینه (<span id="cnt5050">۲</span>)</button>
@@ -687,7 +726,6 @@
           <span style="font-size: 11px; color: var(--muted);">کلیدهای ۱ تا ۴ یا کلیک</span>
         </div>
 
-        <!-- Feedback & Next Question -->
         <div id="qResultBar" class="hidden sub-box" style="padding: 11px 13px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
           <div style="display: flex; flex-direction: column; gap: 3px; max-width: 660px;">
             <strong style="font-size: 13px;" id="qResultTitle">نتیجه</strong>
@@ -699,7 +737,7 @@
     </section>
 
     <!-- =======================================================================
-         SCREEN 4: TURN SUMMARY & FINAL TOURNAMENT REPORT (NO AUTO-ADVANCE)
+         SCREEN 4: TURN SUMMARY & FINAL TOURNAMENT REPORT
          ======================================================================= -->
     <section id="screen-summary" class="hidden" style="display: flex; flex-direction: column; gap: 12px;">
       <div class="panel" style="padding: 18px; display: flex; flex-direction: column; gap: 14px; text-align: center;">
@@ -725,7 +763,6 @@
           </div>
         </div>
 
-        <!-- End-of-Tournament Full Report (Stops here until user clicks Start New Tournament) -->
         <div id="finalReportBox" class="hidden" style="display: flex; flex-direction: column; gap: 12px; text-align: right; max-width: 780px; margin: 0 auto; width: 100%;">
           <div class="sub-box" style="padding: 13px; text-align: center;">
             <div class="display-title accent-txt" style="font-size: 23px;" id="finalWinnerBanner">👑 برنده تورنمنت</div>
@@ -772,17 +809,17 @@
     <section id="screen-creator" class="hidden" style="display: flex; flex-direction: column; gap: 12px;">
       <div class="panel" style="padding: 15px; display: flex; flex-direction: column; gap: 12px;">
         <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
-      // Strictly the 5 Requested Music Categories (Iranian focus except Style)
-      var MUSIC_CATEGORIES = [
-        { id: 'music_singer_ir', title: 'خواننده این ترانه کیست؟ (ایرانی)', icon: '🎤', sec: 10, risk: false, desc: 'تشخیص خواننده ترانه‌های ماندگار و محبوب ایرانی' },
-        { id: 'music_guess_song', title: 'حدس ترانه ایرانی', icon: '🎧', sec: 30, risk: false, desc: 'حدس نام ترانه‌های ایرانی از روی سرنخ، فضا و روایت' },
-        { id: 'music_film_score', title: 'موسیقی فیلم ایرانی', icon: '🎻', sec: 30, risk: false, desc: 'موسیقی متن و آهنگسازان فیلم‌های ایرانی با نام فارسی و انگلیسی' },
-        { id: 'music_lyrics', title: 'ادامه متن ترانه ایرانی', icon: '✍️', sec: 30, risk: false, desc: 'تکمیل مصرع یا خط بعدی ترانه‌ها و تصنیف‌های ایرانی' },
-        { id: 'music_style', title: 'سبک خواننده یا موسیقی', icon: '🎹', sec: 30, risk: false, desc: 'تشخیص سبک، ژانر یا مکتب موسیقایی هنرمندان و آثار' }
-      ];
+          <div>
+            <h2 class="display-title accent-txt" style="margin: 0; font-size: 22px;">سازنده سوال اختصاصی</h2>
+            <p style="margin: 2px 0 0; font-size: 12px; color: var(--muted);">سوالات دلخواه خود را بسازید تا بلافاصله در دسته‌بندی انتخابی وارد شوند.</p>
+          </div>
+          <span class="pill-badge num" id="customCountPill">۰ سوال سفارشی</span>
+        </div>
 
-      function getAllCategories() {
-// ... existing code ... -->
+        <form id="formCustomQ" onsubmit="window.submitCustomQuestion(event)" style="display: flex; flex-direction: column; gap: 10px;">
+          <div class="grid-2 grid-2-mobile-1">
+            <div>
+              <label style="display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px;">دسته‌بندی سوال</label>
               <select class="sel" id="selCustomCat">
                 <option value="iran">سینما • سینمای ایران</option>
                 <option value="world">سینما • سینمای جهان</option>
@@ -797,6 +834,16 @@
                 <option value="music_film_score">موسیقی • موسیقی فیلم ایرانی</option>
                 <option value="music_lyrics">موسیقی • ادامه متن ترانه ایرانی</option>
                 <option value="music_style">موسیقی • سبک خواننده یا موسیقی</option>
+                <option value="art_poets">ادبیات و هنر • شاعران و نویسندگان ایرانی</option>
+                <option value="art_theater">ادبیات و هنر • تئاتر، نمایشنامه و هنرهای نمایشی</option>
+                <option value="art_theme">ادبیات و هنر • حدس اثر یا نویسنده از مضمون</option>
+                <option value="art_visual">ادبیات و هنر • نقاشی، مجسمه‌سازی و تجسمی</option>
+                <option value="art_terms">ادبیات و هنر • اصطلاحات و مکتب‌های هنری</option>
+                <option value="gk_animals">اطلاعات عمومی • جانوران</option>
+                <option value="gk_geo">اطلاعات عمومی • جغرافیا</option>
+                <option value="gk_tech">اطلاعات عمومی • تکنولوژی</option>
+                <option value="gk_space">اطلاعات عمومی • کهکشان</option>
+                <option value="gk_general">اطلاعات عمومی • عمومی</option>
               </select>
             </div>
             <div>
@@ -1002,7 +1049,7 @@
         });
       }
 
-      // 8 Cinema Sub-Categories (Unaltered)
+      // 8 Cinema Sub-Categories
       var CATEGORIES = [
         { id: 'iran', title: 'سینمای ایران', icon: '🎞️', sec: 10, risk: false, desc: 'آثار ماندگار، کارگردانان و ستارگان سینمای ایران' },
         { id: 'world', title: 'سینمای جهان', icon: '🌍', sec: 10, risk: false, desc: 'شاهکارهای بین‌المللی، اسکار و فیلم‌های بزرگ جهان' },
@@ -1014,17 +1061,35 @@
         { id: 'risk', title: 'دوئل ریسکی', icon: '⚡', sec: 30, risk: true, desc: 'پاسخ درست +۲۵ امتیاز و پاسخ غلط -۱۵ امتیاز' }
       ];
 
-      // Strictly the 5 Requested Music Categories
+      // 5 Music Categories
       var MUSIC_CATEGORIES = [
         { id: 'music_singer_ir', title: 'خواننده این ترانه کیست؟ (ایرانی)', icon: '🎤', sec: 10, risk: false, desc: 'تشخیص خواننده ترانه‌های ماندگار و محبوب ایرانی' },
-        { id: 'music_guess_song', title: 'حدس ترانه', icon: '🎧', sec: 30, risk: false, desc: 'حدس نام قطعه یا ترانه از روی سرنخ، فضای ملودی یا روایت' },
-        { id: 'music_film_score', title: 'موسیقی فیلم', icon: '🎻', sec: 30, risk: false, desc: 'تم‌ها و موسیقی متن فیلم‌های سینمایی با نام فارسی و انگلیسی' },
-        { id: 'music_lyrics', title: 'ادامه متن ترانه', icon: '✍️', sec: 30, risk: false, desc: 'تکمیل مصرع یا خط بعدی ترانه‌های شناخته‌شده' },
+        { id: 'music_guess_song', title: 'حدس ترانه ایرانی', icon: '🎧', sec: 30, risk: false, desc: 'حدس نام ترانه‌های ایرانی از روی سرنخ، فضا و روایت' },
+        { id: 'music_film_score', title: 'موسیقی فیلم ایرانی', icon: '🎻', sec: 30, risk: false, desc: 'موسیقی متن و آهنگسازان فیلم‌های ایرانی با نام فارسی و انگلیسی' },
+        { id: 'music_lyrics', title: 'ادامه متن ترانه ایرانی', icon: '✍️', sec: 30, risk: false, desc: 'تکمیل مصرع یا خط بعدی ترانه‌ها و تصنیف‌های ایرانی' },
         { id: 'music_style', title: 'سبک خواننده یا موسیقی', icon: '🎹', sec: 30, risk: false, desc: 'تشخیص سبک، ژانر یا مکتب موسیقایی هنرمندان و آثار' }
       ];
 
+      // 5 Art & Literature Categories
+      var ART_CATEGORIES = [
+        { id: 'art_poets', title: 'شاعران و نویسندگان ایرانی', icon: '🖋️', sec: 10, risk: false, desc: 'شناخت شاعران، نویسندگان و آثار ماندگار ادبیات ایران' },
+        { id: 'art_theater', title: 'تئاتر، نمایشنامه و هنرهای نمایشی', icon: '🎭', sec: 30, risk: false, desc: 'نمایشنامه‌نویسان، آثار نمایشی و اصطلاحات صحنه' },
+        { id: 'art_theme', title: 'حدس اثر یا نویسنده از مضمون', icon: '📜', sec: 30, risk: false, desc: 'حدس کتاب یا شاعر از روی مضمون، شخصیت یا روایت' },
+        { id: 'art_visual', title: 'نقاشی، مجسمه‌سازی و تجسمی', icon: '🖼️', sec: 30, risk: false, desc: 'تابلوها، مجسمه‌ها و هنرمندان تجسمی ایران و جهان' },
+        { id: 'art_terms', title: 'اصطلاحات و مکتب‌های هنری', icon: '🏛️', sec: 30, risk: false, desc: 'مکتب‌های هنری، سبک‌ها و آرایه‌های ادبی و هنری' }
+      ];
+
+      // 5 General Knowledge Categories
+      var GK_CATEGORIES = [
+        { id: 'gk_animals', title: 'جانوران', icon: '🦁', sec: 10, risk: false, desc: 'ویژگی‌ها، زیستگاه و شگفتی‌های دنیای جانوران' },
+        { id: 'gk_geo', title: 'جغرافیا', icon: '🗺️', sec: 10, risk: false, desc: 'کشورها، پایتخت‌ها، رودها، کوه‌ها و پدیده‌های جغرافیایی' },
+        { id: 'gk_tech', title: 'تکنولوژی', icon: '💻', sec: 30, risk: false, desc: 'فناوری‌های نوین، رایانه، اینترنت و اختراعات دیجیتال' },
+        { id: 'gk_space', title: 'کهکشان', icon: '🌌', sec: 30, risk: false, desc: 'سیاره‌ها، ستارگان، کهکشان‌ها و کاوش‌های فضایی' },
+        { id: 'gk_general', title: 'عمومی', icon: '🧠', sec: 30, risk: false, desc: 'دانستنی‌های متنوع علمی، تاریخی و روزمره' }
+      ];
+
       function getAllCategories() {
-        return CATEGORIES.concat(MUSIC_CATEGORIES);
+        return CATEGORIES.concat(MUSIC_CATEGORIES, ART_CATEGORIES, GK_CATEGORIES);
       }
 
       // =========================================================================
@@ -1090,8 +1155,7 @@
       }
 
       // =========================================================================
-      // 3. BUILT-IN NON-REPEATING BILINGUAL QUESTION BANK (240 QUESTIONS)
-      //    Format: [topic, prompt, [opt0, opt1, opt2, opt3], ansIndex, hint]
+      // 3. BUILT-IN NON-REPEATING QUESTION BANK
       // =========================================================================
       var RAW_BANK = {
         iran: [
@@ -1114,17 +1178,7 @@
           ['مستند', 'مستند تحسین‌شده «خانه سیاه است (The House Is Black)» اثر کیست؟', ['فروغ فرخزاد', 'سهراب شهیدثالث', 'عباس کیارستمی', 'ناصر تقوایی'], 0, 'ساخته شده در آسایشگاه باباباغی تبریز در ۱۳۴۱.'],
           ['معاصر', 'فیلم «مغزهای کوچک زنگ‌زده (Numb)» ساخته کدام کارگردان است؟', ['هومن سیدی', 'سعید روستایی', 'پیمان معادی', 'مجید برزگر'], 0, 'محصول سال ۱۳۹۶ با بازی نوید محمدزاده.'],
           ['درام', 'فیلم «چهارشنبه‌سوری (Fireworks Wednesday)» ساخته کدام کارگردان است؟', ['اصغر فرهادی', 'مجید مجیدی', 'کمال تبریزی', 'پرویز شهبازی'], 0, 'ماجرای یک کارگر جوان در شب چهارشنبه‌سوری.'],
-          ['کمدی', 'کارگردان فیلم «ورود آقایان ممنوع (No Men Allowed)» کیست؟', ['رامبد جوان', 'کمال تبریزی', 'برزو نیک‌نژاد', 'سعید سهیلی'], 0, 'با بازی رضا عطاران و ویشکا آسایش.'],
-          ['کیارستمی', 'در فیلم «کلوزآپ (Close-Up)»، حسین سبزیان خود را به جای کدام کارگردان معرفی می‌کند؟', ['محسن مخملباف', 'بهرام بیضایی', 'داریوش مهرجویی', 'ابراهیم گلستان'], 0, 'فیلمی بر پایه یک پرونده واقعی.'],
-          ['درام', 'فیلم «ابد و یک روز (Life and a Day)» ساخته کدام کارگردان است؟', ['سعید روستایی', 'اصغر فرهادی', 'فریدون جیرانی', 'بهرام توکلی'], 0, 'نخستین فیلم بلند سینمایی سعید روستایی.'],
-          ['کلاسیک', 'فیلم «گاو (The Cow)» (۱۳۴۸) با بازی عزت‌الله انتظامی ساخته کیست؟', ['داریوش مهرجویی', 'مسعود کیمیایی', 'سهراب شهیدثالث', 'پرویز کیمیاوی'], 0, 'بر اساس داستانی از غلامحسین ساعدی.'],
-          ['کیارستمی', 'نخستین فیلم کوتاه عباس کیارستمی در کانون پرورش فکری چه نام داشت؟', ['نان و کوچه (Bread and Alley)', 'مسافر (The Traveler)', 'تجربه (The Experience)', 'گزارش (The Report)'], 0, 'ماجرای پسربچه‌ای و یک سگ در کوچه.'],
-          ['کمدی', 'فیلم «مهمان مامان (Mom’s Guest)» بر اساس داستانی از کدام نویسنده ساخته شد؟', ['هوشنگ مرادی کرمانی', 'صادق هدایت', 'جلال آل‌احمد', 'بزرگ علوی'], 0, 'ساخته داریوش مهرجویی در سال ۱۳۸۲.'],
-          ['درام', 'کارگردان فیلم «سنتوری (The Music Man)» کیست؟', ['داریوش مهرجویی', 'بهرام توکلی', 'محمد رسول‌اف', 'مانی حقیقی'], 0, 'با بازی بهرام رادان و گلشیفته فراهانی.'],
-          ['درام', 'فیلم «قهرمان (A Hero)» (۱۴۰۰) برنده جایزه بزرگ کن اثر کیست؟', ['اصغر فرهادی', 'سعید روستایی', 'هومن سیدی', 'جعفر پناهی'], 0, 'با بازی امیر جدیدی.'],
-          ['کلاسیک', 'فیلم «گوزن‌ها (The Deer)» (۱۳۵۳) اثر کدام کارگردان است؟', ['مسعود کیمیایی', 'داریوش مهرجویی', 'علی حاتمی', 'بهرام بیضایی'], 0, 'با بازی بهروز وثوقی و فرامرز قریبیان.'],
-          ['کلاسیک', 'فیلم «سوته‌دلان (Sooteh-Delan)» (۱۳۵۶) ساخته کدام کارگردان است؟', ['علی حاتمی', 'مسعود کیمیایی', 'ناصر تقوایی', 'سهراب شهیدثالث'], 0, 'با بازی بهروز وثوقی در نقش مجید ظروفچی.'],
-          ['بیضایی', 'فیلم «مسافران (Travellers)» (۱۳۷۰) اثر کدام کارگردان است؟', ['بهرام بیضایی', 'داریوش مهرجویی', 'علی حاتمی', 'عباس کیارستمی'], 0, 'با بازی مژده شمسایی و هما روستا.']
+          ['کمدی', 'کارگردان فیلم «ورود آقایان ممنوع (No Men Allowed)» کیست؟', ['رامبد جوان', 'کمال تبریزی', 'برزو نیک‌نژاد', 'سعید سهیلی'], 0, 'با بازی رضا عطاران و ویشکا آسایش.']
         ],
         world: [
           ['کارگردان', 'کارگردان فیلم «پدرخوانده (The Godfather)» (1972) کیست؟', ['فرانسیس فورد کاپولا', 'مارتین اسکورسیزی', 'استیون اسپیلبرگ', 'بیلی وایلدر'], 0, 'حماسه خانواده مافیایی کورلئونه.'],
@@ -1136,27 +1190,7 @@
           ['اسکار', 'فیلم «تایتانیک (Titanic)» (1997) چند جایزه اسکار به دست آورد؟', ['۱۱ اسکار', '۶ اسکار', '۸ اسکار', '۴ اسکار'], 0, 'هم‌رکورد بیشترین اسکار در تاریخ.'],
           ['بازیگری', 'لئوناردو دی‌کاپریو برای کدام فیلم اسکار بهترین بازیگر مرد برد؟', ['بازگشته (The Revenant)', 'تایتانیک (Titanic)', 'گرگ وال استریت (The Wolf of Wall Street)', 'جزیره شاتر (Shutter Island)'], 0, 'ساخته الخاندرو گونسالس ایناریتو.'],
           ['علمی-تخیلی', 'در فیلم «ماتریکس (The Matrix)» (1999)، نئو کدام قرص را انتخاب می‌کند؟', ['قرمز', 'آبی', 'سبز', 'زرد'], 0, 'قرصی که حقیقت دنیای واقعی را نشان می‌دهد.'],
-          ['فانتزی', 'کارگردان سه‌گانه «ارباب حلقه‌ها (The Lord of the Rings)» کیست؟', ['پیتر جکسون', 'گی‌یرمو دل تورو', 'سم ریمی', 'جورج لوکاس'], 0, 'فیلم‌برداری در مناظر نیوزیلند.'],
-          ['انیمیشن', '«داستان اسباب‌بازی (Toy Story)» (1995) محصول کدام استودیوست؟', ['پیکسار (Pixar)', 'دریم‌ورکس (DreamWorks)', 'ایلومینیشن (Illumination)', 'سونی (Sony)'], 0, 'نخستین انیمیشن بلند تمام‌کامپیوتری تاریخ.'],
-          ['نولان', 'فیلم «اوپنهایمر (Oppenheimer)» (2023) درباره زندگی چه کسی است؟', ['پدر بمب اتم', 'مخترع رادیو', 'نخستین فضانورد', 'آهنگساز کلاسیک'], 0, 'جی. رابرت اوپنهایمر و پروژه منهتن.'],
-          ['درام', '«رستگاری در شاوشنک (The Shawshank Redemption)» اقتباسی از اثر کیست؟', ['استفن کینگ', 'ارنست همینگوی', 'مارک تواین', 'جک لندن'], 0, 'با بازی تیم رابینز و مورگان فریمن.'],
-          ['کارگردان', 'فیلم «فارست گامپ (Forrest Gump)» (1994) ساخته کدام کارگردان است؟', ['رابرت زمکیس', 'رون هاوارد', 'ریچارد لینکلیتر', 'آلیور استون'], 0, 'تام هنکس برای آن اسکار گرفت.'],
-          ['اسکار', '«همه‌چیز همه‌جا به یک‌باره (Everything Everywhere All at Once)» چه سالی اسکار بهترین فیلم برد؟', ['۲۰۲۳', '۲۰۱۸', '۲۰۱۵', '۲۰۱۲'], 0, 'مراسم اسکار نود و پنجم.'],
-          ['انیمیشن', 'انیمیشن «کوکو (Coco)» (2017) از فرهنگ کدام کشور الهام گرفته است؟', ['مکزیک', 'ژاپن', 'برزیل', 'اسپانیا'], 0, 'جشن سنتی روز مردگان.'],
-          ['کوبریک', 'فیلم «درخشش (The Shining)» (1980) ساخته کدام کارگردان است؟', ['استنلی کوبریک', 'آلفرد هیچکاک', 'دیوید لینچ', 'رومن پولانسکی'], 0, 'با بازی جک نیکلسون در هتل اورلوک.'],
-          ['ایتالیا', 'فیلم «زندگی زیباست (Life Is Beautiful)» (1997) ساخته و با بازی کیست؟', ['روبرتو بنینی', 'مارچلو ماسترویانی', 'فدریکو فلینی', 'جوزپه تورناتوره'], 0, 'برنده ۳ جایزه اسکار.'],
-          ['فرانسه', 'فیلم «املی (Amélie)» (2001) ساخته کدام کارگردان فرانسوی است؟', ['ژان-پیر ژونه', 'لوک بسون', 'فرانسوا تروفو', 'ژان-لوک گدار'], 0, 'با بازی اودره توتو در پاریس.'],
-          ['اسپیلبرگ', 'کارگردان فیلم «پارک ژوراسیک (Jurassic Park)» (1993) کیست؟', ['استیون اسپیلبرگ', 'جیمز کامرون', 'جورج لوکاس', 'رابرت زمکیس'], 0, 'دایناسورهای شبیه‌سازی‌شده.'],
-          ['نولان', 'کریستوفر نولان نخستین اسکار کارگردانی خود را برای کدام فیلم برد؟', ['اوپنهایمر (Oppenheimer)', 'اینسپشن (Inception)', 'دانکرک (Dunkirk)', 'بین‌ستاره‌ای (Interstellar)'], 0, 'مراسم اسکار ۲۰۲۴.'],
-          ['کره جنوبی', 'کارگردان فیلم «قطار بوسان (Train to Busan)» (2016) کیست؟', ['یئون سانگ-هو', 'بونگ جون-هو', 'پارک چان-ووک', 'لی چانگ-دونگ'], 0, 'تریلر اکشن در قطار سریع‌السیر.'],
-          ['اسکورسیزی', 'در فیلم «گرگ وال استریت (The Wolf of Wall Street)»، دی‌کاپریو نقش چه کسی را بازی کرد؟', ['جردن بلفورت', 'فرانک ابگنیل', 'هاوارد هیوز', 'دام کاب'], 0, 'کارگزار بورس نیویورک.'],
-          ['انیمیشن', 'ربات کوچک در انیمیشن «وال-ئی (WALL-E)» چه ماموریتی روی زمین داشت؟', ['فشرده‌سازی و پاکسازی زباله‌ها', 'ساخت موشک فضایی', 'کاشت درختان', 'آشپزی'], 0, 'انیمیشن پیکسار محصول ۲۰۰۸.'],
-          ['علمی-تخیلی', 'نام ربات‌های همراه فضانوردان در فیلم «بین‌ستاره‌ای (Interstellar)» چیست؟', ['تارس و کیس (TARS & CASE)', 'آر۲-دی۲ و سی۳-پی‌او', 'وال-ئی و ایو', 'هال و دیو'], 0, 'طراحی مکعبی و شوخ‌طبعی قابل تنظیم.'],
-          ['فینچر', 'کارگردان فیلم‌های «هفت (Se7en)» و «باشگاه مبارزه (Fight Club)» کیست؟', ['دیوید فینچر', 'دیوید لینچ', 'کریستوفر نولان', 'کوئنتین تارانتینو'], 0, 'از استادان سینمای معمایی و تریلر.'],
-          ['فانتزی', 'در «ارباب حلقه‌ها (The Lord of the Rings)»، حلقه یگانه باید کجا نابود شود؟', ['کوه نابودی (Mount Doom)', 'میناس تیریت', 'ریوندل', 'آیزنگارد'], 0, 'آتشفشانی در سرزمین موردور.'],
-          ['اسکورسیزی', 'فیلم «پسران خوب (Goodfellas)» (1990) ساخته کدام کارگردان است؟', ['مارتین اسکورسیزی', 'فرانسیس فورد کاپولا', 'سیدنی لومت', 'مایکل مان'], 0, 'با بازی رابرت دنیرو، ری لیوتا و جو پشی.'],
-          ['انیمیشن', 'در انیمیشن «همسایه من توتورو (My Neighbor Totoro)»، توتورو چیست؟', ['روح مهربان جنگل', 'ربات فضایی', 'اژدهای دریایی', 'شوالیه سنگی'], 0, 'نماد رسمی استودیو جیبلی.'],
-          ['اکشن', 'نام قهرمان زن فیلم «مکس دیوانه: جاده خشم (Mad Max: Fury Road)» چیست؟', ['فیوریوسا (Furiosa)', 'ترینیتی (Trinity)', 'ریپلی (Ripley)', 'سارا کانر (Sarah Connor)'], 0, 'با بازی شارلیز ترون.']
+          ['فانتزی', 'کارگردان سه‌گانه «ارباب حلقه‌ها (The Lord of the Rings)» کیست؟', ['پیتر جکسون', 'گی‌یرمو دل تورو', 'سم ریمی', 'جورج لوکاس'], 0, 'فیلم‌برداری در مناظر نیوزیلند.']
         ],
         dialogue: [
           ['دیالوگ ماندگار', 'دیالوگ «من پیشنهادی به او می‌دهم که نتواند رد کند» متعلق به کدام فیلم است؟', ['پدرخوانده (The Godfather)', 'صورت‌زخمی (Scarface)', 'پسران خوب (Goodfellas)', 'کازینو (Casino)'], 0, 'جمله معروف دون ویتو کورلئونه.'],
@@ -1164,196 +1198,51 @@
           ['دیالوگ ماندگار', 'دیالوگ «من پادشاه دنیا هستم (I’m the King of the World)» در کدام فیلم گفته می‌شود؟', ['تایتانیک (Titanic)', 'گلادیاتور (Gladiator)', 'شجاع‌دل (Braveheart)', 'آواتار (Avatar)'], 0, 'فریاد شادی جک داوسون در نوک کشتی.'],
           ['دیالوگ ماندگار', 'دیالوگ «زندگی مثل یک جعبه شکلات است، هیچ‌وقت نمی‌دانی چه نصیبت می‌شود» مال کدام فیلم است؟', ['فارست گامپ (Forrest Gump)', 'مسیر سبز (The Green Mile)', 'دورافتاده (Cast Away)', 'ترمینال (The Terminal)'], 0, 'جمله معروف شخصیت فارست گامپ.'],
           ['دیالوگ ماندگار', 'جمله معروف «چرا انقدر جدی هستی؟ (Why So Serious?)» دیالوگ کدام فیلم است؟', ['شوالیه تاریکی (The Dark Knight)', 'جوکر (Joker)', 'باشگاه مبارزه (Fight Club)', 'هفت (Se7en)'], 0, 'دیالوگ جوکر با بازی هیث لجر.'],
-          ['دیالوگ ماندگار', 'جمله «برمی‌گردم (I’ll Be Back)» امضای کدام مجموعه سینمایی است؟', ['ترمیناتور (The Terminator)', 'جان ویک (John Wick)', 'مأموریت غیرممکن (Mission: Impossible)', 'جان‌سخت (Die Hard)'], 0, 'با بازی آرنولد شوارتزنگر.'],
-          ['دیالوگ ماندگار', 'دیالوگ «نیرو همراهت باد (May the Force Be with You)» متعلق به کدام اثر است؟', ['جنگ ستارگان (Star Wars)', 'پیشتازان فضا (Star Trek)', 'تلماسه (Dune)', 'ماتریکس (The Matrix)'], 0, 'مشهورترین جمله دنیای جرج لوکاس.'],
-          ['دیالوگ ماندگار', 'جمله «اولین قانون باشگاه مبارزه این است که درباره باشگاه مبارزه حرف نزنی» مال کدام فیلم است؟', ['باشگاه مبارزه (Fight Club)', 'هفت (Se7en)', 'راننده تاکسی (Taxi Driver)', 'پرتقال کوکی (A Clockwork Orange)'], 0, 'ساخته دیوید فینچر با بازی برد پیت.'],
-          ['دیالوگ ماندگار', 'دیالوگ «نترس، من با توام» در سینمای ایران یادآور کدام فیلم دفاع مقدس است؟', ['لیلی با من است (Leily Is with Me)', 'آژانس شیشه‌ای (The Glass Agency)', 'مهاجر (The Immigrant)', 'اخراجی‌ها (The Outcasts)'], 0, 'کمدی-جنگی به کارگردانی کمال تبریزی.'],
-          ['دیالوگ ماندگار', 'دیالوگ «حاج کاظم، تو دیگه چرا؟» متعلق به کدام فیلم ایرانی است؟', ['آژانس شیشه‌ای (The Glass Agency)', 'مارمولک (The Lizard)', 'هامون (Hamoun)', 'قیصر (Qeysar)'], 0, 'ساخته ابراهیم حاتمی‌کیا.'],
-          ['دیالوگ ماندگار', 'جمله «خدا راه‌های زیادی برای رسیدن به بندگانش دارد، به تعداد آدم‌ها» دیالوگ کدام فیلم است؟', ['مارمولک (The Lizard)', 'رنگ خدا (The Color of Paradise)', 'زیر نور ماه (Under the Moonlight)', 'طلا و مس (Gold and Copper)'], 0, 'دیالوگ معروف رضا مارمولک.'],
-          ['دیالوگ ماندگار', 'دیالوگ «مادر، من هنوز بچه‌ام!» متعلق به کدام فیلم علی حاتمی است؟', ['مادر (Mother)', 'سوته‌دلان (Sooteh-Delan)', 'کمال‌الملک (Kamalolmolk)', 'حاجی واشنگتن (Haji Washington)'], 0, 'با بازی اکبر عبدی در نقش غلامرضا.'],
-          ['دیالوگ ماندگار', 'جمله «هیچ جا مثل خونه آدم نمیشه (There’s No Place Like Home)» در کدام کلاسیک گفته می‌شود؟', ['جادوگر شهر از (The Wizard of Oz)', 'آواز در باران (Singin’ in the Rain)', 'کازابلانکا (Casablanca)', 'بر باد رفته (Gone with the Wind)'], 0, 'با بازی جودی گارلند در نقش دوروتی.'],
-          ['دیالوگ ماندگار', 'دیالوگ «بزن بریم، جیک، اینجا محله چینی‌هاست» پایان کدام فیلم نوآر است؟', ['محله چینی‌ها (Chinatown)', 'مظنونین همیشگی (The Usual Suspects)', 'بلید رانر (Blade Runner)', 'محرمانه لس‌آنجلس (L.A. Confidential)'], 0, 'ساخته رومن پولانسکی با جک نیکلسون.'],
-          ['دیالوگ ماندگار', 'جمله «بزرگ‌ترین حقه شیطان این بود که دنیا را قانع کرد وجود ندارد» در کدام فیلم است؟', ['مظنونین همیشگی (The Usual Suspects)', 'هفت (Se7en)', 'وکیل مدافع شیطان (The Devil’s Advocate)', 'جزیره شاتر (Shutter Island)'], 0, 'با بازی کوین اسپیسی در نقش وربال کینت.'],
-          ['دیالوگ ماندگار', 'دیالوگ «تقدیم به نگاهت، بچه (Here’s Looking at You, Kid)» مال کدام فیلم کلاسیک است؟', ['کازابلانکا (Casablanca)', 'همشهری کین (Citizen Kane)', 'تعطیلات رمی (Roman Holiday)', 'سرگیجه (Vertigo)'], 0, 'با بازی هامفری بوگارت و اینگرید برگمن.'],
-          ['دیالوگ ماندگار', 'دیالوگ «عزیز من (My Precious)» تکیه‌کلام کدام شخصیت معروف سینماست؟', ['گالوم در ارباب حلقه‌ها (The Lord of the Rings)', 'دابی در هری پاتر (Harry Potter)', 'یودا در جنگ ستارگان (Star Wars)', 'توتورو در همسایه من توتورو'], 0, 'وسواس نسبت به حلقه یگانه.'],
-          ['دیالوگ ماندگار', 'جمله «با قدرت زیاد، مسئولیت زیاد هم می‌آید» در کدام فیلم ابرقهرمانی مشهور است؟', ['مرد عنکبوتی (Spider-Man)', 'بتمن آغاز می‌کند (Batman Begins)', 'مرد آهنی (Iron Man)', 'سوپرمن (Superman)'], 0, 'سخن عمو بن به پیتر پارکر.'],
-          ['دیالوگ ماندگار', 'دیالوگ «هوستون، ما یک مشکل داریم (Houston, We Have a Problem)» در کدام فیلم گفته می‌شود؟', ['آپولو ۱۳ (Apollo 13)', 'جاذبه (Gravity)', 'مریخی (The Martian)', 'نخستین انسان (First Man)'], 0, 'با بازی تام هنکس و کارگردانی ران هاوارد.'],
-          ['دیالوگ ماندگار', 'جمله «من روح‌های سرگردان می‌بینم (I See Dead People)» دیالوگ مشهور کدام فیلم است؟', ['حس ششم (The Sixth Sense)', 'دیگران (The Others)', 'درخشش (The Shining)', 'احضار (The Conjuring)'], 0, 'ساخته ام. نایت شیامالان با بازی بروس ویلیس.'],
-          ['دیالوگ ماندگار', 'دیالوگ «اینجا اسپارتاست! (This Is Sparta!)» متعلق به کدام فیلم حماسی است؟', ['۳۰۰ (300)', 'گلادیاتور (Gladiator)', 'تروآ (Troy)', 'شجاع‌دل (Braveheart)'], 0, 'فریاد شاه لئونیداس.'],
-          ['دیالوگ ماندگار', 'دیالوگ «ما برای همیشه پاریس را خواهیم داشت (We’ll Always Have Paris)» در کدام فیلم است؟', ['کازابلانکا (Casablanca)', 'املی (Amélie)', 'نیمه‌شب در پاریس (Midnight in Paris)', 'قبل از غروب (Before Sunset)'], 0, 'وداع در فرودگاه کازابلانکا.'],
-          ['دیالوگ ماندگار', 'جمله «ببین چی بهت میگم، تو با من حرف میزنی؟ (You Talkin’ to Me?)» مال کدام فیلم است؟', ['راننده تاکسی (Taxi Driver)', 'گاو خشمگین (Raging Bull)', 'پسران خوب (Goodfellas)', 'پدرخوانده ۲ (The Godfather Part II)'], 0, 'تک‌گویی معروف رابرت دنیرو جلوی آینه.'],
-          ['دیالوگ ماندگار', 'دیالوگ «پسر، آفتاب پرست هم رنگ عوض می‌کنه!» یادآور کدام فیلم ایرانی است؟', ['گوزن‌ها (The Deer)', 'قیصر (Qeysar)', 'کندو (The Beehive)', 'تنگنا (Deadlock)'], 0, 'با بازی بهروز وثوقی و فرامرز قریبیان.'],
-          ['دیالوگ ماندگار', 'دیالوگ «عشق تنها چیزی است که می‌تواند از زمان و مکان عبور کند» در کدام فیلم علمی-تخیلی است؟', ['بین‌ستاره‌ای (Interstellar)', 'ورود (Arrival)', 'اینسپشن (Inception)', 'جاذبه (Gravity)'], 0, 'سخن دکتر برند در سفینه اندورنس.'],
-          ['دیالوگ ماندگار', 'جمله «فقط شنا کن، فقط شنا کن (Just Keep Swimming)» دیالوگ کدام شخصیت انیمیشنی است؟', ['دوری در در جستجوی نمو (Finding Nemo)', 'موانا در موانا (Moana)', 'آریل در پری دریایی کوچولو', 'لوکا در لوکا (Luca)'], 0, 'شعار ماهی آبی فراموش‌کار پیکسار.'],
-          ['دیالوگ ماندگار', 'دیالوگ «فردا روز دیگری است (Tomorrow Is Another Day)» جمله پایانی کدام شاهکار کلاسیک است؟', ['بر باد رفته (Gone with the Wind)', 'کازابلانکا (Casablanca)', 'ربه‌کا (Rebecca)', 'سانست بلوار (Sunset Boulevard)'], 0, 'جمله اسکارلت اوهارا با بازی ویوین لی.'],
-          ['دیالوگ ماندگار', 'دیالوگ «پشت هر مرد موفقی یک زن...» در کدام فیلم ایرانی به شکل طنز به چالش کشیده می‌شود؟', ['ورود آقایان ممنوع (No Men Allowed)', 'اجاره‌نشین‌ها (The Tenants)', 'مهمان مامان (Mom’s Guest)', 'لیلی با من است'], 0, 'با بازی ویشکا آسایش در نقش خانم دارابی.'],
-          ['دیالوگ ماندگار', 'جمله «نه کاملاً با ریتم من (Not Quite My Tempo)» تکیه‌کلام استاد سخت‌گیر کدام فیلم است؟', ['شلاق (Whiplash)', 'قوی سیاه (Black Swan)', 'آمادئوس (Amadeus)', 'تار (Tár)'], 0, 'با بازی برنده اسکار جی. کی. سیمونز.'],
-          ['دیالوگ ماندگار', 'دیالوگ «ماشین‌ها برای پرواز ساخته نشدن، ولی ما پرواز می‌کنیم!» در کدام فیلم نولان است؟', ['بین‌ستاره‌ای (Interstellar)', 'دانکرک (Dunkirk)', 'تنت (Tenet)', 'پرستیژ (The Prestige)'], 0, 'روایت کوپر خلبان سابق ناسا.']
+          ['دیالوگ ماندگار', 'جمله «برمی‌گردم (I’ll Be Back)» امضای کدام مجموعه سینمایی است؟', ['ترمیناتور (The Terminator)', 'جان ویک (John Wick)', 'مأموریت غیرممکن (Mission: Impossible)', 'جان‌سخت (Die Hard)'], 0, 'با بازی آرنولد شوارتزنگر.']
         ],
         plot: [
           ['قصه فیلم', 'پیرمردی خانه چوبی خود را با هزاران بادکنک رنگارنگ به پرواز درمی‌آورد تا به آبشار بهشت برود. چه انیمیشنی است؟', ['بالا (Up)', 'وال-ئی (WALL-E)', 'در جستجوی نمو (Finding Nemo)', 'کوکو (Coco)'], 0, 'همراه با پسربچه پیشاهنگی به نام راسل.'],
           ['قصه فیلم', 'نویسنده‌ای در زمستان سرایدار هتلی کوهستانی می‌شود و کم‌کم دچار جنون می‌گردد. نام فیلم چیست؟', ['درخشش (The Shining)', 'روانی (Psycho)', 'جزیره شاتر (Shutter Island)', 'هفت (Se7en)'], 0, 'هتل اورلوک اثر استنلی کوبریک.'],
           ['قصه فیلم', 'خانواده‌ای فقیر یکی‌یکی وارد خانه خانواده‌ای ثروتمند می‌شوند و رازی در زیرزمین پنهان است. چه فیلمی است؟', ['انگل (Parasite)', 'پیرمرد (Oldboy)', 'سوزاندن (Burning)', 'خاطرات قتل (Memories of Murder)'], 0, 'برنده نخل طلا و اسکار بهترین فیلم.'],
           ['قصه فیلم', 'مردی که حافظه کوتاه‌مدتش را از دست داده، با عکس و یادداشت روی بدنش به دنبال قاتل همسرش می‌گردد. چه فیلمی است؟', ['ممنتو (Memento)', 'اینسپشن (Inception)', 'پرستیژ (The Prestige)', 'بی‌خوابی (Insomnia)'], 0, 'ساخته کریستوفر نولان با روایت معکوس.'],
-          ['قصه فیلم', 'دختری ده ساله در شهر ارواح برای نجات پدر و مادرش که به خوک تبدیل شده‌اند در گرمابه کار می‌کند. چه انیمیشنی است؟', ['روح سرگردان (Spirited Away)', 'قلعه متحرک هاول (Howl’s Moving Castle)', 'پونیو (Ponyo)', 'پرنسس مونونوکه (Princess Mononoke)'], 0, 'ساخته هایائو میازاکی.'],
-          ['قصه فیلم', 'زندانی فراری ناخواسته لباس روحانیت می‌پوشد و به عنوان امام جماعت به روستایی مرزی فرستاده می‌شود. چه فیلمی است؟', ['مارمولک (The Lizard)', 'لیلی با من است', 'اجاره‌نشین‌ها (The Tenants)', 'مهمان مامان (Mom’s Guest)'], 0, 'با بازی پرویز پرستویی.'],
-          ['قصه فیلم', 'فضانوردان از میان کرم‌چاله‌ای نزدیک زحل عبور می‌کنند تا سیاره‌ای قابل سکونت برای بشریت بیابند. چه فیلمی است؟', ['بین‌ستاره‌ای (Interstellar)', 'مریخی (The Martian)', 'جاذبه (Gravity)', 'ورود (Arrival)'], 0, 'یک ساعت در سیاره آبی برابر ۷ سال زمین است.'],
-          ['قصه فیلم', 'بانکداری بی‌گناه پس از محکومیت به حبس ابد، دوستی عمیق در زندان می‌سازد و با حفر تونل می‌گریزد. چه فیلمی است؟', ['رستگاری در شاوشنک (The Shawshank Redemption)', 'مسیر سبز (The Green Mile)', 'فرار بزرگ (The Great Escape)', 'پاپیون (Papillon)'], 0, 'با بازی تیم رابینز و مورگان فریمن.'],
-          ['قصه فیلم', 'برنامه‌نویسی متوجه می‌شود دنیای اطرافش یک شبیه‌سازی کامپیوتری است و با انتخاب قرص قرمز بیدار می‌شود. چه فیلمی است؟', ['ماتریکس (The Matrix)', 'ترون (Tron)', 'بلید رانر (Blade Runner)', 'اکس ماکینا (Ex Machina)'], 0, 'با بازی کیانو ریوز در نقش نئو.'],
-          ['قصه فیلم', 'پسربچه‌ای پس از فهمیدن اینکه دفترچه مشق همکلاسی‌اش را اشتباهی برداشته، راهی روستای همسایه می‌شود. چه فیلمی است؟', ['خانه دوست کجاست؟ (Where Is the Friend’s House?)', 'بچه‌های آسمان (Children of Heaven)', 'بادکنک سفید (The White Balloon)', 'آینه (The Mirror)'], 0, 'اثر شاعرانه عباس کیارستمی.'],
-          ['قصه فیلم', 'موشی با استعداد آشپزی در پاریس زیر کلاه یک آشپز جوان پنهان می‌شود و غذاهای بی‌نظیر می‌پزد. چه انیمیشنی است؟', ['راتاتویی (Ratatouille)', 'درون و بیرون (Inside Out)', 'کوکو (Coco)', 'بالا (Up)'], 0, 'انیمیشن پیکسار محصول ۲۰۰۷.'],
-          ['قصه فیلم', 'دو شعبده‌باز رقیب در لندن قرن نوزدهم برای اجرای حقه بی‌نقص وارد رقابتی وسواس‌گونه می‌شوند. چه فیلمی است؟', ['پرستیژ (The Prestige)', 'تردستی (The Illusionist)', 'اکنون مرا می‌بینی (Now You See Me)', 'اینسپشن (Inception)'], 0, 'با بازی هیو جکمن و کریستین بیل.'],
-          ['قصه فیلم', 'پسربچه‌ای و یک ببر بنگالی پس از غرق شدن کشتی ماه‌ها در یک قایق نجات در اقیانوس آرام زنده می‌مانند. چه فیلمی است؟', ['زندگی پی (Life of Pi)', 'دورافتاده (Cast Away)', 'در قلب دریا (In the Heart of the Sea)', 'پیرمرد و دریا (The Old Man and the Sea)'], 0, 'ساخته آنگ لی با ببر ریچارد پارکر.'],
-          ['قصه فیلم', 'فضانوردی پس از طوفان در مریخ جا می‌ماند و با دانش گیاه‌شناسی در پایگاه سیب‌زمینی می‌کارد. چه فیلمی است؟', ['مریخی (The Martian)', 'بین‌ستاره‌ای (Interstellar)', 'جاذبه (Gravity)', 'آپولو ۱۳ (Apollo 13)'], 0, 'با بازی مت دیمون و کارگردانی ریدلی اسکات.'],
-          ['قصه فیلم', 'مردی پس از سقوط هواپیما سال‌ها در جزیره‌ای خالی از سکنه زندگی می‌کند و با یک توپ والیبال دوست می‌شود. چه فیلمی است؟', ['دورافتاده (Cast Away)', 'جزیره شاتر (Shutter Island)', 'زندگی پی (Life of Pi)', 'ترمینال (The Terminal)'], 0, 'با بازی تام هنکس.'],
-          ['قصه فیلم', 'دو کارآگاه در شهری بارانی به دنبال قاتلی هستند که قتل‌ها را بر اساس هفت گناه کبیره طراحی می‌کند. چه فیلمی است؟', ['هفت (Se7en)', 'زودیاک (Zodiac)', 'سکوت بره‌ها (The Silence of the Lambs)', 'زندانیان (Prisoners)'], 0, 'با بازی برد پیت و مورگان فریمن.'],
-          ['قصه فیلم', 'زوجی پس از جدایی به کلینیکی می‌روند تا خاطرات مربوط به یکدیگر را از ذهن خود پاک کنند. چه فیلمی است؟', ['درخشش ابدی یک ذهن پاک (Eternal Sunshine of the Spotless Mind)', 'قبل از طلوع (Before Sunrise)', 'او (Her)', 'گمشده در ترجمه (Lost in Translation)'], 0, 'با بازی جیم کری و کیت وینسلت.'],
-          ['قصه فیلم', 'دختر رئیس قبیله‌ای در پلی‌نزی با کمک نیمه‌خدایی به نام مائویی به دل اقیانوس می‌زند تا قلب تفیتی را بازگرداند. چه انیمیشنی است؟', ['موانا (Moana)', 'فروزن (Frozen)', 'دلیر (Brave)', 'علاءالدین (Aladdin)'], 0, 'انیمیشن موزیکال دیزنی محصول ۲۰۱۶.'],
-          ['قصه فیلم', 'سردار رومی پس از خیانت پسر امپراتور به بردگی گرفته می‌شود و در میدان نبرد گلادیاتورها انتقام می‌گیرد. چه فیلمی است؟', ['گلادیاتور (Gladiator)', 'بن‌هور (Ben-Hur)', 'اسپارتاکوس (Spartacus)', 'تروآ (Troy)'], 0, 'با بازی راسل کرو در نقش ماکسیموس.'],
-          ['قصه فیلم', 'یک معلم موسیقی جاز در نیویورک درست پیش از اجرای بزرگش به دنیای ارواح می‌رود و معنای زندگی را می‌فهمد. چه انیمیشنی است؟', ['روح (Soul)', 'کوکو (Coco)', 'درون و بیرون (Inside Out)', 'لوکا (Luca)'], 0, 'انیمیشن برنده اسکار پیکسار ۲۰۲۰.'],
-          ['قصه فیلم', 'پنج احساس شادی، غم، خشم، ترس و نفرت درون ذهن دختری ۱۱ ساله به نام رایلی کار می‌کنند. چه انیمیشنی است؟', ['درون و بیرون (Inside Out)', 'روح (Soul)', 'وال-ئی (WALL-E)', 'شگفت‌انگیزان (The Incredibles)'], 0, 'اثر پیکسار و پیت داکتر.'],
-          ['قصه فیلم', 'برادر و خواهری در تهران مجبور می‌شوند یک جفت کفش کتانی را به نوبت برای رفتن به مدرسه بپوشند. چه فیلمی است؟', ['بچه‌های آسمان (Children of Heaven)', 'خانه دوست کجاست؟ (Where Is the Friend’s House?)', 'رنگ خدا (The Color of Paradise)', 'باران (Baran)'], 0, 'ساخته مجید مجیدی.'],
-          ['قصه فیلم', 'زوجی جوان در تهران برای گرفتن ویزای مهاجرت دچار اختلاف می‌شوند و پرستاری برای پدر بیمار استخدام می‌کنند. چه فیلمی است؟', ['جدایی نادر از سیمین (A Separation)', 'درباره الی (About Elly)', 'فروشنده (The Salesman)', 'گذشته (The Past)'], 0, 'برنده اسکار و خرس طلایی برلین.'],
-          ['قصه فیلم', 'مردی میانسال در جاده‌های خاکی اطراف تهران به دنبال کسی می‌گردد که پس از مرگش روی او خاک بریزد. چه فیلمی است؟', ['طعم گیلاس (Taste of Cherry)', 'باد ما را خواهد برد (The Wind Will Carry Us)', 'کلوزآپ (Close-Up)', 'زیر درختان زیتون (Through the Olive Trees)'], 0, 'برنده نخل طلای کن ۱۹۹۷.'],
-          ['قصه فیلم', 'چند خانواده تهرانی برای پذیرایی از مهمان‌های سرزده یک خانه حیاط‌دار با هم همدل و متحد می‌شوند. چه فیلمی است؟', ['مهمان مامان (Mom’s Guest)', 'اجاره‌نشین‌ها (The Tenants)', 'مادر (Mother)', 'هامون (Hamoun)'], 0, 'با بازی گلاب آدینه و پارسا پیروزفر.'],
-          ['قصه فیلم', 'مردی متوجه می‌شود کل زندگی‌اش از بدو تولد در یک شهر مصنوعی مقابل هزاران دوربین زنده پخش شده است. چه فیلمی است؟', ['ترومن شو (The Truman Show)', 'ماتریکس (The Matrix)', 'او (Her)', 'اداره تعدیل (The Adjustment Bureau)'], 0, 'با بازی جیم کری.'],
-          ['قصه فیلم', 'روستایی ساده‌دلی که تمام دارایی‌اش یک گاو است، پس از مرگ گاو دچار بحران هویت می‌شود و خود را گاو می‌پندارد. چه فیلمی است؟', ['گاو (The Cow)', 'اجاره‌نشین‌ها (The Tenants)', 'مادر (Mother)', 'گوزن‌ها (The Deer)'], 0, 'با بازی عزت‌الله انتظامی.'],
-          ['قصه فیلم', 'جمعی از دوستان قدیمی به ویلایی در شمال ایران می‌روند اما ناپدید شدن ناگهانی مربی مهدکودک همه چیز را به هم می‌ریزد. چه فیلمی است؟', ['درباره الی (About Elly)', 'چهارشنبه‌سوری (Fireworks Wednesday)', 'جدایی نادر از سیمین (A Separation)', 'فروشنده (The Salesman)'], 0, 'برنده خرس نقره‌ای کارگردانی برلین.'],
-          ['قصه فیلم', 'پسری ۱۲ ساله در مکزیک برای کشف راز خانوادگی و رسیدن به رویای نوازندگی گیتار وارد سرزمین مردگان می‌شود. چه انیمیشنی است؟', ['کوکو (Coco)', 'کتاب زندگی (The Book of Life)', 'روح (Soul)', 'انکانتو (Encanto)'], 0, 'با ترانه ماندگار Remember Me.'],
-          ['قصه فیلم', 'دو مارشال آمریکایی برای تحقیق درباره ناپدید شدن یک بیمار به بیمارستان روانی در جزیره‌ای دورافتاده می‌روند. چه فیلمی است؟', ['جزیره شاتر (Shutter Island)', 'درخشش (The Shining)', 'هفت (Se7en)', 'دیوانه از قفس پرید (One Flew Over the Cuckoo’s Nest)'], 0, 'ساخته مارتین اسکورسیزی با دی‌کاپریو.']
+          ['قصه فیلم', 'دختری ده ساله در شهر ارواح برای نجات پدر و مادرش که به خوک تبدیل شده‌اند در گرمابه کار می‌کند. چه انیمیشنی است؟', ['روح سرگردان (Spirited Away)', 'قلعه متحرک هاول (Howl’s Moving Castle)', 'پونیو (Ponyo)', 'پرنسس مونونوکه (Princess Mononoke)'], 0, 'ساخته هایائو میازاکی.']
         ],
         genre: [
           ['تشخیص ژانر', 'ژانر اصلی فیلم «مد مکس: جاده خشم (Mad Max: Fury Road)» چیست؟', ['اکشن و پساآخرالزمانی', 'کمدی رمانتیک', 'مستند تاریخی', 'موزیکال'], 0, 'تعقیب‌وگریز در بیابان خشک.'],
           ['تشخیص ژانر', 'ژانر اصلی فیلم «لالا لند (La La Land)» چیست؟', ['موزیکال و درام رمانتیک', 'ترسناک', 'وسترن', 'علمی-تخیلی'], 0, 'سرشار از موسیقی جاز، آواز و رقص.'],
           ['تشخیص ژانر', 'ژانر اصلی فیلم «خوب، بد، زشت (The Good, the Bad and the Ugly)» چیست؟', ['وسترن (Western)', 'علمی-تخیلی', 'انیمیشن', 'فانتزی'], 0, 'دوئل در غرب وحشی با موسیقی موریکونه.'],
-          ['تشخیص ژانر', 'ژانر اصلی فیلم «دیوانه از قفس پرید (One Flew Over the Cuckoo’s Nest)» چیست؟', ['درام روان‌شناختی', 'علمی-تخیلی فضایی', 'مستند ورزشی', 'کمدی موزیکال'], 0, 'در یک آسایشگاه روانی می‌گذرد.'],
-          ['تشخیص ژانر', 'ژانر اصلی فیلم «مهمان مامان (Mom’s Guest)» چیست؟', ['کمدی-درام اجتماعی', 'ترسناک اسلشر', 'وسترن', 'جاسوسی'], 0, 'طنز شیرین خانوادگی و همدلی همسایه‌ها.'],
-          ['تشخیص ژانر', 'ژانر اصلی فیلم «بلید رانر ۲۰۴۹ (Blade Runner 2049)» چیست؟', ['علمی-تخیلی نئو-نوآر', 'کمدی خانوادگی', 'تاریخی جنگی', 'مستند'], 0, 'دنیای آینده و ربات‌های انسان‌نما.'],
-          ['تشخیص ژانر', 'ژانر اصلی فیلم «سکوت بره‌ها (The Silence of the Lambs)» چیست؟', ['هیجان‌انگیز و جنایی', 'کمدی رمانتیک', 'موزیکال', 'انیمیشن'], 0, 'تحقیق درباره یک قاتل زنجیره‌ای.'],
-          ['تشخیص ژانر', 'ژانر اصلی فیلم «پاندای کونگ‌فوکار (Kung Fu Panda)» چیست؟', ['انیمیشن کمدی-رزمی', 'ترسناک', 'نوآر', 'بیوگرافی'], 0, 'پاندایی که استاد هنرهای رزمی می‌شود.'],
-          ['تشخیص ژانر', 'ژانر اصلی فیلم «عصر یخبندان (Ice Age)» چیست؟', ['انیمیشن کمدی ماجراجویی', 'ترسناک', 'وسترن', 'درام حقوقی'], 0, 'ماموت، تنبل و ببر دندان‌خنجری.'],
-          ['تشخیص ژانر', 'ژانر اصلی فیلم «هزارتوی پن (Pan’s Labyrinth)» چیست؟', ['فانتزی تاریک', 'کمدی دانشجویی', 'مستند', 'وسترن'], 0, 'اثر گی‌یرمو دل تورو.'],
-          ['تشخیص ژانر', 'ژانر اصلی فیلم «جان ویک (John Wick)» چیست؟', ['اکشن مهیج', 'موزیکال', 'درام خانوادگی', 'مستند'], 0, 'نبردهای سریع و بدل‌کاری‌های مدرن.'],
-          ['تشخیص ژانر', 'ژانر اصلی فیلم «گلادیاتور (Gladiator)» (2000) چیست؟', ['تاریخی و حماسی-اکشن', 'کمدی فانتزی', 'انیمیشن', 'ترسناک'], 0, 'نبرد در کولوسئوم روم باستان.'],
-          ['تشخیص ژانر', 'ژانر اصلی فیلم «فهرست شیندلر (Schindler’s List)» چیست؟', ['درام تاریخی-بیوگرافی', 'علمی-تخیلی', 'موزیکال', 'کمدی'], 0, 'روایت واقعی از جنگ جهانی دوم.'],
-          ['تشخیص ژانر', 'ژانر اصلی فیلم «مسیر سبز (The Green Mile)» چیست؟', ['درام و ماورایی', 'کمدی موزیکال', 'وسترن', 'مستند ورزشی'], 0, 'بر اساس رمان استفن کینگ.'],
-          ['تشخیص ژانر', 'ژانر اصلی فیلم «دزدان دریایی کارائیب (Pirates of the Caribbean)» چیست؟', ['ماجراجویی و فانتزی-اکشن', 'درام حقوقی', 'مستند تاریخی', 'نوآر'], 0, 'سفرهای دریایی کاپیتان جک اسپارو.'],
-          ['تشخیص ژانر', 'ژانر اصلی فیلم «شبکه اجتماعی (The Social Network)» چیست؟', ['درام بیوگرافی', 'علمی-تخیلی فضایی', 'وسترن', 'ترسناک'], 0, 'درباره شکل‌گیری فیس‌بوک.'],
-          ['تشخیص ژانر', 'ژانر اصلی فیلم «مأموریت غیرممکن (Mission: Impossible)» چیست؟', ['اکشن و جاسوسی', 'کمدی رمانتیک', 'وسترن', 'بیوگرافی'], 0, 'ماموریت‌های مخفی ایتن هانت.'],
-          ['تشخیص ژانر', 'ژانر اصلی فیلم «احضار (The Conjuring)» چیست؟', ['ترسناک ماورایی', 'کمدی خانوادگی', 'موزیکال', 'وسترن'], 0, 'پرونده‌های خانواده وارن.'],
-          ['تشخیص ژانر', 'ژانر اصلی فیلم «شلاق (Whiplash)» (2014) چیست؟', ['درام موسیقی', 'علمی-تخیلی', 'ترسناک', 'وسترن'], 0, 'رابطه پرتنش یک نوازنده درام و استادش.'],
-          ['تشخیص ژانر', 'ژانر اصلی فیلم «ورود (Arrival)» (2016) چیست؟', ['علمی-تخیلی معمایی', 'کمدی موزیکال', 'وسترن', 'تاریخی'], 0, 'رمزگشایی زبان موجودات فضایی.'],
-          ['تشخیص ژانر', 'ژانر اصلی فیلم «چاقوکشی (Knives Out)» (2019) چیست؟', ['معمایی و جنایی-کمدی', 'ترسناک', 'علمی-تخیلی', 'مستند'], 0, 'تحقیق کارآگاه بنوا بلانک درباره یک قتل.'],
-          ['تشخیص ژانر', 'ژانر اصلی فیلم «۱۹۱۷ (1917)» چیست؟', ['جنگی و درام', 'کمدی رمانتیک', 'فانتزی', 'انیمیشن'], 0, 'ماموریت دو سرباز در جنگ جهانی اول.'],
-          ['تشخیص ژانر', 'ژانر اصلی فیلم «بوهمین راپسودی (Bohemian Rhapsody)» چیست؟', ['بیوگرافی و موسیقی', 'ترسناک', 'وسترن', 'علمی-تخیلی'], 0, 'درباره فردی مرکوری و گروه کوئین.'],
-          ['تشخیص ژانر', 'ژانر اصلی فیلم «شوالیه تاریکی (The Dark Knight)» چیست؟', ['ابرقهرمانی، اکشن و جنایی', 'موزیکال', 'کمدی رمانتیک', 'مستند'], 0, 'تقابل بتمن و جوکر در گاتهام.'],
-          ['تشخیص ژانر', 'ژانر اصلی فیلم «مارمولک (The Lizard)» چیست؟', ['کمدی-درام اجتماعی', 'ترسناک', 'علمی-تخیلی', 'وسترن'], 0, 'طنز اجتماعی ساخته کمال تبریزی.'],
-          ['تشخیص ژانر', 'ژانر اصلی فیلم «آژانس شیشه‌ای (The Glass Agency)» چیست؟', ['درام اجتماعی-جنگی', 'انیمیشن', 'موزیکال', 'فانتزی'], 0, 'بحران در یک آژانس هواپیمایی.'],
-          ['تشخیص ژانر', 'ژانر اصلی فیلم «خانه سیاه است (The House Is Black)» چیست؟', ['مستند شاعرانه', 'کمدی', 'اکشن', 'علمی-تخیلی'], 0, 'اثر ماندگار فروغ فرخزاد.'],
-          ['تشخیص ژانر', 'ژانر اصلی فیلم «درون و بیرون (Inside Out)» چیست؟', ['انیمیشن کمدی-درام', 'مستند علمی', 'وسترن', 'ترسناک'], 0, 'دنیای احساسات درون ذهن.'],
-          ['تشخیص ژانر', 'ژانر اصلی فیلم «نابخشوده (Unforgiven)» اثر کلینت ایستوود چیست؟', ['وسترن تجدیدنظرطلبانه', 'علمی-تخیلی', 'موزیکال', 'انیمیشن'], 0, 'برنده اسکار بهترین فیلم ۱۹۹۲.'],
-          ['تشخیص ژانر', 'ژانر اصلی فیلم «ترومن شو (The Truman Show)» چیست؟', ['کمدی-درام علمی-تخیلی', 'ترسناک', 'وسترن', 'مستند تاریخی'], 0, 'مردی که تمام زندگی‌اش یک برنامه تلویزیونی است.']
+          ['تشخیص ژانر', 'ژانر اصلی فیلم «دیوانه از قفس پرید (One Flew Over the Cuckoo’s Nest)» چیست؟', ['درام روان‌شناختی', 'علمی-تخیلی فضایی', 'مستند ورزشی', 'کمدی موزیکال'], 0, 'در یک آسایشگاه روانی می‌گذرد.']
         ],
         crew: [
           ['موسیقی فیلم', 'آهنگساز موسیقی متن «بین‌ستاره‌ای (Interstellar)» و «شوالیه تاریکی (The Dark Knight)» کیست؟', ['هانس زیمر (Hans Zimmer)', 'جان ویلیامز (John Williams)', 'انیو موریکونه (Ennio Morricone)', 'دنی الفمن (Danny Elfman)'], 0, 'آهنگساز برنده اسکار برای شیرشاه و تلماسه.'],
           ['موسیقی فیلم', 'آهنگساز «جنگ ستارگان (Star Wars)»، «آرواره‌ها (Jaws)» و «هری پاتر (Harry Potter)» کیست؟', ['جان ویلیامز (John Williams)', 'هانس زیمر (Hans Zimmer)', 'توماس نیومن (Thomas Newman)', 'هاوارد شور (Howard Shore)'], 0, 'رکورددار نامزدی اسکار در موسیقی.'],
           ['کارگردانی', 'کدام کارگردان به قاب‌بندی‌های کاملاً متقارن و پالت رنگی پاستلی شهرت دارد؟', ['وس اندرسون (Wes Anderson)', 'مایکل بی (Michael Bay)', 'زاک اسنایدر (Zack Snyder)', 'ریدلی اسکات (Ridley Scott)'], 0, 'کارگردان «هتل بزرگ بوداپست (The Grand Budapest Hotel)».'],
-          ['موسیقی ایران', 'آهنگساز موسیقی ماندگار فیلم «هامون (Hamoun)» کیست؟', ['ناصر چشم‌آذر', 'مجید انتظامی', 'بابک بیات', 'حسین علیزاده'], 0, 'خالق آلبوم باران عشق.'],
-          ['موسیقی ایران', 'فرهاد فخرالدینی موسیقی بسیاری از آثار کدام کارگردان ایرانی را ساخت؟', ['علی حاتمی', 'عباس کیارستمی', 'سهراب شهیدثالث', 'مسعود کیمیایی'], 0, 'از جمله «سوته‌دلان (Sooteh-Delan)» و «کمال‌الملک».'],
-          ['تدوین', 'هنر انتخاب و پیوند نماها برای ایجاد ریتم و ساختار روایت در سینما چیست؟', ['تدوین (Editing)', 'نورپردازی', 'صدابرداری', 'گریم'], 0, 'جایزه اسکار Film Editing به این بخش داده می‌شود.'],
-          ['فیلم‌برداری', 'مسئول طراحی نور و حرکت دوربین در پشت صحنه فیلم کیست؟', ['مدیر فیلم‌برداری (Cinematographer)', 'تدوین‌گر', 'طراح لباس', 'منشی صحنه'], 0, 'همکار نزدیک کارگردان برای خلق تصویر.'],
-          ['کارگردانی', 'کارگردان فیلم «بیگانه (Alien)» (1979) و «بلید رانر (Blade Runner)» کیست؟', ['ریدلی اسکات (Ridley Scott)', 'جیمز کامرون (James Cameron)', 'استنلی کوبریک (Stanley Kubrick)', 'دیوید فینچر (David Fincher)'], 0, 'کارگردان بریتانیایی سرشناس.'],
-          ['کارگردانی', 'کارگردان فیلم‌های «تلماسه (Dune)» و «ورود (Arrival)» کیست؟', ['دنی ویلنوو (Denis Villeneuve)', 'کریستوفر نولان (Christopher Nolan)', 'گای ریچی (Guy Ritchie)', 'آلفونسو کوارون (Alfonso Cuarón)'], 0, 'فیلمساز برجسته کانادایی.'],
-          ['موسیقی فیلم', 'انیو موریکونه آهنگساز کدام شاهکار سینمایی است؟', ['سینما پارادیزو (Cinema Paradiso)', 'ماتریکس (The Matrix)', 'اینسپشن (Inception)', 'آواتار (Avatar)'], 0, 'آهنگساز فقید ایتالیایی.'],
-          ['موسیقی فیلم', 'هاوارد شور (Howard Shore) موسیقی کدام سه‌گانه مشهور را ساخت؟', ['ارباب حلقه‌ها (The Lord of the Rings)', 'ماتریکس (The Matrix)', 'پدرخوانده (The Godfather)', 'بازگشت به آینده (Back to the Future)'], 0, 'برنده ۳ جایزه اسکار برای این مجموعه.'],
-          ['کارگردانی', 'کدام کارگردان ژاپنی خالق «هفت سامورایی (Seven Samurai)» و «راشومون (Rashomon)» است؟', ['آکیرا کوروساوا (Akira Kurosawa)', 'یاسوجیرو اوزو (Yasujirō Ozu)', 'هایائو میازاکی (Hayao Miyazaki)', 'تاکشی کیتانو (Takeshi Kitano)'], 0, 'از تأثیرگذارترین کارگردانان تاریخ سینما.'],
-          ['کارگردانی', 'کارگردان فیلم «فهرست شیندلر (Schindler’s List)» و «نجات سرباز رایان (Saving Private Ryan)» کیست؟', ['استیون اسپیلبرگ (Steven Spielberg)', 'مارتین اسکورسیزی (Martin Scorsese)', 'فرانسیس فورد کاپولا', 'بیلی وایلدر'], 0, 'برنده دو اسکار بهترین کارگردانی.'],
-          ['موسیقی ایران', 'مجید انتظامی برای موسیقی کدام فیلم برنده سیمرغ بلورین شد؟', ['بایسیکل‌ران (The Cyclist)', 'طعم گیلاس (Taste of Cherry)', 'اجاره‌نشین‌ها (The Tenants)', 'خانه دوست کجاست؟'], 0, 'ساخته محسن مخملباف.'],
-          ['کارگردانی', 'کارگردان فیلم «سینما پارادیزو (Cinema Paradiso)» (1988) کیست؟', ['جوزپه تورناتوره (Giuseppe Tornatore)', 'فدریکو فلینی (Federico Fellini)', 'میکل‌آنجلو آنتونیونی', 'پائولو سورنتینو'], 0, 'برنده اسکار بهترین فیلم غیرانگلیسی‌زبان.'],
-          ['فیلم‌برداری', 'راجر دیکینز (Roger Deakins) برای کدام دو فیلم اسکار بهترین فیلم‌برداری برد؟', ['بلید رانر ۲۰۴۹ و ۱۹۱۷ (Blade Runner 2049 & 1917)', 'تایتانیک و آواتار', 'اینسپشن و دانکرک', 'پدرخوانده و روانی'], 0, 'از بزرگ‌ترین مدیران فیلم‌برداری تاریخ.'],
-          ['فیلم‌برداری', 'امانوئل لوبزکی (Emmanuel Lubezki) برای کدام فیلم‌ها سه اسکار پیاپی فیلم‌برداری برد؟', ['جاذبه، بردمن و بازگشته (Gravity, Birdman & The Revenant)', 'ماتریکس ۱، ۲ و ۳', 'ارباب حلقه‌ها ۱، ۲ و ۳', 'پدرخوانده ۱ و ۲'], 0, 'فیلم‌بردار مکزیکی ملقب به چیوو.'],
-          ['کارگردانی', 'کارگردان فیلم «بچه‌های آسمان (Children of Heaven)» و «رنگ خدا (The Color of Paradise)» کیست؟', ['مجید مجیدی', 'اصغر فرهادی', 'عباس کیارستمی', 'کمال تبریزی'], 0, 'کارگردان برجسته ایرانی.'],
-          ['کارگردانی', 'کارگردان فیلم «دیوانه از قفس پرید (One Flew Over the Cuckoo’s Nest)» کیست؟', ['میلوش فورمن (Miloš Forman)', 'استنلی کوبریک', 'سیدنی لومت', 'مارتین اسکورسیزی'], 0, 'همچنین سازنده فیلم «آمادئوس (Amadeus)».'],
-          ['کارگردانی', 'کارگردان انیمیشن‌های «راتاتویی (Ratatouille)» و «شگفت‌انگیزان (The Incredibles)» کیست؟', ['برد برد (Brad Bird)', 'پیت داکتر (Pete Docter)', 'جان لستر (John Lasseter)', 'اندرو استنتون (Andrew Stanton)'], 0, 'برنده دو اسکار بهترین انیمیشن.'],
-          ['کارگردانی', 'کارگردان فیلم‌های «انگل (Parasite)» و «خاطرات قتل (Memories of Murder)» کیست؟', ['بونگ جون-هو (Bong Joon-ho)', 'پارک چان-ووک (Park Chan-wook)', 'یئون سانگ-هو', 'لی چانگ-دونگ'], 0, 'برنده اسکار کارگردانی ۲۰۲۰.'],
-          ['کارگردانی', 'کارگردان فیلم «روما (Roma)» (2018) و «جاذبه (Gravity)» (2013) کیست؟', ['آلفونسو کوارون (Alfonso Cuarón)', 'گی‌یرمو دل تورو', 'الخاندرو گونسالس ایناریتو', 'پدرو آلمودوار'], 0, 'کارگردان برنده اسکار مکزیکی.'],
-          ['کارگردانی', 'کارگردان فیلم‌های «بردمن (Birdman)» و «بازگشته (The Revenant)» کیست؟', ['الخاندرو گونسالس ایناریتو (Alejandro G. Iñárritu)', 'آلفونسو کوارون', 'دنی ویلنوو', 'دیوید فینچر'], 0, 'برنده دو اسکار پیاپی کارگردانی.'],
-          ['کارگردانی', 'کارگردان فیلم «تایتانیک (Titanic)» و «آواتار (Avatar)» کیست؟', ['جیمز کامرون (James Cameron)', 'استیون اسپیلبرگ', 'ریدلی اسکات', 'پیتر جکسون'], 0, 'رکورددار فروش در گیشه جهانی.'],
-          ['موسیقی ایران', 'حسین علیزاده موسیقی کدام فیلم بهمن قبادی را ساخت؟', ['لاک‌پشت‌ها هم پرواز می‌کنند (Turtles Can Fly)', 'هامون (Hamoun)', 'آژانس شیشه‌ای (The Glass Agency)', 'قیصر (Qeysar)'], 0, 'نوازنده برجسته تار و سه‌تار.'],
-          ['منشی صحنه', 'وظیفه اصلی منشی صحنه (Script Supervisor) در تولید فیلم چیست؟', ['حفظ تداوم جزئیات و راکورد بین نماها', 'طراحی جلوه‌های ویژه', 'تنظیم نور صحنه', 'ساخت دکور'], 0, 'جلوگیری از تناقض ظاهری بین پلان‌ها.'],
-          ['تدوین', 'تلما شونمیکر (Thelma Schoonmaker) تدوین‌گر همیشگی آثار کدام کارگردان است؟', ['مارتین اسکورسیزی (Martin Scorsese)', 'کریستوفر نولان', 'استیون اسپیلبرگ', 'کوئنتین تارانتینو'], 0, 'برنده سه اسکار تدوین.'],
-          ['کارگردانی', 'کارگردان فیلم «هزارتوی پن (Pan’s Labyrinth)» و «شکل آب (The Shape of Water)» کیست؟', ['گی‌یرمو دل تورو (Guillermo del Toro)', 'آلفونسو کوارون', 'پدرو آلمودوار', 'تیم برتون'], 0, 'استاد داستان‌گویی فانتزی تاریک.'],
-          ['کارگردانی', 'کارگردان فیلم‌های «ادوارد دست‌قیچی (Edward Scissorhands)» و «ماهی بزرگ (Big Fish)» کیست؟', ['تیم برتون (Tim Burton)', 'وس اندرسون', 'کریستوفر نولان', 'دیوید لینچ'], 0, 'دارای سبک بصری گوتیک و خاص.'],
-          ['کارگردانی', 'کارگردان فیلم «۱۲ مرد خشمگین (12 Angry Men)» (1957) کیست؟', ['سیدنی لومت (Sidney Lumet)', 'بیلی وایلدر', 'آلفرد هیچکاک', 'جان فورد'], 0, 'فیلمی که تقریباً تمام آن در یک اتاق هیئت منصفه می‌گذرد.']
+          ['موسیقی ایران', 'آهنگساز موسیقی ماندگار فیلم «هامون (Hamoun)» کیست؟', ['ناصر چشم‌آذر', 'مجید انتظامی', 'بابک بیات', 'حسین علیزاده'], 0, 'خالق آلبوم باران عشق.']
         ],
         eras: [
           ['کلاسیک جهان', 'فیلم «کازابلانکا (Casablanca)» با بازی هامفری بوگارت در چه سالی اکران شد؟', ['۱۹۴۲', '۱۹۲۵', '۱۹۶۰', '۱۹۷۵'], 0, 'در دوران جنگ جهانی دوم.'],
           ['کلاسیک ایران', 'نخستین فیلم ناطق فارسی «دختر لر (Lor Girl)» در چه سالی اکران شد؟', ['۱۳۱۲', '۱۳۲۰', '۱۳۳۲', '۱۳۴۲'], 0, 'ساخته اردشیر ایرانی و عبدالحسین سپنتا.'],
           ['کلاسیک جهان', 'شاهکار «همشهری کین (Citizen Kane)» ساخته اورسن ولز در چه سالی ساخته شد؟', ['۱۹۴۱', '۱۹۵۵', '۱۹۶۴', '۱۹۳۰'], 0, 'همواره در صدر فهرست بهترین فیلم‌های تاریخ.'],
-          ['نوستالژی ایران', 'دو فیلم جریان‌ساز «گاو (The Cow)» و «قیصر (Qeysar)» در چه سالی ساخته شدند؟', ['۱۳۴۸', '۱۳۳۸', '۱۳۵۸', '۱۳۶۸'], 0, 'سال سرنوشت‌ساز سینمای ایران.'],
-          ['کمدی صامت', 'نام شخصیت مشهور چارلی چاپلین با کلاه شاپو و عصا چیست؟', ['ولگرد کوچک (The Tramp)', 'باستر کیتون', 'هارولد لوید', 'مستر بین'], 0, 'یکی از شناخته‌شده‌ترین نمادهای سینما.'],
-          ['نئورئالیسم', 'فیلم «دزد دوچرخه (Bicycle Thieves)» (1948) متعلق به کدام مکتب سینمایی است؟', ['نئورئالیسم ایتالیا', 'موج نوی فرانسه', 'اکسپرسیونیسم آلمان', 'سینمای صامت'], 0, 'ساخته ویتوریو دسیکا.'],
-          ['نوستالژی ایران', 'فیلم «گوزن‌ها (The Deer)» ساخته مسعود کیمیایی محصول چه سالی است؟', ['۱۳۵۳', '۱۳۴۳', '۱۳۶۳', '۱۳۷۳'], 0, 'دهه ۱۳۵۰ شمسی.'],
-          ['کلاسیک جهان', 'فیلم «ادیسه فضایی: ۲۰۰۱ (2001: A Space Odyssey)» در چه سالی اکران شد؟', ['۱۹۶۸', '۱۹۷۸', '۱۹۵۸', '۱۹۸۸'], 0, 'یک سال پیش از فرود آپولو ۱۱ روی ماه.'],
-          ['نوستالژی ایران', 'فیلم «ناخدا خورشید (Captain Khorshid)» ساخته ناصر تقوایی محصول کدام سال است؟', ['۱۳۶۵', '۱۳۵۵', '۱۳۷۵', '۱۳۸۵'], 0, 'با بازی داریوش ارجمند و علی نصیریان.'],
-          ['کلاسیک جهان', 'فیلم «پنجره پشتی (Rear Window)» ساخته آلفرد هیچکاک در چه سالی اکران شد؟', ['۱۹۵۴', '۱۹۴۲', '۱۹۶۸', '۱۹۷۶'], 0, 'با بازی جیمز استوارت و گریس کلی.'],
-          ['نوستالژی ایران', 'فیلم «سوته‌دلان (Sooteh-Delan)» ساخته علی حاتمی در چه سالی ساخته شد؟', ['۱۳۵۶', '۱۳۴۶', '۱۳۶۶', '۱۳۷۶'], 0, 'اواخر دهه پنجاه شمسی.'],
-          ['کلاسیک جهان', 'فیلم «دیکتاتور بزرگ (The Great Dictator)» نخستین فیلم کاملاً ناطق چاپلین محصول چه سالی است؟', ['۱۹۴۰', '۱۹۲۵', '۱۹۵۵', '۱۹۶۲'], 0, 'آغاز دهه ۱۹۴۰ میلادی.'],
-          ['نوستالژی ایران', 'فیلم «مادر (Mother)» ساخته علی حاتمی در چه سالی ساخته شد؟', ['۱۳۶۸', '۱۳۵۸', '۱۳۷۸', '۱۳۸۸'], 0, 'سال ۱۳۶۸ شمسی.'],
-          ['کلاسیک جهان', 'فیلم «هفت سامورایی (Seven Samurai)» اثر آکیرا کوروساوا محصول چه سالی است؟', ['۱۹۵۴', '۱۹۴۰', '۱۹۶۸', '۱۹۷۵'], 0, 'دهه ۱۹۵۰ میلادی.'],
-          ['دهه ۹۰ میلادی', 'کدام سه فیلم همگی در سال طلایی ۱۹۹۴ اکران شدند؟', ['داستان عامه‌پسند، فارست گامپ و شاوشنک (Pulp Fiction, Forrest Gump & Shawshank)', 'تایتانیک، ماتریکس و گلادیاتور', 'پدرخوانده، روانی و سرگیجه', 'اینسپشن، تلماسه و اوپنهایمر'], 0, 'یکی از درخشان‌ترین سال‌های تاریخ هالیوود.'],
-          ['کلاسیک جهان', 'فیلم «سرگیجه (Vertigo)» ساخته آلفرد هیچکاک در چه سالی اکران شد؟', ['۱۹۵۸', '۱۹۴۵', '۱۹۶۹', '۱۹۷۸'], 0, 'دهه ۱۹۵۰ با جیمز استوارت و کیم نواک.'],
-          ['دهه ۸۰ میلادی', 'فیلم «بازگشت به آینده (Back to the Future)» در چه سالی اکران شد؟', ['۱۹۸۵', '۱۹۷۵', '۱۹۹۵', '۱۹۸۰'], 0, 'سفر مارتی مک‌فلای با ماشین دلوریان.'],
-          ['کلاسیک جهان', 'فیلم موزیکال «آواز در باران (Singin’ in the Rain)» محصول چه سالی است؟', ['۱۹۵۲', '۱۹۳۹', '۱۹۶۸', '۱۹۷۷'], 0, 'با بازی جین کلی.'],
-          ['دهه ۷۰ میلادی', 'فیلم «جنگ ستارگان: امیدی تازه (Star Wars: A New Hope)» در چه سالی اکران شد؟', ['۱۹۷۷', '۱۹۶۷', '۱۹۸۷', '۱۹۹۷'], 0, 'ساخته جورج لوکاس.'],
-          ['دهه ۷۰ میلادی', 'فیلم «آرواره‌ها (Jaws)» نخستین بلاک‌باستر تابستانی سینما محصول چه سالی است؟', ['۱۹۷۵', '۱۹۶۵', '۱۹۸۵', '۱۹۹۰'], 0, 'ساخته استیون اسپیلبرگ.'],
-          ['نوستالژی ایران', 'فیلم «هامون (Hamoun)» ساخته داریوش مهرجویی محصول چه سالی است؟', ['۱۳۶۸', '۱۳۵۸', '۱۳۷۸', '۱۳۸۸'], 0, 'پایان دهه ۶۰ شمسی.'],
-          ['نوستالژی ایران', 'فیلم «اجاره‌نشین‌ها (The Tenants)» محصول چه سالی است؟', ['۱۳۶۵', '۱۳۵۵', '۱۳۷۵', '۱۳۸۵'], 0, 'کمدی کلاسیک دهه ۶۰.'],
-          ['دهه ۸۰ میلادی', 'فیلم «ئی.تی. موجود فرازمینی (E.T. the Extra-Terrestrial)» در چه سالی اکران شد؟', ['۱۹۸۲', '۱۹۷۲', '۱۹۹۲', '۱۹۷۷'], 0, 'محبوب‌ترین فیلم علمی-تخیلی دهه ۸۰.'],
-          ['دهه ۹۰ میلادی', 'فیلم «ماتریکس (The Matrix)» در چه سالی اکران شد؟', ['۱۹۹۹', '۱۹۸۹', '۲۰۰۵', '۱۹۹۲'], 0, 'آخرین سال قرن بیستم.'],
-          ['کلاسیک جهان', 'فیلم «بر باد رفته (Gone with the Wind)» در چه سالی اکران شد؟', ['۱۹۳۹', '۱۹۴۹', '۱۹۵۹', '۱۹۲۹'], 0, 'برنده ۸ اسکار رقابتی در سال ۱۹۳۹.'],
-          ['نوستالژی ایران', 'فیلم «دونده (The Runner)» ساخته امیر نادری محصول چه سالی است؟', ['۱۳۶۳', '۱۳۵۳', '۱۳۷۳', '۱۳۸۳'], 0, 'با بازی مجید نیرومند در آبادان.'],
-          ['نوستالژی ایران', 'فیلم «باشو، غریبه‌ی کوچک (Bashu, the Little Stranger)» در چه سالی ساخته شد؟', ['۱۳۶۴', '۱۳۵۴', '۱۳۷۴', '۱۳۸۴'], 0, 'ساخته بهرام بیضایی.'],
-          ['دهه ۹۰ میلادی', 'فیلم «شیرشاه (The Lion King)» کلاسیک دیزنی در چه سالی اکران شد؟', ['۱۹۹۴', '۱۹۸۸', '۲۰۰۰', '۱۹۹۰'], 0, 'با موسیقی التون جان و هانس زیمر.'],
-          ['کلاسیک جهان', 'فیلم «۱۲ مرد خشمگین (12 Angry Men)» در چه سالی اکران شد؟', ['۱۹۵۷', '۱۹۴۴', '۱۹۶۸', '۱۹۷۵'], 0, 'با بازی هنری فوندا.'],
-          ['دهه ۲۰۰۰', 'نخستین قسمت «ارباب حلقه‌ها: یاران حلقه (The Fellowship of the Ring)» چه سالی اکران شد؟', ['۲۰۰۱', '۱۹۹۷', '۲۰۰۵', '۱۹۹۹'], 0, 'آغاز سه‌گانه پیتر جکسون.']
+          ['نوستالژی ایران', 'دو فیلم جریان‌ساز «گاو (The Cow)» و «قیصر (Qeysar)» در چه سالی ساخته شدند؟', ['۱۳۴۸', '۱۳۳۸', '۱۳۵۸', '۱۳۶۸'], 0, 'سال سرنوشت‌ساز سینمای ایران.']
         ],
         risk: [
           ['دوئل ریسکی', 'کدام فیلم نخستین دنباله سینمایی تاریخ بود که اسکار بهترین فیلم را برد؟', ['پدرخوانده: بخش دوم (The Godfather Part II)', 'ترمیناتور ۲ (Terminator 2)', 'بیگانه ۲ (Aliens)', 'شوالیه تاریکی (The Dark Knight)'], 0, 'محصول ۱۹۷۴ به کارگردانی فرانسیس فورد کاپولا.'],
           ['دوئل ریسکی', 'هیث لجر برای بازی در نقش کدام شخصیت در «شوالیه تاریکی (The Dark Knight)» اسکار گرفت؟', ['جوکر (Joker)', 'بتمن (Batman)', 'هاروی دنت (Harvey Dent)', 'پنگوئن (Penguin)'], 0, 'اسکار بهترین بازیگر نقش مکمل مرد ۲۰۰۹.'],
           ['دوئل ریسکی', 'فیلم «دایره (The Circle)» ساخته جعفر پناهی برنده چه جایزه بزرگی شد؟', ['شیر طلایی جشنواره ونیز', 'نخل طلای کن', 'خرس طلایی برلین', 'اسکار'], 0, 'جشنواره فیلم ونیز سال ۲۰۰۰.'],
-          ['دوئل ریسکی', 'مارتین اسکورسیزی سرانجام برای کدام فیلم اسکار بهترین کارگردانی را برد؟', ['رفتگان (The Departed)', 'پسران خوب (Goodfellas)', 'راننده تاکسی (Taxi Driver)', 'ایرلندی (The Irishman)'], 0, 'مراسم اسکار ۲۰۰۷.'],
-          ['دوئل ریسکی', 'فیلم «گاو (The Cow)» (۱۳۴۸) بر اساس داستانی از کدام نویسنده است؟', ['غلامحسین ساعدی', 'صادق هدایت', 'هوشنگ گلشیری', 'محمود دولت‌آبادی'], 0, 'از مجموعه داستان «عزاداران بیل».'],
-          ['دوئل ریسکی', 'مریل استریپ در مجموع چند جایزه اسکار بازیگری برده است؟', ['۳ اسکار', '۱ اسکار', '۵ اسکار', 'بدون اسکار'], 0, 'با بیش از ۲۰ بار نامزدی اسکار.'],
-          ['دوئل ریسکی', 'فیلم «جایی برای پیرمردها نیست (No Country for Old Men)» ساخته کیست؟', ['برادران کوئن (Coen Brothers)', 'دیوید لینچ', 'کوئنتین تارانتینو', 'مارتین اسکورسیزی'], 0, 'برنده اسکار بهترین فیلم ۲۰۰۸.'],
-          ['دوئل ریسکی', 'گی‌یرمو دل تورو برای کدام فیلم اسکار بهترین کارگردانی را کسب کرد؟', ['شکل آب (The Shape of Water)', 'هزارتوی پن (Pan’s Labyrinth)', 'پینوکیو (Pinocchio)', 'حاشیه اقیانوس آرام (Pacific Rim)'], 0, 'مراسم اسکار ۲۰۱۸.'],
-          ['دوئل ریسکی', 'اورسن ولز شاهکار «همشهری کین (Citizen Kane)» را در چه سنی کارگردانی کرد؟', ['۲۵ سالگی', '۴۰ سالگی', '۵۲ سالگی', '۳۳ سالگی'], 0, 'یکی از جوان‌ترین کارگردانان تاریخ سینما.'],
-          ['دوئل ریسکی', 'پدرو آلمودوار کارگردان سرشناس اهل کدام کشور است؟', ['اسپانیا', 'آرژانتین', 'مکزیک', 'برزیل'], 0, 'سازنده «همه‌چیز درباره مادرم (All About My Mother)».'],
-          ['دوئل ریسکی', 'فیلم «ابد و یک روز (Life and a Day)» در جشنواره فجر چند سیمرغ بلورین برد؟', ['۹ سیمرغ', '۳ سیمرغ', '۵ سیمرغ', '۲ سیمرغ'], 0, 'رکورددار سی‌وچهارمین جشنواره فیلم فجر.'],
-          ['دوئل ریسکی', 'فیلم «انگل (Parasite)» در اسکار ۲۰۲۰ چند جایزه اسکار به دست آورد؟', ['۴ اسکار', '۱ اسکار', '۲ اسکار', '۷ اسکار'], 0, 'بهترین فیلم، کارگردانی، فیلم‌نامه اورجینال و فیلم بین‌المللی.'],
-          ['دوئل ریسکی', 'کدام سه فیلم در تاریخ سینما با ۱۱ جایزه اسکار رکورددار مشترک هستند؟', ['تایتانیک، بن‌هور و ارباب حلقه‌ها: بازگشت پادشاه (Titanic, Ben-Hur & Return of the King)', 'پدرخوانده، روانی و سرگیجه', 'فارست گامپ، ماتریکس و اینسپشن', 'شوالیه تاریکی، اوپنهایمر و تلماسه'], 0, 'هر سه فیلم ۱۱ جایزه اسکار برده‌اند.'],
-          ['دوئل ریسکی', 'دنیل دی-لوئیس (Daniel Day-Lewis) چند اسکار بهترین بازیگر نقش اول مرد برده است؟', ['۳ اسکار', '۱ اسکار', '۲ اسکار', '۴ اسکار'], 0, 'تنها بازیگر مرد با ۳ اسکار نقش اول.'],
-          ['دوئل ریسکی', 'کدام کارگردان با ۴ اسکار بهترین کارگردانی رکورددار تاریخ اسکار است؟', ['جان فورد (John Ford)', 'استیون اسپیلبرگ', 'آلفرد هیچکاک', 'مارتین اسکورسیزی'], 0, 'استاد سینمای کلاسیک و وسترن آمریکا.'],
-          ['دوئل ریسکی', 'فیلم «۱۹۱۷ (1917)» به کارگردانی سم مندس به چه ویژگی تصویری معروف است؟', ['نمایش پیوسته و به‌ظاهر یک‌برداشتی', 'فیلم‌برداری سیاه‌وسفید صامت', 'انیمیشن استاپ‌موشن', 'روایت غیرخطی معکوس'], 0, 'با فیلم‌برداری راجر دیکینز.'],
-          ['دوئل ریسکی', 'کدام فیلم نخستین انیمیشن تاریخ بود که نامزد اسکار بهترین فیلم سال شد؟', ['دیو و دلبر (Beauty and the Beast)', 'داستان اسباب‌بازی (Toy Story)', 'شیرشاه (The Lion King)', 'بالا (Up)'], 0, 'محصول سال ۱۹۹۱ دیزنی.'],
-          ['دوئل ریسکی', 'فیلم «سکوت بره‌ها (The Silence of the Lambs)» چه افتخار نادری در اسکار کسب کرد؟', ['بردن هر ۵ جایزه اصلی اسکار (Big Five)', 'بردن ۱۱ جایزه اسکار', 'نخستین فیلم علمی-تخیلی برنده اسکار', 'نخستین فیلم صامت برنده اسکار'], 0, 'بهترین فیلم، کارگردانی، بازیگر مرد، بازیگر زن و فیلم‌نامه.'],
-          ['دوئل ریسکی', 'کدام بازیگر برای نقش جوکر در فیلم «جوکر (Joker)» (2019) اسکار بهترین بازیگر مرد برد؟', ['واکین فینیکس (Joaquin Phoenix)', 'هیث لجر (Heath Ledger)', 'جک نیکلسون (Jack Nicholson)', 'جرد لتو (Jared Leto)'], 0, 'ساخته تاد فیلیپس.'],
-          ['دوئل ریسکی', 'کدام فیلم ایرانی برنده جایزه بزرگ هیئت داوران جشنواره کن ۲۰۲۱ شد؟', ['قهرمان (A Hero)', 'فروشنده (The Salesman)', 'طعم گیلاس (Taste of Cherry)', 'متری شیش و نیم (Just 6.5)'], 0, 'ساخته اصغر فرهادی.'],
-          ['دوئل ریسکی', 'آکیرا کوروساوا برای کدام فیلم اسکار افتخاری و الهام‌بخش نسل‌های بعدی سینما شد؟', ['راشومون و هفت سامورایی (Rashomon & Seven Samurai)', 'پدرخوانده', 'تایتانیک', 'اینسپشن'], 0, 'فیلم «راشومون (Rashomon)» سینمای ژاپن را به جهان معرفی کرد.'],
-          ['دوئل ریسکی', 'نام سیاره بیابانی محل استخراج ماده «ادویه (Spice)» در فیلم «تلماسه (Dune)» چیست؟', ['آراکیس (Arrakis)', 'پاندورا (Pandora)', 'تاتوئین (Tatooine)', 'کریپتون (Krypton)'], 0, 'بر اساس رمان علمی-تخیلی فرانک هربرت.'],
-          ['دوئل ریسکی', 'کدام فیلم نخستین اثر تاریخ بود که جایزه اسکار بهترین فیلم را در سال ۱۹۲۹ برد؟', ['بال‌ها (Wings)', 'طلوع (Sunrise)', 'خواننده جاز (The Jazz Singer)', 'چراغ‌های شهر (City Lights)'], 0, 'فیلم صامت درباره خلبانان جنگ جهانی اول.'],
-          ['دوئل ریسکی', 'کدام فیلم کوتاه عباس کیارستمی درباره پسربچه‌ای است که برای دیدن مسابقه فوتبال به تهران می‌رود؟', ['مسافر (The Traveler)', 'نان و کوچه (Bread and Alley)', 'زنگ تفریح (Breaktime)', 'تجربه (The Experience)'], 0, 'ساخته سال ۱۳۵۳ شمسی.'],
-          ['دوئل ریسکی', 'فیلم «بردمن (Birdman)» (2014) کدام جایزه اصلی اسکار را کسب کرد؟', ['بهترین فیلم و بهترین کارگردانی', 'فقط بهترین جلوه‌های ویژه', 'بهترین انیمیشن', 'بهترین مستند'], 0, 'ساخته الخاندرو گونسالس ایناریتو.'],
-          ['دوئل ریسکی', 'در فیلم «ارباب حلقه‌ها: بازگشت پادشاه (The Return of the King)»، فیلم چند نامزدی اسکار داشت و چند جایزه برد؟', ['۱۱ نامزدی و ۱۱ جایزه (صد درصد موفقیت)', '۱۱ نامزدی و ۵ جایزه', '۸ نامزدی و ۸ جایزه', '۱۴ نامزدی و ۱۱ جایزه'], 0, 'بیشترین پیروزی کامل در تاریخ اسکار.'],
-          ['دوئل ریسکی', 'کدام فیلم استنلی کوبریک درباره آموزش سربازان و جنگ ویتنام است؟', ['غلاف تمام‌فلزی (Full Metal Jacket)', 'پرتقال کوکی (A Clockwork Orange)', 'دکتر استرنج‌لاو (Dr. Strangelove)', 'بری لیندون (Barry Lyndon)'], 0, 'محصول سال ۱۹۸۷.'],
-          ['دوئل ریسکی', 'فیلم «دکتر استرنج‌لاو (Dr. Strangelove)» ساخته کوبریک در چه ژانری است؟', ['کمدی سیاه و طنز سیاسی', 'موزیکال عاشقانه', 'ترسناک ماورایی', 'وسترن'], 0, 'با بازی پیتر سلرز در سه نقش متفاوت.'],
-          ['دوئل ریسکی', 'فیلم «پارک ژوراسیک (Jurassic Park)» بر اساس رمان کدام نویسنده ساخته شد؟', ['مایکل کرایتون (Michael Crichton)', 'استفن کینگ (Stephen King)', 'آیزاک آسیموف (Isaac Asimov)', 'ژول ورن (Jules Verne)'], 0, 'نویسنده و پزشک آمریکایی.'],
-          ['دوئل ریسکی', 'نام قصر مشهور چارلز فاستر کین در «همشهری کین (Citizen Kane)» چیست؟', ['زانادو (Xanadu)', 'تارا (Tara)', 'موردر (Mordor)', 'هاگوارتز (Hogwarts)'], 0, 'عبارت معروف «رزباد (Rosebud)» نیز در همین فیلم است.']
+          ['دوئل ریسکی', 'مارتین اسکورسیزی سرانجام برای کدام فیلم اسکار بهترین کارگردانی را برد؟', ['رفتگان (The Departed)', 'پسران خوب (Goodfellas)', 'راننده تاکسی (Taxi Driver)', 'ایرلندی (The Irishman)'], 0, 'مراسم اسکار ۲۰۰۷.']
         ],
-
-        // =====================================================================
-        // MUSIC CATEGORY 2: حدس ترانه ایرانی — 40 Questions
-        // =====================================================================
+        music_singer_ir: [
+          ['خواننده ایرانی', 'خواننده ترانه ماندگار «جمعه» با آهنگسازی اسفندیار منفردزاده کیست؟', ['فرهاد مهراد', 'فریدون فروغی', 'داریوش اقبالی', 'ابی'], 0, 'از خوانندگان شاخص راک و ترانه معاصر ایران.'],
+          ['خواننده ایرانی', 'خواننده ترانه «کوچه‌ها» و «شانه» کیست؟', ['ابی', 'سیاوش قمیشی', 'عارف', 'مازیار'], 0, 'صاحب صدای بم و پرقدرت در ترانه ایرانی.'],
+          ['خواننده ایرانی', 'خواننده تصنیف معروف «مرغ سحر» در اجرای شاخص دهه پنجاه و شصت کیست؟', ['محمدرضا شجریان', 'ایرج بسطامی', 'شهرام ناظری', 'علیرضا افتخاری'], 0, 'استاد آواز و موسیقی اصیل ایرانی.'],
+          ['خواننده ایرانی', 'خواننده ترانه «یار دبستانی من» و «نیاز» کیست؟', ['فریدون فروغی', 'حبیب محبیان', 'فرهاد مهراد', 'ویگن'], 0, 'از خوانندگان ماندگار دهه پنجاه.'],
+          ['خواننده ایرانی', 'خواننده ترانه «گل سنگم» و «سوغاتی» کیست؟', ['هایده', 'مهستی', 'گوگوش', 'الهه'], 0, 'با صدایی رسا و تأثیرگذار.'],
+          ['خواننده ایرانی', 'خواننده قطعه «کولی» و «مرد تنهای شب» کیست؟', ['حبیب محبیان', 'سیاوش قمیشی', 'داریوش اقبالی', 'ستار'], 0, 'آهنگساز و خواننده ایرانی.'],
+          ['خواننده ایرانی', 'خواننده قطعه «کجایی؟» و «آهای خبردار» کیست؟', ['محسن چاوشی', 'همایون شجریان', 'علیرضا قربانی', 'محسن یگانه'], 0, 'خواننده و آهنگساز شناخته‌شده معاصر.'],
+          ['خواننده ایرانی', 'خواننده قطعه «چه بگویم» و «رفیق» با موسیقی فردین خلعتبری کیست؟', ['علیرضا قربانی', 'سالار عقیلی', 'محمد معتمدی', 'همایون شجریان'], 0, 'دارای اجرای پرکشش و احساسی.'],
+          ['خواننده ایرانی', 'خواننده قطعه «خواب‌های طلایی» با آهنگسازی تهمورس پورناظری کیست؟', ['همایون شجریان', 'محمدرضا شجریان', 'علیرضا قربانی', 'سالار عقیلی'], 0, 'خواننده موسیقی ایرانی و تلفیقی.'],
+          ['خواننده ایرانی', 'خواننده ترانه «سلطان قلب‌ها» با آهنگسازی انوشیروان روحانی کیست؟', ['عارف', 'ویگن', 'معین', 'ستار'], 0, 'از ترانه‌های خاطره‌انگیز دهه چهل و پنجاه.']
+        ],
         music_guess_song: [
           ['حدس ترانه ایرانی', 'ترانه‌ای با مضمون نوستالژی زنگ مدرسه و بوی بهار که با صدای فرهاد جاودانه شد چیست؟', ['بوی عیدی', 'جمعه', 'کوچه‌های شهر', 'پرنده‌ها'], 0, 'یادآور اول مهر و بوی کاغذ رنگی.'],
           ['حدس ترانه ایرانی', 'ترانه مشهور محسن چاوشی با شعر وحشی بافقی و حسرت دیدار که با عبارت «کجایی؟» شناخته می‌شود چیست؟', ['کجایی؟', 'افسار', 'هم‌خواب', 'چشمان سیاه'], 0, 'از قطعات بسیار شناخته‌شده محسن چاوشی.'],
@@ -1362,44 +1251,10 @@
           ['حدس ترانه ایرانی', 'ترانه ماندگار فرهاد مهراد با شعر شهیار قنبری که از سکوت و تکرار روزهای هفته می‌گوید چیست؟', ['جمعه', 'بوی عیدی', 'مرد تنها', 'کوچه‌های شهر'], 0, 'با ملودی اسفندیار منفردزاده.'],
           ['حدس ترانه ایرانی', 'ترانه معروف سیاوش قمیشی که درباره کوچ و پرواز پرندگان در آسمان است چیست؟', ['پرنده‌ها', 'سفر', 'فرنگیس', 'غروب'], 0, 'با شعر اردلان سرفراز.'],
           ['حدس ترانه ایرانی', 'ترانه معروف داریوش اقبالی که با شعر ایرج جنتی عطایی درباره رهایی و پرواز است چیست؟', ['رهایی', 'یاور همیشه مؤمن', 'قفس', 'فریاد'], 0, 'با آهنگسازی بابک بیات.'],
-          ['حدس ترانه ایرانی', 'ترانه پرطرفدار ابی با شعر اردلان سرفراز و آهنگ حسن شماعی‌زاده که نامش «شانه» است چه فضایی دارد؟', ['شانه', 'غروب', 'کابوس', 'دعای باران'], 0, 'ترانه‌ای صمیمی و احساسی با صدای ابی.'],
           ['حدس ترانه ایرانی', 'ترانه معروف هایده با شعر بیژن ترقی و آهنگ انوشیروان روحانی که درباره شکستن دل و سنگ است چیست؟', ['گل سنگم', 'سوغاتی', 'ساقی', 'پاییز'], 0, 'یکی از ماندگارترین ترانه‌های ایرانی.'],
-          ['حدس ترانه ایرانی', 'ترانه خاطره‌انگیز عارف با آهنگ انوشیروان روحانی که در فیلمی به همین نام نیز ماندگار شد چیست؟', ['سلطان قلب‌ها', 'عروسک', 'گل‌های کاغذی', 'قصر طلا'], 0, 'با ملودی شاد و نوستالژیک.'],
-          ['حدس ترانه ایرانی', 'ترانه مشهور حبیب محبیان از آلبوم «مرد تنهای شب» که درباره زندگی کولی‌وار و آزاد است چیست؟', ['کولی', 'کوچ', 'شهلای من', 'خواب سرخ'], 0, 'با گیتار و صدای حبیب.'],
-          ['حدس ترانه ایرانی', 'ترانه معروف فریدون فروغی با شعر منصور تهرانی که یادآور مدرسه و هم‌کلاسی‌هاست چیست؟', ['یار دبستانی من', 'قریه', 'آدمک', 'نیاز'], 0, 'با حال‌و‌هوای همدلی و یاد یاران.'],
-          ['حدس ترانه ایرانی', 'ترانه ماندگار گوگوش با شعر ایرج جنتی عطایی که با تصویر پل و جدایی همراه است چیست؟', ['پل', 'کویر', 'مخلوق', 'تلاطم'], 0, 'از آثار شاخص دوران طلایی گوگوش.'],
-          ['حدس ترانه ایرانی', 'ترانه معروف گوگوش با فضای صحرا، تنهایی و انتظار که با شعر ایرج جنتی عطایی ساخته شد چیست؟', ['کویر', 'پل', 'غریب آشنا', 'همسفر'], 0, 'با ملودی حسن شماعی‌زاده.'],
-          ['حدس ترانه ایرانی', 'تصنیف قدیمی و ماندگار با شعر ملک‌الشعرای بهار که خطاب به پرنده سحر می‌نالد چیست؟', ['مرغ سحر', 'بهار دلنشین', 'ایران جوان', 'امشب شب مهتابه'], 0, 'با آهنگسازی مرتضی نی‌داوود.'],
           ['حدس ترانه ایرانی', 'تصنیف بهاری با شعر معینی کرمانشاهی و آهنگ روح‌الله خالقی که با صدای بنان جاودانه شد چیست؟', ['بهار دلنشین', 'مرغ سحر', 'وطنم', 'سرو و آینه'], 0, 'یادآور شکوفه‌های بهاری.'],
-          ['حدس ترانه ایرانی', 'قطعه معروف محسن چاوشی با شعر باباطاهر و فضای پرتعلیق که با عبارت «آهای خبردار» شناخته می‌شود چیست؟', ['آهای خبردار', 'کجایی؟', 'هم‌خواب', 'چشمان سیاه'], 0, 'از قطعات شاخص آلبوم امیر بی‌گزند.'],
-          ['حدس ترانه ایرانی', 'قطعه معروف علیرضا قربانی با موسیقی فردین خلعتبری که با پرسش «چه بگویم» آغاز می‌شود چیست؟', ['چه بگویم', 'رفیق', 'سرو و آینه', 'خواب‌های طلایی'], 0, 'با شعری از افشین یداللهی.'],
-          ['حدس ترانه ایرانی', 'قطعه شناخته‌شده چارتار با شعر و تنظیم الکترونیک-ارکسترال که درباره حضور و دلتنگی است چیست؟', ['من و تو', 'باران تویی', 'آشوب', 'دریاچه'], 0, 'با صدای امید نعمتی و موسیقی آرش فتحی و احسان حائری.'],
-          ['حدس ترانه ایرانی', 'ترانه پرشنونده شادمهر عقیلی با فضای بارانی و احساسی که با «هوای تازه» شناخته می‌شود چیست؟', ['هوای تازه', 'دلتنگی', 'بارون', 'گریه نکن'], 0, 'از قطعات معروف شادمهر عقیلی.'],
-          ['حدس ترانه ایرانی', 'قطعه معروف محسن یگانه با ملودی احساسی و روایت مراقبت و دلتنگی چیست؟', ['بهت', 'مواظب خودت باش', 'نشانی', 'سکوت'], 0, 'از ترانه‌های محبوب پاپ ایرانی.'],
-          ['حدس ترانه ایرانی', 'قطعه ماندگار مرتضی پاشایی با ترانه مهرزاد امیرخانی که با عبارت «نگران منی» شناخته می‌شود چیست؟', ['نگران منی', 'عشق یعنی', 'لیلا', 'مجنون'], 0, 'با ملودی و اجرای احساسی.'],
-          ['حدس ترانه ایرانی', 'قطعه معروف احسان خواجه‌امیری که با حس وداع و یادگار همراه است چیست؟', ['سلام آخر', 'خاطرات تو', 'حرف آخر', 'گریه داره'], 0, 'از قطعات شناخته‌شده پاپ.'],
-          ['حدس ترانه ایرانی', 'قطعه معروف سیروان خسروی که با احساس غصه و جدایی همراه است چیست؟', ['بغض', 'چرا رفتی', 'ساعت ۹', 'تنها نرو'], 0, 'با تنظیم الکترونیک-پاپ.'],
-          ['حدس ترانه ایرانی', 'قطعه معروف ایرج بسطامی با موسیقی پرویز مشکاتیان و شعر نیما یوشیج درباره شب مهتابی چیست؟', ['امشب شب مهتابه', 'بهار دلنشین', 'مرغ سحر', 'وطنم'], 0, 'از آثار شاخص موسیقی اصیل ایرانی.'],
-          ['حدس ترانه ایرانی', 'قطعه معروف بنیامین بهادری از آلبوم ۸۸ با فضای آرام و دلنشین چیست؟', ['همه‌چیز آرومه', 'سفر', 'دنیا دیگه مثل تو نداره', 'خاطره'], 0, 'با شعر فرید احمدی.'],
-          ['حدس ترانه ایرانی', 'ترانه معروف هایده با شعر اردلان سرفراز و آهنگ محمد حیدری درباره «سوغاتی» چیست؟', ['سوغاتی', 'گل سنگم', 'ساقی', 'پاییز'], 0, 'از ترانه‌های بسیار محبوب تاریخ موسیقی ایران.'],
-          ['حدس ترانه ایرانی', 'قطعه معروف مهدی یراحی با ترانه روزبه بمانی درباره شب‌های روشن چیست؟', ['شب‌های روشن', 'خدایا', 'امپراتور', 'من و تو'], 0, 'با ملودی و صدای مهدی یراحی.'],
-          ['حدس ترانه ایرانی', 'قطعه معروف فرزاد فرزین با حال‌و‌هوای سفر و جاده چیست؟', ['جاده', 'عشق', 'روزهای تاریک', 'ماه عسل'], 0, 'از قطعات پرانرژی فرزاد فرزین.'],
-          ['حدس ترانه ایرانی', 'قطعه معروف سالار عقیلی با مضمون میهن و عشق به خاک ایران چیست؟', ['وطنم', 'ایران جوان', 'بهار دلنشین', 'چه بگویم'], 0, 'همراه با ارکستر و فضای ملی.'],
-          ['حدس ترانه ایرانی', 'ترانه معروف ویگن با حس‌و‌حال دریا و ساحل چیست؟', ['دریای من', 'عروسک', 'مهتاب', 'سحر'], 0, 'با صدای مخملی ویگن.'],
-          ['حدس ترانه ایرانی', 'قطعه معروف کوروش یغمایی از دهه پنجاه که درباره «گل صد برگ» است چیست؟', ['گل صد برگ', 'دل من', 'پاییز', 'حاجی فیروز'], 0, 'از آثار کلاسیک راک ایرانی.'],
-          ['حدس ترانه ایرانی', 'ترانه معروف معین درباره عشق، امید و «نیاز» چیست؟', ['نیاز', 'هوای من', 'سفر', 'بت'], 0, 'با صدای احساسی معین.'],
-          ['حدس ترانه ایرانی', 'ترانه معروف مهستی درباره فصل برگ‌ریزان و «پاییز» چیست؟', ['پاییز', 'غریب آشنا', 'گل سنگم', 'کویر'], 0, 'با ملودی و اجرای ماندگار مهستی.'],
-          ['حدس ترانه ایرانی', 'قطعه معروف علی زند وکیلی با حال‌و‌هوای ابر و آسمان چیست؟', ['آسمان ابری', 'دریا', 'لالایی', 'شب‌های تهران'], 0, 'با تنظیم تلفیقی و شاعرانه.'],
-          ['حدس ترانه ایرانی', 'قطعه معروف بهنام بانی که با «ماه من» شناخته می‌شود چیست؟', ['ماه من', 'آبی', 'عاشقم کرده', 'چه بخوای چه نخوای'], 0, 'از قطعات ریتمیک پاپ معاصر.'],
-          ['حدس ترانه ایرانی', 'قطعه معروف محسن ابراهیم‌زاده که با «زیبای من» شناخته می‌شود چیست؟', ['زیبای من', 'عاشقانه', 'شب‌های دیوانگی', 'پروانه'], 0, 'از آثار پرطرفدار پاپ.'],
-          ['حدس ترانه ایرانی', 'قطعه معروف چارتار درباره بارش باران چیست؟', ['باران تویی', 'من و تو', 'آشوب', 'دریاچه'], 0, 'با شعر احسان حائری و آهنگ آرش فتحی.'],
-          ['حدس ترانه ایرانی', 'ترانه معروف ستار درباره کبوتر و پرواز چیست؟', ['کبوتر', 'سایه', 'شب', 'دل'], 0, 'با ترانه و ملودی خاطره‌انگیز.'],
-          ['حدس ترانه ایرانی', 'قطعه معروف محمد معتمدی در موسیقی اصیل و تلفیقی با مضمون «سرو و آینه» چیست؟', ['سرو و آینه', 'مستانه', 'وطنم', 'خواب‌های طلایی'], 0, 'با صدای گرم و اصیل محمد معتمدی.']
+          ['حدس ترانه ایرانی', 'قطعه معروف ایرج بسطامی با موسیقی پرویز مشکاتیان و شعر نیما یوشیج درباره شب مهتابی چیست؟', ['امشب شب مهتابه', 'بهار دلنشین', 'مرغ سحر', 'وطنم'], 0, 'از آثار شاخص موسیقی اصیل ایرانی.']
         ],
-
-        // =====================================================================
-        // MUSIC CATEGORY 3: موسیقی فیلم ایرانی — 40 Questions
-        // =====================================================================
         music_film_score: [
           ['موسیقی فیلم ایرانی', 'آهنگساز موسیقی متن ماندگار فیلم «هامون (Hamoun)» (۱۳۶۸) کیست؟', ['ناصر چشم‌آذر', 'مجید انتظامی', 'حسین علیزاده', 'بابک بیات'], 0, 'خالق آلبوم و موسیقی شاخص باران عشق.'],
           ['موسیقی فیلم ایرانی', 'آهنگساز موسیقی متن فیلم «سوته‌دلان (Sooteh-Delan)» (۱۳۵۶) ساخته علی حاتمی کیست؟', ['فرهاد فخرالدینی', 'مرتضی حنانه', 'روح‌الله خالقی', 'پرویز مشکاتیان'], 0, 'با فضاسازی اصیل و حزن‌انگیز.'],
@@ -1408,44 +1263,10 @@
           ['موسیقی فیلم ایرانی', 'آهنگساز موسیقی متن فیلم «جدایی نادر از سیمین (A Separation)» و «فروشنده (The Salesman)» کیست؟', ['ستار اورکی', 'ناصر چشم‌آذر', 'فرهاد فخرالدینی', 'مرتضی حنانه'], 0, 'همکاری با اصغر فرهادی.'],
           ['موسیقی فیلم ایرانی', 'آهنگساز موسیقی متن فیلم «درباره الی (About Elly)» (۱۳۸۷) کیست؟', ['پیمان یزدانیان', 'مجید انتظامی', 'حسین علیزاده', 'اردوان کامکار'], 0, 'پیانیست و آهنگساز فیلم‌های ایرانی.'],
           ['موسیقی فیلم ایرانی', 'حسین علیزاده موسیقی متن کدام فیلم بهمن قبادی را ساخت؟', ['لاک‌پشت‌ها هم پرواز می‌کنند (Turtles Can Fly)', 'هامون (Hamoun)', 'آژانس شیشه‌ای (The Glass Agency)', 'قیصر (Qeysar)'], 0, 'با بهره‌گیری از تار و سازهای ایرانی/کردی.'],
-          ['موسیقی فیلم ایرانی', 'در فیلم «طعم گیلاس (Taste of Cherry)» ساخته عباس کیارستمی، کدام قطعه موسیقی در تیتراژ پایانی شنیده می‌شود؟', ['قطعه «زندگی چیست» با صدای لویی آرمسترانگ', 'سمفونی نهم بتهوون', 'مارش امپراتوری', 'آواز در باران'], 0, 'تضاد شاعرانه با فضای خلوت جاده.'],
           ['موسیقی فیلم ایرانی', 'آهنگساز موسیقی متن فیلم «مادر (Mother)» (۱۳۶۸) ساخته علی حاتمی کیست؟', ['کامبیز روشن‌روان', 'فرهاد فخرالدینی', 'ناصر چشم‌آذر', 'مجید انتظامی'], 0, 'همراه با فضای گرم و نوستالژیک خانه مادر.'],
-          ['موسیقی فیلم ایرانی', 'آهنگساز موسیقی متن فیلم «آژانس شیشه‌ای (The Glass Agency)» (۱۳۷۶) کیست؟', ['مجید انتظامی', 'ناصر چشم‌آذر', 'بابک بیات', 'کارن همایونفر'], 0, 'ساخته ابراهیم حاتمی‌کیا.'],
-          ['موسیقی فیلم ایرانی', 'کارن همایونفر برای موسیقی متن کدام فیلم‌ها شناخته می‌شود؟', ['ماجرای نیمروز و به رنگ ارغوان', 'هامون و اجاره‌نشین‌ها', 'گاو و پستچی', 'سوته‌دلان و کمال‌الملک'], 0, 'آهنگساز برنده سیمرغ بلورین.'],
-          ['موسیقی فیلم ایرانی', 'آهنگساز موسیقی متن فیلم «عروس (The Bride)» (۱۳۶۸) ساخته بهروز افخمی کیست؟', ['بابک بیات', 'ناصر چشم‌آذر', 'مجید انتظامی', 'حسین علیزاده'], 0, 'با حال‌و‌هوای عاشقانه و پرشور.'],
-          ['موسیقی فیلم ایرانی', 'آهنگساز موسیقی متن فیلم «مارمولک (The Lizard)» (۱۳۸۲) ساخته کمال تبریزی کیست؟', ['محمدرضا علیقلی', 'ناصر چشم‌آذر', 'مجید انتظامی', 'پیمان یزدانیان'], 0, 'با ترکیب فضای طنز و ملودی‌های ایرانی.'],
-          ['موسیقی فیلم ایرانی', 'آهنگساز موسیقی متن فیلم «بچه‌های آسمان (Children of Heaven)» (۱۳۷۵) کیست؟', ['کیوان جهانشاهی', 'مجید انتظامی', 'فرهاد فخرالدینی', 'حسین علیزاده'], 0, 'ساخته مجید مجیدی.'],
-          ['موسیقی فیلم ایرانی', 'آهنگساز موسیقی متن فیلم «رنگ خدا (The Color of Paradise)» (۱۳۷۸) کیست؟', ['علیرضا کهن‌دیری', 'مجید انتظامی', 'پیمان یزدانیان', 'ستار اورکی'], 0, 'همراه با فضای طبیعت و باران.'],
-          ['موسیقی فیلم ایرانی', 'آهنگساز موسیقی متن فیلم «باران (Baran)» (۱۳۷۹) ساخته مجید مجیدی کیست؟', ['محمدرضا علیقلی', 'کیوان جهانشاهی', 'علیرضا کهن‌دیری', 'حسین علیزاده'], 0, 'با ملودی‌های لطیف و شاعرانه.'],
-          ['موسیقی فیلم ایرانی', 'آهنگساز موسیقی متن فیلم «گاو (The Cow)» (۱۳۴۸) ساخته داریوش مهرجویی کیست؟', ['هرمز فرهت', 'مرتضی حنانه', 'اسفندیار منفردزاده', 'احمد پژمان'], 0, 'از آثار شاخص موسیقی فیلم در سینمای ایران.'],
           ['موسیقی فیلم ایرانی', 'اسفندیار منفردزاده موسیقی متن کدام فیلم معروف مسعود کیمیایی را ساخت؟', ['قیصر (Qeysar) و گوزن‌ها (The Deer)', 'مادر و سوته‌دلان', 'هامون و اجاره‌نشین‌ها', 'بچه‌های آسمان و باران'], 0, 'با تم‌های ماندگار و پرتنش.'],
-          ['موسیقی فیلم ایرانی', 'احمد پژمان موسیقی متن کدام فیلم‌های مطرح سینمای ایران را ساخته است؟', ['از کرخه تا راین و بوی پیراهن یوسف', 'اجاره‌نشین‌ها و لیلی با من است', 'مارمولک و ورود آقایان ممنوع', 'مهمان مامان و سنتوری'], 0, 'آهنگساز ایرانی مقیم آمریکا.'],
-          ['موسیقی فیلم ایرانی', 'آهنگساز موسیقی متن فیلم «لیلی با من است (Leily Is with Me)» (۱۳۷۴) کیست؟', ['محمدرضا علیقلی', 'مجید انتظامی', 'بابک بیات', 'ناصر چشم‌آذر'], 0, 'کمدی دفاع مقدس ساخته کمال تبریزی.'],
-          ['موسیقی فیلم ایرانی', 'آهنگساز موسیقی متن فیلم «مهمان مامان (Mom’s Guest)» (۱۳۸۲) کیست؟', ['ناصر چشم‌آذر', 'مجید انتظامی', 'پیمان یزدانیان', 'ستار اورکی'], 0, 'با فضای شاد و صمیمی خانوادگی.'],
-          ['موسیقی فیلم ایرانی', 'آهنگساز موسیقی متن فیلم «چهارشنبه‌سوری (Fireworks Wednesday)» (۱۳۸۴) کیست؟', ['حامد ثابت', 'ستار اورکی', 'پیمان یزدانیان', 'مجید انتظامی'], 0, 'ساخته اصغر فرهادی.'],
-          ['موسیقی فیلم ایرانی', 'آهنگساز موسیقی متن فیلم «ابد و یک روز (Life and a Day)» (۱۳۹۴) و «متری شیش و نیم (Just 6.5)» کیست؟', ['پیمان یزدانیان', 'ستار اورکی', 'کارن همایونفر', 'حبیب خزایی‌فر'], 0, 'همکاری با سعید روستایی.'],
-          ['موسیقی فیلم ایرانی', 'حبیب خزایی‌فر موسیقی متن کدام فیلم‌های ایرانی را ساخته است؟', ['قهرمان (A Hero) و زخم کاری / آثار منتخب', 'هامون و اجاره‌نشین‌ها', 'سوته‌دلان و مادر', 'قیصر و گوزن‌ها'], 0, 'آهنگساز موسیقی فیلم و سریال.'],
-          ['موسیقی فیلم ایرانی', 'آهنگساز موسیقی متن فیلم «کمال‌الملک (Kamalolmolk)» (۱۳۶۳) ساخته علی حاتمی کیست؟', ['مجید انتظامی', 'فرهاد فخرالدینی', 'کامبیز روشن‌روان', 'ناصر چشم‌آذر'], 0, 'با فضاسازی تاریخی و اصیل.'],
-          ['موسیقی فیلم ایرانی', 'آهنگساز موسیقی متن فیلم «پری (Pari)» (۱۳۷۳) ساخته داریوش مهرجویی کیست؟', ['ژان-پیر گورن / موسیقی تلفیقی فیلم پری', 'ناصر چشم‌آذر', 'بابک بیات', 'اسفندیار منفردزاده'], 0, 'اقتباسی از داستان فرنی و زویی جی‌دی سالینجر.'],
-          ['موسیقی فیلم ایرانی', 'در فیلم «سنتوری (The Music Man)»، علی ساعتی با صدای چه خواننده‌ای شنیده می‌شود؟', ['محسن چاوشی', 'همایون شجریان', 'علیرضا قربانی', 'سالار عقیلی'], 0, 'با ترانه‌های ماندگار فیلم سنتوری.'],
-          ['موسیقی فیلم ایرانی', 'آهنگساز موسیقی متن فیلم «دلشدگان (Delshodegan)» (۱۳۷۰) ساخته علی حاتمی کیست؟', ['حسین علیزاده', 'فرهاد فخرالدینی', 'مجید انتظامی', 'کامبیز روشن‌روان'], 0, 'درباره سفر گروه موسیقی ایرانی به اروپا در دوره قاجار.'],
-          ['موسیقی فیلم ایرانی', 'آهنگساز موسیقی متن فیلم «زیر پوست شهر (Under the Skin of the City)» (۱۳۷۹) کیست؟', ['محمدرضا درویشی', 'ناصر چشم‌آذر', 'مجید انتظامی', 'بابک بیات'], 0, 'ساخته رخشان بنی‌اعتماد.'],
-          ['موسیقی فیلم ایرانی', 'آهنگساز موسیقی متن فیلم «طلای سرخ (Crimson Gold)» (۱۳۸۲) ساخته جعفر پناهی کیست؟', ['احمد پژمان', 'ناصر چشم‌آذر', 'مجید انتظامی', 'پیمان یزدانیان'], 0, 'با فیلم‌نامه‌ای از عباس کیارستمی.'],
-          ['موسیقی فیلم ایرانی', 'آهنگساز موسیقی متن فیلم «آواز گنجشک‌ها (The Song of Sparrows)» (۱۳۸۷) ساخته مجید مجیدی کیست؟', ['حسین علیزاده', 'کیوان جهانشاهی', 'محمدرضا علیقلی', 'ستار اورکی'], 0, 'با فضای پرجنب‌وجوش و زنده.'],
-          ['موسیقی فیلم ایرانی', 'آهنگساز موسیقی متن فیلم «هیس! دخترها فریاد نمی‌زنند» ساخته پوران درخشنده کیست؟', ['کارن همایونفر', 'ناصر چشم‌آذر', 'مجید انتظامی', 'بابک بیات'], 0, 'با حال‌و‌هوای درام اجتماعی.'],
-          ['موسیقی فیلم ایرانی', 'آهنگساز موسیقی متن فیلم «مغزهای کوچک زنگ‌زده (Numb)» (۱۳۹۶) ساخته هومن سیدی کیست؟', ['بامداد افشار', 'پیمان یزدانیان', 'ستار اورکی', 'کارن همایونفر'], 0, 'با ملودی‌های پرتنش و خاص.'],
-          ['موسیقی فیلم ایرانی', 'آهنگساز موسیقی متن فیلم «برادران لیلا (Leila’s Brothers)» (۱۴۰۱) ساخته سعید روستایی کیست؟', ['رامین کاکاوند', 'پیمان یزدانیان', 'ستار اورکی', 'مجید انتظامی'], 0, 'با فضاسازی درام خانوادگی.'],
-          ['موسیقی فیلم ایرانی', 'آهنگساز موسیقی متن فیلم «دایره زنگی (Ringing Bell)» (۱۳۸۶) ساخته پریسا بخت‌آور کیست؟', ['پیمان یزدانیان', 'ناصر چشم‌آذر', 'مجید انتظامی', 'بابک بیات'], 0, 'کمدی خانوادگی ایرانی.'],
-          ['موسیقی فیلم ایرانی', 'آهنگساز موسیقی متن فیلم «می‌خواهم زنده بمانم (I Want to Stay Alive)» (۱۳۷۴) کیست؟', ['بابک بیات', 'ناصر چشم‌آذر', 'مجید انتظامی', 'فرهاد فخرالدینی'], 0, 'با بازی فرامرز قریبیان و هما روستا.'],
-          ['موسیقی فیلم ایرانی', 'آهنگساز موسیقی متن فیلم «مسافران (Travellers)» (۱۳۷۰) ساخته بهرام بیضایی کیست؟', ['بابک بیات', 'حسین علیزاده', 'مجید انتظامی', 'ناصر چشم‌آذر'], 0, 'با فضای تأمل‌برانگیز و شاعرانه.'],
-          ['موسیقی فیلم ایرانی', 'آهنگساز موسیقی متن فیلم «بوی کافور، عطر یاس (Scent of Camphor, Fragrance of Jasmine)» کیست؟', ['احمد پژمان', 'ناصر چشم‌آذر', 'مجید انتظامی', 'حسین علیزاده'], 0, 'ساخته بهمن فرمان‌آرا.'],
-          ['موسیقی فیلم ایرانی', 'آهنگساز موسیقی متن فیلم «ناخدا خورشید (Captain Khorshid)» (۱۳۶۵) ساخته ناصر تقوایی کیست؟', ['فرهاد فخرالدینی', 'ناصر چشم‌آذر', 'مجید انتظامی', 'اسفندیار منفردزاده'], 0, 'با حال‌و‌هوای بندر و جنوب.'],
-          ['موسیقی فیلم ایرانی', 'آهنگساز موسیقی متن فیلم «گبه (Gabbeh)» (۱۳۷۴) ساخته محسن مخملباف کیست؟', ['حسین علیزاده', 'مجید انتظامی', 'ناصر چشم‌آذر', 'فرهاد فخرالدینی'], 0, 'همراه با رنگ‌ها و نقش‌مایه‌های فرش ایرانی.']
+          ['موسیقی فیلم ایرانی', 'آهنگساز موسیقی متن فیلم «دلشدگان (Delshodegan)» (۱۳۷۰) ساخته علی حاتمی کیست؟', ['حسین علیزاده', 'فرهاد فخرالدینی', 'مجید انتظامی', 'کامبیز روشن‌روان'], 0, 'درباره سفر گروه موسیقی ایرانی به اروپا در دوره قاجار.']
         ],
-
-        // =====================================================================
-        // MUSIC CATEGORY 4: ادامه متن ترانه ایرانی — 40 Questions
-        // =====================================================================
         music_lyrics: [
           ['ادامه متن ترانه ایرانی', 'ادامه مصرع «بوی عیدی، بوی توپ، بوی کاغذ رنگی...» چیست؟', ['بوی اسکناس تا نخورده‌ی عیدی', 'بوی باران پاییزی', 'بوی شب‌های کویر', 'بوی دریا و ساحل'], 0, 'ترانه ماندگار فرهاد مهراد.'],
           ['ادامه متن ترانه ایرانی', 'ادامه مصرع «ای ایران، ای مرز پرگهر...» در سرود ملی ایران چیست؟', ['ای خادمت همواره جان و سر', 'ای بهشت جاودان', 'ای نگین کهکشان', 'ای دیار آفتاب'], 0, 'با شعر حسین گل‌گلاب و آهنگ روح‌الله خالقی.'],
@@ -1453,86 +1274,142 @@
           ['ادامه متن ترانه ایرانی', 'ادامه مصرع «سلطان قلب‌ها، تویی، تویی...» چیست؟', ['در سینه‌ها، تویی، تویی', 'در آسمان، تویی، تویی', 'در کهکشان، تویی، تویی', 'در لحظه‌ها، تویی، تویی'], 0, 'ترانه معروف عارف.'],
           ['ادامه متن ترانه ایرانی', 'ادامه مصرع «یار دبستانی من، با من و همراه منی...» چیست؟', ['چوب الف بر سر ما، بغض من و آه منی', 'در کوچه و بازار شهر', 'در فصل پاییز و بهار', 'همراه باد و باران'], 0, 'با شعر منصور تهرانی.'],
           ['ادامه متن ترانه ایرانی', 'ادامه مصرع «مرغ سحر ناله سر کن...» چیست؟', ['داغ مرا تازه‌تر کن', 'در چمن و لاله‌زار کن', 'با دل غمگین سفر کن', 'نغمه شادی سحر کن'], 0, 'تصنیف ماندگار ملک‌الشعرای بهار.'],
-          ['ادامه متن ترانه ایرانی', 'ادامه مصرع «بهار دلنشین شد، نوید زندگی شد...» چیست؟', ['شکوفه زد به صحرا، خطوط فروردین شد', 'نسیم صبحدم وزید', 'پرنده نغمه سر داد', 'ستاره در افق درخشید'], 0, 'با شعر معینی کرمانشاهی.'],
-          ['ادامه متن ترانه ایرانی', 'ادامه مصرع «ای پری کجا رسی؟...» در شعر و تصنیف چیست؟', ['که غمت به ما رسی', 'که بهار ما رسی', 'که خبر ز ما دهی', 'که شب به سر رسد'], 0, 'از ابیات معروف هوشنگ ابتهاج (سایه).'],
-          ['ادامه متن ترانه ایرانی', 'ادامه مصرع «دلا تا کی در این زندان...» چیست؟', ['بمانى بی‌وفا تا کی', 'بخوانی نغمه غمگین', 'بگردی در پی رویا', 'ببینی خواب بی‌فردا'], 0, 'مطلع تصنیف معروف.'],
           ['ادامه متن ترانه ایرانی', 'ادامه مصرع «مرا عهدیست با جانان...» چیست؟', ['که تا جان در بدن دارم', 'که شب را تا سحر مانم', 'که دل را با تو بسپارم', 'که از یادت نخواهم رفت'], 0, 'مطلع غزل معروف سعدی.'],
-          ['ادامه متن ترانه ایرانی', 'ادامه مصرع «ساقیا آمدن عید مبارک بادت...» چیست؟', ['وان مواعید که کردی مرواد از یادت', 'جام می در کف و معشوق به کام است امشب', 'دور گردون گر دو روزی بر مراد ما نگشت', 'شب تاریک و بیم موج و گردابی چنین هایل'], 0, 'مطلع غزل معروف حافظ.'],
           ['ادامه متن ترانه ایرانی', 'ادامه مصرع «امشب شب مهتابه، حبیبم رو می‌خوام...» چیست؟', ['خوابم نمی‌بره امشب، که حبیبم رو می‌خوام', 'ستاره می‌درخشه، که حبیبم رو می‌خوام', 'نسیم سرد می‌یاد، که حبیبم رو می‌خوام', 'بارون آروم می‌باره، که حبیبم رو می‌خوام'], 0, 'با شعر نیما یوشیج.'],
-          ['ادامه متن ترانه ایرانی', 'ادامه مصرع «تو ای پری کجایی که رخ نمی‌نمایی...» چیست؟', ['از داستان هجران حکایت‌هاست بر جای', 'در خلوت شب‌هایم یاد توست سراپا', 'با یاد تو می‌سوزد این دل پر از درد', 'ای روشنی چشم و چراغ شب تارم'], 0, 'از ابیات و تصنیف‌های آشنای فارسی.'],
-          ['ادامه متن ترانه ایرانی', 'ادامه مصرع «الا یا ایها الساقی ادر کاسا و ناولها...» چیست؟', ['که عشق آسان نمود اول ولی افتاد مشکل‌ها', 'که شب تاریک و بیم موج و گردابی چنین هایل', 'که در مذهب ما اعتکاف و صومعه‌داری نیست', 'که بوی زلف او با باد صبح آميخته باشد'], 0, 'نخستین بیت دیوان حافظ.'],
-          ['ادامه متن ترانه ایرانی', 'ادامه مصرع «جان من است او، هی نبریدش از هوش...» در ترانه‌های ایرانی چیست؟', ['این همه بی‌تابی، این همه دل‌خوشی', 'در کوچه و پس‌کوچه، در شب و در روز', 'هم‌سفر جاده‌ها، هم‌نفس بادها', 'شعله به جان می‌زند، قصه ما این است'], 0, 'با حال‌و‌هوای ترانه‌های عاشقانه ایرانی.'],
           ['ادامه متن ترانه ایرانی', 'ادامه مصرع «بیا تا گل برافشانیم و می در ساغر اندازیم...» چیست؟', ['فلک را سقف بشکافیم و طرحی نو دراندازیم', 'بهار آمد و گل آمد، به صحرا رو نهاده‌ایم', 'ز کوی یار می‌آید نسیم باد نوروزی', 'خوشا شیراز و وضع بی‌مثالش'], 0, 'غزل مشهور حافظ.'],
-          ['ادامه متن ترانه ایرانی', 'ادامه مصرع «ز کوی یار می‌آید نسیم باد نوروزی...» چیست؟', ['از این باد ار مدد خواهی چراغ دل برافروزی', 'بهار آمد که تا گل‌ها شکوفا می‌شوند امشب', 'در این باغ و چمن بلبل نوازد نغمه شادی', 'شب مهتاب و دریا و صدای موج خاموش است'], 0, 'از غزل‌های بهاری حافظ.'],
-          ['ادامه متن ترانه ایرانی', 'ادامه مصرع «گر تو نباشی، به خدا...» در ترانه‌های فارسی معمولاً با چه حس و عبارتی همراه است؟', ['دنیا برام بی‌معنیه / سرد و سیاهه', 'بهار هر روز می‌رسه', 'ستاره‌ها می‌خندن', 'دریا آروم می‌شه'], 0, 'عبارت رایج در ترانه‌های احساسی ایرانی.'],
-          ['ادامه متن ترانه ایرانی', 'ادامه مصرع «همیشه با منی، هر جا که باشم...» در ترانه‌های ایرانی چیست؟', ['در لحظه‌های شادی و غم، کنار من باشی', 'پشت ابرهای دور', 'در آن سوی دریاها', 'در خواب شبانه'], 0, 'مضمون همدلی در ترانه فارسی.'],
-          ['ادامه متن ترانه ایرانی', 'ادامه مصرع «ای باد خبر ده ز دل بی‌قرارم...» چیست؟', ['شاید که نسیمی برسد از دیارم', 'در کوچه و بازار بگردی به دنبالش', 'شب آمد و فردا شد و او باز نیامد', 'باران زد و شست از رخ او گرد غباری'], 0, 'با حال‌و‌هوای ادبی و ترانه‌ای.'],
-          ['ادامه متن ترانه ایرانی', 'ادامه مصرع «من آن گلبرگ مغرورم که می‌میرم ز بی‌آبی...» چیست؟', ['و با منت به سوی جویباران کج نمی‌تابم', 'در آغوش نسیم صبحدم بیدار می‌مانم', 'به زیر سایه بید مجنون آرام می‌گیرم', 'با یاد فصل باران تازه می‌گردم'], 0, 'شعر ماندگار رهی معیری.'],
-          ['ادامه متن ترانه ایرانی', 'ادامه مصرع «رفتم که رفتم، تا به کجا؟...» در فضای ترانه‌های وداع چیست؟', ['شاید که دیگر برنگردم به این خانه', 'تا صبح فردا در راه باشم', 'همراه باد پاییزی', 'در امتداد جاده'], 0, 'با حال‌و‌هوای سفر و جدایی.'],
-          ['ادامه متن ترانه ایرانی', 'ادامه مصرع «شبی در دشت ظلمانی، نشستم با دل تنها...» چیست؟', ['به یاد آن نگاه آشنا و آن صدای گرم', 'در انتظار طلوع صبح روشن', 'با نغمه نی و تار', 'در کنار رود خاموش'], 0, 'فضای شاعرانه و شبانه.'],
-          ['ادامه متن ترانه ایرانی', 'ادامه مصرع «بهاران خجسته باد، بهاران خجسته باد...» چیست؟', ['بر دوست و آشنا، بهاران خجسته باد', 'در شهر و در دیار', 'با نغمه پرندگان', 'همراه بوی گل'], 0, 'از ترانه‌های شاد نوروزی ایرانی.'],
-          ['ادامه متن ترانه ایرانی', 'ادامه مصرع «خوشا شیراز و وضع بی‌مثالش...» چیست؟', ['خداوندا نگه دار از زوالش', 'که بادش مشک‌بیز و خاکش عنبر', 'در آن گلزارها بلبل بنالد', 'به فصل فروردین زیباست آنجا'], 0, 'بیت مشهور سعدی درباره شیراز.'],
-          ['ادامه متن ترانه ایرانی', 'ادامه مصرع «بشنو از نی چون حکایت می‌کند...» چیست؟', ['وز جدایی‌ها شکایت می‌کند', 'از بهار و گل روایت می‌کند', 'قصه شب‌های دراز می‌گوید', 'نغمه شادی و مستی سر می‌دهد'], 0, 'نخستین بیت مثنوی معنوی مولانا.'],
-          ['ادامه متن ترانه ایرانی', 'ادامه مصرع «هر که را جامیست بر کف، آن پری‌رخسار کو؟...» چیست؟', ['تا به دست آرد ز دستش ساغر می همچو او', 'در شبستان و حریم خلوت راز و نیاز', 'با نسیم صبحدم هم‌نغمه و هم‌داستان', 'در بهار و در خزان همراه و هم‌دم'], 0, 'از ابیات غنایی فارسی.'],
-          ['ادامه متن ترانه ایرانی', 'ادامه مصرع «ای رفته از دست، ای رفته از دست...» در ترانه‌های حزین چیست؟', ['یاد تو با من، تا آخر هست', 'شب شد و خورشید رفت', 'گلبرگ پاییز افتاد', 'جاده به پایان رسید'], 0, 'با حال‌و‌هوای اندوه و یادگار.'],
-          ['ادامه متن ترانه ایرانی', 'ادامه مصرع «در این شب‌های تاریکم، تویی تنها پناه من...» چیست؟', ['تویی آرامش قلب و چراغ راه من', 'ستاره‌ای در آسمان دور', 'نسیمی از بهار', 'صدای موج دریا'], 0, 'مضمون آشنای ترانه‌های فارسی.'],
-          ['ادامه متن ترانه ایرانی', 'ادامه مصرع «دلم تنگ است، دلم تنگ است...» در ترانه‌های ایرانی معمولاً چه حسی را منتقل می‌کند؟', ['دلتنگی عمیق و اشتیاق دیدار', 'شادی بی‌حد و جشن', 'بی‌تفاوتی کامل', 'خشم و جدال'], 0, 'بیان مستقیم دلتنگی در ترانه.']
+          ['ادامه متن ترانه ایرانی', 'ادامه مصرع «بشنو از نی چون حکایت می‌کند...» چیست؟', ['وز جدایی‌ها شکایت می‌کند', 'از بهار و گل روایت می‌کند', 'قصه شب‌های دراز می‌گوید', 'نغمه شادی و مستی سر می‌دهد'], 0, 'نخستین بیت مثنوی معنوی مولانا.']
         ],
-
-        // =====================================================================
-        // MUSIC CATEGORY 5: سبک خواننده یا موسیقی — 50 Questions
-        // =====================================================================
         music_style: [
-          ['سبک موسیقی', 'سبک شاخص آثار گروه «پینک فلوید (Pink Floyd)» چیست؟', ['پراگرسیو راک و سایکدلیک راک (Progressive / Psychedelic Rock)', 'کانتری سنتی', 'رجی جامائیکایی', 'هیپ‌هاپ کلاسیک'], 0, 'با قطعات طولانی، مفهومی و آزمایشی.'],
+          ['سبک موسیقی', 'سبک شاخص آثار گروه «پینک فلوید (Pink Floyd)» چیست؟', ['پراگرسیو راک و سایکدلیک راک (Progressive / Psychedelic Rock)', 'کانتری سنتی', 'رگی جامائیکایی', 'هیپ‌هاپ کلاسیک'], 0, 'با قطعات طولانی، مفهومی و آزمایشی.'],
           ['سبک موسیقی', 'باب مارلی (Bob Marley) نماد و پیشگام کدام سبک موسیقی در جهان است؟', ['رگی (Reggae)', 'بلوز دلتا', 'اپرای ایتالیایی', 'الکترونیک هاوس'], 0, 'ریشه گرفته از فرهنگ موسیقی جامائیکا.'],
           ['سبک موسیقی', 'مایلز دیویس (Miles Davis) و لویی آرمسترانگ (Louis Armstrong) از چهره‌های برجسته کدام سبک‌اند؟', ['جاز (Jazz)', 'فولک اسکاتلندی', 'متال سیمفونیک', 'دیسکو'], 0, 'بداهه‌نوازی و ریتم سوئینگ.'],
           ['سبک موسیقی', 'گروه «نیروانا (Nirvana)» با کرت کوبین نماینده برجسته کدام زیرسبک راک در دهه ۹۰ میلادی بود؟', ['گرانج (Grunge)', 'کانتری پاپ', 'دیسکو', 'باروک'], 0, 'تولد یافته در شهر سیاتل.'],
           ['سبک موسیقی', 'ردیف، دستگاه‌ها و آواز ایرانی اساس کدام سبک موسیقی است؟', ['موسیقی اصیل و دستگاهی ایرانی', 'بلوز آمریکایی', 'فلامنکو', 'تکنو'], 0, 'مانند ماهور، همایون، نوا و شور.'],
-          ['سبک موسیقی', 'گیتار فلامنکو، ریتم‌های پرشور و دست‌زدن‌های کوبه‌ای مشخصه موسیقی سنتی کدام کشور است؟', ['اسپانیا (Flamenco)', 'ژاپن', 'فنلاند', 'مصر'], 0, 'از فرهنگ منطقه اندلس اسپانیا.'],
-          ['سبک موسیقی', 'تاکو، شامیسن و کُتو از سازهای سنتی مرتبط با موسیقی کدام کشور هستند؟', ['ژاپن', 'برزیل', 'مجارستان', 'ایتالیا'], 0, 'سازهای سنتی ژاپنی.'],
-          ['سبک موسیقی', 'سامبا و بوسا نوا از سبک‌های موسیقی بسیار معروف کدام کشور هستند؟', ['برزیل', 'آلمان', 'کانادا', 'سوئیس'], 0, 'با ریتم‌های گرم و شاد برزیلی.'],
-          ['سبک موسیقی', 'ویژگی اصلی سبک «پراگرسیو راک (Progressive Rock)» چیست؟', ['ساختارهای پیچیده، تغییر میزان و قطعات طولانی و مفهومی', 'فقط سه آکورد ساده و کوتاه', 'بداهه‌نوازی صرف پیانو بدون ساز دیگر', 'آواز بدون ساز'], 0, 'مانند آثار پینک فلوید و جنسیس.'],
-          ['سبک موسیقی', 'موسیقی «کلاسیک غربی» در دوره باروک با کدام آهنگسازان شناخته می‌شود؟', ['باخ و ویوالدی (Bach & Vivaldi)', 'بتهوون و موتسارت (دوره کلاسیک)', 'شوپن و لیست (دوره رمانتیک)', 'استراوینسکی (دوره مدرن)'], 0, 'دوره باروک پیش از دوره کلاسیک.'],
           ['سبک موسیقی', 'سمفونی نهم و سونات مهتاب اثر کدام آهنگساز برجسته دوره گذار کلاسیک به رمانتیک است؟', ['لودویگ فان بتهوون (Ludwig van Beethoven)', 'یوهان سباستیان باخ', 'آنتونیو ویوالدی', 'فردریک شوپن'], 0, 'آهنگساز بزرگ آلمانی.'],
-          ['سبک موسیقی', 'فردریک شوپن (Frédéric Chopin) بیشتر به خاطر تصنیف‌های درخشان کدام ساز شناخته می‌شود؟', ['پیانو (Piano)', 'ویولن', 'ترومپت', 'هارپ'], 0, 'آهنگساز لهستانی-فرانسوی دوره رمانتیک.'],
-          ['سبک موسیقی', 'گروه «متالیکا (Metallica)» و «آیرون میدن (Iron Maiden)» شاخص کدام سبک هستند؟', ['هوی متال / ترش متال (Heavy / Thrash Metal)', 'کانتری', 'آکاپلا', 'بوسا نوا'], 0, 'ریتم‌های سنگین و گیتار الکتریک پرقدرت.'],
-          ['سبک موسیقی', 'اجرای آوازی بدون همراهی هیچ سازی (فقط صدا و هارمونی وکال) چه نام دارد؟', ['آکاپلا (A Cappella)', 'سولو', 'اوورتور', 'آداجیو'], 0, 'به معنای «به سبک کلیسا» در ایتالیایی.'],
-          ['سبک موسیقی', 'ترکیب بیت‌سازی، ریتم‌های کوبنده و دکلمه موزون/رپ ستون اصلی کدام سبک است؟', ['هیپ‌هاپ (Hip-Hop)', 'باروک', 'اپرا', 'بلوگرس'], 0, 'شکل‌گرفته در نیویورک دهه ۱۹۷۰.'],
-          ['سبک موسیقی', 'آراندبی (R&B) و سول (Soul) ریشه در کدام سنت موسیقایی دارند؟', ['موسیقی آفریقایی-آمریکایی و گاسپل', 'موسیقی کلاسیک اتریش', 'موسیقی سنتی چین', 'موسیقی بومی ایرلند'], 0, 'با تأکید بر احساس، صدا و ریتم.'],
-          ['سبک موسیقی', 'ساز بانجو، ویولن و گیتار آکوستیک با روایت‌های روستایی و سنتی آمریکا مشخصه کدام سبک است؟', ['کانتری و بلوگرس (Country & Bluegrass)', 'تکنو', 'اپرا', 'الکتروپاپ'], 0, 'موسیقی مردمی جنوب آمریکا.'],
-          ['سبک موسیقی', 'تأکید بر سینث‌سایزر، درام‌ماشین و تولید دیجیتال مشخصه اصلی کدام سبک است؟', ['موسیقی الکترونیک (Electronic)', 'فولک آکوستیک', 'باروک', 'اپرای کلاسیک'], 0, 'شامل زیرسبک‌هایی مثل سینث‌پاپ و هاوس.'],
           ['سبک موسیقی', 'گروه «چارتار» در موسیقی معاصر ایران به چه ترکیبی از سبک‌ها معروف است؟', ['تلفیق موسیقی ایرانی، شعر ادبی و الکترونیک/ارکسترال', 'متال سنگین', 'بلوز سنتی', 'پانک راک'], 0, 'فضای شاعرانه و مدرن.'],
-          ['سبک موسیقی', 'گروه «پالت» در موسیقی ایرانی بیشتر به چه فضایی نزدیک است؟', ['تلفیق پاپ، جاز، فولک و سازهای آکوستیک', 'هوی متال', 'تکنو باشگاهی', 'اپرای کلاسیک'], 0, 'با تنظیم‌های خوش‌آهنگ و صمیمی.'],
-          ['سبک موسیقی', 'گروه «داماهی» که در جنوب ایران شکل گرفت، چه سبک شاخصی دارد؟', ['تلفیق موسیقی بومی جنوب ایران و راک/جاز', 'موسیقی کلاسیک آلمان', 'کانتری تگزاس', 'اپرا'], 0, 'با بهره‌گیری از سازها و ریتم‌های جنوبی.'],
-          ['سبک موسیقی', 'در سبک «بلوز (Blues)» فرم کلاسیک ۱۲ میزان (12-Bar Blues) چه جایگاهی دارد؟', ['یکی از پایه‌ای‌ترین ساختارهای هارمونی و ریتم بلوز', 'مخصوص موسیقی باروک', 'مخصوص مارش نظامی', 'مخصوص موسیقی فیلم صامت'], 0, 'از پایه های راک و جاز نیز هست.'],
-          ['سبک موسیقی', 'گروه «بیتلز (The Beatles)» در دهه ۱۹۶۰ میلادی جریان‌ساز کدام سبک‌ها شد؟', ['راک، پاپ و سایکدلیک راک', 'کانتری سنتی', 'اپرا', 'تکنو'], 0, 'موج بریتانیایی (British Invasion).'],
-          ['سبک موسیقی', 'موتسارت (Wolfgang Amadeus Mozart) و هایدن (Joseph Haydn) شاخص کدام دوره تاریخ موسیقی‌اند؟', ['دوره کلاسیک (Classical Era)', 'دوره باروک', 'دوره رمانتیک', 'دوره قرون وسطی'], 0, 'تعادل، وضوح فرم و ملودی‌های شفاف.'],
-          ['سبک موسیقی', 'در اجرای زنده «جاز (Jazz)»، کدام عنصر نقش بسیار پررنگی دارد؟', ['بداهه‌نوازی (Improvisation)', 'خواندن صرف متن از روی نت بدون تغییر', 'استفاده نکردن از سازهای بادی', 'سرعت ثابت بدون تغییر'], 0, 'تعامل زنده نوازندگان روی صحنه.'],
-          ['سبک موسیقی', '«ایندی راک (Indie Rock)» در اصل به چه معناست؟', ['راک مستقل (Independent) خارج از لیبل‌های بزرگ تجاری', 'راک هندی', 'راک کلاسیک دهه ۵۰', 'موسیقی بی‌کلام'], 0, 'تأکید بر استقلال هنری و تولید مستقل.'],
-          ['سبک موسیقی', 'ترکیب سازهای ارکستر سمفونیک با گیتار الکتریک و درام راک چه نامی دارد؟', ['سمفونیک راک / متال (Symphonic Rock / Metal)', 'آکاپلا', 'بلوز آکوستیک', 'پاپ مینیمال'], 0, 'هم‌نشینی ارکستر و راک.'],
-          ['سبک موسیقی', 'موسیقی «امبینت (Ambient)» که برایانو اینو (Brian Eno) نیز شناخته شده است، چه فضایی ایجاد می‌کند؟', ['فضاسازی آرام، بافت‌محور و محیطی', 'ریتم سریع رقص', 'فریادهای راک', 'مارش نظامی'], 0, 'تأکید بر فضا و اتمسفر صوتی.'],
-          ['سبک موسیقی', 'در موسیقی ایرانی، «ضرب زورخانه» و مرشدخوانی با چه سازی همراه است؟', ['ضرب (تنبک زورخانه‌ای) و زنگ', 'ویولن سل', 'ساکسوفون', 'آکاردئون'], 0, 'آیین و ریتم کهن زورخانه‌ای.'],
-          ['سبک موسیقی', 'سبک «فانک (Funk)» با تأکید بر ضرب یک (The One) و خط بیس کوبنده، بیشتر برای چه چیزی ساخته شده است؟', ['ریتم کوبنده و رقص', 'لullaby خواب کودک', 'آواز تک‌نفره بدون ریتم', 'موسیقی مذهبی صامت'], 0, 'از پیشگامانش جیمز براون است.'],
-          ['سبک موسیقی', 'سبک «پانک راک (Punk Rock)» در اواسط دهه ۱۹۷۰ میلادی چه ویژگی‌هایی داشت؟', ['سرعت بالا، انرژی خام، قطعات کوتاه و ساختار ساده', 'قطعات ارکسترال یک‌ساعته', 'تأکید بر تکنیک‌های پیچیده اپرا', 'اجرای بدون گیتار'], 0, 'مانند گروه‌های Ramones و Sex Pistols.'],
           ['سبک موسیقی', 'در موسیقی سنتی ایرانی، «چهارمضراب» چیست؟', ['قطعه ضربی و پرریتم همراه با ساز ملودیک و تنبک', 'یک نوع ساز بادی', 'نام یک دستگاه آوازی', 'تنظیم کرال غربی'], 0, 'نشان‌دهنده مهارت ریتمیک نوازنده.'],
-          ['سبک موسیقی', 'در موسیقی ایرانی، «آواز» در برابر «تصنیف» چه تفاوتی دارد؟', ['آواز معمولاً آزادتر و بدون وزن عروضی ثابت است، اما تصنیف وزن ضربی و شعر موزون دارد', 'تصنیف همیشه بی‌کلام است', 'آواز فقط با پیانو اجرا می‌شود', 'هیچ تفاوتی ندارند'], 0, 'مفاهیم بنیادین موسیقی دستگاهی ایران.'],
-          ['سبک موسیقی', 'ویژگی بارز سبک «فولک (Folk)» چیست؟', ['ریشه در داستان‌ها، سنت‌ها و ملودی‌های مردمی و آکوستیک', 'استفاده صرف از سینث‌سایزر', 'اپرای کلاسیک', 'متال سریع'], 0, 'مانند آثار باب دیلن و جوآن بائز.'],
-          ['سبک موسیقی', 'باب دیلن (Bob Dylan) به خاطر ترکیب شعر شاعرانه با کدام سبک‌ها شناخته می‌شود؟', ['فولک و راک (Folk Rock)', 'ترپ مدرن', 'اپرای ایتالیایی', 'سالسا'], 0, 'برنده نوبل ادبیات ۲۰۱۶.'],
-          ['سبک موسیقی', 'سبک «دیسکو (Disco)» در دهه ۱۹۷۰ میلادی با چه ویژگی‌ای شناخته می‌شد؟', ['ریتم چهارضربی رقص‌پسند، سازهای زهی و گروه کر', 'آواز گلوخوانی سنتی', 'موسیقی بی‌کلام باروک', 'بلوز آکوستیک'], 0, 'اوج محبوبیتش در اواخر دهه ۷۰ میلادی.'],
-          ['سبک موسیقی', 'موسیقی «کلاسیک هندی» با سازهای سیتار و طبلا چه ویژگی شاخصی دارد؟', ['استفاده از راگاها (Ragas) و تالاها (Talas) و بداهه‌نوازی عمیق', 'استفاده از گیتار برقی دیستورشن', 'ریتم چهارضربی پاپ', 'اپرای غربی'], 0, 'با هنرمندانی چون راوی شانکار.'],
-          ['سبک موسیقی', 'سبک «سینث‌پاپ (Synth-pop)» در دهه ۱۹۸۰ میلادی بر محور کدام ساز بنا شد؟', ['سینث‌سایزر (Synthesizer)', 'عود و قانون', 'بانجو', 'سازدهنی'], 0, 'مانند آثار Depeche Mode و New Order.'],
           ['سبک موسیقی', 'آنتونیو ویوالدی (Antonio Vivaldi) با مجموعه کنسرتوهای «چهار فصل (The Four Seasons)» متعلق به کدام دوره است؟', ['باروک (Baroque)', 'رمانتیک', 'کلاسیک', 'مدرن'], 0, 'آهنگساز و ویولنیست ایتالیایی.'],
-          ['سبک موسیقی', '«اپرا (Opera)» در موسیقی کلاسیک غربی به چه گونه‌ای گفته می‌شود؟', ['نمایش موزیکال که آواز و موسیقی در آن نقش اصلی دارند', 'قطعه کوتاه برای پیانو تنها', 'یک نوع رقص محلی', 'موسیقی بی‌کلام ورزشی'], 0, 'آغازشده در ایتالیا حدود سال ۱۶۰۰ میلادی.'],
-          ['سبک موسیقی', 'سبک «سول (Soul)» در دهه ۵۰ و ۶۰ میلادی با صدای پرشور کدام هنرمندان اوج گرفت؟', ['آرتا فرانکلین، ری چارلز و اوتیس ردینگ', 'بتهوون و موتسارت', 'باخ و هندل', 'واگنر و وردی'], 0, 'ملکه سول آرتا فرانکلین است.'],
-          ['سبک موسیقی', 'موسیقی «مینیمال (Minimalism)» با چهره‌هایی چون فیلیپ گلس و استیو رایش چه ویژگی دارد؟', ['استفاده از الگوهای کوتاه و تکرارشونده با تغییرات تدریجی', 'ارکستر صدنفره با تغییر تم ناگهانی', 'آواز اپرایی پرحجم', 'ریتم کوبنده هوی متال'], 0, 'تأثیرگذار بر موسیقی مدرن و فیلم.'],
-          ['سبک موسیقی', 'سبک «ترپ (Trap)» به عنوان زیرسبک موسیقی مدرن با چه ویژگی‌هایی شناخته می‌شود؟', ['بیت‌های های‌هت سریع، ساب‌بیس سنگین و ریتم‌های کوبنده', 'سازهای زهی باروک', 'فولک آکوستیک', 'موسیقی مجلسی'], 0, 'گسترش‌یافته از هیپ‌هاپ جنوبی آمریکا.'],
-          ['سبک موسیقی', 'در موسیقی ایرانی، «ردیف» چیست؟', ['مجموعه منظم گوشه‌ها در دستگاه‌ها و آوازها که به عنوان مرجع آموزشی حفظ و منتقل می‌شود', 'یک قطعه ریتمیک برای رقص', 'نوعی ساز کوبه‌ای', 'یک سبک راک'], 0, 'ستون فقرات آموزش موسیقی دستگاهی ایران.'],
-          ['سبک موسیقی', 'گروه «کوئین (Queen)» توانست چه ترکیبی را در موسیقی راک محبوب کند؟', ['ترکیب راک، گلم‌راک، اپرا و هارمونی‌های چندصدایی', 'موسیقی سنتی چین', 'کانتری آکوستیک', 'موسیقی بی‌کلام مدیتیشن'], 0, 'با اجراهای زنده پرانرژی.'],
-          ['سبک موسیقی', 'سبک «بوسا نوا (Bossa Nova)» ترکیبی از سامبا و کدام سبک است؟', ['جاز (Jazz)', 'متال', 'تکنو', 'اپرا'], 0, 'محبوب‌شده در برزیل و جهان در دهه‌های ۵۰ و ۶۰.'],
-          ['سبک موسیقی', 'در موسیقی کلاسیک، «سمفونی» معمولاً برای چه ترکیبی نوشته می‌شود؟', ['ارکستر سمفونیک در چند موومان (بخش)', 'تکنوازی گیتار آکوستیک', 'یک تک‌آهنگ دو دقیقه‌ای پاپ', 'موسیقی متن بازی‌های موبایل'], 0, 'از فرم‌های بزرگ موسیقی ارکسترال.'],
-          ['سبک موسیقی', 'سبک «موسیقی فیلم (Film Score / Soundtrack)» چه هدفی را دنبال می‌کند؟', ['همراهی، تقویت و روایت احساس و فضای صحنه‌های فیلم', 'اجرای بدون تصویر', 'مسابقه خوانندگی', 'آموزش ساز'], 0, 'می‌تواند ارکسترال، الکترونیک یا ترکیبی از ترانه‌ها باشد.'],
-          ['سبک موسیقی', 'اگر خواننده‌ای قطعاتی با تم عاشقانه، ملودی‌های روان و تنظیم‌های پاپ بخواند، سبک غالب آثارش چیست؟', ['موسیقی پاپ (Pop)', 'گرانج', 'اپرا', 'فلامنکو'], 0, 'محبوب‌ترین سبک جریان اصلی موسیقی.'],
-          ['سبک موسیقی', 'گروه «د پلیس (The Police)» در دهه ۸۰ میلادی چه ترکیبی از سبک‌ها را ارائه می‌داد؟', ['پست‌پانک، راک و رگه‌تاثیر', 'اپرای کلاسیک', 'موسیقی اصیل ایرانی', 'بلوز دلتا'], 0, 'با صدای استینگ و گیتار اندی سامرز.']
+          ['سبک موسیقی', 'گروه «کوئین (Queen)» توانست چه ترکیبی را در موسیقی راک محبوب کند؟', ['ترکیب راک، گلم‌راک، اپرا و هارمونی‌های چندصدایی', 'موسیقی سنتی چین', 'کانتری آکوستیک', 'موسیقی بی‌کلام مدیتیشن'], 0, 'با اجراهای زنده پرانرژی.']
+        ],
+        art_poets: [
+          ['شعر و ادب ایران', 'سراینده مثنوی «شاهنامه» و خالق داستان‌های رستم و سهراب کیست؟', ['ابوالقاسم فردوسی', 'نظامی گنجوی', 'سعدی شیرازی', 'حافظ شیرازی'], 0, 'حماسی‌سرای بزرگ توس.'],
+          ['داستان‌نویسی ایران', 'نویسنده رمان مشهور «بوف کور» کیست؟', ['صادق هدایت', 'بزرگ علوی', 'جلال آل‌احمد', 'هوشنگ گلشیری'], 0, 'از چهره‌های بنیادین داستان مدرن ایران.'],
+          ['شعر معاصر', 'سراینده مجموعه شعر «صدای پای آب» و «هشت کتاب» کیست؟', ['سهراب سپهری', 'فروغ فرخزاد', 'نیما یوشیج', 'مهدی اخوان ثالث'], 0, 'شاعر و نقاش معاصر ایرانی.'],
+          ['شعر معاصر', 'پدر شعر نو فارسی که قالب نیمایی را بنیان گذاشت کیست؟', ['نیما یوشیج', 'احمد شاملو', 'سهراب سپهری', 'فروغ فرخزاد'], 0, 'سراینده «افسانه» و «امشب شب مهتابه».'],
+          ['غزل فارسی', 'شاعر بزرگ شیراز که به «لسان‌الغیب» شهرت دارد کیست؟', ['حافظ شیرازی', 'سعدی شیرازی', 'مولانا', 'عطار نیشابوری'], 0, 'دیوان غزلیات او از محبوب‌ترین کتاب‌های فارسی است.'],
+          ['ادب فارسی', 'سراینده «گلستان» و «بوستان» که به «استاد سخن» معروف است کیست؟', ['سعدی شیرازی', 'حافظ شیرازی', 'جامی', 'خاقانی'], 0, 'شاعر و نویسنده قرن هفتم هجری.'],
+          ['مثنوی و عرفان', 'سراینده «مثنوی معنوی» و «دیوان شمس» کیست؟', ['جلال‌الدین محمد بلخی (مولانا)', 'عطار نیشابوری', 'سنایی غزنوی', 'فرخی سیستانی'], 0, 'عارف و شاعر بزرگ فارسی‌زبان.'],
+          ['داستان مدرن', 'نویسنده رمان بلند «کلیدر» در ادبیات معاصر ایران کیست؟', ['محمود دولت‌آبادی', 'هوشنگ گلشیری', 'سیمین دانشور', 'صادق چوبک'], 0, 'داستانی بلند درباره زندگی عشایر و روستاییان خراسان.'],
+          ['داستان مدرن', 'نویسنده رمان «سووشون» کیست؟', ['سیمین دانشور', 'پروین اعتصامی', 'فروغ فرخزاد', 'ژاله اصفهانی'], 0, 'از آثار شاخص ادبیات داستانی ایران.'],
+          ['شعر معاصر', 'سراینده «تولد دیگر» و «ایمان بیاوریم به آغاز فصل سرد» کیست؟', ['فروغ فرخزاد', 'پروین اعتصامی', 'سیمین بهبهانی', 'سهراب سپهری'], 0, 'شاعر تأثیرگذار معاصر ایران.']
+        ],
+        art_theater: [
+          ['نمایشنامه جهان', 'نویسنده نمایشنامه معروف «در انتظار گودو (Waiting for Godot)» کیست؟', ['ساموئل بکت (Samuel Beckett)', 'هنریک ایبسن', 'آنتون چخوف', 'آرتور میلر'], 0, 'از آثار شاخص تئاتر ابسورد.'],
+          ['تئاتر ایران', 'نویسنده نمایشنامه «مرگ یزدگرد» و «سلطان مار» کیست؟', ['بهرام بیضایی', 'اکبر رادی', 'غلامحسین ساعدی', 'محمد چرمشیر'], 0, 'نمایشنامه‌نویس و کارگردان برجسته ایرانی.'],
+          ['تئاتر ایران', 'اکبر رادی بیشتر به خاطر چه نوع آثاری در نمایشنامه‌نویسی ایران شناخته می‌شود؟', ['نمایشنامه‌های خانوادگی و اجتماعی معاصر', 'تراژدی‌های یونان باستان', 'اپراهای کلاسیک', 'نمایش‌های عروسکی سنتی'], 0, 'مانند «پاییز» و «در مه بخوان».'],
+          ['نمایشنامه جهان', 'خالق نمایشنامه‌های «هملت (Hamlet)»، «مکبث (Macbeth)» و «اتلو (Othello)» کیست؟', ['ویلیام شکسپیر (William Shakespeare)', 'سوفوکل', 'برشت', 'مولیر'], 0, 'نمایشنامه‌نویس بزرگ انگلیسی.'],
+          ['اصطلاح صحنه', 'بخشی از صحنه تئاتر که رو به تماشاگران قرار دارد و معمولاً با قوس یا قاب مشخص می‌شود چه نام دارد؟', ['صحنه جلویی / پیش‌صحنه (Proscenium)', 'پشت‌صحنه فنی', 'انبار دکور', 'اتاق گریم'], 0, 'اصطلاح رایج در معماری سالن‌های نمایش.'],
+          ['نمایشنامه جهان', 'نویسنده نمایشنامه «باغ آلبالو (The Cherry Orchard)» و «مرغ دریایی» کیست؟', ['آنتون چخوف (Anton Chekhov)', 'هنریک ایبسن', 'آگوست استریندبرگ', 'لوئیجی پیراندلو'], 0, 'نمایشنامه‌نویس و داستان‌نویس روس.'],
+          ['تئاتر ایران', 'نمایش سنتی ایرانی که با طنز، بداهه‌پردازی و سیاه‌بازی همراه است چه نام دارد؟', ['تخت‌حوضی (سیاه‌بازی)', 'تعزیه', 'خیمه‌شب‌بازی', 'پرده خوانی'], 0, 'از گونه‌های نمایش سنتی-ایرانی.'],
+          ['نمایشنامه جهان', 'برتولت برشت (Bertolt Brecht) پایه‌گذار کدام رویکرد تئاتری شناخته می‌شود؟', ['تئاتر روایی / اپیک (Epic Theatre)', 'تئاتر کلاسیک یونان', 'پانتومیم صامت', 'کمدیا دل‌آرته'], 0, 'با تأکید بر فاصله‌گذاری و آگاهی تماشاگر.'],
+          ['نمایشنامه جهان', 'نویسنده نمایشنامه «مرگ فروشنده (Death of a Salesman)» کیست؟', ['آرتور میلر (Arthur Miller)', 'تنسی ویلیامز', 'یوجین اونیل', 'هارولد پینتر'], 0, 'نمایشنامه معروف آمریکایی.'],
+          ['اصطلاح نمایشی', 'تک‌گویی یک بازیگر در صحنه که در آن افکار و احساسات درونی شخصیت بیان می‌شود چه نام دارد؟', ['مونولوگ (Monologue)', 'دیالوگ', 'پانتومیم', 'سناریو'], 0, 'در برابر گفت‌وگوی دو یا چند نفر (دیالوگ).']
+        ],
+        art_theme: [
+          ['مضمون ادبی', 'رمانی که داستان پیرمردی ماهیگیر را در نبرد با یک نیزه‌ماهی بزرگ در دریا روایت می‌کند:', ['پیرمرد و دریا (The Old Man and the Sea)', 'موبی‌دیک (Moby-Dick)', 'جزیره گنج (Treasure Island)', 'بیگانه (The Stranger)'], 0, 'اثر ارنست همینگوی.'],
+          ['مضمون منظومه', 'منظومه‌ای فارسی درباره عشق خسرو پادشاه ساسانی و شاهزاده‌ای ارمنی از نظامی گنجوی:', ['خسرو و شیرین', 'لیلی و مجنون', 'هفت‌پیکر', 'ویس و رامین'], 0, 'از منظومه‌های خمسه نظامی.'],
+          ['مضمون رمان', 'رمانی سیاسی-اجتماعی از جورج اورول درباره نظارت همه‌جانبه و اصطلاح «برادر بزرگ (Big Brother)»:', ['۱۹۸۴ (Nineteen Eighty-Four)', 'مزرعه حیوانات (Animal Farm)', 'دنیای قشنگ نو', 'فارنهایت ۴۵۱'], 0, 'رمان پادآرمانی معروف قرن بیستم.'],
+          ['مضمون رمان', 'رمانی از فئودور داستایفسکی درباره دانشجویی که به بهانه‌های فلسفی مرتکب قتل می‌شود و دچار عذاب وجدان می‌گردد:', ['جنایت و مکافات (Crime and Punishment)', 'برادران کارامازوف', 'ابله', 'شیاطین'], 0, 'شاهکار ادبیات کلاسیک روسیه.'],
+          ['مضمون رمان', 'رمانی از فرانتس کافکا درباره مردی که صبح از خواب بیدار می‌شود و خود را به شکل حشره‌ای غول‌پیکر می‌بیند:', ['مسخ (The Metamorphosis)', 'محاکمه', 'قصر', 'آمریکا'], 0, 'اثر شاخص ادبیات مدرن.'],
+          ['مضمون داستان', 'مجموعه داستان «عزاداران بیل» که فیلم «گاو» نیز بر اساس یکی از داستان‌هایش ساخته شد اثر کیست؟', ['غلامحسین ساعدی', 'صادق هدایت', 'هوشنگ گلشیری', 'بهرام صادقی'], 0, 'داستان‌هایی درباره روستای بیدگل.'],
+          ['مضمون رمان', 'رمانی از گابریل گارسیا مارکز درباره تاریخچه‌ای چندنسلی در روستای خیالی ماکوندو:', ['صد سال تنهایی (One Hundred Years of Solitude)', 'عشق در روزگار وبا', 'وقایع‌نگاری یک مرگ از پیش اعلام‌شده', 'پاییز پدرسالار'], 0, 'اثر شاخص رئالیسم جادویی.'],
+          ['مضمون منظومه', 'داستان پرندگانی که برای یافتن «سیمرغ» راهی سفری دشوار در هفت وادی می‌شوند در کدام اثر عطار آمده است؟', ['منطق‌الطیر', 'اسرارنامه', 'مصیبت‌نامه', 'تذکره‌الاولیا'], 0, 'اثر عرفانی-تمثیلی عطار نیشابوری.'],
+          ['مضمون رمان', 'رمان «شازده کوچولو (The Little Prince)» نوشته کدام نویسنده فرانسوی است؟', ['آنتوان دو سنت-اگزوپری', 'ویکتور هوگو', 'آلبر کامو', 'ژول ورن'], 0, 'داستانی شاعرانه درباره دوستی و نگاه به جهان.'],
+          ['مضمون رمان', 'رمان «بینوایان (Les Misérables)» با شخصیت ژان والژان اثر کدام نویسنده است؟', ['ویکتور هوگو (Victor Hugo)', 'الکساندر دوما', 'امیل زولا', 'گوستاو فلوبر'], 0, 'رمان بزرگ فرانسوی قرن نوزدهم.']
+        ],
+        art_visual: [
+          ['هنرهای تجسمی', 'خالق تابلوی مشهور «شب پرستاره (The Starry Night)» کیست؟', ['ونسان ون گوگ (Vincent van Gogh)', 'کلود مونه', 'پابلو پیکاسو', 'سالوادور دالی'], 0, 'نقاش پست‌امپرسیونیست هلندی.'],
+          ['تجسمی ایران', 'بنیان‌گذار سبک «سقاخانه» و خالق مجسمه‌های «هیچ» در هنر معاصر ایران کیست؟', ['پرویز تناولی', 'سهراب سپهری', 'حسین زنده‌رودی', 'بهمن محصص'], 0, 'مجسمه‌ساز و نقاش برجسته ایرانی.'],
+          ['نقاشی کلاسیک', 'خالق تابلوی «مونالیزا (Mona Lisa)» و «شام آخر (The Last Supper)» کیست؟', ['لئوناردو داوینچی (Leonardo da Vinci)', 'میکل‌آنجلو', 'رافائل', 'رامبرانت'], 0, 'هنرمند همه‌فن‌حریف دوره رنسانس.'],
+          ['نقاشی مدرن', 'خالق تابلوی «گرنیکا (Guernica)» و از بنیان‌گذاران کوبیسم کیست؟', ['پابلو پیکاسو (Pablo Picasso)', 'سالوادور دالی', 'هانری ماتیس', 'رنه ماگریت'], 0, 'نقاش اسپانیایی قرن بیستم.'],
+          ['سوررئالیسم', 'نقاش سوررئالیست اسپانیایی که به خاطر ساعت‌های نرم و ذوب‌شده در تابلوی «تداوم حافظه» معروف است کیست؟', ['سالوادور دالی (Salvador Dalí)', 'فریدا کالو', 'مارک شاگال', 'خوان میرو'], 0, 'از چهره‌های شاخص سوررئالیسم.'],
+          ['نقاشی ایران', 'نقاش بزرگ مکتب صفویه و نگارگری ایرانی که به «سلطان نقاشان» ملقب شد کیست؟', ['کمال‌الدین بهزاد', 'محمود فرشچیان', 'رضا عباسی', 'حسین بهزاد'], 0, 'استاد برجسته نگارگری ایرانی.'],
+          ['نگارگری معاصر', 'نگارگر معاصر ایرانی که با آثاری چون «عصر عاشورا» و «ضامن آهو» شناخته می‌شود کیست؟', ['محمود فرشچیان', 'پرویز تناولی', 'سهراب سپهری', 'صادق تبریزی'], 0, 'از چهره‌های شاخص هنر نگارگری معاصر.'],
+          ['مجسمه‌سازی', 'مجسمه‌ساز مشهور فرانسوی خالق تندیس «متفکر (The Thinker)» کیست؟', ['آگوست رودن (Auguste Rodin)', 'دوناتلو', 'میکل‌آنجلو', 'برنینی'], 0, 'مجسمه‌ساز برجسته مدرن.'],
+          ['معماری و هنر', 'طراح بنای مشهور «فالینگ‌واتر (Fallingwater)» و معمار سرشناس آمریکایی کیست؟', ['فرانک لوید رایت (Frank Lloyd Wright)', 'لو کوربوزیه', 'آنتونی گائودی', 'زها حدید'], 0, 'معمار پیشگام معماری ارگانیک.'],
+          ['تجسمی جهان', 'نقاش مکزیکی که به خاطر خودنگاره‌های صریح و رنگ‌های زنده شناخته می‌شود کیست؟', ['فریدا کالو (Frida Kahlo)', 'جورجیا اوکیف', 'تامارا دو لمپیکا', 'مری کاسات'], 0, 'هنرمند برجسته مکزیکی.']
+        ],
+        art_terms: [
+          ['مکتب هنری', 'سبک نقاشی که بر ثبت لحظه و بازی نور و رنگ در فضای باز تمرکز دارد چه نام دارد؟', ['امپرسیونیسم (Impressionism)', 'کوبیسم (Cubism)', 'سوررئالیسم (Surrealism)', 'رئالیسم (Realism)'], 0, 'با چهره‌هایی چون کلود مونه و رنوار.'],
+          ['آرایه ادبی', 'نسبت دادن صفات و رفتارهای انسانی به اشیا یا طبیعت در شعر چه آرایه‌ای است؟', ['تشخیص (جان‌بخشی)', 'جناس تام', 'تضاد', 'تلمیح'], 0, 'مانند «ابر می‌گرید» یا «باد نجوا می‌کند».'],
+          ['مکتب هنری', 'مکتبی که تلاش می‌کند سوژه را از زوایای گوناگون هندسی و احجام شکسته‌شده به تصویر بکشد چیست؟', ['کوبیسم (Cubism)', 'رمانتیسم', 'باروک', 'مینیمالیسم'], 0, 'همراه با پابلو پیکاسو و ژرژ براک.'],
+          ['آرایه ادبی', 'اشاره کوتاه شاعر یا نویسنده به یک داستان، شخصیت تاریخی یا اسطوره‌ای چه نام دارد؟', ['تلمیح', 'ایهام', 'کنایه', 'مبالغه'], 0, 'مانند اشاره به داستان جمشید یا خسرو و شیرین.'],
+          ['مکتب هنری', 'مکتبی که بر ناخودآگاه، رویا و تصاویر فراواقعی و شگفت‌انگیز تأکید می‌کند چیست؟', ['سوررئالیسم (Surrealism)', 'رئالیسم', 'کلاسیسیسم', 'فوتوریسم'], 0, 'فراتر از واقع‌گرایی منطقی روزمره.'],
+          ['اصطلاح ادبی', 'سخنی که دارای دو معنا باشد؛ یک معنای نزدیک و ظاهری و یک معنای دور و عمیق‌تر چه نام دارد؟', ['ایهام', 'تضاد', 'لف و نشر', 'حسن تعلیل'], 0, 'از آرایه‌های ظریف و پرکاربرد شعر فارسی.'],
+          ['اصطلاح ادبی', 'آوردن دو یا چند واژه متضاد در کلام برای برجسته‌سازی معنا چه آرایه‌ای است؟', ['تضاد (طباق)', 'تلمیح', 'ارسال المثل', 'مراعات نظیر'], 0, 'مانند شب و روز یا خنده و گریه.'],
+          ['مکتب هنری', 'رویکردی هنری که بر سادگی، حذف عناصر اضافه و استفاده از فرم‌های پایه تأکید دارد چیست؟', ['مینیمالیسم (Minimalism)', 'باروک', 'روکوکو', 'اکسپرسیونیسم'], 0, 'شعار معروف «کم‌تر، بیش‌تر است».'],
+          ['اصطلاح ادبی', 'به‌کار بردن یک ضرب‌المثل یا سخن حکمت‌آمیز مشهور در شعر یا نثر چه آرایه‌ای است؟', ['ارسال المثل', 'تشبیه', 'مجاز', 'کنایه'], 0, 'تقویت استدلال و زیبایی کلام.'],
+          ['اصطلاح هنری', 'تضاد شدید میان روشنایی و تاریکی در نقاشی برای ایجاد عمق و درام چه نام دارد؟', ['کروسکیورو / سایه‌روشن (Chiaroscuro)', 'آبرنگ', 'پاستل', 'کلاژ'], 0, 'بسیار رایج در آثار رامبرانت و کاراواجو.']
+        ],
+        gk_animals: [
+          ['جانوران', 'سریع‌ترین پستاندار خشکی در جهان کدام جانور است؟', ['یوزپلنگ (Cheetah)', 'شیر', 'آهوی تامسون', 'اسب اصیل'], 0, 'می‌تواند در مدت کوتاهی به سرعت بسیار بالا برسد.'],
+          ['جانوران', 'بزرگ‌ترین جانور کره زمین که تاکنون زیسته کدام است؟', ['نهنگ آبی (Blue Whale)', 'فیل آفریقایی', 'کوسه نهنگ', 'کرگدن سفید'], 0, 'پستاندار دریایی عظیم‌الجثه.'],
+          ['جانوران', 'تنها پستاندار کاملاً قادر به پرواز مداوم کدام جانور است؟', ['خفاش', 'سنجاب پرنده', 'لمور پرنده', 'پنگوئن'], 0, 'دارای بال‌های غشایی است.'],
+          ['جانوران', 'کدام پرنده بزرگ پرواز نمی‌کند و سریع‌ترین دونده در میان پرندگان است؟', ['شترمرغ', 'پنگوئن امپراتور', 'کیوی', 'آلباتروس'], 0, 'زیستگاه اصلی آن دشت‌های آفریقاست.'],
+          ['جانوران', 'خوابیدن اختاپوس‌ها به چه شکلی انجام می‌شود؟', ['چرخه‌های کوتاه و پراکنده با تغییر رنگ پوست', 'خواب زمستانی شش‌ماهه زیر یخ', 'خواب ایستاده روی شاخه', 'بیدار ماندن همیشگی'], 0, 'از بی‌مهرگان بسیار باهوش دریایی است.'],
+          ['جانوران', 'کدام جانور در خشکی بزرگ‌ترین جثه را در میان پستانداران امروزی دارد؟', ['فیل بوته‌زار آفریقایی', 'کرگدن هندی', 'اسب آبی', 'زرافه'], 0, 'دارای خرطوم و گوش‌های بزرگ است.'],
+          ['جانوران', 'کدام جانور خشکی بلندترین گردن را در جهان دارد؟', ['زرافه', 'شتر', 'شترمرغ', 'کوالا'], 0, 'به برگ‌های بلند درختان دسترسی دارد.'],
+          ['جانوران', 'پنگوئن‌ها بومی کدام نیم‌کره زمین هستند؟', ['بیشتر در نیم‌کره جنوبی (مانند قطب جنوب)', 'فقط قطب شمال', 'صحرای آفریقا', 'جنگل‌های آمازون'], 0, 'پرندگانی آبزی و ماهر در شنا.'],
+          ['جانوران', 'کدام جانور کوچک با جهش‌های بلند و گوش‌های کشیده شناخته می‌شود؟', ['خرگوش', 'موش صحرایی', 'همستر', 'جوجه‌تیغی'], 0, 'گیاه‌خوار و دارای پاهای عقب قدرتمند.'],
+          ['جانوران', 'دلفین‌ها برای جهت‌یابی و یافتن طعمه در آب از چه قابلیتی استفاده می‌کنند؟', ['پژواک‌یابی صوتی (Echolocation)', 'حس بویایی در هوا', 'بینایی مادون‌قرمز', 'مغناطیس زمین'], 0, 'ارسال امواج صوتی و دریافت بازتاب آن‌ها.']
+        ],
+        gk_geo: [
+          ['جغرافیا', 'طولانی‌ترین رودخانه جهان کدام است؟', ['نیل', 'آمازون', 'یانگ‌تسه', 'دانوب'], 0, 'در شمال‌شرق آفریقا جریان دارد.'],
+          ['جغرافیا', 'پایتخت کشور استرالیا کدام شهر است؟', ['کانبرا', 'سیدنی', 'ملبورن', 'بریزبن'], 0, 'برخلاف تصور رایج، سیدنی پایتخت آن نیست.'],
+          ['جغرافیا', 'بزرگ‌ترین اقیانوس کره زمین کدام است؟', ['اقیانوس آرام', 'اقیانوس اطلس', 'اقیانوس هند', 'اقیانوس منجمد جنوبی'], 0, 'حدود یک‌سوم سطح زمین را می‌پوشاند.'],
+          ['جغرافیا', 'بلندترین قله روی سطح زمین کدام است؟', ['اورست', 'کی‌تو (K2)', 'دماوند', 'کلیمانجارو'], 0, 'در رشته‌کوه هیمالیا قرار دارد.'],
+          ['جغرافیا', 'بزرگ‌ترین کشور جهان از نظر مساحت کدام است؟', ['روسیه', 'کانادا', 'چین', 'ایالات متحده'], 0, 'گسترده در اوراسیا.'],
+          ['جغرافیا', 'تنگه هرمز آب‌های خلیج فارس را به کدام پهنه آبی متصل می‌کند؟', ['دریای عمان', 'دریای خزر', 'دریای سیاه', 'دریای سرخ'], 0, 'از مسیرهای مهم کشتیرانی جهان است.'],
+          ['جغرافیا', 'کشور ژاپن از نظر جغرافیایی چه ساختاری دارد؟', ['مجمع‌الجزایر', 'صحرای خشک بدون ساحل', 'کشور محصور در خشکی', 'یک جزیره واحد کوچک'], 0, 'شامل جزایر اصلی مانند هونشو و هوکایدو.'],
+          ['جغرافیا', 'بزرگ‌ترین دریاچه یا پهنه آبی محصور در خشکی جهان کدام است؟', ['دریای خزر', 'دریاچه بایکال', 'دریاچه ویکتوریا', 'دریای مرده'], 0, 'در شمال ایران قرار دارد.'],
+          ['جغرافیا', 'پایتخت کشور کانادا کدام شهر است؟', ['اتاوا', 'تورنتو', 'ونکوور', 'مونترال'], 0, 'در استان انتاریو واقع شده است.'],
+          ['جغرافیا', 'خط استوا زمین را به چه بخش‌هایی تقسیم می‌کند؟', ['نیم‌کره شمالی و نیم‌کره جنوبی', 'نیم‌کره شرقی و غربی', 'قطب شمال و قطب جنوب', 'مناطق معتدل'], 0, 'در عرض جغرافیایی صفر درجه قرار دارد.']
+        ],
+        gk_tech: [
+          ['تکنولوژی', 'قطعه اصلی پردازش دستورات در رایانه که به آن مغز پردازنده نیز می‌گویند چیست؟', ['واحد پردازش مرکزی (CPU)', 'حافظه موقت (RAM)', 'کارت شبکه', 'نمایشگر'], 0, 'اجرای دستورالعمل‌های برنامه‌ها.'],
+          ['تکنولوژی', 'پروتکل امن انتقال ابرمتن در وب که ارتباط را رمزنگاری می‌کند چیست؟', ['HTTPS', 'HTTP', 'FTP', 'Telnet'], 0, 'با نماد قفل در مرورگرها همراه است.'],
+          ['تکنولوژی', 'حافظه‌ای که داده‌های در حال استفاده را با سرعت بالا نگه می‌دارد و با قطع برق خالی می‌شود چیست؟', ['حافظه دسترسی تصادفی (RAM)', 'حافظه SSD', 'دیسک نوری', 'فلش خاموش'], 0, 'حافظه فرار سیستم.'],
+          ['تکنولوژی', 'در شبکه‌های رایانه‌ای، مخفف Wi-Fi به چه چیزی اشاره دارد؟', ['شبکه بی‌سیم محلی (Wireless Fidelity)', 'کابل فیبر نوری', 'پردازنده گرافیکی', 'سیستم عامل'], 0, 'اتصال بی‌سیم دستگاه‌ها به شبکه و اینترنت.'],
+          ['تکنولوژی', 'کدام زبان نشانه‌گذاری ساختار اصلی صفحات وب را می‌سازد؟', ['HTML', 'SQL', 'MP3', 'PNG'], 0, 'همراه با CSS و JavaScript در مرورگرها.'],
+          ['تکنولوژی', 'فناوری ذخیره اطلاعات در سرورهای راه دور از طریق اینترنت چه نام دارد؟', ['رایانش ابری (Cloud Computing)', 'چاپگر سوزنی', 'فلاپی‌دیسک', 'مودم دایل‌آپ'], 0, 'دسترسی از راه دور به فایل‌ها و سرویس‌ها.'],
+          ['تکنولوژی', 'احراز هویت دومرحله‌ای (2FA) چه مزیتی برای امنیت حساب‌ها ایجاد می‌کند؟', ['نیاز به لایه تایید دوم علاوه بر رمز عبور', 'حذف کامل رمز عبور', 'افزایش حجم هارد', 'تغییر سرعت اینترنت'], 0, 'کاهش خطر سوءاستفاده در صورت لو رفتن رمز.'],
+          ['تکنولوژی', 'واحد اندازه‌گیری فرکانس پردازنده‌ها و سیگنال‌ها چیست؟', ['هرتز (Hz)', 'وات (W)', 'اهم (Ohm)', 'لوکس (Lux)'], 0, 'مانند گیگاهرتز (GHz).'],
+          ['تکنولوژی', 'کدام قطعه وظیفه تولید و رندر کردن تصاویر سه‌بعدی و گرافیکی را در رایانه بر عهده دارد؟', ['پردازنده گرافیکی (GPU)', 'منبع تغذیه', 'کارت صدا', 'مادربرد'], 0, 'مهم در بازی‌ها و پردازش موازی.'],
+          ['تکنولوژی', 'فرمت باز و رایج تبادل داده متنی ساخت‌یافته در وب که با `{}` و `[]` نوشته می‌شود چیست؟', ['JSON', 'WAV', 'BMP', 'EXE'], 0, 'بسیار رایج در APIها و ذخیره تنظیمات.']
+        ],
+        gk_space: [
+          ['کهکشان', 'بزرگ‌ترین سیاره منظومه شمسی کدام است؟', ['مشتری (Jupiter)', 'زحل (Saturn)', 'اورانوس (Uranus)', 'نپتون (Neptune)'], 0, 'غول گازی بزرگ منظومه شمسی.'],
+          ['کهکشان', 'کهکشان محل قرارگیری منظومه شمسی ما چه نام دارد؟', ['راه شیری (Milky Way)', 'آندرومدا', 'مثلث', 'سومبررو'], 0, 'کهکشانی مارپیچی میله‌ای.'],
+          ['کهکشان', 'کدام سیاره منظومه شمسی به دلیل وجود اکسید آهن در خاکش به «سیاره سرخ» معروف است؟', ['مریخ (Mars)', 'زهره', 'عطارد', 'نپتون'], 0, 'چهارمین سیاره از خورشید.'],
+          ['کهکشان', 'کدام سیاره منظومه شمسی به داشتن حلقه‌های یخی و سنگی درخشان و گسترده مشهور است؟', ['زحل (Saturn)', 'عطارد', 'مریخ', 'زهره'], 0, 'ششمین سیاره از خورشید.'],
+          ['کهکشان', 'نزدیک‌ترین سیاره به خورشید در منظومه شمسی کدام است؟', ['عطارد (Mercury)', 'زهره', 'زمین', 'مریخ'], 0, 'دارای کوتاه‌ترین مدار گردش به دور خورشید.'],
+          ['کهکشان', 'داغ‌ترین سیاره منظومه شمسی به دلیل جو متراکم و اثر گلخانه‌ای شدید کدام است؟', ['زهره (Venus)', 'عطارد', 'مریخ', 'نپتون'], 0, 'دومین سیاره از خورشید.'],
+          ['کهکشان', 'منطقه‌ای در فضا که گرانش آن آن‌قدر زیاد است که حتی نور هم نمی‌تواند از آن بگریزد چه نام دارد؟', ['سیاه‌چاله (Black Hole)', 'سحابی', 'شهاب‌سنگ', 'خوشه باز'], 0, 'با افق رویداد تعریف می‌شود.'],
+          ['کهکشان', 'میانگین زمان رسیدن نور خورشید به زمین حدود چقدر است؟', ['حدود ۸ دقیقه', 'حدود ۸ ثانیه', 'حدود ۸ ساعت', 'حدود ۸ روز'], 0, 'با توجه به فاصله حدود ۱۵۰ میلیون کیلومتری.'],
+          ['کهکشان', 'نخستین انسان‌هایی که روی سطح ماه فرود آمدند در قالب کدام برنامه فضایی ناسا بودند؟', ['آپولو (Apollo 11)', 'جمینای', 'مرکوری', 'آرتمیس ۱'], 0, 'در سال ۱۹۶۹ میلادی.'],
+          ['کهکشان', 'ابرهای عظیم گاز و غبار میان‌ستاره‌ای که محل تولد ستارگان نیز می‌توانند باشند چه نام دارند؟', ['سحابی (Nebula)', 'سیارک', 'دنباله‌دار', 'شهاب'], 0, 'مانند سحابی شکارچی.']
+        ],
+        gk_general: [
+          ['دانستنی عمومی', 'واحد اندازه‌گیری مقاومت الکتریکی در سیستم بین‌المللی چیست؟', ['اهم (Ohm)', 'ولت (Volt)', 'آمپر (Ampere)', 'وات (Watt)'], 0, 'با نماد یونانی امگا نمایش داده می‌شود.'],
+          ['دانستنی عمومی', 'کدام گاز بیشترین درصد حجمی جو زمین را تشکیل می‌دهد؟', ['نیتروژن (حدود ۷۸ درصد)', 'اکسیژن', 'آرگون', 'کربن دی‌اکسید'], 0, 'پس از آن اکسیژن حدود ۲۱ درصد است.'],
+          ['دانستنی عمومی', 'در جدول تناوبی عناصر، نماد شیمیایی طلا چیست؟', ['Au', 'Ag', 'Fe', 'Cu'], 0, 'برگرفته از واژه لاتین Aurum.'],
+          ['دانستنی عمومی', 'کدام عضو بدن انسان خون را در رگ‌ها پمپاژ می‌کند؟', ['قلب', 'شش‌ها', 'کلیه‌ها', 'معده'], 0, 'عضو عضلانی مرکزی دستگاه گردش خون.'],
+          ['دانستنی عمومی', 'نقطه جوش آب خالص در فشار استاندارد سطح دریا چند درجه سانتی‌گراد است؟', ['۱۰۰ درجه سانتی‌گراد', '۹۰ درجه سانتی‌گراد', '۸۰ درجه سانتی‌گراد', '۱۲۰ درجه سانتی‌گراد'], 0, 'و نقطه انجماد آن صفر درجه سانتی‌گراد است.'],
+          ['دانستنی عمومی', 'واحد اندازه‌گیری شدت روشنایی روی یک سطح چیست؟', ['لوکس (Lux)', 'دسی‌بل', 'کلوین', 'پاسکال'], 0, 'شدت نور فرودی بر واحد سطح.'],
+          ['دانستنی عمومی', 'کدام فلز در دمای معمولی اتاق به صورت مایع است؟', ['جیوه (Hg)', 'آهن', 'مس', 'آلومینیوم'], 0, 'تنها فلز مایع در شرایط استاندارد دما و فشار.'],
+          ['دانستنی عمومی', 'فرایند تبدیل مستقیم جامد به گاز بدون عبور از حالت مایع چه نام دارد؟', ['تصعید (Sublimation)', 'تبخیر', 'انجماد', 'میعان'], 0, 'مانند یخ خشک در دمای اتاق.'],
+          ['دانستنی عمومی', 'بزرگ‌ترین اندام بیرونی بدن انسان کدام است؟', ['پوست', 'کبد', 'ریه', 'طحال'], 0, 'نخستین سد محافظتی بدن در برابر محیط بیرون.'],
+          ['دانستنی عمومی', 'چند ضلع در یک شش‌ضلعی منتظم وجود دارد؟', ['۶ ضلع', '۵ ضلع', '۷ ضلع', '۸ ضلع'], 0, 'هر زاویه داخلی آن ۱۲۰ درجه است.']
         ]
       };
 
@@ -1670,7 +1547,7 @@
             q: item[1],
             opts: item[2].slice(),
             ans: item[3],
-            hint: item[4] || 'به نام فیلم و جزئیات اشاره شده دقت کنید.'
+            hint: item[4] || 'به جزئیات سوال دقت کنید.'
           });
         }
 
@@ -1746,6 +1623,7 @@
         soloPlayer: 'p1',
         shopBuyer: 'p1',
         hubExpanded: { tournament: false, solo: false },
+        hubSection: { tournament: 'cinema', solo: 'cinema' },
         settingsTab: 'general',
         tournament: makeFreshTournament(),
         session: null,
@@ -1810,12 +1688,6 @@
         if (soundEnabled) playSound('click');
       }
 
-      function toggleTopicHub(mode, open) {
-        playSound('click');
-        state.hubExpanded[mode] = !!open;
-        renderCategoryGrids();
-      }
-
       function switchScreen(screenName) {
         clearTurnTimer();
         state.screen = screenName;
@@ -1855,7 +1727,6 @@
         return CATEGORIES[0];
       }
 
-      // Custom SVG Film Reel + Clapperboard Logo for 'سینما' Topic Hub Card
       function getCinemaSvgLogo() {
         return (
           '<svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
@@ -1882,9 +1753,19 @@
 
       function getBookSvgLogo() {
         return (
-          '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
             '<path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"></path>' +
             '<path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"></path>' +
+          '</svg>'
+        );
+      }
+
+      function getGlobeSvgLogo() {
+        return (
+          '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<circle cx="12" cy="12" r="10"></circle>' +
+            '<ellipse cx="12" cy="12" rx="4.5" ry="10"></ellipse>' +
+            '<line x1="2" y1="12" x2="22" y2="12"></line>' +
           '</svg>'
         );
       }
@@ -1898,7 +1779,7 @@
             '</div>' +
             '<div>' +
               '<div class="display-title accent-txt" style="font-size:25px; line-height:1.15;">سینما</div>' +
-              '<div style="font-size:12px; color:var(--muted); margin-top:4px; line-height:1.55;">۸ دسته‌بندی تخصصی و بیش از ۲۴۰ سوال دوزبانه</div>' +
+              '<div style="font-size:12px; color:var(--muted); margin-top:4px; line-height:1.55;">۸ دسته‌بندی تخصصی و سوالات دوزبانه بدون تکرار</div>' +
             '</div>' +
             '<div style="display:flex; align-items:center; justify-content:space-between; font-size:12px; font-weight:800; padding-top:8px; border-top:1px solid rgba(255,255,255,0.08);" class="accent-txt">' +
               '<span>ورود به دسته‌بندی‌های سینما</span>' +
@@ -1913,7 +1794,7 @@
             '</div>' +
             '<div>' +
               '<div class="display-title accent-txt" style="font-size:25px; line-height:1.15;">موسیقی</div>' +
-              '<div style="font-size:12px; color:var(--muted); margin-top:4px; line-height:1.55;">۵ دسته‌بندی و ۲۵۰ سوال بدون تکرار • کل بانک: ' + toFa(totalQuestions) + '+ سوال</div>' +
+              '<div style="font-size:12px; color:var(--muted); margin-top:4px; line-height:1.55;">۵ دسته‌بندی موسیقی ایرانی و سبک‌ها • کل بانک: ' + toFa(totalQuestions) + '+ سوال</div>' +
             '</div>' +
             '<div style="display:flex; align-items:center; justify-content:space-between; font-size:12px; font-weight:800; padding-top:8px; border-top:1px solid rgba(255,255,255,0.08);" class="accent-txt">' +
               '<span>ورود به دسته‌بندی‌های موسیقی</span>' +
@@ -1921,16 +1802,34 @@
             '</div>' +
           '</button>' +
 
-          '<button type="button" class="panel topic-hub-card" disabled>' +
+          '<button type="button" class="panel topic-hub-card" onclick="window.toggleTopicHub(\'' + mode + '\', true, \'art\')">' +
             '<div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">' +
-              '<div class="future-logo-box">' + getBookSvgLogo() + '</div>' +
-              '<span class="pill-badge">به‌زودی</span>' +
+              '<div class="cinema-logo-box">' + getBookSvgLogo() + '</div>' +
+              '<span class="pill-badge">۵ دسته</span>' +
             '</div>' +
             '<div>' +
-              '<div class="display-title" style="font-size:23px; line-height:1.15; color:var(--muted);">ادبیات و هنر</div>' +
-              '<div style="font-size:12px; color:var(--muted); margin-top:4px; line-height:1.55;">آزمون‌های کتاب، شعر و تاریخ هنر در همین هاب موضوعی افزوده خواهند شد.</div>' +
+              '<div class="display-title accent-txt" style="font-size:25px; line-height:1.15;">ادبیات و هنر</div>' +
+              '<div style="font-size:12px; color:var(--muted); margin-top:4px; line-height:1.55;">شاعران و نویسندگان، تئاتر، مضمون، تجسمی و اصطلاحات هنری</div>' +
             '</div>' +
-            '<div style="font-size:11px; color:var(--muted); padding-top:8px; border-top:1px solid rgba(255,255,255,0.06);">آماده توسعه در نسخه‌های بعدی</div>' +
+            '<div style="display:flex; align-items:center; justify-content:space-between; font-size:12px; font-weight:800; padding-top:8px; border-top:1px solid rgba(255,255,255,0.08);" class="accent-txt">' +
+              '<span>ورود به ادبیات و هنر</span>' +
+              '<span>←</span>' +
+            '</div>' +
+          '</button>' +
+
+          '<button type="button" class="panel topic-hub-card" onclick="window.toggleTopicHub(\'' + mode + '\', true, \'gk\')">' +
+            '<div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">' +
+              '<div class="cinema-logo-box">' + getGlobeSvgLogo() + '</div>' +
+              '<span class="pill-badge">۵ دسته</span>' +
+            '</div>' +
+            '<div>' +
+              '<div class="display-title accent-txt" style="font-size:25px; line-height:1.15;">اطلاعات عمومی</div>' +
+              '<div style="font-size:12px; color:var(--muted); margin-top:4px; line-height:1.55;">جانوران، جغرافیا، تکنولوژی، کهکشان و عمومی</div>' +
+            '</div>' +
+            '<div style="display:flex; align-items:center; justify-content:space-between; font-size:12px; font-weight:800; padding-top:8px; border-top:1px solid rgba(255,255,255,0.08);" class="accent-txt">' +
+              '<span>ورود به اطلاعات عمومی</span>' +
+              '<span>←</span>' +
+            '</div>' +
           '</button>'
         );
       }
@@ -1941,6 +1840,27 @@
         if (!state.hubSection) state.hubSection = { tournament: 'cinema', solo: 'cinema' };
         if (sectionKey) state.hubSection[mode] = sectionKey;
         renderCategoryGrids();
+      }
+
+      function buildCatTilesHtml(catList, lockedList, isTourFinished, mode) {
+        var html = '';
+        for (var i = 0; i < catList.length; i++) {
+          var cat = catList[i];
+          var isLocked = (mode === 'tournament' && isTourFinished) || lockedList.indexOf(cat.id) !== -1;
+          var badgeText = lockedList.indexOf(cat.id) !== -1
+            ? '🔒 انتخاب‌شده'
+            : ('⏱ ' + toFa(cat.sec) + 'ث' + (cat.risk ? ' • ریسکی' : ''));
+
+          html +=
+            '<button type="button" class="panel cat-tile" onclick="window.startSession(\'' + mode + '\', \'' + cat.id + '\')"' + (isLocked ? ' disabled' : '') + '>' +
+              '<div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">' +
+                '<span class="display-title accent-txt" style="font-size:17px;">' + cat.icon + ' ' + cat.title + '</span>' +
+                '<span class="pill-badge num">' + badgeText + '</span>' +
+              '</div>' +
+              '<div style="font-size:11px; color:var(--muted); line-height:1.5;">' + cat.desc + '</div>' +
+            '</button>';
+        }
+        return html;
       }
 
       function renderCategoryGrids() {
@@ -1957,137 +1877,75 @@
         }
         totalQuestions += loadCustomQs().length;
 
-        // Tournament Topic Hub vs Expanded Cinema / Music Sub-Categories
+        var sections = ['cinema', 'music', 'art', 'gk'];
+
         var tourHubEl = document.getElementById('tourTopicHubView');
-        var tourCinemaSubEl = document.getElementById('tourCinemaSubView');
-        var tourMusicSubEl = document.getElementById('tourMusicSubView');
-        if (tourHubEl && tourCinemaSubEl && tourMusicSubEl) {
+        if (tourHubEl) {
           tourHubEl.innerHTML = buildTopicHubMarkup('tournament', totalQuestions);
           if (!state.hubExpanded.tournament) {
             tourHubEl.classList.remove('hidden');
-            tourCinemaSubEl.classList.add('hidden');
-            tourMusicSubEl.classList.add('hidden');
-          } else if (state.hubSection.tournament === 'music') {
-            tourHubEl.classList.add('hidden');
-            tourCinemaSubEl.classList.add('hidden');
-            tourMusicSubEl.classList.remove('hidden');
           } else {
             tourHubEl.classList.add('hidden');
-            tourCinemaSubEl.classList.remove('hidden');
-            tourMusicSubEl.classList.add('hidden');
+          }
+          for (var s1 = 0; s1 < sections.length; s1++) {
+            var secName1 = sections[s1];
+            var cap1 = secName1.charAt(0).toUpperCase() + secName1.slice(1);
+            var sub1 = document.getElementById('tour' + cap1 + 'SubView');
+            if (sub1) {
+              if (state.hubExpanded.tournament && state.hubSection.tournament === secName1) {
+                sub1.classList.remove('hidden');
+              } else {
+                sub1.classList.add('hidden');
+              }
+            }
           }
         }
 
-        // Solo Topic Hub vs Expanded Cinema / Music Sub-Categories
         var soloHubEl = document.getElementById('soloTopicHubView');
-        var soloCinemaSubEl = document.getElementById('soloCinemaSubView');
-        var soloMusicSubEl = document.getElementById('soloMusicSubView');
-        if (soloHubEl && soloCinemaSubEl && soloMusicSubEl) {
+        if (soloHubEl) {
           soloHubEl.innerHTML = buildTopicHubMarkup('solo', totalQuestions);
           if (!state.hubExpanded.solo) {
             soloHubEl.classList.remove('hidden');
-            soloCinemaSubEl.classList.add('hidden');
-            soloMusicSubEl.classList.add('hidden');
-          } else if (state.hubSection.solo === 'music') {
-            soloHubEl.classList.add('hidden');
-            soloCinemaSubEl.classList.add('hidden');
-            soloMusicSubEl.classList.remove('hidden');
           } else {
             soloHubEl.classList.add('hidden');
-            soloCinemaSubEl.classList.remove('hidden');
-            soloMusicSubEl.classList.add('hidden');
+          }
+          for (var s2 = 0; s2 < sections.length; s2++) {
+            var secName2 = sections[s2];
+            var cap2 = secName2.charAt(0).toUpperCase() + secName2.slice(1);
+            var sub2 = document.getElementById('solo' + cap2 + 'SubView');
+            if (sub2) {
+              if (state.hubExpanded.solo && state.hubSection.solo === secName2) {
+                sub2.classList.remove('hidden');
+              } else {
+                sub2.classList.add('hidden');
+              }
+            }
           }
         }
 
-        // 1) Tournament 8 Cinema Sub-Categories (One-time locking per player)
         var tGrid = document.getElementById('tournamentCatGrid');
-        if (tGrid) {
-          var tHtml = '';
-          for (var i = 0; i < CATEGORIES.length; i++) {
-            var cat = CATEGORIES[i];
-            var isLocked = t.finished || lockedForTourPlayer.indexOf(cat.id) !== -1;
-            var badgeText = lockedForTourPlayer.indexOf(cat.id) !== -1
-              ? '🔒 انتخاب‌شده'
-              : ('⏱ ' + toFa(cat.sec) + 'ث' + (cat.risk ? ' • ریسکی' : ''));
+        if (tGrid) tGrid.innerHTML = buildCatTilesHtml(CATEGORIES, lockedForTourPlayer, t.finished, 'tournament');
 
-            tHtml +=
-              '<button type="button" class="panel cat-tile" onclick="window.startSession(\'tournament\', \'' + cat.id + '\')"' + (isLocked ? ' disabled' : '') + '>' +
-                '<div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">' +
-                  '<span class="display-title accent-txt" style="font-size:17px;">' + cat.icon + ' ' + cat.title + '</span>' +
-                  '<span class="pill-badge num">' + badgeText + '</span>' +
-                '</div>' +
-                '<div style="font-size:11px; color:var(--muted); line-height:1.5;">' + cat.desc + '</div>' +
-              '</button>';
-          }
-          tGrid.innerHTML = tHtml;
-        }
-
-        // 2) Tournament 5 Music Sub-Categories (One-time locking per player)
         var tMusicGrid = document.getElementById('tournamentMusicCatGrid');
-        if (tMusicGrid) {
-          var tmHtml = '';
-          for (var m1 = 0; m1 < MUSIC_CATEGORIES.length; m1++) {
-            var mCat = MUSIC_CATEGORIES[m1];
-            var mLocked = t.finished || lockedForTourPlayer.indexOf(mCat.id) !== -1;
-            var mBadge = lockedForTourPlayer.indexOf(mCat.id) !== -1
-              ? '🔒 انتخاب‌شده'
-              : ('⏱ ' + toFa(mCat.sec) + 'ث');
+        if (tMusicGrid) tMusicGrid.innerHTML = buildCatTilesHtml(MUSIC_CATEGORIES, lockedForTourPlayer, t.finished, 'tournament');
 
-            tmHtml +=
-              '<button type="button" class="panel cat-tile" onclick="window.startSession(\'tournament\', \'' + mCat.id + '\')"' + (mLocked ? ' disabled' : '') + '>' +
-                '<div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">' +
-                  '<span class="display-title accent-txt" style="font-size:17px;">' + mCat.icon + ' ' + mCat.title + '</span>' +
-                  '<span class="pill-badge num">' + mBadge + '</span>' +
-                '</div>' +
-                '<div style="font-size:11px; color:var(--muted); line-height:1.5;">' + mCat.desc + '</div>' +
-              '</button>';
-          }
-          tMusicGrid.innerHTML = tmHtml;
-        }
+        var tArtGrid = document.getElementById('tournamentArtCatGrid');
+        if (tArtGrid) tArtGrid.innerHTML = buildCatTilesHtml(ART_CATEGORIES, lockedForTourPlayer, t.finished, 'tournament');
 
-        // 3) Solo 8 Cinema Sub-Categories (One-time lock per selected solo player)
+        var tGkGrid = document.getElementById('tournamentGkCatGrid');
+        if (tGkGrid) tGkGrid.innerHTML = buildCatTilesHtml(GK_CATEGORIES, lockedForTourPlayer, t.finished, 'tournament');
+
         var sGrid = document.getElementById('soloCatGrid');
-        if (sGrid) {
-          var sHtml = '';
-          for (var j = 0; j < CATEGORIES.length; j++) {
-            var scat = CATEGORIES[j];
-            var sIsLocked = lockedForSoloPlayer.indexOf(scat.id) !== -1;
-            var sBadge = sIsLocked
-              ? '🔒 انتخاب‌شده'
-              : ('⏱ ' + toFa(scat.sec) + 'ث' + (scat.risk ? ' • ریسکی' : ''));
-            sHtml +=
-              '<button type="button" class="panel cat-tile" onclick="window.startSession(\'solo\', \'' + scat.id + '\')"' + (sIsLocked ? ' disabled' : '') + '>' +
-                '<div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">' +
-                  '<span class="display-title accent-txt" style="font-size:17px;">' + scat.icon + ' ' + scat.title + '</span>' +
-                  '<span class="pill-badge num">' + sBadge + '</span>' +
-                '</div>' +
-                '<div style="font-size:11px; color:var(--muted); line-height:1.5;">' + scat.desc + '</div>' +
-              '</button>';
-          }
-          sGrid.innerHTML = sHtml;
-        }
+        if (sGrid) sGrid.innerHTML = buildCatTilesHtml(CATEGORIES, lockedForSoloPlayer, false, 'solo');
 
-        // 4) Solo 5 Music Sub-Categories (One-time lock per selected solo player)
         var sMusicGrid = document.getElementById('soloMusicCatGrid');
-        if (sMusicGrid) {
-          var smHtml = '';
-          for (var m2 = 0; m2 < MUSIC_CATEGORIES.length; m2++) {
-            var smCat = MUSIC_CATEGORIES[m2];
-            var smIsLocked = lockedForSoloPlayer.indexOf(smCat.id) !== -1;
-            var smBadge = smIsLocked
-              ? '🔒 انتخاب‌شده'
-              : ('⏱ ' + toFa(smCat.sec) + 'ث');
-            smHtml +=
-              '<button type="button" class="panel cat-tile" onclick="window.startSession(\'solo\', \'' + smCat.id + '\')"' + (smIsLocked ? ' disabled' : '') + '>' +
-                '<div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">' +
-                  '<span class="display-title accent-txt" style="font-size:17px;">' + smCat.icon + ' ' + smCat.title + '</span>' +
-                  '<span class="pill-badge num">' + smBadge + '</span>' +
-                '</div>' +
-                '<div style="font-size:11px; color:var(--muted); line-height:1.5;">' + smCat.desc + '</div>' +
-              '</button>';
-          }
-          sMusicGrid.innerHTML = smHtml;
-        }
+        if (sMusicGrid) sMusicGrid.innerHTML = buildCatTilesHtml(MUSIC_CATEGORIES, lockedForSoloPlayer, false, 'solo');
+
+        var sArtGrid = document.getElementById('soloArtCatGrid');
+        if (sArtGrid) sArtGrid.innerHTML = buildCatTilesHtml(ART_CATEGORIES, lockedForSoloPlayer, false, 'solo');
+
+        var sGkGrid = document.getElementById('soloGkCatGrid');
+        if (sGkGrid) sGkGrid.innerHTML = buildCatTilesHtml(GK_CATEGORIES, lockedForSoloPlayer, false, 'solo');
       }
 
       function renderAllUI() {
@@ -2129,7 +1987,6 @@
         bS1.className = state.soloPlayer === 'p1' ? 'btn-primary' : 'btn-ghost';
         bS2.className = state.soloPlayer === 'p2' ? 'btn-primary' : 'btn-ghost';
 
-        // Settings Modal Profile & Shop sync
         document.getElementById('statCoins1').textContent = toFa(p1.coins);
         document.getElementById('statCoins2').textContent = toFa(p2.coins);
         document.getElementById('statWins1').textContent = toFa(p1.wins);
@@ -2448,7 +2305,7 @@
       }
 
       // =========================================================================
-      // 7. TURN & END-OF-TOURNAMENT SUMMARY (NEVER AUTO-STARTS NEW TOURNAMENT)
+      // 7. TURN & END-OF-TOURNAMENT SUMMARY
       // =========================================================================
       function finishSession() {
         clearTurnTimer();
@@ -2507,7 +2364,6 @@
           return;
         }
 
-        // All 10 turns completed -> Stop on Final Tournament Report!
         t.finished = true;
         var p1 = state.players.p1;
         var p2 = state.players.p2;
