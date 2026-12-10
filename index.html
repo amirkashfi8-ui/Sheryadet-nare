@@ -1,1741 +1,2312 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-theme="velvet">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>زیر پوست تاریکی | اتاق فرار ترسناک</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-<style>
-  :root {
-    --bg-void: #050507;
-    --bg-charcoal: #0d0e12;
-    --bg-panel: rgba(13, 14, 19, 0.92);
-    --line-dim: rgba(255, 255, 255, 0.09);
-    --line-blood: rgba(158, 19, 34, 0.55);
-    --blood: #9e1322;
-    --blood-bright: #cf1d31;
-    --bone: #e2dfd7;
-    --ash: #8d8a84;
-    --amber-dim: #b5894c;
-    --ok: #3e8e63;
-  }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مسابقه سینمایی | تورنمنت دو نفره و آزمون سینما</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       LIVE COLOR THEMES (CSS Custom Properties)
+       ========================================================================= */
+    :root,
+    html[data-theme="velvet"] {
+      --bg: #09080f;
+      --bg-grad1: rgba(245, 158, 11, 0.16);
+      --bg-grad2: rgba(180, 83, 9, 0.12);
+      --card: rgba(23, 20, 35, 0.94);
+      --card-sub: rgba(13, 12, 22, 0.95);
+      --accent: #f59e0b;
+      --accent2: #fbbf24;
+      --accent-soft: rgba(245, 158, 11, 0.16);
+      --accent-ink: #0a090d;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(245, 158, 11, 0.34);
+    }
 
-  * {
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
-    user-select: none;
-  }
+    html[data-theme="noir"] {
+      --bg: #0c0608;
+      --bg-grad1: rgba(244, 63, 94, 0.2);
+      --bg-grad2: rgba(159, 18, 57, 0.16);
+      --card: rgba(34, 14, 21, 0.95);
+      --card-sub: rgba(18, 7, 11, 0.96);
+      --accent: #f43f5e;
+      --accent2: #fb7185;
+      --accent-soft: rgba(244, 63, 94, 0.18);
+      --accent-ink: #fff1f2;
+      --text: #fff1f2;
+      --muted: #fda4af;
+      --border: rgba(244, 63, 94, 0.4);
+    }
 
-  html, body {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    height: 100%;
-    background: var(--bg-void);
-    color: var(--bone);
-    font-family: 'Vazirmatn', Tahoma, sans-serif;
-    overflow: hidden;
-  }
+    html[data-theme="emerald"] {
+      --bg: #050c0a;
+      --bg-grad1: rgba(16, 185, 129, 0.18);
+      --bg-grad2: rgba(5, 150, 105, 0.14);
+      --card: rgba(12, 34, 28, 0.95);
+      --card-sub: rgba(6, 18, 15, 0.96);
+      --accent: #10b981;
+      --accent2: #34d399;
+      --accent-soft: rgba(16, 185, 129, 0.18);
+      --accent-ink: #03150e;
+      --text: #ecfdf5;
+      --muted: #6ee7b7;
+      --border: rgba(16, 185, 129, 0.4);
+    }
 
-  #app {
-    position: relative;
-    width: 100%;
-    height: 100dvh;
-    display: flex;
-    flex-direction: column;
-    background: radial-gradient(circle at 50% 25%, #161114 0%, #050507 72%);
-  }
+    html[data-theme="amber"] {
+      --bg: #0d0905;
+      --bg-grad1: rgba(234, 88, 12, 0.2);
+      --bg-grad2: rgba(217, 119, 6, 0.15);
+      --card: rgba(36, 23, 12, 0.95);
+      --card-sub: rgba(19, 12, 6, 0.96);
+      --accent: #ea580c;
+      --accent2: #fb923c;
+      --accent-soft: rgba(234, 88, 12, 0.18);
+      --accent-ink: #fff7ed;
+      --text: #fff7ed;
+      --muted: #fdba74;
+      --border: rgba(251, 146, 60, 0.4);
+    }
 
-  /* نوار بالایی وضعیت و کنترل صدا */
-  .topbar {
-    position: relative;
-    z-index: 20;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 9px 12px;
-    background: rgba(8, 8, 11, 0.94);
-    border-bottom: 1px solid var(--line-dim);
-  }
+    * {
+      box-sizing: border-box;
+    }
 
-  .chapter-info {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-  }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      background-image:
+        radial-gradient(ellipse 85% 45% at 50% -5%, var(--bg-grad1) 0%, transparent 72%),
+        radial-gradient(circle at 12% 88%, var(--bg-grad2) 0%, transparent 50%);
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.2s ease;
+    }
 
-  .chapter-title {
-    font-size: 13.5px;
-    font-weight: 800;
-    color: var(--bone);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
+    .display-title {
+      font-family: 'Lalezar', 'Vazirmatn', Tahoma, sans-serif;
+      letter-spacing: 0.02em;
+    }
 
-  .chapter-sub {
-    font-size: 10.5px;
-    color: var(--ash);
-  }
+    .num {
+      font-variant-numeric: tabular-nums;
+    }
 
-  .top-actions {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-shrink: 0;
-  }
+    .app-wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 12px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
 
-  .btn {
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--bone);
-    background: #14151b;
-    border: 1px solid var(--line-dim);
-    border-radius: 8px;
-    padding: 7px 10px;
-    cursor: pointer;
-    transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
-  }
+    .panel {
+      background: linear-gradient(160deg, var(--card) 0%, var(--card-sub) 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 18px 42px -14px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
 
-  .btn:hover {
-    border-color: rgba(226, 223, 215, 0.28);
-    background: #1b1c24;
-  }
+    .sub-box {
+      background: var(--card-sub);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 14px;
+    }
 
-  .btn:active {
-    transform: scale(0.96);
-  }
+    .accent-txt {
+      color: var(--accent2);
+    }
 
-  .btn-blood {
-    background: rgba(158, 19, 34, 0.24);
-    border-color: var(--line-blood);
-    color: #f3d7da;
-  }
+    .pill-badge {
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      color: var(--accent2);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
 
-  .btn-blood:hover {
-    background: rgba(158, 19, 34, 0.4);
-    border-color: var(--blood-bright);
-  }
+    .btn-primary {
+      background: linear-gradient(to left, var(--accent), var(--accent2));
+      color: var(--accent-ink);
+      border: none;
+      border-radius: 12px;
+      padding: 9px 16px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
 
-  .btn-active {
-    border-color: var(--amber-dim);
-    background: rgba(181, 137, 76, 0.18);
-    color: #f4dfb9;
-  }
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
 
-  /* محدوده اصلی صحنه و بوم نقاشی */
-  .stage-wrap {
-    position: relative;
-    flex: 1;
-    width: 100%;
-    overflow: hidden;
-    background: #040406;
-  }
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
 
-  #sceneCanvas {
-    width: 100%;
-    height: 100%;
-    display: block;
-    touch-action: none;
-    cursor: crosshair;
-  }
+    .btn-ghost {
+      background: rgba(15, 23, 42, 0.72);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 11px;
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
 
-  /* لایه دانه فیلم و اتمسفر تاریک */
-  .film-grain {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 4;
-    opacity: 0.08;
-    background-image: radial-gradient(rgba(255, 255, 255, 0.65) 0.6px, transparent 0.6px);
-    background-size: 3px 3px;
-    animation: grainShift 0.35s steps(2) infinite;
-  }
+    .btn-ghost:hover:not(:disabled) {
+      border-color: var(--accent2);
+      background: var(--accent-soft);
+    }
 
-  @keyframes grainShift {
-    0% { transform: translate(0, 0); }
-    50% { transform: translate(-1px, 1px); }
-    100% { transform: translate(1px, -1px); }
-  }
+    .btn-ghost:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
 
-  /* زیرنویس / افکار درونی در پایین صحنه */
-  .subtitle-bar {
-    position: absolute;
-    left: 12px;
-    right: 12px;
-    bottom: 10px;
-    z-index: 8;
-    pointer-events: none;
-    display: flex;
-    justify-content: center;
-  }
+    .btn-ghost.active-tab {
+      background: var(--accent-soft);
+      border-color: var(--accent2);
+      color: var(--accent2);
+      font-weight: 800;
+    }
 
-  .subtitle-box {
-    max-width: 680px;
-    width: 100%;
-    text-align: center;
-    padding: 8px 14px;
-    border-radius: 8px;
-    background: rgba(6, 6, 9, 0.86);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-bottom: 2px solid var(--line-blood);
-    font-size: 12.5px;
-    line-height: 1.65;
-    color: #dad6ce;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.85);
-    transition: opacity 0.2s ease;
-  }
+    .theme-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-family: inherit;
+      background: rgba(15, 23, 42, 0.75);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      cursor: pointer;
+    }
 
-  /* کوله‌پشتی / نوار آیتم‌ها در پایین */
-  .inventory-dock {
-    position: relative;
-    z-index: 20;
-    background: #09090d;
-    border-top: 1px solid var(--line-dim);
-    padding: 8px 12px 10px;
-  }
+    .theme-pill.active-theme {
+      background: var(--accent-soft);
+      border-color: var(--accent2);
+      color: var(--accent2);
+      font-weight: 800;
+    }
 
-  .inv-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 7px;
-    font-size: 11px;
-    color: var(--ash);
-  }
+    .hidden {
+      display: none !important;
+    }
 
-  .inv-list {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    overflow-x: auto;
-    padding-bottom: 2px;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(255,255,255,0.15) transparent;
-  }
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
 
-  .inv-empty {
-    font-size: 11.5px;
-    color: #5f5d59;
-    padding: 8px 4px;
-  }
+    @media (max-width: 560px) {
+      .grid-2-mobile-1 {
+        grid-template-columns: 1fr;
+      }
+    }
 
-  .inv-item {
-    flex: 0 0 auto;
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    padding: 7px 11px;
-    border-radius: 8px;
-    background: #121319;
-    border: 1px solid var(--line-dim);
-    color: var(--bone);
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.15s ease;
-  }
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
 
-  .inv-item:hover {
-    border-color: rgba(226, 223, 215, 0.3);
-  }
+    @media (min-width: 820px) {
+      .cat-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
 
-  .inv-item.selected {
-    border-color: var(--blood-bright);
-    background: rgba(158, 19, 34, 0.26);
-    box-shadow: 0 0 14px rgba(158, 19, 34, 0.35);
-  }
+    @media (max-width: 520px) {
+      .cat-grid {
+        grid-template-columns: 1fr;
+      }
+    }
 
-  .inv-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--amber-dim);
-    box-shadow: 0 0 8px rgba(181, 137, 76, 0.6);
-  }
+    .cat-tile {
+      padding: 13px;
+      text-align: right;
+      font-family: inherit;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 7px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, opacity 0.2s ease;
+    }
 
-  /* پنجره مدال برای بررسی یادداشت، تابلو برق، قفل رمزی و منو */
-  .modal-backdrop {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 40;
-    background: rgba(2, 2, 4, 0.84);
-    backdrop-filter: blur(4px);
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-  }
+    .cat-tile:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--accent2);
+    }
 
-  .modal-backdrop.open {
-    display: flex;
-  }
+    .cat-tile:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
 
-  .modal-card {
-    width: 100%;
-    max-width: 430px;
-    max-height: 86dvh;
-    overflow-y: auto;
-    background: #0e0f14;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-top: 3px solid var(--blood-bright);
-    border-radius: 12px;
-    padding: 16px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.95);
-  }
+    /* Compact 2x2 Options Directly Beneath Question */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
 
-  .modal-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 12px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--line-dim);
-  }
+    @media (max-width: 560px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
 
-  .modal-title {
-    margin: 0;
-    font-size: 15px;
-    font-weight: 800;
-    color: var(--bone);
-  }
+    .opt-btn {
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: var(--text);
+      font-family: inherit;
+      text-align: right;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background-color 0.14s ease, transform 0.12s ease;
+    }
 
-  .note-paper {
-    background: #171513;
-    border: 1px solid rgba(181, 137, 76, 0.25);
-    border-radius: 8px;
-    padding: 14px;
-    font-size: 13px;
-    line-height: 1.9;
-    color: #d8d1c5;
-    white-space: pre-line;
-  }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--accent2);
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
 
-  .blood-mark {
-    color: #e03c4e;
-    font-weight: 800;
-  }
+    .opt-btn:disabled {
+      cursor: default;
+    }
 
-  /* کلیدهای تابلو فیوز */
-  .breakers-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-    margin: 12px 0;
-  }
+    .opt-tag {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      color: var(--accent2);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
 
-  .breaker-switch {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    padding: 14px 10px;
-    border-radius: 8px;
-    background: #14151c;
-    border: 1px solid var(--line-dim);
-    color: var(--ash);
-    font-family: inherit;
-    font-weight: 800;
-    font-size: 13px;
-    cursor: pointer;
-  }
+    .opt-correct {
+      background: rgba(16, 185, 129, 0.24) !important;
+      border-color: #34d399 !important;
+      opacity: 1 !important;
+    }
 
-  .breaker-switch.on {
-    background: rgba(62, 142, 99, 0.18);
-    border-color: rgba(62, 142, 99, 0.7);
-    color: #b7ebd0;
-  }
+    .opt-wrong {
+      background: rgba(244, 63, 94, 0.24) !important;
+      border-color: #fb7185 !important;
+      opacity: 1 !important;
+    }
 
-  .breaker-led {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: #3a1419;
-  }
+    .opt-eliminated {
+      opacity: 0.24 !important;
+      text-decoration: line-through;
+    }
 
-  .breaker-switch.on .breaker-led {
-    background: #52d18c;
-    box-shadow: 0 0 10px #52d18c;
-  }
+    .timer-bar {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.95);
+      overflow: hidden;
+    }
 
-  /* صفحه کلید رمزی */
-  .code-display {
-    text-align: center;
-    font-size: 24px;
-    font-weight: 900;
-    letter-spacing: 8px;
-    padding: 10px;
-    margin-bottom: 12px;
-    border-radius: 8px;
-    background: #07070a;
-    border: 1px solid var(--line-dim);
-    color: #f06473;
-    min-height: 48px;
-  }
+    .timer-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(to left, var(--accent), var(--accent2));
+      transition: width 0.1s linear;
+    }
 
-  .keypad-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-  }
+    .timer-fill.low {
+      background: #ef4444;
+    }
 
-  .key-btn {
-    padding: 13px;
-    font-size: 16px;
-    font-weight: 800;
-    border-radius: 8px;
-    background: #15161e;
-    border: 1px solid var(--line-dim);
-    color: var(--bone);
-    cursor: pointer;
-    font-family: inherit;
-  }
+    .player-card-active {
+      border-color: var(--accent2) !important;
+      box-shadow: 0 0 0 1px var(--accent2);
+    }
 
-  .key-btn:active {
-    background: rgba(158, 19, 34, 0.35);
-    border-color: var(--blood-bright);
-  }
+    .inp, .sel {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: rgba(2, 6, 23, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+    }
 
-  .modal-feedback {
-    margin-top: 10px;
-    font-size: 12px;
-    min-height: 18px;
-    color: var(--ash);
-    text-align: center;
-  }
+    .inp:focus, .sel:focus {
+      outline: none;
+      border-color: var(--accent2);
+    }
 
-  /* صفحه شروع و پایان بازی */
-  .overlay-screen {
-    position: fixed;
-    inset: 0;
-    z-index: 50;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    background: radial-gradient(circle at 50% 30%, rgba(110, 12, 24, 0.24), #040406 72%);
-  }
+    .avatar-chip {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(15, 23, 42, 0.85);
+      font-size: 17px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
 
-  .overlay-screen.hidden {
-    display: none;
-  }
-
-  .title-box {
-    max-width: 460px;
-    width: 100%;
-    padding: 24px 20px;
-    border-radius: 14px;
-    background: rgba(11, 12, 16, 0.94);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-top: 3px solid var(--blood-bright);
-    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.95);
-    text-align: right;
-  }
-
-  .tag-horror {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 700;
-    color: #e25867;
-    background: rgba(158, 19, 34, 0.18);
-    border: 1px solid var(--line-blood);
-    padding: 3px 9px;
-    border-radius: 99px;
-    margin-bottom: 10px;
-  }
-
-  .game-name {
-    margin: 0 0 8px;
-    font-size: 26px;
-    font-weight: 900;
-    color: var(--bone);
-    letter-spacing: -0.3px;
-  }
-
-  .game-desc {
-    margin: 0 0 18px;
-    font-size: 13px;
-    line-height: 1.85;
-    color: var(--ash);
-  }
-
-  .stack-btns {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-  }
-
-  .stack-btns .btn {
-    padding: 11px 14px;
-    font-size: 13.5px;
-    text-align: center;
-  }
-</style>
+    .avatar-chip.selected-av {
+      border-color: var(--accent2);
+      background: var(--accent-soft);
+    }
+  </style>
 </head>
 <body>
-
-<div id="app">
-  <!-- نوار بالایی -->
-  <header class="topbar">
-    <div class="chapter-info">
-      <div class="chapter-title" id="uiRoomTitle">اتاق ۰۱ — اتاق بیمار</div>
-      <div class="chapter-sub" id="uiRoomStatus">برق قطع است · چراغ‌قوه دستی روشن</div>
-    </div>
-    <div class="top-actions">
-      <button class="btn" id="btnFlashlight" title="تغییر حالت نور">🔦 نور</button>
-      <button class="btn" id="btnSound" title="قطع یا وصل صدا">🔊 صدا</button>
-      <button class="btn" id="btnMenu">☰ منو</button>
-    </div>
-  </header>
-
-  <!-- صحنه اصلی بازی -->
-  <main class="stage-wrap">
-    <canvas id="sceneCanvas"></canvas>
-    <div class="film-grain"></div>
-    <div class="subtitle-bar">
-      <div class="subtitle-box" id="uiSubtitle">صدای قطره چکیدن آب از جایی نزدیک می‌آید... هوا بوی زنگ و رطوبت می‌دهد.</div>
-    </div>
-  </main>
-
-  <!-- کوله‌پشتی آیتم‌ها -->
-  <section class="inventory-dock">
-    <div class="inv-header">
-      <span id="uiSelectedHint">آیتم انتخاب‌شده: هیچ‌کدام (روی آیتم بزن تا انتخاب یا بررسی شود)</span>
-      <button class="btn" id="btnInspectSelected" style="padding:4px 9px; font-size:11px; display:none;">🔍 بررسی آیتم</button>
-    </div>
-    <div class="inv-list" id="uiInventory">
-      <div class="inv-empty">هنوز چیزی برنداشته‌ای. بخش‌های مشکوک صحنه را لمس کن.</div>
-    </div>
-  </section>
-</div>
-
-<!-- پنجره معما و بررسی -->
-<div class="modal-backdrop" id="modalBackdrop">
-  <div class="modal-card">
-    <div class="modal-head">
-      <h3 class="modal-title" id="modalTitle">بررسی</h3>
-      <button class="btn" id="btnCloseModal" style="padding:5px 9px;">✕</button>
-    </div>
-    <div id="modalBody"></div>
-    <div class="modal-feedback" id="modalFeedback"></div>
-  </div>
-</div>
-
-<!-- صفحه شروع -->
-<div class="overlay-screen" id="startScreen">
-  <div class="title-box">
-    <span class="tag-horror">اتاق فرار روان‌شناختی · نسخه مرورگر</span>
-    <h1 class="game-name">زیر پوست تاریکی</h1>
-    <p class="game-desc">
-      در راهروها و اتاق‌های فراموش‌شده یک بخش قدیمی بیدار می‌شوی. هیچ موسیقی‌ای در کار نیست؛ فقط صدای نفس، لرزش فلز و رازهایی که در تاریکی پنهان شده‌اند. اشیای مشکوک را لمس کن، سرنخ‌ها را بخوان و راه خروج را پیدا کن.
-    </p>
-    <div class="stack-btns">
-      <button class="btn btn-blood" id="btnStartNew">شروع فصل اول (اتاق ۰۱ — اتاق بیمار)</button>
-      <button class="btn" id="btnContinueSave" style="display:none;">ادامه بازی ذخیره‌شده</button>
-    </div>
-  </div>
-</div>
-
-<!-- صفحه پایان موفقیت‌آمیز -->
-<div class="overlay-screen hidden" id="endScreen">
-  <div class="title-box">
-    <span class="tag-horror">پایان بخش دوم</span>
-    <h1 class="game-name">پله‌های سرد زیرزمین</h1>
-    <p class="game-desc">
-      درِ سنگین انتهای راهروی فرعی با صدای خش‌خش زنجیر کنار می‌رود. باد سردی از شکاف پله‌ها بالا می‌آید؛ اما صدای ضربان نامنظم پشت در، هنوز دنبالت می‌کند...
-    </p>
-    <div class="stack-btns">
-      <button class="btn btn-blood" id="btnPlayAgain">شروع مجدد از اتاق ۰۱</button>
-    </div>
-  </div>
-</div>
-
-<script>
-/* ============================================================================
-   ۱. موتور صدای محیطی و دلهره‌آور (Web Audio API — بدون موسیقی یا صداپیشگی)
-   ============================================================================ */
-class HorrorAudioEngine {
-  constructor() {
-    this.ctx = null;
-    this.muted = false;
-    this.droneStarted = false;
-    this.droneGain = null;
-    this.heartbeatTimer = null;
-  }
-
-  ensureContext() {
-    if (!this.ctx) {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (AC) {
-        this.ctx = new AC();
-      }
-    }
-    if (this.ctx && this.ctx.state === 'suspended') {
-      this.ctx.resume().catch(() => {});
-    }
-    if (this.ctx && !this.droneStarted) {
-      this.startAmbientDrone();
-      this.startHeartbeatLoop();
-    }
-  }
-
-  setMuted(mute) {
-    this.muted = mute;
-    if (this.droneGain && this.ctx) {
-      this.droneGain.gain.setTargetAtTime(mute ? 0 : 0.055, this.ctx.currentTime, 0.15);
-    }
-  }
-
-  startAmbientDrone() {
-    if (!this.ctx || this.droneStarted) return;
-    this.droneStarted = true;
-
-    const now = this.ctx.currentTime;
-    this.droneGain = this.ctx.createGain();
-    this.droneGain.gain.setValueAtTime(this.muted ? 0 : 0.055, now);
-
-    // فیلتر پایین‌گذر تیره برای صدای باد و لرزش زیرزمینی
-    const lp = this.ctx.createBiquadFilter();
-    lp.type = 'lowpass';
-    lp.frequency.setValueAtTime(135, now);
-
-    const osc1 = this.ctx.createOscillator();
-    osc1.type = 'sawtooth';
-    osc1.frequency.setValueAtTime(42, now);
-
-    const osc2 = this.ctx.createOscillator();
-    osc2.type = 'triangle';
-    osc2.frequency.setValueAtTime(43.7, now); // ایجاد ضربان دلهره‌آور خفیف
-
-    // نویز فیلترشده برای حس فضای بسته و سرد
-    const bufferSize = this.ctx.sampleRate * 2;
-    const noiseBuffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
-    const data = noiseBuffer.getChannelData(0);
-    for (let i = 0; i < bufferSize; i++) {
-      data[i] = (Math.random() * 2 - 1) * 0.35;
-    }
-    const noise = this.ctx.createBufferSource();
-    noise.buffer = noiseBuffer;
-    noise.loop = true;
-
-    const noiseFilter = this.ctx.createBiquadFilter();
-    noiseFilter.type = 'bandpass';
-    noiseFilter.frequency.setValueAtTime(240, now);
-    noiseFilter.Q.setValueAtTime(1.8, now);
-
-    const noiseGain = this.ctx.createGain();
-    noiseGain.gain.setValueAtTime(0.16, now);
-
-    osc1.connect(lp);
-    osc2.connect(lp);
-    lp.connect(this.droneGain);
-
-    noise.connect(noiseFilter);
-    noiseFilter.connect(noiseGain);
-    noiseGain.connect(this.droneGain);
-
-    this.droneGain.connect(this.ctx.destination);
-
-    osc1.start(now);
-    osc2.start(now);
-    noise.start(now);
-  }
-
-  startHeartbeatLoop() {
-    if (this.heartbeatTimer) return;
-    this.heartbeatTimer = setInterval(() => {
-      if (this.muted || !this.ctx || this.ctx.state !== 'running') return;
-      const tension = gameState.tension || 0.25;
-      if (Math.random() < 0.22 + tension * 0.35) {
-        this.playHeartbeat(0.08 + tension * 0.09);
-      }
-    }, 1500);
-  }
-
-  playHeartbeat(volume = 0.12) {
-    if (this.muted || !this.ctx) return;
-    const now = this.ctx.currentTime;
-    [0, 0.17].forEach((offset, idx) => {
-      const osc = this.ctx.createOscillator();
-      const gain = this.ctx.createGain();
-      osc.type = 'sine';
-      const startFreq = idx === 0 ? 64 : 54;
-      osc.frequency.setValueAtTime(startFreq, now + offset);
-      osc.frequency.exponentialRampToValueAtTime(26, now + offset + 0.13);
-
-      gain.gain.setValueAtTime(volume * (idx === 0 ? 1 : 0.72), now + offset);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.14);
-
-      osc.connect(gain);
-      gain.connect(this.ctx.destination);
-      osc.start(now + offset);
-      osc.stop(now + offset + 0.15);
-    });
-  }
-
-  playClick(pitch = 620) {
-    if (this.muted || !this.ctx) return;
-    const now = this.ctx.currentTime;
-    const osc = this.ctx.createOscillator();
-    const gain = this.ctx.createGain();
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(pitch, now);
-    osc.frequency.exponentialRampToValueAtTime(pitch * 0.45, now + 0.05);
-    gain.gain.setValueAtTime(0.09, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
-    osc.connect(gain);
-    gain.connect(this.ctx.destination);
-    osc.start(now);
-    osc.stop(now + 0.06);
-  }
-
-  playMetallicClick() {
-    if (this.muted || !this.ctx) return;
-    const now = this.ctx.currentTime;
-    const osc = this.ctx.createOscillator();
-    const gain = this.ctx.createGain();
-    osc.type = 'square';
-    osc.frequency.setValueAtTime(980, now);
-    osc.frequency.exponentialRampToValueAtTime(210, now + 0.045);
-    gain.gain.setValueAtTime(0.07, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
-    osc.connect(gain);
-    gain.connect(this.ctx.destination);
-    osc.start(now);
-    osc.stop(now + 0.055);
-  }
-
-  playFuseSpark() {
-    if (this.muted || !this.ctx) return;
-    const now = this.ctx.currentTime;
-    const bufferSize = Math.floor(this.ctx.sampleRate * 0.18);
-    const buf = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
-    const ch = buf.getChannelData(0);
-    for (let i = 0; i < bufferSize; i++) {
-      ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.35));
-    }
-    const src = this.ctx.createBufferSource();
-    src.buffer = buf;
-
-    const hp = this.ctx.createBiquadFilter();
-    hp.type = 'highpass';
-    hp.frequency.setValueAtTime(1400, now);
-
-    const g = this.ctx.createGain();
-    g.gain.setValueAtTime(0.2, now);
-    g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
-
-    src.connect(hp);
-    hp.connect(g);
-    g.connect(this.ctx.destination);
-    src.start(now);
-  }
-
-  playDoorRattle() {
-    if (this.muted || !this.ctx) return;
-    const now = this.ctx.currentTime;
-    [0, 0.08, 0.17, 0.25].forEach((t, i) => {
-      const osc = this.ctx.createOscillator();
-      const gain = this.ctx.createGain();
-      osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(115 - i * 14, now + t);
-      osc.frequency.exponentialRampToValueAtTime(42, now + t + 0.07);
-      gain.gain.setValueAtTime(0.14, now + t);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + t + 0.075);
-      osc.connect(gain);
-      gain.connect(this.ctx.destination);
-      osc.start(now + t);
-      osc.stop(now + t + 0.08);
-    });
-  }
-
-  playTenseStinger() {
-    if (this.muted || !this.ctx) return;
-    const now = this.ctx.currentTime;
-    // آکورد دلهره‌آور ناهماهنگ (tritone) بدون ملودی موسیقی
-    [185, 261.63, 370].forEach(freq => {
-      const osc = this.ctx.createOscillator();
-      const gain = this.ctx.createGain();
-      osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(freq, now);
-      osc.frequency.linearRampToValueAtTime(freq * 0.94, now + 0.55);
-
-      const lp = this.ctx.createBiquadFilter();
-      lp.type = 'lowpass';
-      lp.frequency.setValueAtTime(950, now);
-      lp.frequency.exponentialRampToValueAtTime(180, now + 0.55);
-
-      gain.gain.setValueAtTime(0.08, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.56);
-
-      osc.connect(lp);
-      lp.connect(gain);
-      gain.connect(this.ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.58);
-    });
-  }
-}
-
-const sfx = new HorrorAudioEngine();
-
-/* ============================================================================
-   ۲. تعریف آیتم‌ها، ترکیب‌ها و وضعیت بازی (قابل ذخیره در localStorage)
-   ============================================================================ */
-const STORAGE_KEY = 'under_dark_skin_save_v1';
-
-const ITEMS_CATALOG = {
-  screwdriver: {
-    id: 'screwdriver',
-    name: 'پیچ‌گوشتی زنگ‌زده',
-    desc: 'دسته پلاستیکی ترک‌خورده و نوک فلزی کمی خمیده دارد. برای باز کردن پیچ‌های شل یا درپوش‌ها مناسب است.'
-  },
-  fuse_blown: {
-    id: 'fuse_blown',
-    name: 'فیوز سوخته (۲۰A)',
-    desc: 'شیشه‌اش دودزده است و رشته داخلی آن قطع شده. در این وضعیت هیچ جریانی از آن عبور نمی‌کند.'
-  },
-  tinfoil: {
-    id: 'tinfoil',
-    name: 'ورق فویل آلومینیومی',
-    desc: 'تکه ورق ضخیم و چروک‌شده که از زیر تشک پیدا شده. می‌تواند به‌صورت موقت یک مسیر هادی بسازد.'
-  },
-  patched_fuse: {
-    id: 'patched_fuse',
-    name: 'فیوز وصله‌شده با فویل',
-    desc: 'با پیچاندن فویل دور بدنه فیوز سوخته، یک اتصال اضطراری ناپایدار ساخته‌ای. هنگام استفاده جرقه می‌زند.'
-  },
-  ward_note: {
-    id: 'ward_note',
-    name: 'برگه گزارش بخش ۳',
-    desc: 'روی کاغذ نم‌خورده نوشته شده:\n«چراغ‌های راهرو فقط وقتی کلیدهای ۱ و ۳ بالا باشند و ۲ پایین بماند روشن می‌مانند. رمز انبارِ زیرزمین را هم در پشت قابِ شکسته نوشتم؛ ولی تکه‌ایش محو شده...»'
-  },
-  corridor_key: {
-    id: 'corridor_key',
-    name: 'کلید برنجی تیره',
-    desc: 'کد «R-02» روی سر کلید حک شده. احتمالاً قفل درِ بین اتاق بیمار و راهروی فرعی را باز می‌کند.'
-  }
-};
-
-// ترکیب دو آیتم در کوله‌پشتی
-const ITEM_COMBINATIONS = [
-  {
-    a: 'fuse_blown',
-    b: 'tinfoil',
-    result: 'patched_fuse',
-    msg: 'ورق فویل را محکم دور فیوز سوخته پیچاندی. اتصال برقرار می‌شود، ولی امن نیست.'
-  }
-];
-
-function createDefaultState() {
-  return {
-    room: 'room1', // 'room1' | 'room2'
-    inventory: [],
-    selectedItem: null,
-    flashlightOn: true,
-    muted: false,
-    tension: 0.3,
-    flags: {
-      panelScrewRemoved: false,
-      panelOpen: false,
-      fuseInstalled: false,
-      breakers: [false, true, false], // هدف معما: [true, false, true] یعنی ۱ و ۳ روشن، ۲ خاموش
-      powerRestored: false,
-      room1DoorUnlocked: false,
-      wallClueRevealed: false,
-      exitCodeUnlocked: false,
-      escaped: false
-    }
-  };
-}
-
-let gameState = createDefaultState();
-
-function saveGame() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(gameState));
-  } catch (_) {}
-}
-
-function loadGame() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return false;
-    const parsed = JSON.parse(raw);
-    const def = createDefaultState();
-    gameState = {
-      ...def,
-      ...parsed,
-      flags: { ...def.flags, ...(parsed.flags || {}) }
-    };
-    return true;
-  } catch (_) {
-    return false;
-  }
-}
-
-function hasItem(id) {
-  return gameState.inventory.includes(id);
-}
-
-function giveItem(id, subtitleText) {
-  if (!hasItem(id)) {
-    gameState.inventory.push(id);
-    gameState.selectedItem = id;
-    sfx.playMetallicClick();
-    renderInventory();
-    saveGame();
-  }
-  if (subtitleText) setSubtitle(subtitleText);
-}
-
-function removeItem(id) {
-  gameState.inventory = gameState.inventory.filter(x => x !== id);
-  if (gameState.selectedItem === id) {
-    gameState.selectedItem = null;
-  }
-  renderInventory();
-  saveGame();
-}
-
-/* ============================================================================
-   ۳. تعریف صحنه‌ها و نقاط تعاملی (Hotspots — مختصات نرمال ۰ تا ۱)
-   ============================================================================ */
-const ROOMS = {
-  room1: {
-    title: 'اتاق ۰۱ — اتاق بیمار',
-    getStatus: () => gameState.flags.powerRestored
-      ? 'برق اضطراری وصل است · درِ خروجی قابل بررسی است'
-      : 'برق قطع است · صدای قطره آب از گوشه اتاق می‌آید',
-    hotspots: [
-      {
-        id: 'bed_underside',
-        label: 'زیر تخت آهنی',
-        x: 0.14, y: 0.64, w: 0.24, h: 0.2,
-        onClick: handleBedHotspot
-      },
-      {
-        id: 'wall_scratch',
-        label: 'خراش‌های روی دیوار',
-        x: 0.25, y: 0.28, w: 0.22, h: 0.2,
-        onClick: handleWallClueHotspot
-      },
-      {
-        id: 'fuse_box',
-        label: 'جعبه فیوز دیواری',
-        x: 0.56, y: 0.34, w: 0.14, h: 0.22,
-        onClick: handleFuseBoxHotspot
-      },
-      {
-        id: 'nightstand',
-        label: 'میز کنار تخت',
-        x: 0.37, y: 0.62, w: 0.15, h: 0.18,
-        onClick: handleNightstandHotspot
-      },
-      {
-        id: 'door_to_hall',
-        label: 'درِ آهنی به راهرو',
-        x: 0.77, y: 0.24, w: 0.18, h: 0.58,
-        onClick: handleRoom1DoorHotspot
-      }
-    ]
-  },
-
-  room2: {
-    title: 'اتاق ۰۲ — راهروی فرعی',
-    getStatus: () => gameState.flags.exitCodeUnlocked
-      ? 'قفل رمزی باز شد · درِ زیرزمین نیمه‌باز است'
-      : 'راهروی باریک و نم‌خورده · قفل سه‌رقمی در انتهاست',
-    hotspots: [
-      {
-        id: 'back_to_room1',
-        label: 'بازگشت به اتاق بیمار',
-        x: 0.06, y: 0.32, w: 0.12, h: 0.48,
-        onClick: () => {
-          sfx.playMetallicClick();
-          gameState.room = 'room1';
-          setSubtitle('به اتاق بیمار برگشتی. هوای اینجا کمی گرم‌تر از راهروست.');
-          saveGame();
-        }
-      },
-      {
-        id: 'wall_note_hall',
-        label: 'کاغذ چسبیده‌شده به لوله',
-        x: 0.33, y: 0.32, w: 0.16, h: 0.2,
-        onClick: handleHallNoteHotspot
-      },
-      {
-        id: 'pipe_valve',
-        label: 'شیر فلکه زنگ‌زده',
-        x: 0.22, y: 0.63, w: 0.16, h: 0.2,
-        onClick: handlePipeValveHotspot
-      },
-      {
-        id: 'exit_keypad_door',
-        label: 'درِ خروجی با قفل رمزی',
-        x: 0.66, y: 0.22, w: 0.24, h: 0.6,
-        onClick: handleExitKeypadHotspot
-      }
-    ]
-  }
-};
-
-/* --- تعامل‌های اتاق ۰۱ --- */
-function handleBedHotspot() {
-  if (!hasItem('tinfoil')) {
-    giveItem('tinfoil', 'زیر تشکِ نم‌خورده یک «ورق فویل آلومینیومی» پیدا کردی و برداشتی.');
-  } else {
-    setSubtitle('زیر تخت چیزی جز گردوغبار و زنگ‌زدگی فنرها نیست.');
-  }
-}
-
-function handleWallClueHotspot() {
-  gameState.flags.wallClueRevealed = true;
-  gameState.tension = Math.min(1, gameState.tension + 0.15);
-  sfx.playTenseStinger();
-  triggerCameraJitter(7);
-  saveGame();
-  openNoteModal(
-    'خراش‌های روی گچ دیوار',
-    `با تاباندن نور روی گچِ ترک‌خورده، خطوط نامنظم و تیره‌ای دیده می‌شود که با ناخن روی دیوار کشیده شده‌اند:\n\n<span class="blood-mark">«۷ - ۳ - ۹»</span>\n\nپایین‌تر با خط لرزان نوشته شده: «قفلِ درِ آخر... فرار نکن، فقط بشمار...»`
-  );
-  setSubtitle('روی دیوار با خط خراشیده عدد ۷ - ۳ - ۹ به چشم می‌خورد.');
-}
-
-function handleNightstandHotspot() {
-  if (!hasItem('screwdriver')) {
-    giveItem('screwdriver', 'در کشوی نیمه‌بازِ میز کنار تخت، یک «پیچ‌گوشتی زنگ‌زده» برداشتی.');
-  } else if (!hasItem('ward_note')) {
-    giveItem('ward_note', 'پشت کشو یک «برگه گزارش بخش ۳» پیدا کردی. برای خواندن آن روی آیتم بزن.');
-  } else {
-    setSubtitle('کشو خالی است. بوی کاغذ کهنه و رطوبت می‌دهد.');
-  }
-}
-
-function handleFuseBoxHotspot() {
-  const f = gameState.flags;
-
-  // اگر آیتم انتخاب‌شده پیچ‌گوشتی باشد و پیچ هنوز باز نشده باشد
-  if (!f.panelScrewRemoved && gameState.selectedItem === 'screwdriver') {
-    f.panelScrewRemoved = true;
-    f.panelOpen = true;
-    sfx.playMetallicClick();
-    saveGame();
-    openBreakerModal();
-    setSubtitle('پیچِ زنگ‌زده را با پیچ‌گوشتی باز کردی و درِ جعبه فیوز کنار رفت.');
-    return;
-  }
-
-  if (!f.panelOpen) {
-    sfx.playDoorRattle();
-    setSubtitle('درِ جعبه فیوز با یک پیچِ زنگ‌زده بسته شده. شاید ابزاری برای باز کردنش پیدا کنی.');
-    return;
-  }
-
-  // اگر فیوز سوخته هنوز برداشته نشده است
-  if (!f.fuseInstalled && !hasItem('fuse_blown') && !hasItem('patched_fuse')) {
-    giveItem('fuse_blown', 'جای فیوز خالی بود؛ یک «فیوز سوخته (۲۰A)» از کنار جعبه برداشتی.');
-    return;
-  }
-
-  // اگر فیوز وصله‌شده در دست یا کوله‌پشتی است و هنوز جا نخورده
-  if (!f.fuseInstalled && hasItem('patched_fuse')) {
-    f.fuseInstalled = true;
-    removeItem('patched_fuse');
-    sfx.playFuseSpark();
-    triggerCameraJitter(6);
-    saveGame();
-    openBreakerModal();
-    setSubtitle('فیوز وصله‌شده را جا زدی. جرقه کوچکی زد؛ حالا کلیدهای فیوز را تنظیم کن.');
-    return;
-  }
-
-  openBreakerModal();
-}
-
-function handleRoom1DoorHotspot() {
-  const f = gameState.flags;
-  if (f.room1DoorUnlocked) {
-    sfx.playMetallicClick();
-    gameState.room = 'room2';
-    gameState.tension = Math.min(1, gameState.tension + 0.2);
-    sfx.playTenseStinger();
-    setSubtitle('وارد «اتاق ۰۲ — راهروی فرعی» شدی. در پشت سرت با صدای سنگین بسته شد.');
-    saveGame();
-    return;
-  }
-
-  if (gameState.selectedItem === 'corridor_key') {
-    f.room1DoorUnlocked = true;
-    removeItem('corridor_key');
-    sfx.playMetallicClick();
-    triggerCameraJitter(5);
-    saveGame();
-    setSubtitle('کلید برنجی در قفل چرخید. درِ راهرو باز شد؛ دوباره لمس کن تا رد شوی.');
-    return;
-  }
-
-  sfx.playDoorRattle();
-  triggerCameraJitter(4);
-  if (hasItem('corridor_key')) {
-    setSubtitle('در قفل است. «کلید برنجی تیره» را از کوله‌پشتی انتخاب کن و روی در بزن.');
-  } else {
-    setSubtitle('دستگیره را تکان می‌دهی؛ در قفل است. جایی در همین اتاق باید کلید وجود داشته باشد.');
-  }
-}
-
-/* --- تعامل‌های اتاق ۰۲ --- */
-function handleHallNoteHotspot() {
-  if (!hasItem('corridor_key')) {
-    giveItem('corridor_key', 'کنار کاغذِ چسبیده‌شده به لوله، یک «کلید برنجی تیره» آویزان بود؛ آن را برداشتی.');
-  }
-  openNoteModal(
-    'کاغذ چسبیده‌شده به لوله آب',
-    `«اگر برق اتاق قبلی وصل شده باشد، قفلِ درِ خروجی زیرزمین با کد سه‌رقمی باز می‌شود.\n\nرقم اول همان عددی است که روی دیوارِ اتاق بیمار خراشیده شده بود.\nرقم دوم: ۱ + ۱\nرقم سوم: ۹`
-  );
-  setSubtitle('یادداشت روی لوله را خواندی. دقت کن که عددها چطور کنار هم قرار می‌گیرند.');
-}
-
-function handlePipeValveHotspot() {
-  sfx.playDoorRattle();
-  setSubtitle('شیر فلکه کاملاً زنگ زده و تکان نمی‌خورد. صدای جریان آب از پشت لوله‌ها می‌آید.');
-}
-
-function handleExitKeypadHotspot() {
-  if (gameState.flags.exitCodeUnlocked) {
-    gameState.flags.escaped = true;
-    sfx.playTenseStinger();
-    saveGame();
-    $('endScreen').classList.remove('hidden');
-    return;
-  }
-  openKeypadModal();
-}
-
-/* ============================================================================
-   ۴. پنجره‌های معما و بررسی (Modal System)
-   ============================================================================ */
-const modalBackdrop = $('modalBackdrop');
-const modalTitle = $('modalTitle');
-const modalBody = $('modalBody');
-const modalFeedback = $('modalFeedback');
-
-function openModal(title, bodyHtml, feedback = '') {
-  modalTitle.textContent = title;
-  modalBody.innerHTML = bodyHtml;
-  modalFeedback.textContent = feedback;
-  modalBackdrop.classList.add('open');
-}
-
-function closeModal() {
-  modalBackdrop.classList.remove('open');
-}
-
-$('btnCloseModal').addEventListener('click', closeModal);
-modalBackdrop.addEventListener('click', e => {
-  if (e.target === modalBackdrop) closeModal();
-});
-
-function openNoteModal(title, htmlContent) {
-  openModal(title, `<div class="note-paper">${htmlContent}</div>`);
-}
-
-function inspectItem(itemId) {
-  const info = ITEMS_CATALOG[itemId];
-  if (!info) return;
-  sfx.playClick(680);
-  openModal(info.name, `<div class="note-paper">${info.desc}</div>`);
-}
-
-function openBreakerModal() {
-  const f = gameState.flags;
-  let html = '';
-
-  if (!f.fuseInstalled) {
-    html = `
-      <p style="font-size:12.5px; color:var(--ash); line-height:1.7;">
-        جای فیوزِ اصلی خالی است و هیچ نوری روی کلیدها دیده نمی‌شود. باید یک فیوز سالم یا وصله‌شده در جعبه قرار بدهی.
-      </p>
-      <div style="margin-top:12px;">
-        ${hasItem('patched_fuse')
-          ? `<button class="btn btn-blood" style="width:100%;" onclick="installPatchedFuse()">جا زدن «فیوز وصله‌شده با فویل»</button>`
-          : `<div style="font-size:12px; color:#c48b8f;">هنوز فیوز مناسبی در کوله‌پشتی نداری.</div>`
-        }
+  <div class="app-wrap">
+    <!-- =======================================================================
+         TOP NAVIGATION, SOUND TOGGLE & LIVE THEME SWITCHER
+         ======================================================================= -->
+    <header class="panel" style="padding: 12px 14px; display: flex; flex-direction: column; gap: 10px;">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: var(--accent-ink); display: flex; align-items: center; justify-content: center; font-size: 20px;">
+            🎬
+          </div>
+          <div>
+            <div class="display-title accent-txt" style="font-size: 22px; line-height: 1.1;">مسابقه سینمایی</div>
+            <div style="font-size: 11px; color: var(--muted);">تورنمنت نوبتی دو نفره • بازی تک‌نفره • فروشگاه • ساخت سوال</div>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <span class="pill-badge num" id="topWalletBadge">🪙 بازیکن اول: ۲۵۰ سکه</span>
+          <button type="button" class="btn-ghost" id="btnSoundToggle">🔊 صدا روشن</button>
+        </div>
       </div>
-    `;
-    openModal('تابلو فیوز اضطراری', html);
-    return;
-  }
-
-  html = `
-    <p style="font-size:12.5px; color:var(--ash); line-height:1.7; margin-top:0;">
-      فیوز وصله‌شده کمی جرقه می‌زند. کلیدها را طوری تنظیم کن که جریان اضطراری برقرار شود:
-    </p>
-    <div class="breakers-grid">
-      ${[0, 1, 2].map(idx => `
-        <button class="breaker-switch ${f.breakers[idx] ? 'on' : ''}" onclick="toggleBreaker(${idx})">
-          <span class="breaker-led"></span>
-          <span>کلید ۰${idx + 1}</span>
-          <span style="font-size:11px;">${f.breakers[idx] ? 'روشن (بالا)' : 'خاموش (پایین)'}</span>
-        </button>
-      `).join('')}
-    </div>
-  `;
-
-  const fb = f.powerRestored
-    ? 'برق اضطراری روشن است؛ چراغ راهنمای درِ راهرو در تاریکی نمایان شد.'
-    : 'هنوز اتصال کامل برقرار نشده است...';
-
-  openModal('تابلو فیوز اضطراری', html, fb);
-}
-
-window.installPatchedFuse = function () {
-  if (!hasItem('patched_fuse')) return;
-  gameState.flags.fuseInstalled = true;
-  removeItem('patched_fuse');
-  sfx.playFuseSpark();
-  triggerCameraJitter(7);
-  saveGame();
-  openBreakerModal();
-  setSubtitle('فیوز وصله‌شده را جا زدی. صدای وزوز ضعیف برق بلند شد.');
-};
-
-window.toggleBreaker = function (idx) {
-  const f = gameState.flags;
-  f.breakers[idx] = !f.breakers[idx];
-  sfx.playMetallicClick();
-
-  // ترکیب صحیح: کلید ۱ روشن، کلید ۲ خاموش، کلید ۳ روشن => [true, false, true]
-  const solved = f.breakers[0] === true && f.breakers[1] === false && f.breakers[2] === true;
-  if (solved && !f.powerRestored) {
-    f.powerRestored = true;
-    sfx.playFuseSpark();
-    triggerCameraJitter(8);
-    setSubtitle('برق اضطراری وصل شد! درِ آهنیِ سمت راست حالا در نور کم‌رمق دیده می‌شود.');
-  } else if (!solved && f.powerRestored) {
-    f.powerRestored = false;
-  }
-
-  saveGame();
-  openBreakerModal();
-};
-
-let enteredCode = '';
-
-function openKeypadModal() {
-  enteredCode = '';
-  renderKeypadModal('');
-}
-
-function renderKeypadModal(msg) {
-  const masked = enteredCode.padEnd(3, '•');
-  const html = `
-    <div class="code-display">${masked}</div>
-    <div class="keypad-grid">
-      ${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `
-        <button class="key-btn" onclick="pressKeypad('${n}')">${n}</button>
-      `).join('')}
-      <button class="key-btn" onclick="clearKeypad()">پاک</button>
-      <button class="key-btn" onclick="pressKeypad('0')">0</button>
-      <button class="key-btn" style="border-color:var(--line-blood);" onclick="submitKeypad()">تأیید</button>
-    </div>
-  `;
-  openModal('قفل رمزی درِ زیرزمین', html, msg);
-}
-
-window.pressKeypad = function (digit) {
-  if (enteredCode.length >= 3) return;
-  enteredCode += digit;
-  sfx.playClick(740);
-  renderKeypadModal('');
-};
-
-window.clearKeypad = function () {
-  enteredCode = '';
-  sfx.playClick(420);
-  renderKeypadModal('ورودی پاک شد.');
-};
-
-window.submitKeypad = function () {
-  // رمز صحیح: ۷۲۹ (۷ از خراش دیوار + ۲ از ۱+۱ در یادداشت لوله + ۹ از یادداشت لوله)
-  if (enteredCode === '729') {
-    gameState.flags.exitCodeUnlocked = true;
-    sfx.playMetallicClick();
-    triggerCameraJitter(6);
-    saveGame();
-    closeModal();
-    setSubtitle('قفل با صدای کلیک فلزی باز شد! دوباره روی در بزن تا از زیرزمین خارج شوی.');
-  } else {
-    enteredCode = '';
-    sfx.playDoorRattle();
-    triggerCameraJitter(5);
-    renderKeypadModal('رمز اشتباه است. چراغ قرمز قفل چشمک زد.');
-  }
-};
-
-/* ============================================================================
-   ۵. کوله‌پشتی، زیرنویس و وضعیت رابط کاربری
-   ============================================================================ */
-const uiInventory = $('uiInventory');
-const uiSelectedHint = $('uiSelectedHint');
-const btnInspectSelected = $('btnInspectSelected');
-const uiSubtitle = $('uiSubtitle');
-
-function setSubtitle(text) {
-  uiSubtitle.textContent = text;
-}
-
-function renderInventory() {
-  const list = gameState.inventory;
-  if (!list.length) {
-    uiInventory.innerHTML = `<div class="inv-empty">هنوز چیزی برنداشته‌ای. بخش‌های مشکوک صحنه را لمس کن.</div>`;
-    uiSelectedHint.textContent = 'آیتم انتخاب‌شده: هیچ‌کدام';
-    btnInspectSelected.style.display = 'none';
-    return;
-  }
-
-  uiInventory.innerHTML = list.map(id => {
-    const item = ITEMS_CATALOG[id];
-    const selected = gameState.selectedItem === id;
-    return `
-      <button class="inv-item ${selected ? 'selected' : ''}" onclick="onInventoryClick('${id}')">
-        <span class="inv-dot"></span>
-        <span>${item ? item.name : id}</span>
-      </button>
-    `;
-  }).join('');
-
-  if (gameState.selectedItem && ITEMS_CATALOG[gameState.selectedItem]) {
-    uiSelectedHint.textContent = `انتخاب‌شده: ${ITEMS_CATALOG[gameState.selectedItem].name}`;
-    btnInspectSelected.style.display = 'inline-block';
-  } else {
-    uiSelectedHint.textContent = 'برای انتخاب یا ترکیب آیتم، روی آن بزن';
-    btnInspectSelected.style.display = 'none';
-  }
-}
-
-window.onInventoryClick = function (id) {
-  sfx.ensureContext();
-  // اگر آیتمی از قبل انتخاب شده و متفاوت از آیتم فعلی است، امکان ترکیب را بررسی کن
-  if (gameState.selectedItem && gameState.selectedItem !== id) {
-    const combo = ITEM_COMBINATIONS.find(
-      c => (c.a === gameState.selectedItem && c.b === id) || (c.a === id && c.b === gameState.selectedItem)
-    );
-    if (combo) {
-      removeItem(combo.a);
-      removeItem(combo.b);
-      giveItem(combo.result, combo.msg);
-      return;
-    }
-  }
-
-  if (gameState.selectedItem === id) {
-    // زدن مجدد روی آیتم انتخاب‌شده، آن را بررسی می‌کند
-    inspectItem(id);
-  } else {
-    gameState.selectedItem = id;
-    sfx.playClick(640);
-    renderInventory();
-    setSubtitle(`«${ITEMS_CATALOG[id].name}» انتخاب شد. دوباره بزن تا بررسی شود یا روی محل موردنظر لمس کن.`);
-  }
-};
-
-btnInspectSelected.addEventListener('click', () => {
-  if (gameState.selectedItem) inspectItem(gameState.selectedItem);
-});
-
-function updateTopBar() {
-  const rm = ROOMS[gameState.room] || ROOMS.room1;
-  $('uiRoomTitle').textContent = rm.title;
-  $('uiRoomStatus').textContent = rm.getStatus();
-  $('btnFlashlight').classList.toggle('btn-active', gameState.flashlightOn);
-  $('btnSound').textContent = gameState.muted ? '🔇 بی‌صدا' : '🔊 صدا';
-}
-
-/* ============================================================================
-   ۶. بوم نقاشی واقع‌گرایانه تیره، نور چراغ‌قوه و لرزش دوربین
-   ============================================================================ */
-const canvas = $('sceneCanvas');
-const ctx = canvas.getContext('2d');
-
-let viewW = 0, viewH = 0;
-let pointerNorm = { x: 0.55, y: 0.45 };
-let jitterPower = 0;
-let hoveredHotspotId = null;
-
-function triggerCameraJitter(strength = 6) {
-  jitterPower = Math.max(jitterPower, strength);
-}
-
-function resizeCanvas() {
-  const rect = canvas.getBoundingClientRect();
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  viewW = Math.max(1, rect.width);
-  viewH = Math.max(1, rect.height);
-  canvas.width = Math.floor(viewW * dpr);
-  canvas.height = Math.floor(viewH * dpr);
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-}
-
-window.addEventListener('resize', resizeCanvas);
-
-function getHotspotAt(nx, ny) {
-  const rm = ROOMS[gameState.room] || ROOMS.room1;
-  for (let i = rm.hotspots.length - 1; i >= 0; i--) {
-    const h = rm.hotspots[i];
-    if (nx >= h.x && nx <= h.x + h.w && ny >= h.y && ny <= h.y + h.h) {
-      return h;
-    }
-  }
-  return null;
-}
-
-canvas.addEventListener('pointermove', e => {
-  const rect = canvas.getBoundingClientRect();
-  pointerNorm.x = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-  pointerNorm.y = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
-  const hit = getHotspotAt(pointerNorm.x, pointerNorm.y);
-  hoveredHotspotId = hit ? hit.id : null;
-  canvas.style.cursor = hit ? 'pointer' : 'crosshair';
-});
-
-canvas.addEventListener('pointerdown', e => {
-  sfx.ensureContext();
-  const rect = canvas.getBoundingClientRect();
-  pointerNorm.x = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-  pointerNorm.y = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
-
-  const hit = getHotspotAt(pointerNorm.x, pointerNorm.y);
-  if (hit && typeof hit.onClick === 'function') {
-    hit.onClick();
-    updateTopBar();
-  } else {
-    sfx.playClick(300);
-    setSubtitle('در این نقطه چیز خاصی به چشم نمی‌خورد...');
-  }
-});
-
-function drawRoomScene(timeSec) {
-  ctx.clearRect(0, 0, viewW, viewH);
-
-  // تنفس آرام دوربین + لرزش لحظه‌ای دلهره‌آور
-  const breatheX = Math.sin(timeSec * 0.9) * 2.5;
-  const breatheY = Math.cos(timeSec * 1.25) * 2.0;
-  let jx = 0, jy = 0;
-  if (jitterPower > 0.2) {
-    jx = (Math.random() * 2 - 1) * jitterPower;
-    jy = (Math.random() * 2 - 1) * jitterPower;
-    jitterPower *= 0.84;
-  }
-
-  ctx.save();
-  ctx.translate(breatheX + jx, breatheY + jy);
-
-  if (gameState.room === 'room1') {
-    drawRoom1(timeSec);
-  } else {
-    drawRoom2(timeSec);
-  }
-
-  // رسم نشانگر ظریف روی ناحیه تعاملی در صورت هاور/لمس
-  const rm = ROOMS[gameState.room] || ROOMS.room1;
-  rm.hotspots.forEach(h => {
-    const hx = h.x * viewW;
-    const hy = h.y * viewH;
-    const hw = h.w * viewW;
-    const hh = h.h * viewH;
-    const isHover = hoveredHotspotId === h.id;
-    if (isHover) {
-      ctx.save();
-      ctx.strokeStyle = 'rgba(207, 29, 49, 0.55)';
-      ctx.lineWidth = 1.2;
-      ctx.setLineDash([4, 4]);
-      ctx.strokeRect(hx, hy, hw, hh);
-      ctx.restore();
-    }
-  });
-
-  // لایه نور چراغ‌قوه و سایه سنگین اطراف (Vignette)
-  drawLightingOverlay(timeSec);
-
-  ctx.restore();
-}
-
-function drawRoom1(timeSec) {
-  const floorY = viewH * 0.76;
-
-  // دیوار تیره زغالی با گرادیان عمودی
-  const wallGrad = ctx.createLinearGradient(0, 0, 0, floorY);
-  wallGrad.addColorStop(0, '#070709');
-  wallGrad.addColorStop(0.55, '#131418');
-  wallGrad.addColorStop(1, '#0b0c0f');
-  ctx.fillStyle = wallGrad;
-  ctx.fillRect(-10, -10, viewW + 20, floorY + 20);
-
-  // کف بتنی سرد و ترک‌خورده
-  const floorGrad = ctx.createLinearGradient(0, floorY, 0, viewH);
-  floorGrad.addColorStop(0, '#121317');
-  floorGrad.addColorStop(1, '#050507');
-  ctx.fillStyle = floorGrad;
-  ctx.fillRect(-10, floorY, viewW + 20, viewH - floorY + 20);
-
-  // خط قرنیز دیوار و کف
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(0, floorY);
-  ctx.lineTo(viewW, floorY);
-  ctx.stroke();
-
-  // لکه‌های نم و رطوبت روی دیوار
-  ctx.fillStyle = 'rgba(20, 22, 26, 0.65)';
-  ctx.beginPath();
-  ctx.ellipse(viewW * 0.18, viewH * 0.24, viewW * 0.09, viewH * 0.14, 0.2, 0, Math.PI * 2);
-  ctx.fill();
-
-  // خراش‌های روی دیوار (Hotspot: wall_scratch)
-  const wx = 0.25 * viewW, wy = 0.28 * viewH, ww = 0.22 * viewW, wh = 0.2 * viewH;
-  ctx.strokeStyle = gameState.flags.wallClueRevealed ? 'rgba(185, 25, 42, 0.78)' : 'rgba(210, 205, 198, 0.22)';
-  ctx.lineWidth = 1.6;
-  for (let i = 0; i < 5; i++) {
-    ctx.beginPath();
-    ctx.moveTo(wx + ww * (0.2 + i * 0.14), wy + wh * 0.2);
-    ctx.lineTo(wx + ww * (0.16 + i * 0.15), wy + wh * 0.78);
-    ctx.stroke();
-  }
-
-  // تخت بیمارستانی آهنی سمت چپ (Hotspot: bed_underside)
-  const bx = 0.14 * viewW, by = 0.64 * viewH, bw = 0.24 * viewW, bh = 0.2 * viewH;
-  ctx.fillStyle = '#1b1d23';
-  ctx.fillRect(bx, by + bh * 0.35, bw, bh * 0.18); // تشک تیره
-  ctx.fillStyle = '#262932';
-  ctx.fillRect(bx, by, 7, bh); // پایه سر تخت
-  ctx.fillRect(bx + bw - 7, by + bh * 0.2, 7, bh * 0.8); // پایه پایین تخت
-  ctx.fillRect(bx + 12, by + bh * 0.55, bw - 24, 4); // میله زیر تخت
-
-  // میز کوچک کنار تخت (Hotspot: nightstand)
-  const nx = 0.37 * viewW, ny = 0.62 * viewH, nw = 0.15 * viewW, nh = 0.18 * viewH;
-  ctx.fillStyle = '#191a20';
-  ctx.fillRect(nx + 6, ny, nw - 12, nh * 0.68);
-  ctx.fillRect(nx + 10, ny + nh * 0.68, 5, nh * 0.32);
-  ctx.fillRect(nx + nw - 15, ny + nh * 0.68, 5, nh * 0.32);
-
-  // جعبه فیوز دیواری (Hotspot: fuse_box)
-  const fx = 0.56 * viewW, fy = 0.34 * viewH, fw = 0.14 * viewW, fh = 0.22 * viewH;
-  ctx.fillStyle = '#202229';
-  ctx.fillRect(fx, fy, fw, fh);
-  ctx.strokeStyle = 'rgba(255,255,255,0.16)';
-  ctx.lineWidth = 1.5;
-  ctx.strokeRect(fx, fy, fw, fh);
-
-  if (gameState.flags.panelOpen) {
-    ctx.fillStyle = '#0c0d11';
-    ctx.fillRect(fx + 5, fy + 5, fw - 10, fh - 10);
-    // نمایش وضعیت سه کلید داخل جعبه فیوز
-    gameState.flags.breakers.forEach((isOn, idx) => {
-      const sy = fy + 16 + idx * ((fh - 32) / 3);
-      ctx.fillStyle = isOn ? '#3e8e63' : '#7a1924';
-      ctx.fillRect(fx + fw * 0.3, sy, fw * 0.4, 8);
-    });
-  }
-
-  // درِ آهنی به راهرو (Hotspot: door_to_hall)
-  const dx = 0.77 * viewW, dy = 0.24 * viewH, dw = 0.18 * viewW, dh = 0.58 * viewH;
-  ctx.fillStyle = '#15161b';
-  ctx.fillRect(dx, dy, dw, dh);
-  ctx.strokeStyle = gameState.flags.powerRestored ? 'rgba(181, 137, 76, 0.45)' : 'rgba(255, 255, 255, 0.12)';
-  ctx.lineWidth = 2;
-  ctx.strokeRect(dx, dy, dw, dh);
-
-  // چراغ کوچک وضعیت بالای در وقتی برق وصل شود
-  if (gameState.flags.powerRestored) {
-    const pulse = 0.55 + 0.45 * Math.sin(timeSec * 5);
-    ctx.fillStyle = gameState.flags.room1DoorUnlocked
-      ? `rgba(62, 142, 99, ${pulse})`
-      : `rgba(207, 29, 49, ${pulse})`;
-    ctx.beginPath();
-    ctx.arc(dx + dw * 0.5, dy - 10, 4.5, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  // دستگیره در
-  ctx.fillStyle = '#5c5852';
-  ctx.fillRect(dx + 12, dy + dh * 0.52, 12, 5);
-}
-
-function drawRoom2(timeSec) {
-  const floorY = viewH * 0.78;
-
-  // راهروی تنگ و پرسپکتیو
-  ctx.fillStyle = '#070709';
-  ctx.fillRect(-10, -10, viewW + 20, viewH + 20);
-
-  ctx.fillStyle = '#101115';
-  ctx.beginPath();
-  ctx.moveTo(viewW * 0.18, viewH * 0.16);
-  ctx.lineTo(viewW * 0.88, viewH * 0.2);
-  ctx.lineTo(viewW * 0.88, floorY);
-  ctx.lineTo(viewW * 0.18, floorY);
-  ctx.closePath();
-  ctx.fill();
-
-  // کف بتنی
-  ctx.fillStyle = '#0b0c0f';
-  ctx.fillRect(-10, floorY, viewW + 20, viewH - floorY + 20);
-
-  // درِ برگشت به اتاق بیمار در سمت راست/چپ (در RTL سمت چپ در مختصات canvas)
-  const bx = 0.06 * viewW, by = 0.32 * viewH, bw = 0.12 * viewW, bh = 0.48 * viewH;
-  ctx.fillStyle = '#14151a';
-  ctx.fillRect(bx, by, bw, bh);
-  ctx.strokeStyle = 'rgba(255,255,255,0.12)';
-  ctx.strokeRect(bx, by, bw, bh);
-
-  // لوله‌های قطور در بالای راهرو و شیر فلکه
-  ctx.strokeStyle = '#22252c';
-  ctx.lineWidth = 7;
-  ctx.beginPath();
-  ctx.moveTo(viewW * 0.18, viewH * 0.25);
-  ctx.lineTo(viewW * 0.65, viewH * 0.25);
-  ctx.lineTo(viewW * 0.65, floorY);
-  ctx.stroke();
-
-  // شیر فلکه (Hotspot: pipe_valve)
-  const vx = 0.22 * viewW + 0.08 * viewW, vy = 0.63 * viewH + 0.1 * viewH;
-  ctx.strokeStyle = '#6e2329';
-  ctx.lineWidth = 2.5;
-  ctx.beginPath();
-  ctx.arc(vx, vy, 13, 0, Math.PI * 2);
-  ctx.moveTo(vx - 13, vy); ctx.lineTo(vx + 13, vy);
-  ctx.moveTo(vx, vy - 13); ctx.lineTo(vx, vy + 13);
-  ctx.stroke();
-
-  // کاغذ روی لوله (Hotspot: wall_note_hall)
-  const nx = 0.33 * viewW, ny = 0.32 * viewH, nw = 0.16 * viewW, nh = 0.2 * viewH;
-  ctx.fillStyle = '#c8bfa8';
-  ctx.fillRect(nx + nw * 0.25, ny + nh * 0.25, nw * 0.45, nh * 0.5);
-
-  // درِ خروجی سنگین با صفحه کلید رمزی (Hotspot: exit_keypad_door)
-  const ex = 0.66 * viewW, ey = 0.22 * viewH, ew = 0.24 * viewW, eh = 0.6 * viewH;
-  ctx.fillStyle = '#17181f';
-  ctx.fillRect(ex, ey, ew, eh);
-  ctx.strokeStyle = gameState.flags.exitCodeUnlocked ? 'rgba(62, 142, 99, 0.75)' : 'rgba(207, 29, 49, 0.55)';
-  ctx.lineWidth = 2.2;
-  ctx.strokeRect(ex, ey, ew, eh);
-
-  // پنل کوچک قفل رمزی کنار در
-  ctx.fillStyle = '#0b0c10';
-  ctx.fillRect(ex - 22, ey + eh * 0.42, 18, 28);
-  const ledColor = gameState.flags.exitCodeUnlocked
-    ? '#47b878'
-    : (Math.sin(timeSec * 6) > 0 ? '#d92638' : '#420c12');
-  ctx.fillStyle = ledColor;
-  ctx.beginPath();
-  ctx.arc(ex - 13, ey + eh * 0.42 + 7, 3.5, 0, Math.PI * 2);
-  ctx.fill();
-}
-
-function drawLightingOverlay(timeSec) {
-  const lx = pointerNorm.x * viewW;
-  const ly = pointerNorm.y * viewH;
-
-  // سوسوی ظریف نور در محیط‌های تاریک
-  const flicker = 0.94 + 0.06 * Math.sin(timeSec * 19) * Math.cos(timeSec * 7.3);
-  const innerR = gameState.flashlightOn ? Math.min(viewW, viewH) * 0.12 * flicker : 24;
-  const outerR = gameState.flashlightOn ? Math.max(viewW, viewH) * 0.46 * flicker : Math.min(viewW, viewH) * 0.24;
-
-  const grad = ctx.createRadialGradient(lx, ly, innerR, lx, ly, outerR);
-  if (gameState.flashlightOn) {
-    grad.addColorStop(0, 'rgba(255, 244, 224, 0.04)');
-    grad.addColorStop(0.38, 'rgba(6, 6, 9, 0.42)');
-    grad.addColorStop(0.75, 'rgba(3, 3, 5, 0.88)');
-    grad.addColorStop(1, 'rgba(2, 2, 4, 0.96)');
-  } else {
-    grad.addColorStop(0, 'rgba(255, 255, 255, 0.01)');
-    grad.addColorStop(0.45, 'rgba(4, 4, 7, 0.86)');
-    grad.addColorStop(1, 'rgba(2, 2, 4, 0.98)');
-  }
-
-  ctx.fillStyle = grad;
-  ctx.fillRect(-30, -30, viewW + 60, viewH + 60);
-}
-
-/* ============================================================================
-   ۷. اتصال دکمه‌های منو، شروع مجدد و حلقه انیمیشن
-   ============================================================================ */
-$('btnFlashlight').addEventListener('click', () => {
-  sfx.ensureContext();
-  gameState.flashlightOn = !gameState.flashlightOn;
-  sfx.playMetallicClick();
-  updateTopBar();
-  saveGame();
-  setSubtitle(gameState.flashlightOn ? 'نور چراغ‌قوه را روشن کردی.' : 'چراغ‌قوه را خاموش کردی؛ فقط سایه‌ها باقی ماندند.');
-});
-
-$('btnSound').addEventListener('click', () => {
-  sfx.ensureContext();
-  gameState.muted = !gameState.muted;
-  sfx.setMuted(gameState.muted);
-  updateTopBar();
-  saveGame();
-});
-
-$('btnMenu').addEventListener('click', () => {
-  sfx.ensureContext();
-  sfx.playClick(500);
-  $('startScreen').classList.remove('hidden');
-});
-
-$('btnStartNew').addEventListener('click', () => {
-  sfx.ensureContext();
-  sfx.playMetallicClick();
-  gameState = createDefaultState();
-  saveGame();
-  renderInventory();
-  updateTopBar();
-  $('endScreen').classList.add('hidden');
-  $('startScreen').classList.add('hidden');
-  setSubtitle('به هوش می‌آیی. هوا سرد است و بوی فلز و رطوبت می‌دهد. نقاط مشکوک صحنه را لمس کن.');
-});
-
-$('btnContinueSave').addEventListener('click', () => {
-  sfx.ensureContext();
-  sfx.playClick(600);
-  renderInventory();
-  updateTopBar();
-  $('startScreen').classList.add('hidden');
-  setSubtitle('پیشرفت قبلی بارگذاری شد.');
-});
-
-$('btnPlayAgain').addEventListener('click', () => {
-  $('btnStartNew').click();
-});
-
-function initApp() {
-  resizeCanvas();
-  const hasSave = loadGame();
-  if (hasSave && !gameState.flags.escaped) {
-    $('btnContinueSave').style.display = 'block';
-  }
-  sfx.setMuted(gameState.muted);
-  renderInventory();
-  updateTopBar();
-
-  function frameLoop(now) {
-    drawRoomScene(now * 0.001);
-    requestAnimationFrame(frameLoop);
-  }
-  requestAnimationFrame(frameLoop);
-}
-
-initApp();
-</script>
+
+      <nav style="display: flex; flex-wrap: wrap; gap: 7px;" aria-label="منوی اصلی">
+        <button type="button" class="btn-ghost active-tab" data-nav="tournament">🏆 تورنمنت دونفره</button>
+        <button type="button" class="btn-ghost" data-nav="solo">🎯 بازی تک‌نفره</button>
+        <button type="button" class="btn-ghost" data-nav="shop">🛒 اکانت و فروشگاه</button>
+        <button type="button" class="btn-ghost" data-nav="creator">✍️ افزودن سوال</button>
+      </nav>
+
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.08);">
+        <span style="font-size: 11px; color: var(--muted); margin-left: 4px;">🎨 تم رنگی:</span>
+        <button type="button" class="theme-pill active-theme" data-theme-btn="velvet">مخملی طلایی</button>
+        <button type="button" class="theme-pill" data-theme-btn="noir">نوآر قرمز و زغالی</button>
+        <button type="button" class="theme-pill" data-theme-btn="emerald">زمردی اکران شب</button>
+        <button type="button" class="theme-pill" data-theme-btn="amber">کهربایی کلاسیک</button>
+      </div>
+    </header>
+
+    <!-- =======================================================================
+         SCREEN 1: 2-PLAYER 5-ROUND TURN-BASED TOURNAMENT LOBBY
+         ======================================================================= -->
+    <section id="screen-tournament" style="display: flex; flex-direction: column; gap: 12px;">
+      <div class="panel" style="padding: 14px; display: flex; flex-direction: column; gap: 11px;">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <span class="pill-badge">تورنمنت ۵ راندی نوبتی (۱۰ نوبت)</span>
+            <span class="num" style="font-size: 13px; font-weight: 800;" id="tourTurnBanner">راند ۱ از ۵ • نوبت بازیکن اول</span>
+          </div>
+          <button type="button" class="btn-ghost" id="btnResetTournament">🔄 شروع تورنمنت جدید</button>
+        </div>
+
+        <div class="grid-2 grid-2-mobile-1">
+          <div class="sub-box player-card-active" id="cardP1" style="padding: 11px 13px; display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+            <div>
+              <div style="font-size: 14px; font-weight: 800;" class="accent-txt" id="p1DisplayHeader">🎭 بازیکن اول</div>
+              <div style="font-size: 11px; color: var(--muted);" class="num" id="p1DisplayMeta">راند ۰/۵ • سکه: ۲۵۰</div>
+            </div>
+            <div style="text-align: left;">
+              <div style="font-size: 10px; color: var(--muted);">امتیاز تورنمنت</div>
+              <div style="font-size: 20px; font-weight: 900;" class="accent-txt num" id="p1DisplayScore">۰</div>
+            </div>
+          </div>
+
+          <div class="sub-box" id="cardP2" style="padding: 11px 13px; display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+            <div>
+              <div style="font-size: 14px; font-weight: 800; color: #fda4af;" id="p2DisplayHeader">🎬 بازیکن دوم</div>
+              <div style="font-size: 11px; color: var(--muted);" class="num" id="p2DisplayMeta">راند ۰/۵ • سکه: ۲۵۰</div>
+            </div>
+            <div style="text-align: left;">
+              <div style="font-size: 10px; color: var(--muted);">امتیاز تورنمنت</div>
+              <div style="font-size: 20px; font-weight: 900; color: #fda4af;" class="num" id="p2DisplayScore">۰</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; font-size: 12px; color: var(--muted);">
+          <span id="tourHelperLine">هر دسته فقط یک‌بار برای هر بازیکن قابل انتخاب است. سوال ۱۰ هر نوبت امتیاز دوبل (×۲) دارد!</span>
+          <span class="num" id="bankSizeIndicator">۲۱۵+ سوال بدون تکرار</span>
+        </div>
+      </div>
+
+      <div class="cat-grid" id="tournamentCatGrid"></div>
+    </section>
+
+    <!-- =======================================================================
+         SCREEN 2: SOLO QUICK PLAY
+         ======================================================================= -->
+    <section id="screen-solo" class="hidden" style="display: flex; flex-direction: column; gap: 12px;">
+      <div class="panel" style="padding: 14px; display: flex; flex-direction: column; gap: 10px;">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
+          <div>
+            <h2 class="display-title accent-txt" style="margin: 0; font-size: 22px;">بازی تک‌نفره سریع</h2>
+            <p style="margin: 2px 0 0; font-size: 12px; color: var(--muted);">انتخاب کنید امتیاز و سکه‌های این دست به حساب کدام بازیکن واریز شود:</p>
+          </div>
+          <div style="display: flex; gap: 7px;">
+            <button type="button" class="btn-primary" id="btnSoloPlayer1">بازیکن اول</button>
+            <button type="button" class="btn-ghost" id="btnSoloPlayer2">بازیکن دوم</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cat-grid" id="soloCatGrid"></div>
+    </section>
+
+    <!-- =======================================================================
+         SCREEN 3: COMPACT GAMEPLAY (QUESTION TOP + 2x2 OPTIONS + ABILITIES)
+         ======================================================================= -->
+    <section id="screen-quiz" class="hidden" style="display: flex; flex-direction: column; gap: 10px;">
+      <div class="panel" style="padding: 11px 14px; display: flex; flex-direction: column; gap: 8px;">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px;">
+            <span class="pill-badge" id="hudPlayerTag">نوبت بازیکن اول</span>
+            <span class="btn-ghost" style="padding: 3px 9px; font-size: 11px; cursor: default;" id="hudCategoryTag">سینمای ایران</span>
+            <span class="pill-badge hidden" id="hudDoubleTag" style="background: rgba(244, 63, 94, 0.22); border-color: #fb7185; color: #fecdd3;">
+              ⭐ سوال پایانی امتیاز دوبل (×۲)
+            </span>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 10px; font-size: 12px;" class="num">
+            <span id="hudProgress">سوال ۱ از ۱۰</span>
+            <span id="hudStreak" style="color: #fb923c; font-weight: 800;">🔥 ۰</span>
+            <span id="hudScore" class="accent-txt" style="font-weight: 900;">امتیاز: ۰</span>
+            <span id="hudTimer" class="pill-badge" style="font-weight: 900; font-size: 13px;">۱۰.۰ث</span>
+          </div>
+        </div>
+
+        <div class="timer-bar">
+          <div class="timer-fill" id="timerBarFill"></div>
+        </div>
+      </div>
+
+      <div class="panel" style="padding: 15px; display: flex; flex-direction: column; gap: 11px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+          <span style="font-size: 12px; font-weight: 700;" class="accent-txt" id="qSubTopic">موضوع</span>
+          <span style="font-size: 12px; font-weight: 800;" id="qPointDelta"></span>
+        </div>
+
+        <!-- Question Text at Top -->
+        <h2 id="qPrompt" style="margin: 0; font-size: 16px; line-height: 1.65; font-weight: 800;">
+          در حال آماده‌سازی سوال...
+        </h2>
+
+        <!-- Hint Box -->
+        <div id="qHintPanel" class="hidden" style="padding: 9px 12px; border-radius: 12px; background: rgba(14, 165, 233, 0.14); border: 1px solid rgba(125, 211, 252, 0.35); font-size: 12px; color: #bae6fd;">
+          💡 <span id="qHintText"></span>
+        </div>
+
+        <!-- 2x2 Compact Answer Grid Directly Beneath Question -->
+        <div class="options-grid" id="optionsContainer">
+          <button type="button" class="opt-btn" data-opt="0">
+            <span class="opt-tag">الف</span>
+            <span class="opt-label" style="font-size: 13px; font-weight: 600; line-height: 1.45;">گزینه ۱</span>
+          </button>
+          <button type="button" class="opt-btn" data-opt="1">
+            <span class="opt-tag">ب</span>
+            <span class="opt-label" style="font-size: 13px; font-weight: 600; line-height: 1.45;">گزینه ۲</span>
+          </button>
+          <button type="button" class="opt-btn" data-opt="2">
+            <span class="opt-tag">ج</span>
+            <span class="opt-label" style="font-size: 13px; font-weight: 600; line-height: 1.45;">گزینه ۳</span>
+          </button>
+          <button type="button" class="opt-btn" data-opt="3">
+            <span class="opt-tag">د</span>
+            <span class="opt-label" style="font-size: 13px; font-weight: 600; line-height: 1.45;">گزینه ۴</span>
+          </button>
+        </div>
+
+        <!-- In-Game Abilities Bar -->
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.09);">
+          <div style="display: flex; flex-wrap: wrap; gap: 7px;">
+            <button type="button" class="btn-ghost num" id="btnAb5050">✂️ حذف دو گزینه (<span id="cnt5050">۲</span>)</button>
+            <button type="button" class="btn-ghost num" id="btnAbHint">💡 راهنما / سرنخ (<span id="cntHint">۲</span>)</button>
+            <button type="button" class="btn-ghost num" id="btnAbTime">⏳ +۱۰ ثانیه زمان (<span id="cntTime">۲</span>)</button>
+          </div>
+          <span style="font-size: 11px; color: var(--muted);">کلیدهای ۱ تا ۴ یا کلیک</span>
+        </div>
+
+        <!-- Feedback & Next Question -->
+        <div id="qResultBar" class="hidden sub-box" style="padding: 11px 13px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
+          <div style="display: flex; flex-direction: column; gap: 3px; max-width: 660px;">
+            <strong style="font-size: 13px;" id="qResultTitle">نتیجه</strong>
+            <span style="font-size: 12px; color: var(--muted);" id="qResultNote">توضیح</span>
+          </div>
+          <button type="button" class="btn-primary" id="btnNextQuestion">سوال بعدی ←</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SCREEN 4: TURN SUMMARY & FINAL TOURNAMENT REPORT (NO AUTO-ADVANCE)
+         ======================================================================= -->
+    <section id="screen-summary" class="hidden" style="display: flex; flex-direction: column; gap: 12px;">
+      <div class="panel" style="padding: 18px; display: flex; flex-direction: column; gap: 14px; text-align: center;">
+        <div style="font-size: 36px;" id="sumIcon">🎬</div>
+        <div>
+          <div style="font-size: 12px; font-weight: 800;" class="accent-txt" id="sumSubtitle">پایان نوبت</div>
+          <h2 class="display-title" style="margin: 4px 0; font-size: 26px;" id="sumMainTitle">خلاصه امتیاز</h2>
+          <p style="margin: 0; font-size: 13px; color: var(--muted);" id="sumDescription"></p>
+        </div>
+
+        <!-- Single Turn Stats -->
+        <div id="turnSummaryBox" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 560px; margin: 0 auto; width: 100%;" class="num">
+          <div class="sub-box" style="padding: 10px;">
+            <div style="font-size: 11px; color: var(--muted);">امتیاز این دست</div>
+            <strong style="font-size: 19px;" class="accent-txt" id="sumTurnScore">۰</strong>
+          </div>
+          <div class="sub-box" style="padding: 10px;">
+            <div style="font-size: 11px; color: var(--muted);">پاسخ درست</div>
+            <strong style="font-size: 19px; color: #34d399;" id="sumTurnCorrect">۰/۱۰</strong>
+          </div>
+          <div class="sub-box" style="padding: 10px;">
+            <div style="font-size: 11px; color: var(--muted);">سکه واریزی</div>
+            <strong style="font-size: 19px; color: #7dd3fc;" id="sumTurnCoins">+۰</strong>
+          </div>
+        </div>
+
+        <!-- End-of-Tournament Full Report (Stops here until user clicks Start New Tournament) -->
+        <div id="finalReportBox" class="hidden" style="display: flex; flex-direction: column; gap: 12px; text-align: right; max-width: 780px; margin: 0 auto; width: 100%;">
+          <div class="sub-box" style="padding: 13px; text-align: center;">
+            <div class="display-title accent-txt" style="font-size: 23px;" id="finalWinnerBanner">👑 برنده تورنمنت</div>
+            <div style="font-size: 12px; color: var(--muted); margin-top: 2px;" id="finalDiffText"></div>
+          </div>
+
+          <div class="grid-2 grid-2-mobile-1 num">
+            <div class="sub-box" style="padding: 12px; display: flex; flex-direction: column; gap: 5px;">
+              <strong style="font-size: 14px;" class="accent-txt" id="rep1Name">بازیکن اول</strong>
+              <span style="font-size: 12px;">امتیاز کل تورنمنت: <strong id="rep1Score">۰</strong></span>
+              <span style="font-size: 12px;">پاسخ درست و دقت: <strong id="rep1Acc">۰/۵۰ (۰٪)</strong></span>
+              <span style="font-size: 12px;">بهترین رشته متوالی: <strong id="rep1Streak">۰</strong></span>
+              <span style="font-size: 12px;">سوالات دوبل برنده: <strong id="rep1Double">۰</strong></span>
+              <span style="font-size: 12px;">نتیجه دوئل ریسکی: <strong id="rep1Risk">۰</strong></span>
+              <span style="font-size: 12px; color: var(--muted);">ابیلیتی استفاده‌شده: <strong id="rep1Ab">۰</strong></span>
+            </div>
+
+            <div class="sub-box" style="padding: 12px; display: flex; flex-direction: column; gap: 5px;">
+              <strong style="font-size: 14px; color: #fda4af;" id="rep2Name">بازیکن دوم</strong>
+              <span style="font-size: 12px;">امتیاز کل تورنمنت: <strong id="rep2Score">۰</strong></span>
+              <span style="font-size: 12px;">پاسخ درست و دقت: <strong id="rep2Acc">۰/۵۰ (۰٪)</strong></span>
+              <span style="font-size: 12px;">بهترین رشته متوالی: <strong id="rep2Streak">۰</strong></span>
+              <span style="font-size: 12px;">سوالات دوبل برنده: <strong id="rep2Double">۰</strong></span>
+              <span style="font-size: 12px;">نتیجه دوئل ریسکی: <strong id="rep2Risk">۰</strong></span>
+              <span style="font-size: 12px; color: var(--muted);">ابیلیتی استفاده‌شده: <strong id="rep2Ab">۰</strong></span>
+            </div>
+          </div>
+
+          <div class="sub-box" style="padding: 12px; display: flex; flex-direction: column; gap: 6px;">
+            <strong style="font-size: 13px;" class="accent-txt">📜 تاریخچه تورنمنت‌های ثبت‌شده</strong>
+            <div id="finalHistoryList" style="display: flex; flex-direction: column; gap: 6px;"></div>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+          <button type="button" class="btn-primary" id="btnSummaryNext">ادامه ←</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SCREEN 5: PLAYER ACCOUNTS & SHOP
+         ======================================================================= -->
+    <section id="screen-shop" class="hidden" style="display: flex; flex-direction: column; gap: 12px;">
+      <div class="panel" style="padding: 15px; display: flex; flex-direction: column; gap: 13px;">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
+          <div>
+            <h2 class="display-title accent-txt" style="margin: 0; font-size: 22px;">اکانت‌های بازیکنان و فروشگاه</h2>
+            <p style="margin: 2px 0 0; font-size: 12px; color: var(--muted);">نام و آواتار هر بازیکن را تنظیم کنید و با سکه‌های شخصی ابیلیتی یا لقب بخرید.</p>
+          </div>
+          <div style="display: flex; gap: 7px;">
+            <button type="button" class="btn-primary" id="btnShopBuyer1">اکانت بازیکن اول</button>
+            <button type="button" class="btn-ghost" id="btnShopBuyer2">اکانت بازیکن دوم</button>
+          </div>
+        </div>
+
+        <!-- Editable Profiles -->
+        <div class="grid-2 grid-2-mobile-1">
+          <div class="sub-box" style="padding: 12px; display: flex; flex-direction: column; gap: 8px;">
+            <label style="font-size: 11px; color: var(--muted);">نام بازیکن اول</label>
+            <input type="text" class="inp" id="inpName1" maxlength="20" />
+            <div style="display: flex; gap: 5px; flex-wrap: wrap;" id="avatarRow1"></div>
+            <div style="display: flex; justify-content: space-between; font-size: 12px;" class="num">
+              <span>سکه: <strong class="accent-txt" id="statCoins1">۲۵۰</strong></span>
+              <span>برد تورنمنت: <strong style="color: #34d399;" id="statWins1">۰</strong></span>
+              <span class="accent-txt" id="statTitle1"></span>
+            </div>
+          </div>
+
+          <div class="sub-box" style="padding: 12px; display: flex; flex-direction: column; gap: 8px;">
+            <label style="font-size: 11px; color: var(--muted);">نام بازیکن دوم</label>
+            <input type="text" class="inp" id="inpName2" maxlength="20" />
+            <div style="display: flex; gap: 5px; flex-wrap: wrap;" id="avatarRow2"></div>
+            <div style="display: flex; justify-content: space-between; font-size: 12px;" class="num">
+              <span>سکه: <strong style="color: #fda4af;" id="statCoins2">۲۵۰</strong></span>
+              <span>برد تورنمنت: <strong style="color: #34d399;" id="statWins2">۰</strong></span>
+              <span class="accent-txt" id="statTitle2"></span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+          <span style="font-size: 12px; color: #34d399;" id="profileSavedNote"></span>
+          <button type="button" class="btn-primary" id="btnSaveProfiles">💾 ذخیره نام و آواتارها</button>
+        </div>
+
+        <div id="shopToast" class="hidden" style="padding: 9px 12px; border-radius: 11px; font-size: 12px; font-weight: 700;"></div>
+
+        <div style="font-size: 13px; font-weight: 800;" class="accent-txt num" id="activeBuyerInfo">
+          خریدار فعال: بازیکن اول • موجودی: ۲۵۰ سکه
+        </div>
+
+        <!-- Shop Items Grid -->
+        <div class="cat-grid">
+          <div class="sub-box" style="padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;">
+            <div>
+              <div style="font-size: 14px; font-weight: 800;" class="accent-txt">✂️ حذف دو گزینه (۵۰/۵۰)</div>
+              <div style="font-size: 11px; color: var(--muted); margin-top: 3px;">حذف دو گزینه نادرست در سوال • ۴۰ سکه</div>
+            </div>
+            <button type="button" class="btn-primary" data-buy="fifty50">خرید (۴۰ 🪙)</button>
+          </div>
+
+          <div class="sub-box" style="padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;">
+            <div>
+              <div style="font-size: 14px; font-weight: 800; color: #7dd3fc;">💡 راهنما / سرنخ</div>
+              <div style="font-size: 11px; color: var(--muted); margin-top: 3px;">نمایش سرنخ کمکی سوال • ۳۰ سکه</div>
+            </div>
+            <button type="button" class="btn-primary" data-buy="hint">خرید (۳۰ 🪙)</button>
+          </div>
+
+          <div class="sub-box" style="padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;">
+            <div>
+              <div style="font-size: 14px; font-weight: 800; color: #34d399;">⏳ +۱۰ ثانیه زمان</div>
+              <div style="font-size: 11px; color: var(--muted); margin-top: 3px;">افزودن ۱۰ ثانیه به تایمر • ۳۵ سکه</div>
+            </div>
+            <button type="button" class="btn-primary" data-buy="plus10">خرید (۳۵ 🪙)</button>
+          </div>
+
+          <div class="sub-box" style="padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;">
+            <div>
+              <div style="font-size: 14px; font-weight: 800;" class="accent-txt">🏅 لقب «منتقد نخل طلا»</div>
+              <div style="font-size: 11px; color: var(--muted); margin-top: 3px;">نمایش کنار نام در پروفایل • ۱۰۰ سکه</div>
+            </div>
+            <button type="button" class="btn-primary" data-buy="title1">خرید (۱۰۰ 🪙)</button>
+          </div>
+
+          <div class="sub-box" style="padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;">
+            <div>
+              <div style="font-size: 14px; font-weight: 800;" class="accent-txt">🌟 لقب «اسطوره پرده نقره‌ای»</div>
+              <div style="font-size: 11px; color: var(--muted); margin-top: 3px;">نمایش کنار نام در پروفایل • ۲۰۰ سکه</div>
+            </div>
+            <button type="button" class="btn-primary" data-buy="title2">خرید (۲۰۰ 🪙)</button>
+          </div>
+
+          <div class="sub-box" style="padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;">
+            <div>
+              <div style="font-size: 14px; font-weight: 800;" class="accent-txt">👑 لقب «کارگردان مؤلف»</div>
+              <div style="font-size: 11px; color: var(--muted); margin-top: 3px;">بالاترین لقب سینمایی • ۳۰۰ سکه</div>
+            </div>
+            <button type="button" class="btn-primary" data-buy="title3">خرید (۳۰۰ 🪙)</button>
+          </div>
+
+          <div class="sub-box" style="padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; grid-column: span 2;">
+            <div>
+              <div style="font-size: 14px; font-weight: 800;" class="accent-txt">🎨 پیش‌نمایش و تغییر سریع تم‌ها</div>
+              <div style="font-size: 11px; color: var(--muted); margin-top: 3px;">تمام ۴ تم رنگی برای همه بازیکنان آزاد است:</div>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+              <button type="button" class="btn-ghost" data-theme-btn="velvet">مخملی طلایی</button>
+              <button type="button" class="btn-ghost" data-theme-btn="noir">نوآر قرمز و زغالی</button>
+              <button type="button" class="btn-ghost" data-theme-btn="emerald">زمردی اکران شب</button>
+              <button type="button" class="btn-ghost" data-theme-btn="amber">کهربایی کلاسیک</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SCREEN 6: CUSTOM QUESTION CREATOR
+         ======================================================================= -->
+    <section id="screen-creator" class="hidden" style="display: flex; flex-direction: column; gap: 12px;">
+      <div class="panel" style="padding: 15px; display: flex; flex-direction: column; gap: 12px;">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
+          <div>
+            <h2 class="display-title accent-txt" style="margin: 0; font-size: 22px;">افزودن سوال اختصاصی</h2>
+            <p style="margin: 2px 0 0; font-size: 12px; color: var(--muted);">سوال چهارگزینه‌ای خود را بسازید تا هم در دسته «سوال‌های من» و هم در دسته انتخابی بیاید.</p>
+          </div>
+          <span class="pill-badge num" id="customCountPill">۰ سوال سفارشی</span>
+        </div>
+
+        <form id="formCustomQ" style="display: flex; flex-direction: column; gap: 10px;">
+          <div class="grid-2 grid-2-mobile-1">
+            <div>
+              <label style="display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px;">دسته‌بندی سوال</label>
+              <select class="sel" id="selCustomCat">
+                <option value="custom">سوال‌های من (سوالات سفارشی)</option>
+                <option value="iran">سینمای ایران</option>
+                <option value="world">سینمای جهان</option>
+                <option value="dialogue">حدس فیلم از دیالوگ یا قصه</option>
+                <option value="genre">حدس ژانر فیلم</option>
+                <option value="crew">کارگردان و پشت صحنه</option>
+                <option value="eras">دهه‌های طلایی و نوستالژی</option>
+                <option value="risk">دوئل ریسکی</option>
+              </select>
+            </div>
+            <div>
+              <label style="display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px;">کدام گزینه درست است؟</label>
+              <select class="sel" id="selCustomAns">
+                <option value="0">گزینه اول (الف)</option>
+                <option value="1">گزینه دوم (ب)</option>
+                <option value="2">گزینه سوم (ج)</option>
+                <option value="3">گزینه چهارم (د)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label style="display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px;">صورت سوال</label>
+            <input type="text" class="inp" id="inpCustomPrompt" required placeholder="مثال: کارگردان فیلم «بین‌ستاره‌ای (Interstellar)» کیست؟" />
+          </div>
+
+          <div class="options-grid">
+            <input type="text" class="inp" id="inpCustomOpt0" required placeholder="گزینه اول (الف)" />
+            <input type="text" class="inp" id="inpCustomOpt1" required placeholder="گزینه دوم (ب)" />
+            <input type="text" class="inp" id="inpCustomOpt2" required placeholder="گزینه سوم (ج)" />
+            <input type="text" class="inp" id="inpCustomOpt3" required placeholder="گزینه چهارم (د)" />
+          </div>
+
+          <div>
+            <input type="text" class="inp" id="inpCustomHint" placeholder="سرنخ راهنما برای این سوال (اختیاری)" />
+          </div>
+
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+            <span style="font-size: 12px; color: #34d399;" id="customFormStatus"></span>
+            <button type="submit" class="btn-primary">+ ذخیره سوال در بازی</button>
+          </div>
+        </form>
+
+        <div id="customQuestionsList" style="display: flex; flex-direction: column; gap: 7px; max-height: 240px; overflow-y: auto; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.08);"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. CONSTANTS, STORAGE KEYS & PERSIAN DIGIT FORMATTER
+      // =========================================================================
+      var ROUNDS_PER_PLAYER = 5;
+      var QUESTIONS_PER_TURN = 10;
+      var KEY_PLAYERS = 'cinema_trivia_players_v2';
+      var KEY_CUSTOM = 'cinema_trivia_custom_v2';
+      var KEY_HISTORY = 'cinema_trivia_history_v2';
+      var KEY_THEME = 'cinema_trivia_theme_v2';
+
+      var FA_DIGITS = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+      function toFa(val) {
+        return String(val).replace(/\d/g, function (d) {
+          return FA_DIGITS[Number(d)];
+        });
+      }
+
+      var AVATARS = ['🎭', '🎬', '🎥', '🎞️', '🏆', '🍿', '⭐', '🎩'];
+
+      var CATEGORIES = [
+        { id: 'iran', title: 'سینمای ایران', icon: '🎞️', sec: 10, risk: false, desc: 'آثار ماندگار، کارگردانان و ستارگان سینمای ایران' },
+        { id: 'world', title: 'سینمای جهان', icon: '🌍', sec: 10, risk: false, desc: 'شاهکارهای بین‌المللی، اسکار و فیلم‌های بزرگ جهان' },
+        { id: 'dialogue', title: 'حدس فیلم از دیالوگ یا قصه', icon: '💬', sec: 30, risk: false, desc: 'تشخیص نام فیلم از روی دیالوگ معروف یا خلاصه داستان' },
+        { id: 'genre', title: 'حدس ژانر فیلم', icon: '🏷️', sec: 30, risk: false, desc: 'شناخت ژانر اصلی فیلم‌های ایرانی و خارجی' },
+        { id: 'crew', title: 'کارگردان و پشت صحنه', icon: '🎥', sec: 30, risk: false, desc: 'کارگردانی، موسیقی متن، فیلم‌برداری و عوامل ساخت' },
+        { id: 'eras', title: 'دهه‌های طلایی و نوستالژی', icon: '🕰️', sec: 30, risk: false, desc: 'سال‌های اکران، دهه‌های کلاسیک و تاریخ سینما' },
+        { id: 'risk', title: 'دوئل ریسکی (امتیاز بالا / منفی)', icon: '⚡', sec: 30, risk: true, desc: 'پاسخ درست +۲۵ امتیاز و پاسخ غلط -۱۵ امتیاز' },
+        { id: 'custom', title: 'سوال‌های من (سوالات سفارشی)', icon: '✍️', sec: 20, risk: false, desc: 'سوال‌هایی که خودتان در بخش افزودن سوال ساخته‌اید' }
+      ];
+
+      // =========================================================================
+      // 2. WEB AUDIO API SOUND EFFECTS (ZERO EXTERNAL URLS)
+      // =========================================================================
+      var soundEnabled = true;
+      var audioCtx = null;
+
+      function playSound(kind) {
+        if (!soundEnabled) return;
+        try {
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          var now = audioCtx.currentTime;
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          if (kind === 'click') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(520, now);
+            gain.gain.setValueAtTime(0.05, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+            osc.start(now);
+            osc.stop(now + 0.065);
+          } else if (kind === 'tick') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(860, now);
+            gain.gain.setValueAtTime(0.03, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+            osc.start(now);
+            osc.stop(now + 0.045);
+          } else if (kind === 'correct') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(587.33, now);
+            osc.frequency.setValueAtTime(880, now + 0.08);
+            gain.gain.setValueAtTime(0.09, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+            osc.start(now);
+            osc.stop(now + 0.23);
+          } else if (kind === 'wrong') {
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(240, now);
+            osc.frequency.linearRampToValueAtTime(150, now + 0.22);
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+            osc.start(now);
+            osc.stop(now + 0.25);
+          } else if (kind === 'win') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(523.25, now);
+            osc.frequency.setValueAtTime(659.25, now + 0.1);
+            osc.frequency.setValueAtTime(783.99, now + 0.2);
+            gain.gain.setValueAtTime(0.09, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+            osc.start(now);
+            osc.stop(now + 0.37);
+          }
+        } catch (e) {}
+      }
+
+      // =========================================================================
+      // 3. BUILT-IN NON-REPEATING BILINGUAL QUESTION BANK (215+ QUESTIONS)
+      //    Format per item: [topic, prompt, [opt0, opt1, opt2, opt3], ansIndex, hint]
+      // =========================================================================
+      var RAW_BANK = {
+        iran: [
+          ['اسکار', 'نخستین فیلم ایرانی برنده اسکار بهترین فیلم بین‌المللی کدام است؟', ['جدایی نادر از سیمین (A Separation)', 'بچه‌های آسمان (Children of Heaven)', 'فروشنده (The Salesman)', 'درباره الی (About Elly)'], 0, 'ساخته اصغر فرهادی در سال ۱۳۹۰.'],
+          ['نخل طلا', 'کدام فیلم عباس کیارستمی برنده نخل طلای جشنواره کن شد؟', ['طعم گیلاس (Taste of Cherry)', 'کلوزآپ (Close-Up)', 'باد ما را خواهد برد (The Wind Will Carry Us)', 'خانه دوست کجاست؟ (Where Is the Friend’s House?)'], 0, 'محصول ۱۹۹۷ با بازی همایون ارشادی.'],
+          ['کارگردان', 'فیلم «هامون (Hamoun)» (۱۳۶۸) ساخته کدام کارگردان است؟', ['داریوش مهرجویی', 'بهرام بیضایی', 'مسعود کیمیایی', 'ناصر تقوایی'], 0, 'با بازی ماندگار خسرو شکیبایی.'],
+          ['کلاسیک', 'فیلم «مادر (Mother)» (۱۳۶۸) اثر کدام کارگردان بزرگ ایرانی است؟', ['علی حاتمی', 'کمال تبریزی', 'ابراهیم حاتمی‌کیا', 'فریدون جیرانی'], 0, 'با بازی رقیه چهره‌آزاد و اکبر عبدی.'],
+          ['اسکار', 'کدام فیلم مجید مجیدی نخستین فیلم ایرانی نامزد نهایی اسکار شد؟', ['بچه‌های آسمان (Children of Heaven)', 'رنگ خدا (The Color of Paradise)', 'باران (Baran)', 'آواز گنجشک‌ها (The Song of Sparrows)'], 0, 'داستان گم شدن یک جفت کفش.'],
+          ['اسکار', 'اصغر فرهادی برای کدام فیلم دومین جایزه اسکار خود را دریافت کرد؟', ['فروشنده (The Salesman)', 'قهرمان (A Hero)', 'گذشته (The Past)', 'چهارشنبه‌سوری (Fireworks Wednesday)'], 0, 'با بازی شهاب حسینی و ترانه علیدوستی.'],
+          ['بیضایی', 'پسرک قهرمان فیلم «باشو، غریبه‌ی کوچک (Bashu, the Little Stranger)» اهل کجاست؟', ['جنوب ایران', 'گیلان', 'کردستان', 'آذربایجان'], 0, 'پس از جنگ از جنوب به شمال سفر می‌کند.'],
+          ['اجتماعی', 'کارگردان فیلم‌های «نرگس (Nargess)» و «زیر پوست شهر (Under the Skin of the City)» کیست؟', ['رخشان بنی‌اعتماد', 'تهمینه میلانی', 'پوران درخشنده', 'مرضیه برومند'], 0, 'از پیشگامان سینمای اجتماعی ایران.'],
+          ['کمدی', 'فیلم «مارمولک (The Lizard)» (۱۳۸۲) ساخته کدام کارگردان است؟', ['کمال تبریزی', 'رامبد جوان', 'مسعود اطیابی', 'داریوش مهرجویی'], 0, 'پرویز پرستویی نقش رضا مثقالی را ایفا کرد.'],
+          ['کلاسیک', 'فیلم «قیصر (Qeysar)» (۱۳۴۸) اثر کدام کارگردان است؟', ['مسعود کیمیایی', 'علی حاتمی', 'سهراب شهیدثالث', 'امیر نادری'], 0, 'یکی از نقاط عطف موج نوی سینمای ایران.'],
+          ['جشنواره', 'جایزه اصلی بخش مسابقه جشنواره فیلم فجر چه نام دارد؟', ['سیمرغ بلورین', 'نخل طلا', 'خرس طلایی', 'شیر طلایی'], 0, 'نام پرنده افسانه‌ای شاهنامه.'],
+          ['برلین', 'کدام فیلم جعفر پناهی برنده خرس طلایی جشنواره برلین ۲۰۲۰ شد؟', ['شیطان وجود ندارد (There Is No Evil)', 'تاکسی (Taxi)', 'دایره (The Circle)', 'آینه (The Mirror)'], 0, 'شامل چهار اپیزود درباره انتخاب اخلاقی.'],
+          ['معاصر', 'فیلم «متری شیش و نیم (Just 6.5)» ساخته کدام کارگردان است؟', ['سعید روستایی', 'هومن سیدی', 'اصغر فرهادی', 'مانی حقیقی'], 0, 'با بازی پیمان معادی و نوید محمدزاده.'],
+          ['بازیگری', 'شهاب حسینی برای بازی در کدام فیلم جایزه بهترین بازیگر مرد کن را برد؟', ['فروشنده (The Salesman)', 'درباره الی (About Elly)', 'جدایی نادر از سیمین (A Separation)', 'حوض نقاشی (The Painting Pool)'], 0, 'جشنواره کن سال ۲۰۱۶.'],
+          ['کمدی', 'فیلم «اجاره‌نشین‌ها (The Tenants)» (۱۳۶۵) ساخته کدام کارگردان است؟', ['داریوش مهرجویی', 'ایرج طهماسب', 'مرضیه برومند', 'سیروس الوند'], 0, 'ماجرای یک ساختمان کلنگی در حاشیه شهر.'],
+          ['دفاع مقدس', 'کارگردان فیلم «آژانس شیشه‌ای (The Glass Agency)» کیست؟', ['ابراهیم حاتمی‌کیا', 'احمدرضا درویش', 'رسول ملاقلی‌پور', 'بهروز افخمی'], 0, 'پرویز پرستویی در نقش حاج کاظم.'],
+          ['مستند', 'مستند تحسین‌شده «خانه سیاه است (The House Is Black)» اثر کیست؟', ['فروغ فرخزاد', 'سهراب شهیدثالث', 'عباس کیارستمی', 'ناصر تقوایی'], 0, 'ساخته شده در آسایشگاه باباباغی تبریز در ۱۳۴۱.'],
+          ['معاصر', 'فیلم «مغزهای کوچک زنگ‌زده (Numb)» ساخته کدام کارگردان است؟', ['هومن سیدی', 'سعید روستایی', 'پیمان معادی', 'مجید برزگر'], 0, 'محصول سال ۱۳۹۶ با بازی نوید محمدزاده.'],
+          ['درام', 'فیلم «چهارشنبه‌سوری (Fireworks Wednesday)» ساخته کدام کارگردان است؟', ['اصغر فرهادی', 'مجید مجیدی', 'کمال تبریزی', 'پرویز شهبازی'], 0, 'ماجرای یک کارگر جوان در شب چهارشنبه‌سوری.'],
+          ['کمدی', 'کارگردان فیلم «ورود آقایان ممنوع (No Men Allowed)» کیست؟', ['رامبد جوان', 'کمال تبریزی', 'برزو نیک‌نژاد', 'سعید سهیلی'], 0, 'با بازی رضا عطاران و ویشکا آسایش.'],
+          ['کیارستمی', 'در فیلم «کلوزآپ (Close-Up)»، حسین سبزیان خود را به جای کدام کارگردان معرفی می‌کند؟', ['محسن مخملباف', 'بهرام بیضایی', 'داریوش مهرجویی', 'ابراهیم گلستان'], 0, 'فیلمی بر پایه یک پرونده واقعی.'],
+          ['درام', 'فیلم «ابد و یک روز (Life and a Day)» ساخته کدام کارگردان است؟', ['سعید روستایی', 'اصغر فرهادی', 'فریدون جیرانی', 'بهرام توکلی'], 0, 'نخستین فیلم بلند سینمایی سعید روستایی.'],
+          ['کلاسیک', 'فیلم «گاو (The Cow)» (۱۳۴۸) با بازی عزت‌الله انتظامی ساخته کیست؟', ['داریوش مهرجویی', 'مسعود کیمیایی', 'سهراب شهیدثالث', 'پرویز کیمیاوی'], 0, 'بر اساس داستانی از غلامحسین ساعدی.'],
+          ['کیارستمی', 'نخستین فیلم کوتاه عباس کیارستمی در کانون پرورش فکری چه نام داشت؟', ['نان و کوچه (Bread and Alley)', 'مسافر (The Traveler)', 'تجربه (The Experience)', 'گزارش (The Report)'], 0, 'ماجرای پسربچه‌ای و یک سگ در کوچه.'],
+          ['کمدی', 'فیلم «مهمان مامان (Mom’s Guest)» بر اساس داستانی از کدام نویسنده ساخته شد؟', ['هوشنگ مرادی کرمانی', 'صادق هدایت', 'جلال آل‌احمد', 'بزرگ علوی'], 0, 'ساخته داریوش مهرجویی در سال ۱۳۸۲.'],
+          ['درام', 'کارگردان فیلم «سنتوری (The Music Man)» کیست؟', ['داریوش مهرجویی', 'بهرام توکلی', 'محمد رسول‌اف', 'مانی حقیقی'], 0, 'با بازی بهرام رادان و گلشیفته فراهانی.'],
+          ['درام', 'فیلم «قهرمان (A Hero)» (۱۴۰۰) برنده جایزه بزرگ کن اثر کیست؟', ['اصغر فرهادی', 'سعید روستایی', 'هومن سیدی', 'جعفر پناهی'], 0, 'با بازی امیر جدیدی.'],
+          ['کلاسیک', 'فیلم «گوزن‌ها (The Deer)» (۱۳۵۳) اثر کدام کارگردان است؟', ['مسعود کیمیایی', 'داریوش مهرجویی', 'علی حاتمی', 'بهرام بیضایی'], 0, 'با بازی بهروز وثوقی و فرامرز قریبیان.'],
+          ['کلاسیک', 'فیلم «سوته‌دلان (Sooteh-Delan)» (۱۳۵۶) ساخته کدام کارگردان است؟', ['علی حاتمی', 'مسعود کیمیایی', 'ناصر تقوایی', 'سهراب شهیدثالث'], 0, 'با بازی بهروز وثوقی در نقش مجید ظروفچی.'],
+          ['بیضایی', 'فیلم «مسافران (Travellers)» (۱۳۷۰) اثر کدام کارگردان است؟', ['بهرام بیضایی', 'داریوش مهرجویی', 'علی حاتمی', 'عباس کیارستمی'], 0, 'با بازی مژده شمسایی و هما روستا.'],
+          ['بیضایی', 'فیلم «سگ‌کشی (Killing Mad Dogs)» ساخته کدام کارگردان است؟', ['بهرام بیضایی', 'مسعود کیمیایی', 'پرویز شهبازی', 'فریدون جیرانی'], 0, 'پرفروش‌ترین فیلم سال ۱۳۸۰ ایران.']
+        ],
+        world: [
+          ['کارگردان', 'کارگردان فیلم «پدرخوانده (The Godfather)» (1972) کیست؟', ['فرانسیس فورد کاپولا', 'مارتین اسکورسیزی', 'استیون اسپیلبرگ', 'بیلی وایلدر'], 0, 'حماسه خانواده مافیایی کورلئونه.'],
+          ['نولان', 'توتم شخصیت کاب در فیلم «اینسپشن (Inception)» چیست؟', ['فرفره', 'تاس', 'ساعت جیبی', 'سکه'], 0, 'اگر نایستد یعنی هنوز در رویاست.'],
+          ['هیچکاک', 'فیلم «روانی (Psycho)» (1960) ساخته کدام کارگردان است؟', ['آلفرد هیچکاک', 'استنلی کوبریک', 'اورسن ولز', 'فریتز لانگ'], 0, 'استاد سینمای تعلیق.'],
+          ['اسکار', 'نخستین فیلم غیرانگلیسی‌زبان برنده اسکار بهترین فیلم کدام است؟', ['انگل (Parasite)', 'زندگی زیباست (Life Is Beautiful)', 'پیرمرد (Oldboy)', 'ببر خیزان، اژدهای پنهان (Crouching Tiger, Hidden Dragon)'], 0, 'ساخته بونگ جون-هو از کره‌جنوبی.'],
+          ['انیمیشن', 'انیمیشن «روح سرگردان (Spirited Away)» ساخته کدام کارگردان ژاپنی است؟', ['هایائو میازاکی', 'ماکوتو شینکای', 'ساتوشی کن', 'ایسائو تاکاهاتا'], 0, 'برنده اسکار بهترین انیمیشن ۲۰۰۳.'],
+          ['تارانتینو', 'فیلم «داستان عامه‌پسند (Pulp Fiction)» در چه سالی اکران شد؟', ['۱۹۹۴', '۱۹۸۴', '۲۰۰۴', '۱۹۷۴'], 0, 'برنده نخل طلای کن ۱۹۹۴.'],
+          ['اسکار', 'فیلم «تایتانیک (Titanic)» (1997) چند جایزه اسکار به دست آورد؟', ['۱۱ اسکار', '۶ اسکار', '۸ اسکار', '۴ اسکار'], 0, 'هم‌رکورد بیشترین اسکار در تاریخ.'],
+          ['بازیگری', 'لئوناردو دی‌کاپریو برای کدام فیلم اسکار بهترین بازیگر مرد برد؟', ['بازگشته (The Revenant)', 'تایتانیک (Titanic)', 'گرگ وال استریت (The Wolf of Wall Street)', 'جزیره شاتر (Shutter Island)'], 0, 'ساخته الخاندرو گونسالس ایناریتو.'],
+          ['علمی-تخیلی', 'در فیلم «ماتریکس (The Matrix)» (1999)، نئو کدام قرص را انتخاب می‌کند؟', ['قرمز', 'آبی', 'سبز', 'زرد'], 0, 'قرصی که حقیقت دنیای واقعی را نشان می‌دهد.'],
+          ['فانتزی', 'کارگردان سه‌گانه «ارباب حلقه‌ها (The Lord of the Rings)» کیست؟', ['پیتر جکسون', 'گی‌یرمو دل تورو', 'سم ریمی', 'جورج لوکاس'], 0, 'فیلم‌برداری در مناظر نیوزیلند.'],
+          ['انیمیشن', '«داستان اسباب‌بازی (Toy Story)» (1995) محصول کدام استودیوست؟', ['پیکسار (Pixar)', 'دریم‌ورکس (DreamWorks)', 'ایلومینیشن (Illumination)', 'سونی (Sony)'], 0, 'نخستین انیمیشن بلند تمام‌کامپیوتری تاریخ.'],
+          ['نولان', 'فیلم «اوپنهایمر (Oppenheimer)» (2023) درباره زندگی چه کسی است؟', ['پدر بمب اتم', 'مخترع رادیو', 'نخستین فضانورد', 'آهنگساز کلاسیک'], 0, 'جی. رابرت اوپنهایمر و پروژه منهتن.'],
+          ['درام', '«رستگاری در شاوشنک (The Shawshank Redemption)» اقتباسی از اثر کیست؟', ['استفن کینگ', 'ارنست همینگوی', 'مارک تواین', 'جک لندن'], 0, 'با بازی تیم رابینز و مورگان فریمن.'],
+          ['کارگردان', 'فیلم «فارست گامپ (Forrest Gump)» (1994) ساخته کدام کارگردان است؟', ['رابرت زمکیس', 'رون هاوارد', 'ریچارد لینکلیتر', 'آلیور استون'], 0, 'تام هنکس برای آن اسکار گرفت.'],
+          ['اسکار', '«همه‌چیز همه‌جا به یک‌باره (Everything Everywhere All at Once)» چه سالی اسکار بهترین فیلم برد؟', ['۲۰۲۳', '۲۰۱۸', '۲۰۱۵', '۲۰۱۲'], 0, 'مراسم اسکار نود و پنجم.'],
+          ['انیمیشن', 'انیمیشن «کوکو (Coco)» (2017) از فرهنگ کدام کشور الهام گرفته است؟', ['مکزیک', 'ژاپن', 'برزیل', 'اسپانیا'], 0, 'جشن سنتی روز مردگان.'],
+          ['کوبریک', 'فیلم «درخشش (The Shining)» (1980) ساخته کدام کارگردان است؟', ['استنلی کوبریک', 'آلفرد هیچکاک', 'دیوید لینچ', 'رومن پولانسکی'], 0, 'با بازی جک نیکلسون در هتل اورلوک.'],
+          ['ایتالیا', 'فیلم «زندگی زیباست (Life Is Beautiful)» (1997) ساخته و با بازی کیست؟', ['روبرتو بنینی', 'مارچلو ماسترویانی', 'فدریکو فلینی', 'جوزپه تورناتوره'], 0, 'برنده ۳ جایزه اسکار.'],
+          ['فرانسه', 'فیلم «املی (Amélie)» (2001) ساخته کدام کارگردان فرانسوی است؟', ['ژان-پیر ژونه', 'لوک بسون', 'فرانسوا تروفو', 'ژان-لوک گدار'], 0, 'با بازی اودره توتو در پاریس.'],
+          ['اسپیلبرگ', 'کارگردان فیلم «پارک ژوراسیک (Jurassic Park)» (1993) کیست؟', ['استیون اسپیلبرگ', 'جیمز کامرون', 'جورج لوکاس', 'رابرت زمکیس'], 0, 'دایناسورهای شبیه‌سازی‌شده.'],
+          ['نولان', 'کریستوفر نولان نخستین اسکار کارگردانی خود را برای کدام فیلم برد؟', ['اوپنهایمر (Oppenheimer)', 'اینسپشن (Inception)', 'دانکرک (Dunkirk)', 'بین‌ستاره‌ای (Interstellar)'], 0, 'مراسم اسکار ۲۰۲۴.'],
+          ['کره جنوبی', 'کارگردان فیلم «قطار بوسان (Train to Busan)» (2016) کیست؟', ['یئون سانگ-هو', 'بونگ جون-هو', 'پارک چان-ووک', 'لی چانگ-دونگ'], 0, 'تریلر اکشن در قطار سریع‌السیر.'],
+          ['اسکورسیزی', 'در فیلم «گرگ وال استریت (The Wolf of Wall Street)»، دی‌کاپریو نقش چه کسی را بازی کرد؟', ['جردن بلفورت', 'فرانک ابگنیل', 'هاوارد هیوز', 'دام کاب'], 0, 'کارگزار بورس نیویورک.'],
+          ['انیمیشن', 'ربات کوچک در انیمیشن «وال-ئی (WALL-E)» چه ماموریتی روی زمین داشت؟', ['فشرده‌سازی و پاکسازی زباله‌ها', 'ساخت موشک فضایی', 'کاشت درختان', 'آشپزی'], 0, 'انیمیشن پیکسار محصول ۲۰۰۸.'],
+          ['علمی-تخیلی', 'نام ربات‌های همراه فضانوردان در فیلم «بین‌ستاره‌ای (Interstellar)» چیست؟', ['تارس و کیس (TARS & CASE)', 'آر۲-دی۲ و سی۳-پی‌او', 'وال-ئی و ایو', 'هال و دیو'], 0, 'طراحی مکعبی و شوخ‌طبعی قابل تنظیم.'],
+          ['فینچر', 'کارگردان فیلم‌های «هفت (Se7en)» و «باشگاه مبارزه (Fight Club)» کیست؟', ['دیوید فینچر', 'دیوید لینچ', 'کریستوفر نولان', 'کوئنتین تارانتینو'], 0, 'از استادان سینمای معمایی و تریلر.'],
+          ['فانتزی', 'در «ارباب حلقه‌ها (The Lord of the Rings)»، حلقه یگانه باید کجا نابود شود؟', ['کوه نابودی (Mount Doom)', 'میناس تیریت', 'ریوندل', 'آیزنگارد'], 0, 'آتشفشانی در سرزمین موردور.'],
+          ['اسکورسیزی', 'فیلم «پسران خوب (Goodfellas)» (1990) ساخته کدام کارگردان است؟', ['مارتین اسکورسیزی', 'فرانسیس فورد کاپولا', 'سیدنی لومت', 'مایکل مان'], 0, 'با بازی رابرت دنیرو، ری لیوتا و جو پشی.'],
+          ['انیمیشن', 'در انیمیشن «همسایه من توتورو (My Neighbor Totoro)»، توتورو چیست؟', ['روح مهربان جنگل', 'ربات فضایی', 'اژدهای دریایی', 'شوالیه سنگی'], 0, 'نماد رسمی استودیو جیبلی.'],
+          ['اکشن', 'نام قهرمان زن فیلم «مکس دیوانه: جاده خشم (Mad Max: Fury Road)» چیست؟', ['فیوریوسا (Furiosa)', 'ترینیتی (Trinity)', 'ریپلی (Ripley)', 'سارا کانر (Sarah Connor)'], 0, 'با بازی شارلیز ترون.'],
+          ['انیمیشن', 'در «درون و بیرون (Inside Out)»، کدام احساس هدایت اصلی ذهن رایلی را بر عهده دارد؟', ['شادی (Joy)', 'غم (Sadness)', 'خشم (Anger)', 'ترس (Fear)'], 0, 'انیمیشن پیکسار محصول ۲۰۱۵.']
+        ],
+        dialogue: [
+          ['قصه فیلم', 'پیرمردی خانه چوبی خود را با هزاران بادکنک رنگارنگ به پرواز درمی‌آورد تا به آبشار بهشت برود. چه انیمیشنی است؟', ['بالا (Up)', 'وال-ئی (WALL-E)', 'در جستجوی نمو (Finding Nemo)', 'کوکو (Coco)'], 0, 'همراه با پسربچه پیشاهنگی به نام راسل.'],
+          ['دیالوگ معروف', 'دیالوگ «من پیشنهادی به او می‌دهم که نتواند رد کند» متعلق به کدام فیلم است؟', ['پدرخوانده (The Godfather)', 'صورت‌زخمی (Scarface)', 'پسران خوب (Goodfellas)', 'کازینو (Casino)'], 0, 'جمله معروف دون ویتو کورلئونه.'],
+          ['قصه فیلم', 'نویسنده‌ای در زمستان سرایدار هتلی کوهستانی می‌شود و کم‌کم دچار جنون می‌گردد. نام فیلم چیست؟', ['درخشش (The Shining)', 'روانی (Psycho)', 'جزیره شاتر (Shutter Island)', 'هفت (Se7en)'], 0, 'هتل اورلوک اثر استنلی کوبریک.'],
+          ['قصه فیلم', 'خانواده‌ای فقیر یکی‌یکی وارد خانه خانواده‌ای ثروتمند می‌شوند و رازی در زیرزمین پنهان است. چه فیلمی است؟', ['انگل (Parasite)', 'پیرمرد (Oldboy)', 'سوزاندن (Burning)', 'خاطرات قتل (Memories of Murder)'], 0, 'برنده نخل طلا و اسکار بهترین فیلم.'],
+          ['قصه فیلم', 'مردی که حافظه کوتاه‌مدتش را از دست داده، با عکس و یادداشت روی بدنش به دنبال قاتل همسرش می‌گردد. چه فیلمی است؟', ['ممنتو (Memento)', 'اینسپشن (Inception)', 'پرستیژ (The Prestige)', 'بی‌خوابی (Insomnia)'], 0, 'ساخته کریستوفر نولان با روایت معکوس.'],
+          ['قصه فیلم', 'دختری ده ساله در شهر ارواح برای نجات پدر و مادرش که به خوک تبدیل شده‌اند در گرمابه کار می‌کند. چه انیمیشنی است؟', ['روح سرگردان (Spirited Away)', 'قلعه متحرک هاول (Howl’s Moving Castle)', 'پونیو (Ponyo)', 'پرنسس مونونوکه (Princess Mononoke)'], 0, 'ساخته هایائو میازاکی.'],
+          ['قصه فیلم', 'زندانی فراری ناخواسته لباس روحانیت می‌پوشد و به عنوان امام جماعت به روستایی مرزی فرستاده می‌شود. چه فیلمی است؟', ['مارمولک (The Lizard)', 'لیلی با من است', 'اجاره‌نشین‌ها (The Tenants)', 'مهمان مامان (Mom’s Guest)'], 0, 'با بازی پرویز پرستویی.'],
+          ['قصه فیلم', 'فضانوردان از میان کرم‌چاله‌ای نزدیک زحل عبور می‌کنند تا سیاره‌ای قابل سکونت برای بشریت بیابند. چه فیلمی است؟', ['بین‌ستاره‌ای (Interstellar)', 'مریخی (The Martian)', 'جاذبه (Gravity)', 'ورود (Arrival)'], 0, 'یک ساعت در سیاره آبی برابر ۷ سال زمین است.'],
+          ['قصه فیلم', 'بانکداری بی‌گناه پس از محکومیت به حبس ابد، دوستی عمیق در زندان می‌سازد و با حفر تونل می‌گریزد. چه فیلمی است؟', ['رستگاری در شاوشنک (The Shawshank Redemption)', 'مسیر سبز (The Green Mile)', 'فرار بزرگ (The Great Escape)', 'پاپیون (Papillon)'], 0, 'با بازی تیم رابینز و مورگان فریمن.'],
+          ['قصه فیلم', 'برنامه‌نویسی متوجه می‌شود دنیای اطرافش یک شبیه‌سازی کامپیوتری است و با انتخاب قرص قرمز بیدار می‌شود. چه فیلمی است؟', ['ماتریکس (The Matrix)', 'ترون (Tron)', 'بلید رانر (Blade Runner)', 'اکس ماکینا (Ex Machina)'], 0, 'با بازی کیانو ریوز در نقش نئو.'],
+          ['قصه فیلم', 'پسربچه‌ای پس از فهمیدن اینکه دفترچه مشق همکلاسی‌اش را اشتباهی برداشته، راهی روستای همسایه می‌شود. چه فیلمی است؟', ['خانه دوست کجاست؟ (Where Is the Friend’s House?)', 'بچه‌های آسمان (Children of Heaven)', 'بادکنک سفید (The White Balloon)', 'آینه (The Mirror)'], 0, 'اثر شاعرانه عباس کیارستمی.'],
+          ['قصه فیلم', 'موشی با استعداد آشپزی در پاریس زیر کلاه یک آشپز جوان پنهان می‌شود و غذاهای بی‌نظیر می‌پزد. چه انیمیشنی است؟', ['راتاتویی (Ratatouille)', 'درون و بیرون (Inside Out)', 'کوکو (Coco)', 'بالا (Up)'], 0, 'انیمیشن پیکسار محصول ۲۰۰۷.'],
+          ['دیالوگ معروف', 'دیالوگ «تا ابد و فراتر از آن (To Infinity and Beyond)» متعلق به کدام شخصیت است؟', ['باز لایت‌یر در داستان اسباب‌بازی (Toy Story)', 'وودی در داستان اسباب‌بازی (Toy Story)', 'مک‌کوئین در ماشین‌ها (Cars)', 'شرک در شرک (Shrek)'], 0, 'شعار معروف تکاور فضایی پیکسار.'],
+          ['قصه فیلم', 'دو شعبده‌باز رقیب در لندن قرن نوزدهم برای اجرای حقه بی‌نقص وارد رقابتی وسواس‌گونه می‌شوند. چه فیلمی است؟', ['پرستیژ (The Prestige)', 'تردستی (The Illusionist)', 'اکنون مرا می‌بینی (Now You See Me)', 'اینسپشن (Inception)'], 0, 'با بازی هیو جکمن و کریستین بیل.'],
+          ['دیالوگ معروف', 'دیالوگ «من پادشاه دنیا هستم (I’m the King of the World)» در کدام فیلم گفته می‌شود؟', ['تایتانیک (Titanic)', 'گلادیاتور (Gladiator)', 'شجاع‌دل (Braveheart)', 'آواتار (Avatar)'], 0, 'فریاد شادی جک داوسون در نوک کشتی.'],
+          ['قصه فیلم', 'پسربچه‌ای و یک ببر بنگالی پس از غرق شدن کشتی ماه‌ها در یک قایق نجات در اقیانوس آرام زنده می‌مانند. چه فیلمی است؟', ['زندگی پی (Life of Pi)', 'دورافتاده (Cast Away)', 'در قلب دریا (In the Heart of the Sea)', 'پیرمرد و دریا (The Old Man and the Sea)'], 0, 'ساخته آنگ لی با ببر ریچارد پارکر.'],
+          ['قصه فیلم', 'فضانوردی پس از طوفان در مریخ جا می‌ماند و با دانش گیاه‌شناسی در پایگاه سیب‌زمینی می‌کارد. چه فیلمی است؟', ['مریخی (The Martian)', 'بین‌ستاره‌ای (Interstellar)', 'جاذبه (Gravity)', 'آپولو ۱۳ (Apollo 13)'], 0, 'با بازی مت دیمون و کارگردانی ریدلی اسکات.'],
+          ['قصه فیلم', 'مردی پس از سقوط هواپیما سال‌ها در جزیره‌ای خالی از سکنه زندگی می‌کند و با یک توپ والیبال دوست می‌شود. چه فیلمی است؟', ['دورافتاده (Cast Away)', 'جزیره شاتر (Shutter Island)', 'زندگی پی (Life of Pi)', 'ترمینال (The Terminal)'], 0, 'با بازی تام هنکس.'],
+          ['قصه فیلم', 'دو کارآگاه در شهری بارانی به دنبال قاتلی هستند که قتل‌ها را بر اساس هفت گناه کبیره طراحی می‌کند. چه فیلمی است؟', ['هفت (Se7en)', 'زودیاک (Zodiac)', 'سکوت بره‌ها (The Silence of the Lambs)', 'زندانیان (Prisoners)'], 0, 'با بازی برد پیت و مورگان فریمن.'],
+          ['قصه فیلم', 'زوجی پس از جدایی به کلینیکی می‌روند تا خاطرات مربوط به یکدیگر را از ذهن خود پاک کنند. چه فیلمی است؟', ['درخشش ابدی یک ذهن پاک (Eternal Sunshine of the Spotless Mind)', 'قبل از طلوع (Before Sunrise)', 'او (Her)', 'گمشده در ترجمه (Lost in Translation)'], 0, 'با بازی جیم کری و کیت وینسلت.'],
+          ['قصه فیلم', 'دختر رئیس قبیله‌ای در پلی‌نزی با کمک نیمه‌خدایی به نام مائویی به دل اقیانوس می‌زند تا قلب تفیتی را بازگرداند. چه انیمیشنی است؟', ['موانا (Moana)', 'فروزن (Frozen)', 'دلیر (Brave)', 'علاءالدین (Aladdin)'], 0, 'انیمیشن موزیکال دیزنی محصول ۲۰۱۶.'],
+          ['قصه فیلم', 'سردار رومی پس از خیانت پسر امپراتور به بردگی گرفته می‌شود و در میدان نبرد گلادیاتورها انتقام می‌گیرد. چه فیلمی است؟', ['گلادیاتور (Gladiator)', 'بن‌هور (Ben-Hur)', 'اسپارتاکوس (Spartacus)', 'تروآ (Troy)'], 0, 'با بازی راسل کرو در نقش ماکسیموس.'],
+          ['قصه فیلم', 'یک معلم موسیقی جاز در نیویورک درست پیش از اجرای بزرگش به دنیای ارواح می‌رود و معنای زندگی را می‌فهمد. چه انیمیشنی است؟', ['روح (Soul)', 'کوکو (Coco)', 'درون و بیرون (Inside Out)', 'لوکا (Luca)'], 0, 'انیمیشن برنده اسکار پیکسار ۲۰۲۰.'],
+          ['دیالوگ معروف', 'دیالوگ «زندگی مثل یک جعبه شکلات است، هیچ‌وقت نمی‌دانی چه نصیبت می‌شود» مال کدام فیلم است؟', ['فارست گامپ (Forrest Gump)', 'مسیر سبز (The Green Mile)', 'دورافتاده (Cast Away)', 'ترمینال (The Terminal)'], 0, 'جمله معروف شخصیت فارست گامپ.'],
+          ['قصه فیلم', 'پنج احساس شادی، غم، خشم، ترس و نفرت درون ذهن دختری ۱۱ ساله به نام رایلی کار می‌کنند. چه انیمیشنی است؟', ['درون و بیرون (Inside Out)', 'روح (Soul)', 'وال-ئی (WALL-E)', 'شگفت‌انگیزان (The Incredibles)'], 0, 'اثر پیکسار و پیت داکتر.'],
+          ['قصه فیلم', 'برادر و خواهری در تهران مجبور می‌شوند یک جفت کفش کتانی را به نوبت برای رفتن به مدرسه بپوشند. چه فیلمی است؟', ['بچه‌های آسمان (Children of Heaven)', 'خانه دوست کجاست؟ (Where Is the Friend’s House?)', 'رنگ خدا (The Color of Paradise)', 'باران (Baran)'], 0, 'ساخته مجید مجیدی.'],
+          ['قصه فیلم', 'زوجی جوان در تهران برای گرفتن ویزای مهاجرت دچار اختلاف می‌شوند و پرستاری برای پدر بیمار استخدام می‌کنند. چه فیلمی است؟', ['جدایی نادر از سیمین (A Separation)', 'درباره الی (About Elly)', 'فروشنده (The Salesman)', 'گذشته (The Past)'], 0, 'برنده اسکار و خرس طلایی برلین.'],
+          ['قصه فیلم', 'مردی میانسال در جاده‌های خاکی اطراف تهران به دنبال کسی می‌گردد که پس از مرگش روی او خاک بریزد. چه فیلمی است؟', ['طعم گیلاس (Taste of Cherry)', 'باد ما را خواهد برد (The Wind Will Carry Us)', 'کلوزآپ (Close-Up)', 'زیر درختان زیتون (Through the Olive Trees)'], 0, 'برنده نخل طلای کن ۱۹۹۷.'],
+          ['قصه فیلم', 'چند خانواده تهرانی برای پذیرایی از مهمان‌های سرزده یک خانه حیاط‌دار با هم همدل و متحد می‌شوند. چه فیلمی است؟', ['مهمان مامان (Mom’s Guest)', 'اجاره‌نشین‌ها (The Tenants)', 'مادر (Mother)', 'هامون (Hamoun)'], 0, 'با بازی گلاب آدینه و پارسا پیروزفر.'],
+          ['قصه فیلم', 'یک گروه موسیقی راک که با وجود محبوبیت مجوز کنسرت ندارند، برای رفتن به اروپا تلاش می‌کنند. چه فیلمی است؟', ['کسی از گربه‌های ایرانی خبر ندارد (No One Knows About Persian Cats)', 'سنتوری (The Music Man)', 'هامون (Hamoun)', 'تاکسی (Taxi)'], 0, 'ساخته بهمن قبادی.']
+        ],
+        genre: [
+          ['تشخیص ژانر', 'ژانر اصلی فیلم «مد مکس: جاده خشم (Mad Max: Fury Road)» چیست؟', ['اکشن و پساآخرالزمانی', 'کمدی رمانتیک', 'مستند تاریخی', 'موزیکال'], 0, 'تعقیب‌وگریز در بیابان خشک.'],
+          ['تشخیص ژانر', 'ژانر اصلی فیلم «لالا لند (La La Land)» چیست؟', ['موزیکال و درام رمانتیک', 'ترسناک', 'وسترن', 'علمی-تخیلی'], 0, 'سرشار از موسیقی جاز، آواز و رقص.'],
+          ['تشخیص ژانر', 'ژانر اصلی فیلم «خوب، بد، زشت (The Good, the Bad and the Ugly)» چیست؟', ['وسترن (Western)', 'علمی-تخیلی', 'انیمیشن', 'فانتزی'], 0, 'دوئل در غرب وحشی با موسیقی موریکونه.'],
+          ['تشخیص ژانر', 'ژانر اصلی فیلم «دیوانه از قفس پرید (One Flew Over the Cuckoo’s Nest)» چیست؟', ['درام روان‌شناختی', 'علمی-تخیلی فضایی', 'مستند ورزشی', 'کمدی موزیکال'], 0, 'در یک آسایشگاه روانی می‌گذرد.'],
+          ['تشخیص ژانر', 'ژانر اصلی فیلم «مهمان مامان (Mom’s Guest)» چیست؟', ['کمدی-درام اجتماعی', 'ترسناک اسلشر', 'وسترن', 'جاسوسی'], 0, 'طنز شیرین خانوادگی و همدلی همسایه‌ها.'],
+          ['تشخیص ژانر', 'ژانر اصلی فیلم «بلید رانر ۲۰۴۹ (Blade Runner 2049)» چیست؟', ['علمی-تخیلی نئو-نوآر', 'کمدی خانوادگی', 'تاریخی جنگی', 'مستند'], 0, 'دنیای آینده و ربات‌های انسان‌نما.'],
+          ['تشخیص ژانر', 'ژانر اصلی فیلم «سکوت بره‌ها (The Silence of the Lambs)» چیست؟', ['هیجان‌انگیز و جنایی', 'کمدی رمانتیک', 'موزیکال', 'انیمیشن'], 0, 'تحقیق درباره یک قاتل زنجیره‌ای.'],
+          ['تشخیص ژانر', 'ژانر اصلی فیلم «پاندای کونگ‌فوکار (Kung Fu Panda)» چیست؟', ['انیمیشن کمدی-رزمی', 'ترسناک', 'نوآر', 'بیوگرافی'], 0, 'پاندایی که استاد هنرهای رزمی می‌شود.'],
+          ['تشخیص ژانر', 'ژانر اصلی فیلم «عصر یخبندان (Ice Age)» چیست؟', ['انیمیشن کمدی ماجراجویی', 'ترسناک', 'وسترن', 'درام حقوقی'], 0, 'ماموت، تنبل و ببر دندان‌خنجری.'],
+          ['تشخیص ژانر', 'ژانر اصلی فیلم «هزارتوی پن (Pan’s Labyrinth)» چیست؟', ['فانتزی تاریک', 'کمدی دانشجویی', 'مستند', 'وسترن'], 0, 'اثر گی‌یرمو دل تورو.'],
+          ['تشخیص ژانر', 'ژانر اصلی فیلم «جان ویک (John Wick)» چیست؟', ['اکشن مهیج', 'موزیکال', 'درام خانوادگی', 'مستند'], 0, 'نبردهای سریع و بدل‌کاری‌های مدرن.'],
+          ['تشخیص ژانر', 'ژانر اصلی فیلم «گلادیاتور (Gladiator)» (2000) چیست؟', ['تاریخی و حماسی-اکشن', 'کمدی فانتزی', 'انیمیشن', 'ترسناک'], 0, 'نبرد در کولوسئوم روم باستان.'],
+          ['تشخیص ژانر', 'ژانر اصلی فیلم «فهرست شیندلر (Schindler’s List)» چیست؟', ['درام تاریخی-بیوگرافی', 'علمی-تخیلی', 'موزیکال', 'کمدی'], 0, 'روایت واقعی از جنگ جهانی دوم.'],
+          ['تشخیص ژانر', 'ژانر اصلی فیلم «مسیر سبز (The Green Mile)» چیست؟', ['درام و ماورایی', 'کمدی موزیکال', 'وسترن', 'مستند ورزشی'], 0, 'بر اساس رمان استفن کینگ.'],
+          ['تشخیص ژانر', 'ژانر اصلی فیلم «دزدان دریایی کارائیب (Pirates of the Caribbean)» چیست؟', ['ماجراجویی و فانتزی-اکشن', 'درام حقوقی', 'مستند تاریخی', 'نوآر'], 0, 'سفرهای دریایی کاپیتان جک اسپارو.'],
+          ['تشخیص ژانر', 'ژانر اصلی فیلم «شبکه اجتماعی (The Social Network)» چیست؟', ['درام بیوگرافی', 'علمی-تخیلی فضایی', 'وسترن', 'ترسناک'], 0, 'درباره شکل‌گیری فیس‌بوک.'],
+          ['تشخیص ژانر', 'ژانر اصلی فیلم «مأموریت غیرممکن (Mission: Impossible)» چیست؟', ['اکشن و جاسوسی', 'کمدی رمانتیک', 'وسترن', 'بیوگرافی'], 0, 'ماموریت‌های مخفی ایتن هانت.'],
+          ['تشخیص ژانر', 'ژانر اصلی فیلم «احضار (The Conjuring)» چیست؟', ['ترسناک ماورایی', 'کمدی خانوادگی', 'موزیکال', 'وسترن'], 0, 'پرونده‌های خانواده وارن.'],
+          ['تشخیص ژانر', 'ژانر اصلی فیلم «شلاق (Whiplash)» (2014) چیست؟', ['درام موسیقی', 'علمی-تخیلی', 'ترسناک', 'وسترن'], 0, 'رابطه پرتنش یک نوازنده درام و استادش.'],
+          ['تشخیص ژانر', 'ژانر اصلی فیلم «ورود (Arrival)» (2016) چیست؟', ['علمی-تخیلی معمایی', 'کمدی موزیکال', 'وسترن', 'تاریخی'], 0, 'رمزگشایی زبان موجودات فضایی.'],
+          ['تشخیص ژانر', 'ژانر اصلی فیلم «چاقوکشی (Knives Out)» (2019) چیست؟', ['معمایی و جنایی-کمدی', 'ترسناک', 'علمی-تخیلی', 'مستند'], 0, 'تحقیق کارآگاه بنوا بلانک درباره یک قتل.'],
+          ['تشخیص ژانر', 'ژانر اصلی فیلم «۱۹۱۷ (1917)» چیست؟', ['جنگی و درام', 'کمدی رمانتیک', 'فانتزی', 'انیمیشن'], 0, 'ماموریت دو سرباز در جنگ جهانی اول.'],
+          ['تشخیص ژانر', 'ژانر اصلی فیلم «بوهمین راپسودی (Bohemian Rhapsody)» چیست؟', ['بیوگرافی و موسیقی', 'ترسناک', 'وسترن', 'علمی-تخیلی'], 0, 'درباره فردی مرکوری و گروه کوئین.'],
+          ['تشخیص ژانر', 'ژانر اصلی فیلم «شوالیه تاریکی (The Dark Knight)» چیست؟', ['ابرقهرمانی، اکشن و جنایی', 'موزیکال', 'کمدی رمانتیک', 'مستند'], 0, 'تقابل بتمن و جوکر در گاتهام.'],
+          ['تشخیص ژانر', 'ژانر اصلی فیلم «مارمولک (The Lizard)» چیست؟', ['کمدی-درام اجتماعی', 'ترسناک', 'علمی-تخیلی', 'وسترن'], 0, 'طنز اجتماعی ساخته کمال تبریزی.'],
+          ['تشخیص ژانر', 'ژانر اصلی فیلم «آژانس شیشه‌ای (The Glass Agency)» چیست؟', ['درام اجتماعی-جنگی', 'انیمیشن', 'موزیکال', 'فانتزی'], 0, 'بحران در یک آژانس هواپیمایی.'],
+          ['تشخیص ژانر', 'ژانر اصلی فیلم «خانه سیاه است (The House Is Black)» چیست؟', ['مستند شاعرانه', 'کمدی', 'اکشن', 'علمی-تخیلی'], 0, 'اثر ماندگار فروغ فرخزاد.'],
+          ['تشخیص ژانر', 'ژانر اصلی فیلم «پشت و رو / درون و بیرون (Inside Out)» چیست؟', ['انیمیشن کمدی-درام', 'مستند علمی', 'وسترن', 'ترسناک'], 0, 'دنیای احساسات درون ذهن.'],
+          ['تشخیص ژانر', 'ژانر اصلی فیلم «بی‌پایان / نابخشوده (Unforgiven)» اثر کلینت ایستوود چیست؟', ['وسترن تجدیدنظرطلبانه', 'علمی-تخیلی', 'موزیکال', 'انیمیشن'], 0, 'برنده اسکار بهترین فیلم ۱۹۹۲.'],
+          ['تشخیص ژانر', 'ژانر اصلی فیلم «ترومن شو (The Truman Show)» چیست؟', ['کمدی-درام علمی-تخیلی', 'ترسناک', 'وسترن', 'مستند تاریخی'], 0, 'مردی که تمام زندگی‌اش یک برنامه تلویزیونی است.']
+        ],
+        crew: [
+          ['موسیقی فیلم', 'آهنگساز موسیقی متن «بین‌ستاره‌ای (Interstellar)» و «شوالیه تاریکی (The Dark Knight)» کیست؟', ['هانس زیمر (Hans Zimmer)', 'جان ویلیامز (John Williams)', 'انیو موریکونه (Ennio Morricone)', 'دنی الفمن (Danny Elfman)'], 0, 'آهنگساز برنده اسکار برای شیرشاه و تلماسه.'],
+          ['موسیقی فیلم', 'آهنگساز «جنگ ستارگان (Star Wars)»، «آرواره‌ها (Jaws)» و «هری پاتر (Harry Potter)» کیست؟', ['جان ویلیامز (John Williams)', 'هانس زیمر (Hans Zimmer)', 'توماس نیومن (Thomas Newman)', 'هاوارد شور (Howard Shore)'], 0, 'رکورددار نامزدی اسکار در موسیقی.'],
+          ['کارگردانی', 'کدام کارگردان به قاب‌بندی‌های کاملاً متقارن و پالت رنگی پاستلی شهرت دارد؟', ['وس اندرسون (Wes Anderson)', 'مایکل بی (Michael Bay)', 'زاک اسنایدر (Zack Snyder)', 'ریدلی اسکات (Ridley Scott)'], 0, 'کارگردان «هتل بزرگ بوداپست (The Grand Budapest Hotel)».'],
+          ['موسیقی ایران', 'آهنگساز موسیقی ماندگار فیلم «هامون (Hamoun)» کیست؟', ['ناصر چشم‌آذر', 'مجید انتظامی', 'بابک بیات', 'حسین علیزاده'], 0, 'خالق آلبوم باران عشق.'],
+          ['موسیقی ایران', 'فرهاد فخرالدینی موسیقی بسیاری از آثار کدام کارگردان ایرانی را ساخت؟', ['علی حاتمی', 'عباس کیارستمی', 'سهراب شهیدثالث', 'مسعود کیمیایی'], 0, 'از جمله «سوته‌دلان (Sooteh-Delan)» و «کمال‌الملک».'],
+          ['تدوین', 'هنر انتخاب و پیوند نماها برای ایجاد ریتم و ساختار روایت در سینما چیست؟', ['تدوین (Editing)', 'نورپردازی', 'صدابرداری', 'گریم'], 0, 'جایزه اسکار Film Editing به این بخش داده می‌شود.'],
+          ['فیلم‌برداری', 'مسئول طراحی نور و حرکت دوربین در پشت صحنه فیلم کیست؟', ['مدیر فیلم‌برداری (Cinematographer)', 'تدوین‌گر', 'طراح لباس', 'منشی صحنه'], 0, 'همکار نزدیک کارگردان برای خلق تصویر.'],
+          ['کارگردانی', 'کارگردان فیلم «بیگانه (Alien)» (1979) و «بلید رانر (Blade Runner)» کیست؟', ['ریدلی اسکات (Ridley Scott)', 'جیمز کامرون (James Cameron)', 'استنلی کوبریک (Stanley Kubrick)', 'دیوید فینچر (David Fincher)'], 0, 'کارگردان بریتانیایی سرشناس.'],
+          ['کارگردانی', 'کارگردان فیلم‌های «تلماسه (Dune)» و «ورود (Arrival)» کیست؟', ['دنی ویلنوو (Denis Villeneuve)', 'کریستوفر نولان (Christopher Nolan)', 'گای ریچی (Guy Ritchie)', 'آلفونسو کوارون (Alfonso Cuarón)'], 0, 'فیلمساز برجسته کانادایی.'],
+          ['موسیقی فیلم', 'انیو موریکونه آهنگساز کدام شاهکار سینمایی است؟', ['سینما پارادیزو (Cinema Paradiso)', 'ماتریکس (The Matrix)', 'اینسپشن (Inception)', 'آواتار (Avatar)'], 0, 'آهنگساز فقید ایتالیایی.'],
+          ['موسیقی فیلم', 'هاوارد شور (Howard Shore) موسیقی کدام سه‌گانه مشهور را ساخت؟', ['ارباب حلقه‌ها (The Lord of the Rings)', 'ماتریکس (The Matrix)', 'پدرخوانده (The Godfather)', 'بازگشت به آینده (Back to the Future)'], 0, 'برنده ۳ جایزه اسکار برای این مجموعه.'],
+          ['کارگردانی', 'کدام کارگردان ژاپنی خالق «هفت سامورایی (Seven Samurai)» و «راشومون (Rashomon)» است؟', ['آکیرا کوروساوا (Akira Kurosawa)', 'یاسوجیرو اوزو (Yasujirō Ozu)', 'هایائو میازاکی (Hayao Miyazaki)', 'تاکشی کیتانو (Takeshi Kitano)'], 0, 'از تأثیرگذارترین کارگردانان تاریخ سینما.'],
+          ['کارگردانی', 'کارگردان فیلم «فهرست شیندلر (Schindler’s List)» و «نجات سرباز رایان (Saving Private Ryan)» کیست؟', ['استیون اسپیلبرگ (Steven Spielberg)', 'مارتین اسکورسیزی (Martin Scorsese)', 'فرانسیس فورد کاپولا', 'بیلی وایلدر'], 0, 'برنده دو اسکار بهترین کارگردانی.'],
+          ['موسیقی ایران', 'مجید انتظامی برای موسیقی کدام فیلم برنده سیمرغ بلورین شد؟', ['بایسیکل‌ران (The Cyclist)', 'طعم گیلاس (Taste of Cherry)', 'اجاره‌نشین‌ها (The Tenants)', 'خانه دوست کجاست؟'], 0, 'ساخته محسن مخملباف.'],
+          ['کارگردانی', 'کارگردان فیلم «سینما پارادیزو (Cinema Paradiso)» (1988) کیست؟', ['جوزپه تورناتوره (Giuseppe Tornatore)', 'فدریکو فلینی (Federico Fellini)', 'میکل‌آنجلو آنتونیونی', 'پائولو سورنتینو'], 0, 'برنده اسکار بهترین فیلم غیرانگلیسی‌زبان.'],
+          ['فیلم‌برداری', 'راجر دیکینز (Roger Deakins) برای کدام دو فیلم اسکار بهترین فیلم‌برداری برد؟', ['بلید رانر ۲۰۴۹ و ۱۹۱۷ (Blade Runner 2049 & 1917)', 'تایتانیک و آواتار', 'اینسپشن و دانکرک', 'پدرخوانده و روانی'], 0, 'از بزرگ‌ترین مدیران فیلم‌برداری تاریخ.'],
+          ['فیلم‌برداری', 'امانوئل لوبزکی (Emmanuel Lubezki) برای کدام فیلم‌ها سه اسکار پیاپی فیلم‌برداری برد؟', ['جاذبه، بردمن و بازگشته (Gravity, Birdman & The Revenant)', 'ماتریکس ۱، ۲ و ۳', 'ارباب حلقه‌ها ۱، ۲ و ۳', 'پدرخوانده ۱ و ۲'], 0, 'فیلم‌بردار مکزیکی ملقب به چیوو.'],
+          ['کارگردانی', 'کارگردان فیلم «بچه‌های آسمان (Children of Heaven)» و «رنگ خدا (The Color of Paradise)» کیست؟', ['مجید مجیدی', 'اصغر فرهادی', 'عباس کیارستمی', 'کمال تبریزی'], 0, 'کارگردان برجسته ایرانی.'],
+          ['کارگردانی', 'کارگردان فیلم «دیوانه از قفس پرید (One Flew Over the Cuckoo’s Nest)» کیست؟', ['میلوش فورمن (Miloš Forman)', 'استنلی کوبریک', 'سیدنی لومت', 'مارتین اسکورسیزی'], 0, 'همچنین سازنده فیلم «آمادئوس (Amadeus)».'],
+          ['کارگردانی', 'کارگردان انیمیشن‌های «راتاتویی (Ratatouille)» و «شگفت‌انگیزان (The Incredibles)» کیست؟', ['برد برد (Brad Bird)', 'پیت داکتر (Pete Docter)', 'جان لستر (John Lasseter)', 'اندرو استنتون (Andrew Stanton)'], 0, 'برنده دو اسکار بهترین انیمیشن.'],
+          ['کارگردانی', 'کارگردان فیلم‌های «انگل (Parasite)» و «خاطرات قتل (Memories of Murder)» کیست؟', ['بونگ جون-هو (Bong Joon-ho)', 'پارک چان-ووک (Park Chan-wook)', 'یئون سانگ-هو', 'لی چانگ-دونگ'], 0, 'برنده اسکار کارگردانی ۲۰۲۰.'],
+          ['کارگردانی', 'کارگردان فیلم «روما (Roma)» (2018) و «جاذبه (Gravity)» (2013) کیست؟', ['آلفونسو کوارون (Alfonso Cuarón)', 'گی‌یرمو دل تورو', 'الخاندرو گونسالس ایناریتو', 'پدرو آلمودوار'], 0, 'کارگردان برنده اسکار مکزیکی.'],
+          ['کارگردانی', 'کارگردان فیلم‌های «بردمن (Birdman)» و «بازگشته (The Revenant)» کیست؟', ['الخاندرو گونسالس ایناریتو (Alejandro G. Iñárritu)', 'آلفونسو کوارون', 'دنی ویلنوو', 'دیوید فینچر'], 0, 'برنده دو اسکار پیاپی کارگردانی.'],
+          ['کارگردانی', 'کارگردان فیلم «تایتانیک (Titanic)» و «آواتار (Avatar)» کیست؟', ['جیمز کامرون (James Cameron)', 'استیون اسپیلبرگ', 'ریدلی اسکات', 'پیتر جکسون'], 0, 'رکورددار فروش در گیشه جهانی.'],
+          ['موسیقی ایران', 'حسین علیزاده موسیقی کدام فیلم بهمن قبادی را ساخت؟', ['لاک‌پشت‌ها هم پرواز می‌کنند (Turtles Can Fly)', 'هامون (Hamoun)', 'آژانس شیشه‌ای (The Glass Agency)', 'قیصر (Qeysar)'], 0, 'نوازنده برجسته تار و سه‌تار.'],
+          ['منشی صحنه', 'وظیفه اصلی منشی صحنه (Script Supervisor) در تولید فیلم چیست؟', ['حفظ تداوم جزئیات و راکورد بین نماها', 'طراحی جلوه‌های ویژه', 'تنظیم نور صحنه', 'ساخت دکور'], 0, 'جلوگیری از تناقض ظاهری بین پلان‌ها.'],
+          ['تدوین', 'تلما شونمیکر (Thelma Schoonmaker) تدوین‌گر همیشگی آثار کدام کارگردان است؟', ['مارتین اسکورسیزی (Martin Scorsese)', 'کریستوفر نولان', 'استیون اسپیلبرگ', 'کوئنتین تارانتینو'], 0, 'برنده سه اسکار تدوین.'],
+          ['کارگردانی', 'کارگردان فیلم «هزارتوی پن (Pan’s Labyrinth)» و «شکل آب (The Shape of Water)» کیست؟', ['گی‌یرمو دل تورو (Guillermo del Toro)', 'آلفونسو کوارون', 'پدرو آلمودوار', 'تیم برتون'], 0, 'استاد داستان‌گویی فانتزی تاریک.'],
+          ['کارگردانی', 'کارگردان فیلم‌های «ادوارد دست‌قیچی (Edward Scissorhands)» و «ماهی بزرگ (Big Fish)» کیست؟', ['تیم برتون (Tim Burton)', 'وس اندرسون', 'کریستوفر نولان', 'دیوید لینچ'], 0, 'دارای سبک بصری گوتیک و خاص.'],
+          ['کارگردانی', 'کارگردان فیلم «۱۲ مرد خشمگین (12 Angry Men)» (1957) کیست؟', ['سیدنی لومت (Sidney Lumet)', 'بیلی وایلدر', 'آلفرد هیچکاک', 'جان فورد'], 0, 'فیلمی که تقریباً تمام آن در یک اتاق هیئت منصفه می‌گذرد.']
+        ],
+        eras: [
+          ['کلاسیک جهان', 'فیلم «کازابلانکا (Casablanca)» با بازی هامفری بوگارت در چه سالی اکران شد؟', ['۱۹۴۲', '۱۹۲۵', '۱۹۶۰', '۱۹۷۵'], 0, 'در دوران جنگ جهانی دوم.'],
+          ['کلاسیک ایران', 'نخستین فیلم ناطق فارسی «دختر لر (Lor Girl)» در چه سالی اکران شد؟', ['۱۳۱۲', '۱۳۲۰', '۱۳۳۲', '۱۳۴۲'], 0, 'ساخته اردشیر ایرانی و عبدالحسین سپنتا.'],
+          ['کلاسیک جهان', 'شاهکار «همشهری کین (Citizen Kane)» ساخته اورسن ولز در چه سالی ساخته شد؟', ['۱۹۴۱', '۱۹۵۵', '۱۹۶۴', '۱۹۳۰'], 0, 'همواره در صدر فهرست بهترین فیلم‌های تاریخ.'],
+          ['نوستالژی ایران', 'دو فیلم جریان‌ساز «گاو (The Cow)» و «قیصر (Qeysar)» در چه سالی ساخته شدند؟', ['۱۳۴۸', '۱۳۳۸', '۱۳۵۸', '۱۳۶۸'], 0, 'سال سرنوشت‌ساز سینمای ایران.'],
+          ['کمدی صامت', 'نام شخصیت مشهور چارلی چاپلین با کلاه شاپو و عصا چیست؟', ['ولگرد کوچک (The Tramp)', 'باستر کیتون', 'هارولد لوید', 'مستر بین'], 0, 'یکی از شناخته‌شده‌ترین نمادهای سینما.'],
+          ['نئورئالیسم', 'فیلم «دزد دوچرخه (Bicycle Thieves)» (1948) متعلق به کدام مکتب سینمایی است؟', ['نئورئالیسم ایتالیا', 'موج نوی فرانسه', 'اکسپرسیونیسم آلمان', 'سینمای صامت'], 0, 'ساخته ویتوریو دسیکا.'],
+          ['نوستالژی ایران', 'فیلم «گوزن‌ها (The Deer)» ساخته مسعود کیمیایی محصول چه سالی است؟', ['۱۳۵۳', '۱۳۴۳', '۱۳۶۳', '۱۳۷۳'], 0, 'دهه ۱۳۵۰ شمسی.'],
+          ['کلاسیک جهان', 'فیلم «ادیسه فضایی: ۲۰۰۱ (2001: A Space Odyssey)» در چه سالی اکران شد؟', ['۱۹۶۸', '۱۹۷۸', '۱۹۵۸', '۱۹۸۸'], 0, 'یک سال پیش از فرود آپولو ۱۱ روی ماه.'],
+          ['نوستالژی ایران', 'فیلم «ناخدا خورشید (Captain Khorshid)» ساخته ناصر تقوایی محصول کدام سال است؟', ['۱۳۶۵', '۱۳۵۵', '۱۳۷۵', '۱۳۸۵'], 0, 'با بازی داریوش ارجمند و علی نصیریان.'],
+          ['کلاسیک جهان', 'فیلم «پنجره پشتی (Rear Window)» ساخته آلفرد هیچکاک در چه سالی اکران شد؟', ['۱۹۵۴', '۱۹۴۲', '۱۹۶۸', '۱۹۷۶'], 0, 'با بازی جیمز استوارت و گریس کلی.'],
+          ['نوستالژی ایران', 'فیلم «سوته‌دلان (Sooteh-Delan)» ساخته علی حاتمی در چه سالی ساخته شد؟', ['۱۳۵۶', '۱۳۴۶', '۱۳۶۶', '۱۳۷۶'], 0, 'اواخر دهه پنجاه شمسی.'],
+          ['کلاسیک جهان', 'فیلم «دیکتاتور بزرگ (The Great Dictator)» نخستین فیلم کاملاً ناطق چاپلین محصول چه سالی است؟', ['۱۹۴۰', '۱۹۲۵', '۱۹۵۵', '۱۹۶۲'], 0, 'آغاز دهه ۱۹۴۰ میلادی.'],
+          ['نوستالژی ایران', 'فیلم «مادر (Mother)» ساخته علی حاتمی در چه سالی ساخته شد؟', ['۱۳۶۸', '۱۳۵۸', '۱۳۷۸', '۱۳۸۸'], 0, 'سال ۱۳۶۸ شمسی.'],
+          ['کلاسیک جهان', 'فیلم «هفت سامورایی (Seven Samurai)» اثر آکیرا کوروساوا محصول چه سالی است؟', ['۱۹۵۴', '۱۹۴۰', '۱۹۶۸', '۱۹۷۵'], 0, 'دهه ۱۹۵۰ میلادی.'],
+          ['دهه ۹۰ میلادی', 'کدام سه فیلم همگی در سال طلایی ۱۹۹۴ اکران شدند؟', ['داستان عامه‌پسند، فارست گامپ و شاوشنک (Pulp Fiction, Forrest Gump & Shawshank)', 'تایتانیک، ماتریکس و گلادیاتور', 'پدرخوانده، روانی و سرگیجه', 'اینسپشن، تلماسه و اوپنهایمر'], 0, 'یکی از درخشان‌ترین سال‌های تاریخ هالیوود.'],
+          ['کلاسیک جهان', 'فیلم «سرگیجه (Vertigo)» ساخته آلفرد هیچکاک در چه سالی اکران شد؟', ['۱۹۵۸', '۱۹۴۵', '۱۹۶۹', '۱۹۷۸'], 0, 'دهه ۱۹۵۰ با جیمز استوارت و کیم نواک.'],
+          ['دهه ۸۰ میلادی', 'فیلم «بازگشت به آینده (Back to the Future)» در چه سالی اکران شد؟', ['۱۹۸۵', '۱۹۷۵', '۱۹۹۵', '۱۹۸۰'], 0, 'سفر مارتی مک‌فلای با ماشین دلوریان.'],
+          ['کلاسیک جهان', 'فیلم موزیکال «آواز در باران (Singin’ in the Rain)» محصول چه سالی است؟', ['۱۹۵۲', '۱۹۳۹', '۱۹۶۸', '۱۹۷۷'], 0, 'با بازی جین کلی.'],
+          ['دهه ۷۰ میلادی', 'فیلم «جنگ ستارگان: امیدی تازه (Star Wars: A New Hope)» در چه سالی اکران شد؟', ['۱۹۷۷', '۱۹۶۷', '۱۹۸۷', '۱۹۹۷'], 0, 'ساخته جورج لوکاس.'],
+          ['دهه ۷۰ میلادی', 'فیلم «آرواره‌ها (Jaws)» نخستین بلاک‌باستر تابستانی سینما محصول چه سالی است؟', ['۱۹۷۵', '۱۹۶۵', '۱۹۸۵', '۱۹۹۰'], 0, 'ساخته استیون اسپیلبرگ.'],
+          ['نوستالژی ایران', 'فیلم «هامون (Hamoun)» ساخته داریوش مهرجویی محصول چه سالی است؟', ['۱۳۶۸', '۱۳۵۸', '۱۳۷۸', '۱۳۸۸'], 0, 'پایان دهه ۶۰ شمسی.'],
+          ['نوستالژی ایران', 'فیلم «اجاره‌نشین‌ها (The Tenants)» محصول چه سالی است؟', ['۱۳۶۵', '۱۳۵۵', '۱۳۷۵', '۱۳۸۵'], 0, 'کمدی کلاسیک دهه ۶۰.'],
+          ['دهه ۸۰ میلادی', 'فیلم «ئی.تی. موجود فرازمینی (E.T. the Extra-Terrestrial)» در چه سالی اکران شد؟', ['۱۹۸۲', '۱۹۷۲', '۱۹۹۲', '۱۹۷۷'], 0, 'محبوب‌ترین فیلم علمی-تخیلی دهه ۸۰.'],
+          ['دهه ۹۰ میلادی', 'فیلم «ماتریکس (The Matrix)» در چه سالی اکران شد؟', ['۱۹۹۹', '۱۹۸۹', '۲۰۰۵', '۱۹۹۲'], 0, 'آخرین سال قرن بیستم.'],
+          ['کلاسیک جهان', 'فیلم «بر باد رفته (Gone with the Wind)» در چه سالی اکران شد؟', ['۱۹۳۹', '۱۹۴۹', '۱۹۵۹', '۱۹۲۹'], 0, 'برنده ۸ اسکار رقابتی در سال ۱۹۳۹.'],
+          ['نوستالژی ایران', 'فیلم «دونده (The Runner)» ساخته امیر نادری محصول چه سالی است؟', ['۱۳۶۳', '۱۳۵۳', '۱۳۷۳', '۱۳۸۳'], 0, 'با بازی مجید نیرومند در آبادان.'],
+          ['نوستالژی ایران', 'فیلم «باشو، غریبه‌ی کوچک (Bashu, the Little Stranger)» در چه سالی ساخته شد؟', ['۱۳۶۴', '۱۳۵۴', '۱۳۷۴', '۱۳۸۴'], 0, 'ساخته بهرام بیضایی.'],
+          ['دهه ۹۰ میلادی', 'فیلم «شیرشاه (The Lion King)» کلاسیک دیزنی در چه سالی اکران شد؟', ['۱۹۹۴', '۱۹۸۸', '۲۰۰۰', '۱۹۹۰'], 0, 'با موسیقی التون جان و هانس زیمر.'],
+          ['کلاسیک جهان', 'فیلم «۱۲ مرد خشمگین (12 Angry Men)» در چه سالی اکران شد؟', ['۱۹۵۷', '۱۹۴۴', '۱۹۶۸', '۱۹۷۵'], 0, 'با بازی هنری فوندا.'],
+          ['دهه ۲۰۰۰', 'نخستین قسمت «ارباب حلقه‌ها: یاران حلقه (The Fellowship of the Ring)» چه سالی اکران شد؟', ['۲۰۰۱', '۱۹۹۷', '۲۰۰۵', '۱۹۹۹'], 0, 'آغاز سه‌گانه پیتر جکسون.']
+        ],
+        risk: [
+          ['دوئل ریسکی', 'کدام فیلم نخستین دنباله سینمایی تاریخ بود که اسکار بهترین فیلم را برد؟', ['پدرخوانده: بخش دوم (The Godfather Part II)', 'ترمیناتور ۲ (Terminator 2)', 'بیگانه ۲ (Aliens)', 'شوالیه تاریکی (The Dark Knight)'], 0, 'محصول ۱۹۷۴ به کارگردانی فرانسیس فورد کاپولا.'],
+          ['دوئل ریسکی', 'هیث لجر برای بازی در نقش کدام شخصیت در «شوالیه تاریکی (The Dark Knight)» اسکار گرفت؟', ['جوکر (Joker)', 'بتمن (Batman)', 'هاروی دنت (Harvey Dent)', 'پنگوئن (Penguin)'], 0, 'اسکار بهترین بازیگر نقش مکمل مرد ۲۰۰۹.'],
+          ['دوئل ریسکی', 'فیلم «دایره (The Circle)» ساخته جعفر پناهی برنده چه جایزه بزرگی شد؟', ['شیر طلایی جشنواره ونیز', 'نخل طلای کن', 'خرس طلایی برلین', 'اسکار'], 0, 'جشنواره فیلم ونیز سال ۲۰۰۰.'],
+          ['دوئل ریسکی', 'مارتین اسکورسیزی سرانجام برای کدام فیلم اسکار بهترین کارگردانی را برد؟', ['رفتگان (The Departed)', 'پسران خوب (Goodfellas)', 'راننده تاکسی (Taxi Driver)', 'ایرلندی (The Irishman)'], 0, 'مراسم اسکار ۲۰۰۷.'],
+          ['دوئل ریسکی', 'فیلم «گاو (The Cow)» (۱۳۴۸) بر اساس داستانی از کدام نویسنده است؟', ['غلامحسین ساعدی', 'صادق هدایت', 'هوشنگ گلشیری', 'محمود دولت‌آبادی'], 0, 'از مجموعه داستان «عزاداران بیل».'],
+          ['دوئل ریسکی', 'مریل استریپ در مجموع چند جایزه اسکار بازیگری برده است؟', ['۳ اسکار', '۱ اسکار', '۵ اسکار', 'بدون اسکار'], 0, 'با بیش از ۲۰ بار نامزدی اسکار.'],
+          ['دوئل ریسکی', 'فیلم «جایی برای پیرمردها نیست (No Country for Old Men)» ساخته کیست؟', ['برادران کوئن (Coen Brothers)', 'دیوید لینچ', 'کوئنتین تارانتینو', 'مارتین اسکورسیزی'], 0, 'برنده اسکار بهترین فیلم ۲۰۰۸.'],
+          ['دوئل ریسکی', 'گی‌یرمو دل تورو برای کدام فیلم اسکار بهترین کارگردانی را کسب کرد؟', ['شکل آب (The Shape of Water)', 'هزارتوی پن (Pan’s Labyrinth)', 'پینوکیو (Pinocchio)', 'حاشیه اقیانوس آرام (Pacific Rim)'], 0, 'مراسم اسکار ۲۰۱۸.'],
+          ['دوئل ریسکی', 'اورسن ولز شاهکار «همشهری کین (Citizen Kane)» را در چه سنی کارگردانی کرد؟', ['۲۵ سالگی', '۴۰ سالگی', '۵۲ سالگی', '۳۳ سالگی'], 0, 'یکی از جوان‌ترین کارگردانان تاریخ سینما.'],
+          ['دوئل ریسکی', 'پدرو آلمودوار کارگردان سرشناس اهل کدام کشور است؟', ['اسپانیا', 'آرژانتین', 'مکزیک', 'برزیل'], 0, 'سازنده «همه‌چیز درباره مادرم (All About My Mother)».'],
+          ['دوئل ریسکی', 'فیلم «ابد و یک روز (Life and a Day)» در جشنواره فجر چند سیمرغ بلورین برد؟', ['۹ سیمرغ', '۳ سیمرغ', '۵ سیمرغ', '۲ سیمرغ'], 0, 'رکورددار سی‌وچهارمین جشنواره فیلم فجر.'],
+          ['دوئل ریسکی', 'فیلم «انگل (Parasite)» در اسکار ۲۰۲۰ چند جایزه اسکار به دست آورد؟', ['۴ اسکار', '۱ اسکار', '۲ اسکار', '۷ اسکار'], 0, 'بهترین فیلم، کارگردانی، فیلم‌نامه اورجینال و فیلم بین‌المللی.'],
+          ['دوئل ریسکی', 'کدام سه فیلم در تاریخ سینما با ۱۱ جایزه اسکار رکورددار مشترک هستند؟', ['تایتانیک، بن‌هور و ارباب حلقه‌ها: بازگشت پادشاه (Titanic, Ben-Hur & Return of the King)', 'پدرخوانده، روانی و سرگیجه', 'فارست گامپ، ماتریکس و اینسپشن', 'شوالیه تاریکی، اوپنهایمر و تلماسه'], 0, 'هر سه فیلم ۱۱ جایزه اسکار برده‌اند.'],
+          ['دوئل ریسکی', 'دنیل دی-لوئیس (Daniel Day-Lewis) چند اسکار بهترین بازیگر نقش اول مرد برده است؟', ['۳ اسکار', '۱ اسکار', '۲ اسکار', '۴ اسکار'], 0, 'تنها بازیگر مرد با ۳ اسکار نقش اول.'],
+          ['دوئل ریسکی', 'کدام کارگردان با ۴ اسکار بهترین کارگردانی رکورددار تاریخ اسکار است؟', ['جان فورد (John Ford)', 'استیون اسپیلبرگ', 'آلفرد هیچکاک', 'مارتین اسکورسیزی'], 0, 'استاد سینمای کلاسیک و وسترن آمریکا.'],
+          ['دوئل ریسکی', 'فیلم «۱۹۱۷ (1917)» به کارگردانی سم مندس به چه ویژگی تصویری معروف است؟', ['نمایش پیوسته و به‌ظاهر یک‌برداشتی', 'فیلم‌برداری سیاه‌وسفید صامت', 'انیمیشن استاپ‌موشن', 'روایت غیرخطی معکوس'], 0, 'با فیلم‌برداری راجر دیکینز.'],
+          ['دوئل ریسکی', 'کدام فیلم نخستین انیمیشن تاریخ بود که نامزد اسکار بهترین فیلم سال شد؟', ['دیو و دلبر (Beauty and the Beast)', 'داستان اسباب‌بازی (Toy Story)', 'شیرشاه (The Lion King)', 'بالا (Up)'], 0, 'محصول سال ۱۹۹۱ دیزنی.'],
+          ['دوئل ریسکی', 'فیلم «سکوت بره‌ها (The Silence of the Lambs)» چه افتخار نادری در اسکار کسب کرد؟', ['بردن هر ۵ جایزه اصلی اسکار (Big Five)', 'بردن ۱۱ جایزه اسکار', 'نخستین فیلم علمی-تخیلی برنده اسکار', 'نخستین فیلم صامت برنده اسکار'], 0, 'بهترین فیلم، کارگردانی، بازیگر مرد، بازیگر زن و فیلم‌نامه.'],
+          ['دوئل ریسکی', 'کدام بازیگر برای نقش جوکر در فیلم «جوکر (Joker)» (2019) اسکار بهترین بازیگر مرد برد؟', ['واکین فینیکس (Joaquin Phoenix)', 'هیث لجر (Heath Ledger)', 'جک نیکلسون (Jack Nicholson)', 'جرد لتو (Jared Leto)'], 0, 'ساخته تاد فیلیپس.'],
+          ['دوئل ریسکی', 'کدام فیلم ایرانی برنده جایزه بزرگ هیئت داوران جشنواره کن ۲۰۲۱ شد؟', ['قهرمان (A Hero)', 'فروشنده (The Salesman)', 'طعم گیلاس (Taste of Cherry)', 'متری شیش و نیم (Just 6.5)'], 0, 'ساخته اصغر فرهادی.'],
+          ['دوئل ریسکی', 'آکیرا کوروساوا برای کدام فیلم اسکار افتخاری و الهام‌بخش نسل‌های بعدی سینما شد؟', ['راشومون و هفت سامورایی (Rashomon & Seven Samurai)', 'پدرخوانده', 'تایتانیک', 'اینسپشن'], 0, 'فیلم «راشومون (Rashomon)» سینمای ژاپن را به جهان معرفی کرد.'],
+          ['دوئل ریسکی', 'نام سیاره بیابانی محل استخراج ماده «ادویه (Spice)» در فیلم «تلماسه (Dune)» چیست؟', ['آراکیس (Arrakis)', 'پاندورا (Pandora)', 'تاتوئین (Tatooine)', 'کریپتون (Krypton)'], 0, 'بر اساس رمان علمی-تخیلی فرانک هربرت.'],
+          ['دوئل ریسکی', 'کدام فیلم نخستین اثر تاریخ بود که جایزه اسکار بهترین فیلم را در سال ۱۹۲۹ برد؟', ['بال‌ها (Wings)', 'طلوع (Sunrise)', 'خواننده جاز (The Jazz Singer)', 'چراغ‌های شهر (City Lights)'], 0, 'فیلم صامت درباره خلبانان جنگ جهانی اول.'],
+          ['دوئل ریسکی', 'کدام فیلم کوتاه عباس کیارستمی درباره پسربچه‌ای است که برای دیدن مسابقه فوتبال به تهران می‌رود؟', ['مسافر (The Traveler)', 'نان و کوچه (Bread and Alley)', 'زنگ تفریح (Breaktime)', 'تجربه (The Experience)'], 0, 'ساخته سال ۱۳۵۳ شمسی.'],
+          ['دوئل ریسکی', 'فیلم «بردمن (Birdman)» (2014) کدام جایزه اصلی اسکار را کسب کرد؟', ['بهترین فیلم و بهترین کارگردانی', 'فقط بهترین جلوه‌های ویژه', 'بهترین انیمیشن', 'بهترین مستند'], 0, 'ساخته الخاندرو گونسالس ایناریتو.'],
+          ['دوئل ریسکی', 'در فیلم «ارباب حلقه‌ها: بازگشت پادشاه (The Return of the King)»، فیلم چند نامزدی اسکار داشت و چند جایزه برد؟', ['۱۱ نامزدی و ۱۱ جایزه (صد درصد موفقیت)', '۱۱ نامزدی و ۵ جایزه', '۸ نامزدی و ۸ جایزه', '۱۴ نامزدی و ۱۱ جایزه'], 0, 'بیشترین پیروزی کامل در تاریخ اسکار.'],
+          ['دوئل ریسکی', 'کدام فیلم استنلی کوبریک درباره آموزش سربازان و جنگ ویتنام است؟', ['غلاف تمام‌فلزی (Full Metal Jacket)', 'پرتقال کوکی (A Clockwork Orange)', 'دکتر استرنج‌لاو (Dr. Strangelove)', 'بری لیندون (Barry Lyndon)'], 0, 'محصول سال ۱۹۸۷.'],
+          ['دوئل ریسکی', 'فیلم «دکتر استرنج‌لاو (Dr. Strangelove)» ساخته کوبریک در چه ژانری است؟', ['کمدی سیاه و طنز سیاسی', 'موزیکال عاشقانه', 'ترسناک ماورایی', 'وسترن'], 0, 'با بازی پیتر سلرز در سه نقش متفاوت.'],
+          ['دوئل ریسکی', 'فیلم «پارک ژوراسیک (Jurassic Park)» بر اساس رمان کدام نویسنده ساخته شد؟', ['مایکل کرایتون (Michael Crichton)', 'استفن کینگ (Stephen King)', 'آیزاک آسیموف (Isaac Asimov)', 'ژول ورن (Jules Verne)'], 0, 'نویسنده و پزشک آمریکایی.'],
+          ['دوئل ریسکی', 'نام قصر مشهور چارلز فاستر کین در «همشهری کین (Citizen Kane)» چیست؟', ['زانادو (Xanadu)', 'تارا (Tara)', 'موردر (Mordor)', 'هاگوارتز (Hogwarts)'], 0, 'عبارت معروف «رزباد (Rosebud)» نیز در همین فیلم است.']
+        ]
+      };
+
+      // =========================================================================
+      // 4. STATE MANAGEMENT & LOCAL STORAGE HELPERS
+      // =========================================================================
+      function defaultPlayers() {
+        return {
+          p1: {
+            name: 'بازیکن اول',
+            avatar: '🎭',
+            coins: 250,
+            wins: 0,
+            title: '',
+            abilities: { fifty50: 2, hint: 2, plus10: 2 }
+          },
+          p2: {
+            name: 'بازیکن دوم',
+            avatar: '🎬',
+            coins: 250,
+            wins: 0,
+            title: '',
+            abilities: { fifty50: 2, hint: 2, plus10: 2 }
+          }
+        };
+      }
+
+      function loadPlayers() {
+        try {
+          var raw = localStorage.getItem(KEY_PLAYERS);
+          if (!raw) return defaultPlayers();
+          var parsed = JSON.parse(raw);
+          var def = defaultPlayers();
+          return {
+            p1: Object.assign({}, def.p1, parsed.p1 || {}, {
+              abilities: Object.assign({}, def.p1.abilities, (parsed.p1 && parsed.p1.abilities) || {})
+            }),
+            p2: Object.assign({}, def.p2, parsed.p2 || {}, {
+              abilities: Object.assign({}, def.p2.abilities, (parsed.p2 && parsed.p2.abilities) || {})
+            })
+          };
+        } catch (e) {
+          return defaultPlayers();
+        }
+      }
+
+      function savePlayers(players) {
+        try {
+          localStorage.setItem(KEY_PLAYERS, JSON.stringify(players));
+        } catch (e) {}
+      }
+
+      function loadCustomQs() {
+        try {
+          var raw = localStorage.getItem(KEY_CUSTOM);
+          var arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveCustomQs(arr) {
+        try {
+          localStorage.setItem(KEY_CUSTOM, JSON.stringify(arr));
+        } catch (e) {}
+      }
+
+      function loadHistory() {
+        try {
+          var raw = localStorage.getItem(KEY_HISTORY);
+          var arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveHistory(arr) {
+        try {
+          localStorage.setItem(KEY_HISTORY, JSON.stringify(arr));
+        } catch (e) {}
+      }
+
+      function applyTheme(themeId, persist) {
+        var valid = ['velvet', 'noir', 'emerald', 'amber'];
+        var chosen = valid.indexOf(themeId) !== -1 ? themeId : 'velvet';
+        document.documentElement.setAttribute('data-theme', chosen);
+
+        var pills = document.querySelectorAll('[data-theme-btn]');
+        for (var i = 0; i < pills.length; i++) {
+          var btn = pills[i];
+          if (btn.getAttribute('data-theme-btn') === chosen) {
+            btn.classList.add('active-theme');
+          } else {
+            btn.classList.remove('active-theme');
+          }
+        }
+
+        if (persist) {
+          try {
+            localStorage.setItem(KEY_THEME, chosen);
+          } catch (e) {}
+        }
+      }
+
+      function shuffleArray(list) {
+        var copy = list.slice();
+        for (var i = copy.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      // Global session tracker to guarantee ZERO repeated questions across turns
+      var usedQuestionIds = {};
+
+      function getCategoryPool(catId) {
+        var customQs = loadCustomQs();
+        var mappedCustom = [];
+        for (var c = 0; c < customQs.length; c++) {
+          var cq = customQs[c];
+          if (catId === 'custom' || cq.cat === catId) {
+            mappedCustom.push({
+              id: cq.id,
+              topic: 'سوال سفارشی',
+              q: cq.q,
+              opts: cq.opts.slice(),
+              ans: cq.ans,
+              hint: cq.hint || 'سوال ثبت‌شده توسط بازیکن.'
+            });
+          }
+        }
+
+        if (catId === 'custom') {
+          return mappedCustom;
+        }
+
+        var rawList = RAW_BANK[catId] || [];
+        var builtIn = [];
+        for (var i = 0; i < rawList.length; i++) {
+          var item = rawList[i];
+          builtIn.push({
+            id: catId + '_' + i,
+            topic: item[0],
+            q: item[1],
+            opts: item[2].slice(),
+            ans: item[3],
+            hint: item[4] || 'به نام فیلم و جزئیات اشاره شده دقت کنید.'
+          });
+        }
+
+        return builtIn.concat(mappedCustom);
+      }
+
+      function pickUniqueQuestions(catId, desiredCount) {
+        var pool = getCategoryPool(catId);
+        if (pool.length === 0) return [];
+
+        var unseen = [];
+        for (var i = 0; i < pool.length; i++) {
+          if (!usedQuestionIds[pool[i].id]) {
+            unseen.push(pool[i]);
+          }
+        }
+
+        // If fewer unseen questions remain than desiredCount, reset seen flags ONLY for this category's items
+        if (unseen.length < desiredCount) {
+          for (var j = 0; j < pool.length; j++) {
+            delete usedQuestionIds[pool[j].id];
+          }
+          unseen = pool.slice();
+        }
+
+        var chosen = shuffleArray(unseen).slice(0, Math.min(desiredCount, unseen.length));
+        var prepared = [];
+
+        for (var k = 0; k < chosen.length; k++) {
+          var qObj = chosen[k];
+          usedQuestionIds[qObj.id] = true;
+
+          // Shuffle options cleanly while preserving correct index
+          var tagged = [];
+          for (var o = 0; o < qObj.opts.length; o++) {
+            tagged.push({ text: qObj.opts[o], isCorrect: o === qObj.ans });
+          }
+          var mixed = shuffleArray(tagged);
+          var newOpts = [];
+          var newAns = 0;
+          for (var m = 0; m < mixed.length; m++) {
+            newOpts.push(mixed[m].text);
+            if (mixed[m].isCorrect) newAns = m;
+          }
+
+          prepared.push({
+            id: qObj.id,
+            topic: qObj.topic,
+            q: qObj.q,
+            opts: newOpts,
+            ans: newAns,
+            hint: qObj.hint
+          });
+        }
+
+        return prepared;
+      }
+
+      function makeFreshTournament() {
+        return {
+          turnIndex: 0, // 0..9 (10 turns total = 5 rounds per player)
+          finished: false,
+          lockedCats: { p1: [], p2: [] },
+          stats: {
+            p1: { rounds: 0, score: 0, correct: 0, total: 0, bestStreak: 0, doubleWon: 0, riskNet: 0, abilitiesUsed: 0 },
+            p2: { rounds: 0, score: 0, correct: 0, total: 0, bestStreak: 0, doubleWon: 0, riskNet: 0, abilitiesUsed: 0 }
+          }
+        };
+      }
+
+      var state = {
+        screen: 'tournament',
+        players: loadPlayers(),
+        history: loadHistory(),
+        soloPlayer: 'p1',
+        shopBuyer: 'p1',
+        tournament: makeFreshTournament(),
+        session: null,
+        timerHandle: null
+      };
+
+      function getTurnPlayerKey() {
+        return state.tournament.turnIndex % 2 === 0 ? 'p1' : 'p2';
+      }
+
+      function clearTurnTimer() {
+        if (state.timerHandle !== null) {
+          clearInterval(state.timerHandle);
+          state.timerHandle = null;
+        }
+      }
+
+      // =========================================================================
+      // 5. NAVIGATION & UI SYNCHRONIZATION
+      // =========================================================================
+      function switchScreen(screenName) {
+        clearTurnTimer();
+        state.screen = screenName;
+
+        var screens = ['tournament', 'solo', 'quiz', 'summary', 'shop', 'creator'];
+        for (var i = 0; i < screens.length; i++) {
+          var s = screens[i];
+          var el = document.getElementById('screen-' + s);
+          if (el) {
+            if (s === screenName) el.classList.remove('hidden');
+            else el.classList.add('hidden');
+          }
+        }
+
+        var navBtns = document.querySelectorAll('[data-nav]');
+        for (var j = 0; j < navBtns.length; j++) {
+          var b = navBtns[j];
+          if (b.getAttribute('data-nav') === screenName) b.classList.add('active-tab');
+          else b.classList.remove('active-tab');
+        }
+
+        if (screenName === 'shop') {
+          document.getElementById('inpName1').value = state.players.p1.name;
+          document.getElementById('inpName2').value = state.players.p2.name;
+          renderAvatarPickers();
+        } else if (screenName === 'creator') {
+          renderCustomQuestionList();
+        }
+
+        renderAllUI();
+      }
+
+      function getCategoryMeta(catId) {
+        for (var i = 0; i < CATEGORIES.length; i++) {
+          if (CATEGORIES[i].id === catId) return CATEGORIES[i];
+        }
+        return CATEGORIES[0];
+      }
+
+      function renderCategoryGrids() {
+        var t = state.tournament;
+        var activePKey = getTurnPlayerKey();
+        var lockedForPlayer = t.lockedCats[activePKey] || [];
+        var customCount = loadCustomQs().length;
+
+        // 1) Tournament Category Grid (One-time locking per player)
+        var tGrid = document.getElementById('tournamentCatGrid');
+        if (tGrid) {
+          var tHtml = '';
+          for (var i = 0; i < CATEGORIES.length; i++) {
+            var cat = CATEGORIES[i];
+            var isCustomEmpty = cat.id === 'custom' && customCount === 0;
+            var isLocked = t.finished || lockedForPlayer.indexOf(cat.id) !== -1 || isCustomEmpty;
+            var badgeText = '';
+            if (lockedForPlayer.indexOf(cat.id) !== -1) {
+              badgeText = '🔒 انتخاب‌شده';
+            } else if (isCustomEmpty) {
+              badgeText = 'بدون سوال';
+            } else {
+              badgeText = '⏱ ' + toFa(cat.sec) + 'ث' + (cat.risk ? ' • ریسکی' : '');
+            }
+
+            tHtml +=
+              '<button type="button" class="panel cat-tile" data-start-mode="tournament" data-cat-id="' + cat.id + '"' + (isLocked ? ' disabled' : '') + '>' +
+                '<div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">' +
+                  '<span class="display-title accent-txt" style="font-size:17px;">' + cat.icon + ' ' + cat.title + '</span>' +
+                  '<span class="pill-badge num">' + badgeText + '</span>' +
+                '</div>' +
+                '<div style="font-size:11px; color:var(--muted); line-height:1.5;">' + cat.desc + '</div>' +
+              '</button>';
+          }
+          tGrid.innerHTML = tHtml;
+        }
+
+        // 2) Solo Category Grid
+        var sGrid = document.getElementById('soloCatGrid');
+        if (sGrid) {
+          var sHtml = '';
+          for (var j = 0; j < CATEGORIES.length; j++) {
+            var scat = CATEGORIES[j];
+            var sEmpty = scat.id === 'custom' && customCount === 0;
+            var sBadge = sEmpty ? 'ابتدا سوال بسازید' : ('⏱ ' + toFa(scat.sec) + 'ث' + (scat.risk ? ' • ریسکی' : ''));
+            sHtml +=
+              '<button type="button" class="panel cat-tile" data-start-mode="solo" data-cat-id="' + scat.id + '"' + (sEmpty ? ' disabled' : '') + '>' +
+                '<div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">' +
+                  '<span class="display-title accent-txt" style="font-size:17px;">' + scat.icon + ' ' + scat.title + '</span>' +
+                  '<span class="pill-badge num">' + sBadge + '</span>' +
+                '</div>' +
+                '<div style="font-size:11px; color:var(--muted); line-height:1.5;">' + scat.desc + '</div>' +
+              '</button>';
+          }
+          sGrid.innerHTML = sHtml;
+        }
+      }
+
+      function renderAllUI() {
+        var p1 = state.players.p1;
+        var p2 = state.players.p2;
+        var t = state.tournament;
+        var activeKey = state.screen === 'solo' ? state.soloPlayer : getTurnPlayerKey();
+        var activeAcc = state.players[activeKey];
+
+        // Top wallet badge
+        var topWallet = document.getElementById('topWalletBadge');
+        if (topWallet) {
+          topWallet.textContent = '🪙 ' + activeAcc.name + ': ' + toFa(activeAcc.coins) + ' سکه';
+        }
+
+        // Tournament status header
+        var roundNum = Math.min(ROUNDS_PER_PLAYER, Math.floor(t.turnIndex / 2) + 1);
+        var turnPlayer = state.players[getTurnPlayerKey()];
+        var bannerEl = document.getElementById('tourTurnBanner');
+        if (bannerEl) {
+          bannerEl.textContent = t.finished
+            ? 'پایان تورنمنت ۵ راندی'
+            : ('راند ' + toFa(roundNum) + ' از ' + toFa(ROUNDS_PER_PLAYER) + ' • نوبت ' + turnPlayer.name);
+        }
+
+        document.getElementById('p1DisplayHeader').textContent = p1.avatar + ' ' + p1.name + (p1.title ? ' (' + p1.title + ')' : '');
+        document.getElementById('p2DisplayHeader').textContent = p2.avatar + ' ' + p2.name + (p2.title ? ' (' + p2.title + ')' : '');
+        document.getElementById('p1DisplayMeta').textContent = 'راند ' + toFa(t.stats.p1.rounds) + '/۵ • سکه: ' + toFa(p1.coins);
+        document.getElementById('p2DisplayMeta').textContent = 'راند ' + toFa(t.stats.p2.rounds) + '/۵ • سکه: ' + toFa(p2.coins);
+        document.getElementById('p1DisplayScore').textContent = toFa(t.stats.p1.score);
+        document.getElementById('p2DisplayScore').textContent = toFa(t.stats.p2.score);
+
+        document.getElementById('cardP1').classList.toggle('player-card-active', getTurnPlayerKey() === 'p1');
+        document.getElementById('cardP2').classList.toggle('player-card-active', getTurnPlayerKey() === 'p2');
+
+        var totalQuestions = 0;
+        var bankKeys = Object.keys(RAW_BANK);
+        for (var b = 0; b < bankKeys.length; b++) {
+          totalQuestions += RAW_BANK[bankKeys[b]].length;
+        }
+        totalQuestions += loadCustomQs().length;
+        document.getElementById('bankSizeIndicator').textContent = toFa(totalQuestions) + ' سوال بدون تکرار';
+
+        // Solo selector buttons
+        var bS1 = document.getElementById('btnSoloPlayer1');
+        var bS2 = document.getElementById('btnSoloPlayer2');
+        bS1.textContent = p1.avatar + ' ' + p1.name;
+        bS2.textContent = p2.avatar + ' ' + p2.name;
+        bS1.className = state.soloPlayer === 'p1' ? 'btn-primary' : 'btn-ghost';
+        bS2.className = state.soloPlayer === 'p2' ? 'btn-primary' : 'btn-ghost';
+
+        // Shop & Accounts sync
+        document.getElementById('statCoins1').textContent = toFa(p1.coins);
+        document.getElementById('statCoins2').textContent = toFa(p2.coins);
+        document.getElementById('statWins1').textContent = toFa(p1.wins);
+        document.getElementById('statWins2').textContent = toFa(p2.wins);
+        document.getElementById('statTitle1').textContent = p1.title ? '🏅 ' + p1.title : '';
+        document.getElementById('statTitle2').textContent = p2.title ? '🏅 ' + p2.title : '';
+
+        var bShop1 = document.getElementById('btnShopBuyer1');
+        var bShop2 = document.getElementById('btnShopBuyer2');
+        bShop1.textContent = p1.avatar + ' ' + p1.name;
+        bShop2.textContent = p2.avatar + ' ' + p2.name;
+        bShop1.className = state.shopBuyer === 'p1' ? 'btn-primary' : 'btn-ghost';
+        bShop2.className = state.shopBuyer === 'p2' ? 'btn-primary' : 'btn-ghost';
+
+        var buyer = state.players[state.shopBuyer];
+        document.getElementById('activeBuyerInfo').textContent =
+          'خریدار فعال: ' + buyer.name + ' • موجودی: ' + toFa(buyer.coins) + ' سکه (۵۰/۵۰: ' + toFa(buyer.abilities.fifty50) + ' | سرنخ: ' + toFa(buyer.abilities.hint) + ' | +۱۰ث: ' + toFa(buyer.abilities.plus10) + ')';
+
+        renderCategoryGrids();
+      }
+
+      // =========================================================================
+      // 6. QUIZ SESSION ENGINE (10s / 30s TIMERS, 2x FINAL QUESTION, ABILITIES)
+      // =========================================================================
+      function startSession(mode, catId) {
+        if (mode === 'tournament') {
+          var t = state.tournament;
+          if (t.finished || t.turnIndex >= ROUNDS_PER_PLAYER * 2) return;
+          var pKey = getTurnPlayerKey();
+          if (t.lockedCats[pKey].indexOf(catId) !== -1) return;
+          t.lockedCats[pKey].push(catId);
+        }
+
+        var playerKey = mode === 'tournament' ? getTurnPlayerKey() : state.soloPlayer;
+        var questions = pickUniqueQuestions(catId, QUESTIONS_PER_TURN);
+        if (questions.length === 0) return;
+
+        state.session = {
+          mode: mode,
+          playerKey: playerKey,
+          catId: catId,
+          questions: questions,
+          qIndex: 0,
+          turnScore: 0,
+          turnCorrect: 0,
+          streak: 0,
+          bestTurnStreak: 0,
+          doubleWon: 0,
+          riskNet: 0,
+          abilitiesUsed: 0,
+          answered: false,
+          hintRevealed: false,
+          eliminated: [],
+          totalTime: 10,
+          timeLeft: 10
+        };
+
+        playSound('click');
+        switchScreen('quiz');
+        loadCurrentQuestion();
+      }
+
+      function loadCurrentQuestion() {
+        clearTurnTimer();
+        var s = state.session;
+        if (!s) return;
+
+        var q = s.questions[s.qIndex];
+        var meta = getCategoryMeta(s.catId);
+        var player = state.players[s.playerKey];
+        var isDoubleFinal = (s.qIndex === s.questions.length - 1);
+
+        s.answered = false;
+        s.hintRevealed = false;
+        s.eliminated = [];
+        s.totalTime = meta.sec;
+        s.timeLeft = meta.sec;
+
+        document.getElementById('hudPlayerTag').textContent = player.avatar + ' ' + player.name;
+        document.getElementById('hudCategoryTag').textContent = meta.title;
+        document.getElementById('hudDoubleTag').classList.toggle('hidden', !isDoubleFinal);
+        document.getElementById('hudProgress').textContent = 'سوال ' + toFa(s.qIndex + 1) + ' از ' + toFa(s.questions.length);
+        document.getElementById('hudStreak').textContent = '🔥 ' + toFa(s.streak);
+        document.getElementById('hudScore').textContent = 'امتیاز: ' + toFa(s.turnScore);
+
+        document.getElementById('qSubTopic').textContent = q.topic + (meta.risk ? ' • دوئل ریسکی (+۲۵ / -۱۵)' : '') + (isDoubleFinal ? ' • امتیاز دوبل (×۲)' : '');
+        document.getElementById('qPointDelta').textContent = '';
+        document.getElementById('qPrompt').textContent = q.q;
+        document.getElementById('qHintPanel').classList.add('hidden');
+        document.getElementById('qResultBar').classList.add('hidden');
+
+        var nextBtn = document.getElementById('btnNextQuestion');
+        nextBtn.textContent = isDoubleFinal ? 'مشاهده نتیجه این دست ←' : 'سوال بعدی ←';
+
+        var optBtns = document.querySelectorAll('#optionsContainer .opt-btn');
+        for (var i = 0; i < optBtns.length; i++) {
+          var btn = optBtns[i];
+          var lbl = btn.querySelector('.opt-label');
+          lbl.textContent = q.opts[i] || '';
+          btn.disabled = false;
+          btn.classList.remove('opt-correct', 'opt-wrong', 'opt-eliminated');
+          btn.style.opacity = '1';
+        }
+
+        updateAbilityBar();
+        updateTimerUI();
+
+        state.timerHandle = setInterval(function () {
+          if (!state.session || state.session.answered) return;
+          state.session.timeLeft = Math.max(0, Number((state.session.timeLeft - 0.1).toFixed(1)));
+          updateTimerUI();
+          if (state.session.timeLeft <= 0) {
+            clearTurnTimer();
+            handleAnswer(-1);
+          }
+        }, 100);
+      }
+
+      function updateTimerUI() {
+        var s = state.session;
+        if (!s) return;
+        var pct = Math.max(0, Math.min(100, (s.timeLeft / s.totalTime) * 100));
+        var fill = document.getElementById('timerBarFill');
+        var hudTimer = document.getElementById('hudTimer');
+        fill.style.width = pct + '%';
+        fill.classList.toggle('low', s.timeLeft <= 3.5);
+        hudTimer.textContent = toFa(s.timeLeft.toFixed(1)) + 'ث';
+        if (s.timeLeft > 0 && Math.abs(s.timeLeft - Math.round(s.timeLeft)) < 0.05 && s.timeLeft <= 5) {
+          playSound('tick');
+        }
+      }
+
+      function updateAbilityBar() {
+        var s = state.session;
+        if (!s) return;
+        var ab = state.players[s.playerKey].abilities;
+        document.getElementById('cnt5050').textContent = toFa(ab.fifty50);
+        document.getElementById('cntHint').textContent = toFa(ab.hint);
+        document.getElementById('cntTime').textContent = toFa(ab.plus10);
+
+        document.getElementById('btnAb5050').disabled = s.answered || ab.fifty50 <= 0 || s.eliminated.length > 0;
+        document.getElementById('btnAbHint').disabled = s.answered || ab.hint <= 0 || s.hintRevealed;
+        document.getElementById('btnAbTime').disabled = s.answered || ab.plus10 <= 0;
+      }
+
+      function useFiftyFifty() {
+        var s = state.session;
+        if (!s || s.answered || s.eliminated.length > 0) return;
+        var player = state.players[s.playerKey];
+        if (player.abilities.fifty50 <= 0) return;
+
+        var q = s.questions[s.qIndex];
+        var wrongIndices = [];
+        for (var i = 0; i < 4; i++) {
+          if (i !== q.ans) wrongIndices.push(i);
+        }
+        var toEliminate = shuffleArray(wrongIndices).slice(0, 2);
+
+        player.abilities.fifty50 -= 1;
+        s.abilitiesUsed += 1;
+        s.eliminated = toEliminate;
+        savePlayers(state.players);
+
+        var optBtns = document.querySelectorAll('#optionsContainer .opt-btn');
+        for (var j = 0; j < toEliminate.length; j++) {
+          var idx = toEliminate[j];
+          optBtns[idx].disabled = true;
+          optBtns[idx].classList.add('opt-eliminated');
+        }
+
+        playSound('click');
+        updateAbilityBar();
+      }
+
+      function useHintAbility() {
+        var s = state.session;
+        if (!s || s.answered || s.hintRevealed) return;
+        var player = state.players[s.playerKey];
+        if (player.abilities.hint <= 0) return;
+
+        var q = s.questions[s.qIndex];
+        player.abilities.hint -= 1;
+        s.abilitiesUsed += 1;
+        s.hintRevealed = true;
+        savePlayers(state.players);
+
+        document.getElementById('qHintText').textContent = q.hint;
+        document.getElementById('qHintPanel').classList.remove('hidden');
+        playSound('click');
+        updateAbilityBar();
+      }
+
+      function usePlusTenAbility() {
+        var s = state.session;
+        if (!s || s.answered) return;
+        var player = state.players[s.playerKey];
+        if (player.abilities.plus10 <= 0) return;
+
+        player.abilities.plus10 -= 1;
+        s.abilitiesUsed += 1;
+        s.timeLeft += 10;
+        if (s.timeLeft > s.totalTime) {
+          s.totalTime = s.timeLeft;
+        }
+        savePlayers(state.players);
+
+        playSound('click');
+        updateTimerUI();
+        updateAbilityBar();
+      }
+
+      function handleAnswer(chosenIdx) {
+        var s = state.session;
+        if (!s || s.answered) return;
+        if (chosenIdx !== -1 && s.eliminated.indexOf(chosenIdx) !== -1) return;
+
+        s.answered = true;
+        clearTurnTimer();
+        updateAbilityBar();
+
+        var q = s.questions[s.qIndex];
+        var meta = getCategoryMeta(s.catId);
+        var isDoubleFinal = (s.qIndex === s.questions.length - 1);
+        var mult = isDoubleFinal ? 2 : 1;
+        var isCorrect = (chosenIdx === q.ans);
+
+        var optBtns = document.querySelectorAll('#optionsContainer .opt-btn');
+        for (var i = 0; i < optBtns.length; i++) {
+          optBtns[i].disabled = true;
+          if (i === q.ans) {
+            optBtns[i].classList.add('opt-correct');
+          } else if (i === chosenIdx) {
+            optBtns[i].classList.add('opt-wrong');
+          } else if (s.eliminated.indexOf(i) === -1) {
+            optBtns[i].style.opacity = '0.45';
+          }
+        }
+
+        var resBar = document.getElementById('qResultBar');
+        var resTitle = document.getElementById('qResultTitle');
+        var resNote = document.getElementById('qResultNote');
+        var deltaEl = document.getElementById('qPointDelta');
+        resBar.classList.remove('hidden');
+        resNote.textContent = 'پاسخ صحیح: ' + q.opts[q.ans] + ' — ' + q.hint;
+
+        if (isCorrect) {
+          s.turnCorrect += 1;
+          s.streak += 1;
+          if (s.streak > s.bestTurnStreak) s.bestTurnStreak = s.streak;
+          if (isDoubleFinal) s.doubleWon += 1;
+
+          var basePts = meta.risk ? 25 : 15;
+          var streakBonus = Math.min(10, (s.streak - 1) * 2);
+          var earned = (basePts + streakBonus) * mult;
+          s.turnScore += earned;
+          if (meta.risk) s.riskNet += earned;
+
+          resTitle.textContent = isDoubleFinal
+            ? ('⭐ آفرین! پاسخ درست در سوال دوبل (+' + toFa(earned) + ' امتیاز)')
+            : ('✅ پاسخ درست! (+' + toFa(earned) + ' امتیاز)');
+          resTitle.style.color = '#34d399';
+          deltaEl.textContent = '+' + toFa(earned);
+          deltaEl.style.color = '#34d399';
+          playSound('correct');
+        } else {
+          s.streak = 0;
+          if (meta.risk) {
+            var penalty = 15 * mult;
+            s.turnScore = Math.max(0, s.turnScore - penalty);
+            s.riskNet -= penalty;
+            deltaEl.textContent = '-' + toFa(penalty) + ' (جریمه ریسک)';
+            deltaEl.style.color = '#fb7185';
+          } else {
+            deltaEl.textContent = '۰ امتیاز';
+            deltaEl.style.color = 'var(--muted)';
+          }
+
+          resTitle.textContent = chosenIdx === -1 ? '⏱️ زمان این سوال تمام شد!' : '❌ پاسخ نادرست بود';
+          resTitle.style.color = '#fb7185';
+          playSound('wrong');
+        }
+
+        document.getElementById('hudStreak').textContent = '🔥 ' + toFa(s.streak);
+        document.getElementById('hudScore').textContent = 'امتیاز: ' + toFa(s.turnScore);
+      }
+
+      function goNextQuestionOrFinish() {
+        var s = state.session;
+        if (!s) return;
+        if (s.qIndex + 1 < s.questions.length) {
+          s.qIndex += 1;
+          loadCurrentQuestion();
+        } else {
+          finishSession();
+        }
+      }
+
+      // =========================================================================
+      // 7. TURN & END-OF-TOURNAMENT SUMMARY (NEVER AUTO-STARTS NEW TOURNAMENT)
+      // =========================================================================
+      function finishSession() {
+        clearTurnTimer();
+        var s = state.session;
+        if (!s) return;
+
+        var player = state.players[s.playerKey];
+        var earnedCoins = s.turnScore + s.turnCorrect * 5;
+        player.coins += earnedCoins;
+
+        document.getElementById('sumTurnScore').textContent = toFa(s.turnScore);
+        document.getElementById('sumTurnCorrect').textContent = toFa(s.turnCorrect) + '/' + toFa(s.questions.length);
+        document.getElementById('sumTurnCoins').textContent = '+' + toFa(earnedCoins);
+
+        if (s.mode === 'solo') {
+          savePlayers(state.players);
+          document.getElementById('turnSummaryBox').classList.remove('hidden');
+          document.getElementById('finalReportBox').classList.add('hidden');
+          document.getElementById('sumIcon').textContent = '🎯';
+          document.getElementById('sumSubtitle').textContent = 'پایان بازی تک‌نفره (' + player.name + ')';
+          document.getElementById('sumMainTitle').textContent = toFa(s.turnScore) + ' امتیاز کسب شد!';
+          document.getElementById('sumDescription').textContent = toFa(earnedCoins) + ' سکه به کیف پول شخصی ' + player.name + ' اضافه شد.';
+          document.getElementById('btnSummaryNext').textContent = 'بازگشت به بازی تک‌نفره ←';
+          playSound('win');
+          switchScreen('summary');
+          return;
+        }
+
+        // Tournament Mode Update
+        var t = state.tournament;
+        var st = t.stats[s.playerKey];
+        st.rounds += 1;
+        st.score += s.turnScore;
+        st.correct += s.turnCorrect;
+        st.total += s.questions.length;
+        if (s.bestTurnStreak > st.bestStreak) st.bestStreak = s.bestTurnStreak;
+        st.doubleWon += s.doubleWon;
+        st.riskNet += s.riskNet;
+        st.abilitiesUsed += s.abilitiesUsed;
+
+        t.turnIndex += 1;
+        var isTournamentComplete = (t.turnIndex >= ROUNDS_PER_PLAYER * 2);
+
+        if (!isTournamentComplete) {
+          savePlayers(state.players);
+          var nextPlayer = state.players[getTurnPlayerKey()];
+          document.getElementById('turnSummaryBox').classList.remove('hidden');
+          document.getElementById('finalReportBox').classList.add('hidden');
+          document.getElementById('sumIcon').textContent = '🎬';
+          document.getElementById('sumSubtitle').textContent = 'پایان نوبت ' + player.name;
+          document.getElementById('sumMainTitle').textContent = toFa(s.turnScore) + ' امتیاز در این راند';
+          document.getElementById('sumDescription').textContent =
+            toFa(earnedCoins) + ' سکه به حساب ' + player.name + ' واریز شد. نوبت بعدی متعلق به ' + nextPlayer.name + ' است.';
+          document.getElementById('btnSummaryNext').textContent = 'ادامه تورنمنت (انتخاب دسته برای ' + nextPlayer.name + ') ←';
+          playSound('win');
+          switchScreen('summary');
+          return;
+        }
+
+        // All 10 turns completed -> Stop on Final Tournament Report!
+        t.finished = true;
+        var p1 = state.players.p1;
+        var p2 = state.players.p2;
+        var s1 = t.stats.p1;
+        var s2 = t.stats.p2;
+
+        var winnerText = 'مساوی';
+        if (s1.score > s2.score) {
+          p1.wins += 1;
+          winnerText = p1.name;
+        } else if (s2.score > s1.score) {
+          p2.wins += 1;
+          winnerText = p2.name;
+        }
+
+        state.history.unshift({
+          p1Name: p1.name,
+          p2Name: p2.name,
+          p1Score: s1.score,
+          p2Score: s2.score,
+          winner: winnerText
+        });
+        if (state.history.length > 15) state.history.length = 15;
+
+        savePlayers(state.players);
+        saveHistory(state.history);
+
+        document.getElementById('turnSummaryBox').classList.add('hidden');
+        document.getElementById('finalReportBox').classList.remove('hidden');
+        document.getElementById('sumIcon').textContent = '🏆';
+        document.getElementById('sumSubtitle').textContent = 'کارنامه نهایی تورنمنت ۵ راندی';
+        document.getElementById('sumMainTitle').textContent = 'پایان رقابت دو نفره';
+        document.getElementById('sumDescription').textContent =
+          'تمام ۱۰ نوبت به پایان رسید. نتایج کامل را بررسی کنید و هر زمان مایل بودید تورنمنت جدید را شروع کنید.';
+
+        var margin = Math.abs(s1.score - s2.score);
+        if (s1.score > s2.score) {
+          document.getElementById('finalWinnerBanner').textContent = '👑 قهرمان تورنمنت: ' + p1.avatar + ' ' + p1.name;
+          document.getElementById('finalDiffText').textContent = 'پیروزی با اختلاف ' + toFa(margin) + ' امتیاز';
+        } else if (s2.score > s1.score) {
+          document.getElementById('finalWinnerBanner').textContent = '👑 قهرمان تورنمنت: ' + p2.avatar + ' ' + p2.name;
+          document.getElementById('finalDiffText').textContent = 'پیروزی با اختلاف ' + toFa(margin) + ' امتیاز';
+        } else {
+          document.getElementById('finalWinnerBanner').textContent = '🤝 تورنمنت با نتیجه مساوی به پایان رسید!';
+          document.getElementById('finalDiffText').textContent = 'هر دو بازیکن امتیاز کاملاً برابر کسب کردند.';
+        }
+
+        var acc1 = s1.total > 0 ? Math.round((s1.correct / s1.total) * 100) : 0;
+        var acc2 = s2.total > 0 ? Math.round((s2.correct / s2.total) * 100) : 0;
+
+        document.getElementById('rep1Name').textContent = p1.avatar + ' ' + p1.name;
+        document.getElementById('rep1Score').textContent = toFa(s1.score) + ' امتیاز';
+        document.getElementById('rep1Acc').textContent = toFa(s1.correct) + '/' + toFa(s1.total) + ' (' + toFa(acc1) + '٪)';
+        document.getElementById('rep1Streak').textContent = toFa(s1.bestStreak);
+        document.getElementById('rep1Double').textContent = toFa(s1.doubleWon) + ' از ۵';
+        document.getElementById('rep1Risk').textContent = (s1.riskNet >= 0 ? '+' : '') + toFa(s1.riskNet);
+        document.getElementById('rep1Ab').textContent = toFa(s1.abilitiesUsed);
+
+        document.getElementById('rep2Name').textContent = p2.avatar + ' ' + p2.name;
+        document.getElementById('rep2Score').textContent = toFa(s2.score) + ' امتیاز';
+        document.getElementById('rep2Acc').textContent = toFa(s2.correct) + '/' + toFa(s2.total) + ' (' + toFa(acc2) + '٪)';
+        document.getElementById('rep2Streak').textContent = toFa(s2.bestStreak);
+        document.getElementById('rep2Double').textContent = toFa(s2.doubleWon) + ' از ۵';
+        document.getElementById('rep2Risk').textContent = (s2.riskNet >= 0 ? '+' : '') + toFa(s2.riskNet);
+        document.getElementById('rep2Ab').textContent = toFa(s2.abilitiesUsed);
+
+        var histBox = document.getElementById('finalHistoryList');
+        var histHtml = '';
+        for (var h = 0; h < state.history.length; h++) {
+          var rec = state.history[h];
+          histHtml +=
+            '<div class="sub-box num" style="padding:8px 11px; font-size:12px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">' +
+              '<span>تورنمنت #' + toFa(state.history.length - h) + ': <strong>' + rec.p1Name + '</strong> (' + toFa(rec.p1Score) + ') — <strong>' + rec.p2Name + '</strong> (' + toFa(rec.p2Score) + ')</span>' +
+              '<strong class="accent-txt">🏆 برنده: ' + rec.winner + '</strong>' +
+            '</div>';
+        }
+        histBox.innerHTML = histHtml || '<div style="font-size:12px; color:var(--muted);">هنوز سابقه قبلی وجود ندارد.</div>';
+
+        document.getElementById('btnSummaryNext').textContent = 'شروع تورنمنت جدید 🔄';
+        playSound('win');
+        switchScreen('summary');
+      }
+
+      function startBrandNewTournament() {
+        clearTurnTimer();
+        state.session = null;
+        state.tournament = makeFreshTournament();
+        playSound('click');
+        switchScreen('tournament');
+      }
+
+      // =========================================================================
+      // 8. SHOP, PROFILES & CUSTOM QUESTION BUILDER
+      // =========================================================================
+      function renderAvatarPickers() {
+        var row1 = document.getElementById('avatarRow1');
+        var row2 = document.getElementById('avatarRow2');
+        var h1 = '';
+        var h2 = '';
+        for (var i = 0; i < AVATARS.length; i++) {
+          var av = AVATARS[i];
+          h1 += '<button type="button" class="avatar-chip' + (state.players.p1.avatar === av ? ' selected-av' : '') + '" data-av-player="p1" data-av-idx="' + i + '">' + av + '</button>';
+          h2 += '<button type="button" class="avatar-chip' + (state.players.p2.avatar === av ? ' selected-av' : '') + '" data-av-player="p2" data-av-idx="' + i + '">' + av + '</button>';
+        }
+        row1.innerHTML = h1;
+        row2.innerHTML = h2;
+      }
+
+      function showShopToast(text, success) {
+        var box = document.getElementById('shopToast');
+        box.textContent = text;
+        box.classList.remove('hidden');
+        box.style.background = success ? 'rgba(16, 185, 129, 0.18)' : 'rgba(244, 63, 94, 0.18)';
+        box.style.border = success ? '1px solid rgba(52, 211, 153, 0.45)' : '1px solid rgba(251, 113, 133, 0.45)';
+        box.style.color = success ? '#6ee7b7' : '#fda4af';
+      }
+
+      function handleShopPurchase(itemKey) {
+        var buyer = state.players[state.shopBuyer];
+        var catalog = {
+          fifty50: { cost: 40, label: 'حذف دو گزینه (۵۰/۵۰)' },
+          hint: { cost: 30, label: 'راهنما / سرنخ' },
+          plus10: { cost: 35, label: '+۱۰ ثانیه زمان' },
+          title1: { cost: 100, title: 'منتقد نخل طلا' },
+          title2: { cost: 200, title: 'اسطوره پرده نقره‌ای' },
+          title3: { cost: 300, title: 'کارگردان مؤلف' }
+        };
+
+        var item = catalog[itemKey];
+        if (!item) return;
+
+        if (item.title && buyer.title === item.title) {
+          showShopToast('لقب «' + item.title + '» هم‌اکنون برای ' + buyer.name + ' فعال است.', true);
+          return;
+        }
+
+        if (buyer.coins < item.cost) {
+          playSound('wrong');
+          showShopToast('سکه کافی نیست! ' + buyer.name + ' به ' + toFa(item.cost) + ' سکه نیاز دارد.', false);
+          return;
+        }
+
+        buyer.coins -= item.cost;
+        if (itemKey === 'fifty50') buyer.abilities.fifty50 += 1;
+        else if (itemKey === 'hint') buyer.abilities.hint += 1;
+        else if (itemKey === 'plus10') buyer.abilities.plus10 += 1;
+        else if (item.title) buyer.title = item.title;
+
+        savePlayers(state.players);
+        playSound('correct');
+        showShopToast('خرید «' + (item.title || item.label) + '» برای ' + buyer.name + ' انجام شد!', true);
+        renderAllUI();
+      }
+
+      function renderCustomQuestionList() {
+        var list = loadCustomQs();
+        document.getElementById('customCountPill').textContent = toFa(list.length) + ' سوال سفارشی';
+        var container = document.getElementById('customQuestionsList');
+        if (!container) return;
+
+        if (list.length === 0) {
+          container.innerHTML = '<div style="font-size:12px; color:var(--muted);">هنوز سوال اختصاصی اضافه نکرده‌اید.</div>';
+          return;
+        }
+
+        var html = '';
+        for (var i = 0; i < list.length; i++) {
+          var item = list[i];
+          var meta = getCategoryMeta(item.cat);
+          html +=
+            '<div class="sub-box" style="padding:8px 11px; display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:12px;">' +
+              '<div><strong class="accent-txt">[' + meta.title + ']</strong> ' + item.q + '</div>' +
+              '<button type="button" class="btn-ghost" style="color:#fda4af; border-color:rgba(251,113,133,0.4);" data-del-custom="' + i + '">حذف</button>' +
+            '</div>';
+        }
+        container.innerHTML = html;
+      }
+
+      // =========================================================================
+      // 9. CLEAN EVENT DELEGATION & INITIALIZATION
+      // =========================================================================
+      function bindAllEvents() {
+        // Sound Toggle
+        document.getElementById('btnSoundToggle').addEventListener('click', function () {
+          soundEnabled = !soundEnabled;
+          this.textContent = soundEnabled ? '🔊 صدا روشن' : '🔇 بی‌صدا';
+          if (soundEnabled) playSound('click');
+        });
+
+        // Navigation Tabs
+        var navBtns = document.querySelectorAll('[data-nav]');
+        for (var i = 0; i < navBtns.length; i++) {
+          navBtns[i].addEventListener('click', function () {
+            var target = this.getAttribute('data-nav');
+            playSound('click');
+            switchScreen(target);
+          });
+        }
+
+        // Theme Switchers (Top bar & Shop preview)
+        var themeBtns = document.querySelectorAll('[data-theme-btn]');
+        for (var t = 0; t < themeBtns.length; t++) {
+          themeBtns[t].addEventListener('click', function () {
+            var tid = this.getAttribute('data-theme-btn');
+            applyTheme(tid, true);
+            playSound('click');
+          });
+        }
+
+        // Reset Tournament Button
+        document.getElementById('btnResetTournament').addEventListener('click', function () {
+          startBrandNewTournament();
+        });
+
+        // Category Selection Delegation (Tournament & Solo)
+        document.addEventListener('click', function (ev) {
+          var catTile = ev.target.closest('[data-start-mode]');
+          if (catTile && !catTile.disabled) {
+            var mode = catTile.getAttribute('data-start-mode');
+            var catId = catTile.getAttribute('data-cat-id');
+            startSession(mode, catId);
+            return;
+          }
+
+          var buyBtn = ev.target.closest('[data-buy]');
+          if (buyBtn) {
+            handleShopPurchase(buyBtn.getAttribute('data-buy'));
+            return;
+          }
+
+          var avChip = ev.target.closest('[data-av-player]');
+          if (avChip) {
+            var pKey = avChip.getAttribute('data-av-player');
+            var avIdx = Number(avChip.getAttribute('data-av-idx'));
+            if (AVATARS[avIdx]) {
+              state.players[pKey].avatar = AVATARS[avIdx];
+              renderAvatarPickers();
+              playSound('click');
+            }
+            return;
+          }
+
+          var delBtn = ev.target.closest('[data-del-custom]');
+          if (delBtn) {
+            var idx = Number(delBtn.getAttribute('data-del-custom'));
+            var current = loadCustomQs();
+            if (idx >= 0 && idx < current.length) {
+              current.splice(idx, 1);
+              saveCustomQs(current);
+              renderCustomQuestionList();
+              renderAllUI();
+              playSound('click');
+            }
+          }
+        });
+
+        // Solo Player Selection
+        document.getElementById('btnSoloPlayer1').addEventListener('click', function () {
+          state.soloPlayer = 'p1';
+          playSound('click');
+          renderAllUI();
+        });
+        document.getElementById('btnSoloPlayer2').addEventListener('click', function () {
+          state.soloPlayer = 'p2';
+          playSound('click');
+          renderAllUI();
+        });
+
+        // Quiz Option Buttons
+        var optBtns = document.querySelectorAll('#optionsContainer .opt-btn');
+        for (var o = 0; o < optBtns.length; o++) {
+          optBtns[o].addEventListener('click', function () {
+            var idx = Number(this.getAttribute('data-opt'));
+            handleAnswer(idx);
+          });
+        }
+
+        // Quiz Abilities
+        document.getElementById('btnAb5050').addEventListener('click', useFiftyFifty);
+        document.getElementById('btnAbHint').addEventListener('click', useHintAbility);
+        document.getElementById('btnAbTime').addEventListener('click', usePlusTenAbility);
+
+        // Next Question Button
+        document.getElementById('btnNextQuestion').addEventListener('click', function () {
+          playSound('click');
+          goNextQuestionOrFinish();
+        });
+
+        // Summary Next / Start New Tournament Button
+        document.getElementById('btnSummaryNext').addEventListener('click', function () {
+          if (!state.session) {
+            switchScreen('tournament');
+            return;
+          }
+          if (state.session.mode === 'solo') {
+            switchScreen('solo');
+          } else if (state.tournament.finished || state.tournament.turnIndex >= ROUNDS_PER_PLAYER * 2) {
+            startBrandNewTournament();
+          } else {
+            switchScreen('tournament');
+          }
+        });
+
+        // Shop Buyer Tabs & Save Profiles
+        document.getElementById('btnShopBuyer1').addEventListener('click', function () {
+          state.shopBuyer = 'p1';
+          document.getElementById('shopToast').classList.add('hidden');
+          playSound('click');
+          renderAllUI();
+        });
+        document.getElementById('btnShopBuyer2').addEventListener('click', function () {
+          state.shopBuyer = 'p2';
+          document.getElementById('shopToast').classList.add('hidden');
+          playSound('click');
+          renderAllUI();
+        });
+
+        document.getElementById('btnSaveProfiles').addEventListener('click', function () {
+          var n1 = (document.getElementById('inpName1').value || '').trim() || 'بازیکن اول';
+          var n2 = (document.getElementById('inpName2').value || '').trim() || 'بازیکن دوم';
+          state.players.p1.name = n1;
+          state.players.p2.name = n2;
+          savePlayers(state.players);
+          document.getElementById('profileSavedNote').textContent = 'نام و آواتار بازیکنان ذخیره شد.';
+          playSound('correct');
+          renderAllUI();
+        });
+
+        // Custom Question Form
+        document.getElementById('formCustomQ').addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          var cat = document.getElementById('selCustomCat').value;
+          var ans = Number(document.getElementById('selCustomAns').value) || 0;
+          var qText = (document.getElementById('inpCustomPrompt').value || '').trim();
+          var opts = [
+            (document.getElementById('inpCustomOpt0').value || '').trim(),
+            (document.getElementById('inpCustomOpt1').value || '').trim(),
+            (document.getElementById('inpCustomOpt2').value || '').trim(),
+            (document.getElementById('inpCustomOpt3').value || '').trim()
+          ];
+          var hint = (document.getElementById('inpCustomHint').value || '').trim();
+
+          if (!qText || !opts[0] || !opts[1] || !opts[2] || !opts[3]) return;
+
+          var list = loadCustomQs();
+          list.unshift({
+            id: 'custom_' + Date.now() + '_' + Math.floor(Math.random() * 10000),
+            cat: cat,
+            q: qText,
+            opts: opts,
+            ans: ans,
+            hint: hint
+          });
+          saveCustomQs(list);
+
+          this.reset();
+          document.getElementById('customFormStatus').textContent = 'سوال با موفقیت اضافه شد!';
+          playSound('correct');
+          renderCustomQuestionList();
+          renderAllUI();
+        });
+
+        // Keyboard Shortcuts (1-4 for options, Enter/Space for next question)
+        document.addEventListener('keydown', function (ev) {
+          if (state.screen !== 'quiz' || !state.session) return;
+          var k = ev.key;
+          var map = { '1': 0, '۱': 0, '2': 1, '۲': 1, '3': 2, '۳': 2, '4': 3, '۴': 3 };
+          if (!state.session.answered && Object.prototype.hasOwnProperty.call(map, k)) {
+            handleAnswer(map[k]);
+          } else if (state.session.answered && (k === 'Enter' || k === ' ')) {
+            ev.preventDefault();
+            goNextQuestionOrFinish();
+          }
+        });
+      }
+
+      function initApp() {
+        var savedTheme = 'velvet';
+        try {
+          savedTheme = localStorage.getItem(KEY_THEME) || 'velvet';
+        } catch (e) {}
+        applyTheme(savedTheme, false);
+        bindAllEvents();
+        renderAllUI();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
 </body>
 </html>
