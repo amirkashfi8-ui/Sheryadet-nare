@@ -3,15 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مسابقه سینمایی | تورنمنت دو نفره و آزمون سینما</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>مسابقه سینمایی | تورنمنت دو نفره و آزمون موضوعی</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Lalezar&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
-    /* =========================================================================
-       LIVE COLOR THEMES (CSS Custom Properties)
-       ========================================================================= */
+    /* Theme tokens for four visual modes */
     :root,
     html[data-theme="velvet"] {
       --bg: #08070d;
@@ -79,7 +76,7 @@
       margin: 0;
       padding: 0;
       min-height: 100vh;
-      font-family: 'Vazirmatn', 'Inter', Tahoma, sans-serif;
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
       background-color: var(--bg);
       color: var(--text);
       background-image:
@@ -205,6 +202,29 @@
       font-weight: 800;
     }
 
+    .avatar-chip {
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 16px;
+      line-height: 1;
+      background: rgba(15, 23, 42, 0.78);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+
+    .avatar-chip:hover {
+      border-color: var(--accent2);
+      transform: translateY(-1px);
+    }
+
+    .avatar-chip.active-avatar {
+      background: var(--accent-soft);
+      border-color: var(--accent2);
+      box-shadow: 0 0 0 1px var(--accent2);
+    }
+
     .hidden { display: none !important; }
 
     .grid-2 {
@@ -217,7 +237,6 @@
       .grid-2-mobile-1 { grid-template-columns: 1fr; }
     }
 
-    /* Topic Hub Cards */
     .hub-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
@@ -258,7 +277,6 @@
       flex-shrink: 0;
     }
 
-    /* Sub-Categories Grid */
     .cat-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -296,7 +314,6 @@
       cursor: not-allowed;
     }
 
-    /* Compact 2x2 Options Directly Beneath Question */
     .options-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -400,7 +417,6 @@
       border-color: var(--accent2);
     }
 
-    /* Corner Settings Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -433,9 +449,7 @@
 </head>
 <body>
   <div class="app-wrap">
-    <!-- =======================================================================
-         MINIMAL TOP HEADER (TITLE + NAVIGATION TABS + CORNER ⚙️ SETTINGS)
-         ======================================================================= -->
+    <!-- Top Header & Navigation -->
     <header class="panel" style="padding: 11px 14px; display: flex; flex-direction: column; gap: 10px;">
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
         <div style="display: flex; align-items: center; gap: 10px;">
@@ -469,9 +483,7 @@
       </nav>
     </header>
 
-    <!-- =======================================================================
-         SCREEN 1: 2-PLAYER 5-ROUND TURN-BASED TOURNAMENT
-         ======================================================================= -->
+    <!-- Screen 1: Two-Player Tournament Mode -->
     <section id="screen-tournament" style="display: flex; flex-direction: column; gap: 12px;">
       <div class="panel" style="padding: 14px; display: flex; flex-direction: column; gap: 11px;">
         <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
@@ -508,14 +520,12 @@
 
         <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; font-size: 12px; color: var(--muted);">
           <span>یک موضوع را انتخاب کنید تا دسته‌های مسابقه باز شوند. هر دسته فقط یک‌بار برای هر بازیکن باز است.</span>
-          <span class="num" id="bankSizeIndicator">۲۴۰ سوال بدون تکرار</span>
+          <span class="num" id="bankSizeIndicator">سوالات آماده</span>
         </div>
       </div>
 
-      <!-- Topic Hub Grid (Tournament) -->
       <div id="tourTopicHubView" class="hub-grid"></div>
 
-      <!-- Expanded 8 Cinema Sub-Categories (Tournament) -->
       <div id="tourCinemaSubView" class="hidden" style="display: flex; flex-direction: column; gap: 10px;">
         <div class="panel" style="padding: 11px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
           <div style="display: flex; align-items: center; gap: 9px;">
@@ -530,7 +540,6 @@
         <div class="cat-grid" id="tournamentCatGrid"></div>
       </div>
 
-      <!-- Expanded 5 Music Sub-Categories (Tournament) -->
       <div id="tourMusicSubView" class="hidden" style="display: flex; flex-direction: column; gap: 10px;">
         <div class="panel" style="padding: 11px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
           <div style="display: flex; align-items: center; gap: 9px;">
@@ -545,7 +554,6 @@
         <div class="cat-grid" id="tournamentMusicCatGrid"></div>
       </div>
 
-      <!-- Expanded 5 Art & Literature Sub-Categories (Tournament) -->
       <div id="tourArtSubView" class="hidden" style="display: flex; flex-direction: column; gap: 10px;">
         <div class="panel" style="padding: 11px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
           <div style="display: flex; align-items: center; gap: 9px;">
@@ -560,7 +568,6 @@
         <div class="cat-grid" id="tournamentArtCatGrid"></div>
       </div>
 
-      <!-- Expanded 5 General Knowledge Sub-Categories (Tournament) -->
       <div id="tourGkSubView" class="hidden" style="display: flex; flex-direction: column; gap: 10px;">
         <div class="panel" style="padding: 11px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
           <div style="display: flex; align-items: center; gap: 9px;">
@@ -575,7 +582,6 @@
         <div class="cat-grid" id="tournamentGkCatGrid"></div>
       </div>
 
-      <!-- Expanded 5 Iranian History & Civilization Sub-Categories (Tournament) -->
       <div id="tourHistorySubView" class="hidden" style="display: flex; flex-direction: column; gap: 10px;">
         <div class="panel" style="padding: 11px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
           <div style="display: flex; align-items: center; gap: 9px;">
@@ -590,7 +596,6 @@
         <div class="cat-grid" id="tournamentHistoryCatGrid"></div>
       </div>
 
-      <!-- Expanded 5 Sports Sub-Categories (Tournament) -->
       <div id="tourSportsSubView" class="hidden" style="display: flex; flex-direction: column; gap: 10px;">
         <div class="panel" style="padding: 11px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
           <div style="display: flex; align-items: center; gap: 9px;">
@@ -606,9 +611,7 @@
       </div>
     </section>
 
-    <!-- =======================================================================
-         SCREEN 2: SOLO QUICK PLAY
-         ======================================================================= -->
+    <!-- Screen 2: Solo Mode -->
     <section id="screen-solo" class="hidden" style="display: flex; flex-direction: column; gap: 12px;">
       <div class="panel" style="padding: 14px; display: flex; flex-direction: column; gap: 10px;">
         <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
@@ -623,10 +626,8 @@
         </div>
       </div>
 
-      <!-- Topic Hub Grid (Solo) -->
       <div id="soloTopicHubView" class="hub-grid"></div>
 
-      <!-- Expanded 8 Cinema Sub-Categories (Solo) -->
       <div id="soloCinemaSubView" class="hidden" style="display: flex; flex-direction: column; gap: 10px;">
         <div class="panel" style="padding: 11px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
           <div style="display: flex; align-items: center; gap: 9px;">
@@ -641,7 +642,6 @@
         <div class="cat-grid" id="soloCatGrid"></div>
       </div>
 
-      <!-- Expanded 5 Music Sub-Categories (Solo) -->
       <div id="soloMusicSubView" class="hidden" style="display: flex; flex-direction: column; gap: 10px;">
         <div class="panel" style="padding: 11px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
           <div style="display: flex; align-items: center; gap: 9px;">
@@ -656,7 +656,6 @@
         <div class="cat-grid" id="soloMusicCatGrid"></div>
       </div>
 
-      <!-- Expanded 5 Art & Literature Sub-Categories (Solo) -->
       <div id="soloArtSubView" class="hidden" style="display: flex; flex-direction: column; gap: 10px;">
         <div class="panel" style="padding: 11px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
           <div style="display: flex; align-items: center; gap: 9px;">
@@ -671,7 +670,6 @@
         <div class="cat-grid" id="soloArtCatGrid"></div>
       </div>
 
-      <!-- Expanded 5 General Knowledge Sub-Categories (Solo) -->
       <div id="soloGkSubView" class="hidden" style="display: flex; flex-direction: column; gap: 10px;">
         <div class="panel" style="padding: 11px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
           <div style="display: flex; align-items: center; gap: 9px;">
@@ -686,7 +684,6 @@
         <div class="cat-grid" id="soloGkCatGrid"></div>
       </div>
 
-      <!-- Expanded 5 Iranian History & Civilization Sub-Categories (Solo) -->
       <div id="soloHistorySubView" class="hidden" style="display: flex; flex-direction: column; gap: 10px;">
         <div class="panel" style="padding: 11px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
           <div style="display: flex; align-items: center; gap: 9px;">
@@ -701,7 +698,6 @@
         <div class="cat-grid" id="soloHistoryCatGrid"></div>
       </div>
 
-      <!-- Expanded 5 Sports Sub-Categories (Solo) -->
       <div id="soloSportsSubView" class="hidden" style="display: flex; flex-direction: column; gap: 10px;">
         <div class="panel" style="padding: 11px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
           <div style="display: flex; align-items: center; gap: 9px;">
@@ -717,9 +713,7 @@
       </div>
     </section>
 
-    <!-- =======================================================================
-         SCREEN 3: COMPACT 2x2 QUIZ ARENA
-         ======================================================================= -->
+    <!-- Screen 3: Active Quiz Arena -->
     <section id="screen-quiz" class="hidden" style="display: flex; flex-direction: column; gap: 10px;">
       <div class="panel" style="padding: 11px 14px; display: flex; flex-direction: column; gap: 8px;">
         <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
@@ -796,9 +790,7 @@
       </div>
     </section>
 
-    <!-- =======================================================================
-         SCREEN 4: TURN SUMMARY & FINAL TOURNAMENT REPORT
-         ======================================================================= -->
+    <!-- Screen 4: Turn & Tournament Summary -->
     <section id="screen-summary" class="hidden" style="display: flex; flex-direction: column; gap: 12px;">
       <div class="panel" style="padding: 18px; display: flex; flex-direction: column; gap: 14px; text-align: center;">
         <div style="font-size: 36px;" id="sumIcon">🎬</div>
@@ -863,9 +855,7 @@
       </div>
     </section>
 
-    <!-- =======================================================================
-         SCREEN 5: CUSTOM QUESTION CREATOR
-         ======================================================================= -->
+    <!-- Screen 5: Custom Question Creator -->
     <section id="screen-creator" class="hidden" style="display: flex; flex-direction: column; gap: 12px;">
       <div class="panel" style="padding: 15px; display: flex; flex-direction: column; gap: 12px;">
         <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
@@ -904,16 +894,16 @@
                 <option value="gk_tech">اطلاعات عمومی • تکنولوژی</option>
                 <option value="gk_space">اطلاعات عمومی • کهکشان</option>
                 <option value="gk_general">اطلاعات عمومی • عمومی</option>
-                <option value="hist_ancient">تاریخ و تمدن ایران • ایران باستان و هخامنشیان</option>
-                <option value="hist_parthian_sasanian">تاریخ و تمدن ایران • اشکانیان و ساسانیان</option>
-                <option value="hist_islamic_era">تاریخ و تمدن ایران • دوران اسلامی و حکومت‌های ایرانی</option>
-                <option value="hist_modern_iran">تاریخ و تمدن ایران • تاریخ معاصر و تحولات مدرن ایران</option>
-                <option value="hist_heritage">تاریخ و تمدن ایران • میراث، کتیبه‌ها و تمدن ایرانی</option>
-                <option value="sport_football_world">ورزش • فوتبال ملی و جام جهانی</option>
-                <option value="sport_clubs_leagues">ورزش • باشگاه‌ها و لیگ‌های معتبر</option>
-                <option value="sport_olympics">ورزش • المپیک و ورزش‌های رزمی/فردی</option>
-                <option value="sport_iran_sports">ورزش • ورزش ایران و قهرمانان</option>
-                <option value="sport_rules_terms">ورزش • قوانین، اصطلاحات و تاریخچه ورزش</option>
+                <option value="history_ancient">تاریخ و تمدن ایران • ایران باستان و هخامنشیان</option>
+                <option value="history_sassanid">تاریخ و تمدن ایران • اشکانیان و ساسانیان</option>
+                <option value="history_islamic">تاریخ و تمدن ایران • دوران اسلامی تا صفویه</option>
+                <option value="history_modern">تاریخ و تمدن ایران • قاجار تا معاصر</option>
+                <option value="history_heritage">تاریخ و تمدن ایران • میراث، بناها و شخصیت‌ها</option>
+                <option value="sports_football">ورزش • فوتبال ملی و باشگاهی</option>
+                <option value="sports_olympics">ورزش • المپیک و مدال‌آوران</option>
+                <option value="sports_combat">ورزش • کشتی، هنرهای رزمی و انفرادی</option>
+                <option value="sports_rules">ورزش • قوانین، داوری و اصطلاحات</option>
+                <option value="sports_records">ورزش • رکوردها و لحظات ماندگار</option>
               </select>
             </div>
             <div>
@@ -953,9 +943,7 @@
       </div>
     </section>
 
-    <!-- =======================================================================
-         CORNER SETTINGS MODAL (SOUND • LIVE THEMES • PROFILES • INTEGRATED SHOP)
-         ======================================================================= -->
+    <!-- Settings, Shop & Accounts Modal -->
     <div id="settingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle" onclick="if(event.target===this) window.closeSettingsModal()">
       <div class="panel modal-box">
         <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
@@ -968,11 +956,10 @@
 
         <div style="display: flex; flex-wrap: wrap; gap: 7px;">
           <button type="button" class="btn-ghost active-tab" data-stab="general" onclick="window.switchSettingsTab('general')">🔊 صدا و تم رنگی</button>
-          <button type="button" class="btn-ghost" data-stab="shop" onclick="window.switchSettingsTab('shop')">🛒 فروشگاه ابیلیتی و لقب</button>
-          <button type="button" class="btn-ghost" data-stab="accounts" onclick="window.switchSettingsTab('accounts')">👤 اکانت بازیکنان</button>
+          <button type="button" class="btn-ghost" data-stab="shop" onclick="window.switchSettingsTab('shop')">🛒 فروشگاه ابیلیتی، آواتار و لقب</button>
+          <button type="button" class="btn-ghost" data-stab="accounts" onclick="window.switchSettingsTab('accounts')">👤 اکانت و آواتار بازیکنان</button>
         </div>
 
-        <!-- Tab 1: Sound & Color Theme -->
         <div id="stab-general" style="display: flex; flex-direction: column; gap: 12px;">
           <div class="sub-box" style="padding: 13px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
             <div>
@@ -996,7 +983,6 @@
           </div>
         </div>
 
-        <!-- Tab 2: Integrated Shop -->
         <div id="stab-shop" class="hidden" style="display: flex; flex-direction: column; gap: 11px;">
           <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
             <span style="font-size: 12px; color: var(--muted);">انتخاب خریدار از کیف پول شخصی:</span>
@@ -1060,15 +1046,58 @@
               </div>
               <button type="button" class="btn-primary" onclick="window.handleShopPurchase('title3')">خرید (۳۰۰ 🪙)</button>
             </div>
+
+            <div class="sub-box" style="padding: 11px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;">
+              <div>
+                <div style="font-size: 13px; font-weight: 800;" class="accent-txt">🐉 آواتار ویژه «اژدهای آتشین»</div>
+                <div style="font-size: 11px; color: var(--muted); margin-top: 2px;">باز شدن و انتخاب آواتار 🐉 در پروفایل • ۱۲۰ سکه</div>
+              </div>
+              <button type="button" class="btn-primary" id="btnBuyAvDragon" onclick="window.handleShopPurchase('av_dragon')">خرید (۱۲۰ 🪙)</button>
+            </div>
+
+            <div class="sub-box" style="padding: 11px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;">
+              <div>
+                <div style="font-size: 13px; font-weight: 800;" class="accent-txt">🐺 آواتار ویژه «گرگ شب‌گرد»</div>
+                <div style="font-size: 11px; color: var(--muted); margin-top: 2px;">باز شدن و انتخاب آواتار 🐺 در پروفایل • ۱۴۰ سکه</div>
+              </div>
+              <button type="button" class="btn-primary" id="btnBuyAvWolf" onclick="window.handleShopPurchase('av_wolf')">خرید (۱۴۰ 🪙)</button>
+            </div>
+
+            <div class="sub-box" style="padding: 11px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;">
+              <div>
+                <div style="font-size: 13px; font-weight: 800;" class="accent-txt">🦅 آواتار ویژه «عقاب تیزبین»</div>
+                <div style="font-size: 11px; color: var(--muted); margin-top: 2px;">باز شدن و انتخاب آواتار 🦅 در پروفایل • ۱۶۰ سکه</div>
+              </div>
+              <button type="button" class="btn-primary" id="btnBuyAvEagle" onclick="window.handleShopPurchase('av_eagle')">خرید (۱۶۰ 🪙)</button>
+            </div>
+
+            <div class="sub-box" style="padding: 11px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;">
+              <div>
+                <div style="font-size: 13px; font-weight: 800;" class="accent-txt">🦁 آواتار ویژه «شیر صحنه»</div>
+                <div style="font-size: 11px; color: var(--muted); margin-top: 2px;">باز شدن و انتخاب آواتار 🦁 در پروفایل • ۲۰۰ سکه</div>
+              </div>
+              <button type="button" class="btn-primary" id="btnBuyAvLion" onclick="window.handleShopPurchase('av_lion')">خرید (۲۰۰ 🪙)</button>
+            </div>
+
+            <div class="sub-box" style="padding: 11px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;">
+              <div>
+                <div style="font-size: 13px; font-weight: 800;" class="accent-txt">👑 آواتار ویژه «تاج سلطنتی»</div>
+                <div style="font-size: 11px; color: var(--muted); margin-top: 2px;">باز شدن و انتخاب آواتار 👑 در پروفایل • ۲۵۰ سکه</div>
+              </div>
+              <button type="button" class="btn-primary" id="btnBuyAvCrown" onclick="window.handleShopPurchase('av_crown')">خرید (۲۵۰ 🪙)</button>
+            </div>
           </div>
         </div>
 
-        <!-- Tab 3: Player Profiles & Stats -->
         <div id="stab-accounts" class="hidden" style="display: flex; flex-direction: column; gap: 11px;">
           <div class="grid-2 grid-2-mobile-1">
             <div class="sub-box" style="padding: 12px; display: flex; flex-direction: column; gap: 8px;">
               <label style="font-size: 11px; color: var(--muted);">نام بازیکن اول</label>
               <input type="text" class="inp" id="inpName1" maxlength="20" />
+              <div>
+                <div style="font-size: 11px; color: var(--muted); margin-bottom: 5px;">انتخاب آواتار بازیکن اول:</div>
+                <div style="display: flex; flex-wrap: wrap; gap: 6px;" id="avatarPicker1"></div>
+              </div>
               <div style="display: flex; justify-content: space-between; font-size: 12px;" class="num">
                 <span>سکه: <strong class="accent-txt" id="statCoins1">۲۵۰</strong></span>
                 <span>برد تورنمنت: <strong style="color: #34d399;" id="statWins1">۰</strong></span>
@@ -1080,6 +1109,10 @@
             <div class="sub-box" style="padding: 12px; display: flex; flex-direction: column; gap: 8px;">
               <label style="font-size: 11px; color: var(--muted);">نام بازیکن دوم</label>
               <input type="text" class="inp" id="inpName2" maxlength="20" />
+              <div>
+                <div style="font-size: 11px; color: var(--muted); margin-bottom: 5px;">انتخاب آواتار بازیکن دوم:</div>
+                <div style="display: flex; flex-wrap: wrap; gap: 6px;" id="avatarPicker2"></div>
+              </div>
               <div style="display: flex; justify-content: space-between; font-size: 12px;" class="num">
                 <span>سکه: <strong style="color: #fda4af;" id="statCoins2">۲۵۰</strong></span>
                 <span>برد تورنمنت: <strong style="color: #34d399;" id="statWins2">۰</strong></span>
@@ -1102,16 +1135,18 @@
     (function () {
       'use strict';
 
-      // =========================================================================
-      // 1. CONSTANTS, STORAGE KEYS & PERSIAN DIGIT FORMATTER
-      // =========================================================================
+      // Game constants and storage keys
       var ROUNDS_PER_PLAYER = 5;
       var QUESTIONS_PER_TURN = 10;
-      var KEY_PLAYERS = 'cinema_trivia_players_v4';
-      var KEY_CUSTOM = 'cinema_trivia_custom_v4';
-      var KEY_HISTORY = 'cinema_trivia_history_v4';
+      var KEY_PLAYERS = 'cinema_trivia_players_v5';
+      var KEY_CUSTOM = 'cinema_trivia_custom_v5';
+      var KEY_HISTORY = 'cinema_trivia_history_v5';
       var KEY_THEME = 'cinema_trivia_theme_v3';
 
+      var FREE_AVATARS = ['🎭', '🎬', '🦊', '🦉', '🕶️', '🎩', '⚡', '🎸'];
+      var SHOP_AVATARS = ['🐉', '🐺', '🦅', '🦁', '👑'];
+
+      // Persian digit formatter
       var FA_DIGITS = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
       function toFa(val) {
         return String(val).replace(/\d/g, function (d) {
@@ -1119,7 +1154,7 @@
         });
       }
 
-      // 8 Cinema Sub-Categories
+      // Topic sub-categories
       var CATEGORIES = [
         { id: 'iran', title: 'سینمای ایران', icon: '🎞️', sec: 10, risk: false, desc: 'آثار ماندگار، کارگردانان و ستارگان سینمای ایران' },
         { id: 'world', title: 'سینمای جهان', icon: '🌍', sec: 10, risk: false, desc: 'شاهکارهای بین‌المللی، اسکار و فیلم‌های بزرگ جهان' },
@@ -1131,7 +1166,6 @@
         { id: 'risk', title: 'دوئل ریسکی', icon: '⚡', sec: 30, risk: true, desc: 'پاسخ درست +۲۵ امتیاز و پاسخ غلط -۱۵ امتیاز' }
       ];
 
-      // 5 Music Categories
       var MUSIC_CATEGORIES = [
         { id: 'music_singer_ir', title: 'خواننده این ترانه کیست؟ (ایرانی)', icon: '🎤', sec: 10, risk: false, desc: 'تشخیص خواننده ترانه‌های ماندگار و محبوب ایرانی' },
         { id: 'music_guess_song', title: 'حدس ترانه ایرانی', icon: '🎧', sec: 30, risk: false, desc: 'حدس نام ترانه‌های ایرانی از روی سرنخ، فضا و روایت' },
@@ -1140,7 +1174,6 @@
         { id: 'music_style', title: 'سبک خواننده یا موسیقی', icon: '🎹', sec: 30, risk: false, desc: 'تشخیص سبک، ژانر یا مکتب موسیقایی هنرمندان و آثار' }
       ];
 
-      // 5 Art & Literature Categories
       var ART_CATEGORIES = [
         { id: 'art_poets', title: 'شاعران و نویسندگان ایرانی', icon: '🖋️', sec: 10, risk: false, desc: 'شناخت شاعران، نویسندگان و آثار ماندگار ادبیات ایران' },
         { id: 'art_theater', title: 'تئاتر، نمایشنامه و هنرهای نمایشی', icon: '🎭', sec: 30, risk: false, desc: 'نمایشنامه‌نویسان، آثار نمایشی و اصطلاحات صحنه' },
@@ -1149,7 +1182,6 @@
         { id: 'art_terms', title: 'اصطلاحات و مکتب‌های هنری', icon: '🏛️', sec: 30, risk: false, desc: 'مکتب‌های هنری، سبک‌ها و آرایه‌های ادبی و هنری' }
       ];
 
-      // 5 General Knowledge Categories
       var GK_CATEGORIES = [
         { id: 'gk_animals', title: 'جانوران', icon: '🦁', sec: 10, risk: false, desc: 'ویژگی‌ها، زیستگاه و شگفتی‌های دنیای جانوران' },
         { id: 'gk_geo', title: 'جغرافیا', icon: '🗺️', sec: 10, risk: false, desc: 'کشورها، پایتخت‌ها، رودها، کوه‌ها و پدیده‌های جغرافیایی' },
@@ -1158,31 +1190,27 @@
         { id: 'gk_general', title: 'عمومی', icon: '🧠', sec: 30, risk: false, desc: 'دانستنی‌های متنوع علمی، تاریخی و روزمره' }
       ];
 
-      // 5 Iranian History & Civilization Categories
       var HISTORY_CATEGORIES = [
-        { id: 'hist_ancient', title: 'ایران باستان و هخامنشیان', icon: '👑', sec: 10, risk: false, desc: 'پادشاهان، پایتخت‌ها، منشور و ساختار امپراتوری باستان' },
-        { id: 'hist_parthian_sasanian', title: 'اشکانیان و ساسانیان', icon: '⚔️', sec: 10, risk: false, desc: 'دوران پارت و ساسانی، شهرسازی، هنر و رویدادهای تاریخی' },
-        { id: 'hist_islamic_era', title: 'دوران اسلامی و حکومت‌های ایرانی', icon: '🕌', sec: 30, risk: false, desc: 'سامانیان، صفاریان، آل‌بویه، غزنویان، سلجوقیان و صفویه' },
-        { id: 'hist_modern_iran', title: 'تاریخ معاصر و تحولات مدرن ایران', icon: '📜', sec: 30, risk: false, desc: 'مشروطه، تحولات اجتماعی و رویدادهای تاریخ معاصر ایران' },
-        { id: 'hist_heritage', title: 'میراث، کتیبه‌ها و تمدن ایرانی', icon: '🏺', sec: 30, risk: false, desc: 'تخت‌جمشید، بیستون، قنات، خط میخی و میراث فرهنگی' }
+        { id: 'history_ancient', title: 'ایران باستان و هخامنشیان', icon: '🏺', sec: 10, risk: false, desc: 'کوروش، داریوش، تخت‌جمشید، منشور و تمدن کهن پارس' },
+        { id: 'history_sassanid', title: 'اشکانیان و ساسانیان', icon: '🛡️', sec: 30, risk: false, desc: 'پادشاهان، فرهنگ، معماری و رویدادهای دوره اشکانی و ساسانی' },
+        { id: 'history_islamic', title: 'دوران اسلامی تا صفویه', icon: '🕌', sec: 30, risk: false, desc: 'دانشمندان، حکومت‌ها، هنر و تحولات تاریخی ایران' },
+        { id: 'history_modern', title: 'قاجار تا معاصر', icon: '📜', sec: 30, risk: false, desc: 'مشروطه، اصلاحات، روزنامه‌نگاری و تاریخ معاصر ایران' },
+        { id: 'history_heritage', title: 'میراث، بناها و شخصیت‌ها', icon: '🏛️', sec: 30, risk: false, desc: 'آثار ثبت‌شده، سازه‌های تاریخی و چهره‌های ماندگار' }
       ];
 
-      // 5 Sports Categories
       var SPORTS_CATEGORIES = [
-        { id: 'sport_football_world', title: 'فوتبال ملی و جام جهانی', icon: '🏆', sec: 10, risk: false, desc: 'قهرمانان جام جهانی، تورنمنت‌های ملی و لحظات ماندگار' },
-        { id: 'sport_clubs_leagues', title: 'باشگاه‌ها و لیگ‌های معتبر', icon: '🏟️', sec: 10, risk: false, desc: 'باشگاه‌های بزرگ جهان و ایران، لیگ قهرمانان و رقابت‌ها' },
-        { id: 'sport_olympics', title: 'المپیک و ورزش‌های رزمی/فردی', icon: '🥇', sec: 30, risk: false, desc: 'بازی‌های المپیک، دوومیدانی، شنا، کشتی، تکواندو و رشته‌های فردی' },
-        { id: 'sport_iran_sports', title: 'ورزش ایران و قهرمانان', icon: '🇮🇷', sec: 30, risk: false, desc: 'مدال‌آوران، مربیان و افتخارآفرینان ورزش ایران' },
-        { id: 'sport_rules_terms', title: 'قوانین، اصطلاحات و تاریخچه ورزش', icon: '📋', sec: 30, risk: false, desc: 'اصطلاحات تخصصی، قوانین بازی‌ها و خاستگاه رشته‌های ورزشی' }
+        { id: 'sports_football', title: 'فوتبال ملی و باشگاهی', icon: '⚽', sec: 10, risk: false, desc: 'جام جهانی، لیگ‌ها، تیم‌های ملی و باشگاه‌های مطرح' },
+        { id: 'sports_olympics', title: 'المپیک و مدال‌آوران', icon: '🏅', sec: 30, risk: false, desc: 'بازی‌های المپیک تابستانی و زمستانی و قهرمانان' },
+        { id: 'sports_combat', title: 'کشتی، هنرهای رزمی و انفرادی', icon: '🥋', sec: 30, risk: false, desc: 'کشتی آزاد و فرنگی، رزمی، تنیس، دوومیدانی و شنا' },
+        { id: 'sports_rules', title: 'قوانین، داوری و اصطلاحات', icon: '📋', sec: 30, risk: false, desc: 'قانون آفساید، وقت اضافه، کارت‌ها و اصطلاحات ورزشی' },
+        { id: 'sports_records', title: 'رکوردها و لحظات ماندگار', icon: '⏱️', sec: 30, risk: false, desc: 'رکوردهای تاریخی، فینال‌های به‌یادماندنی و آمار ورزش' }
       ];
 
       function getAllCategories() {
         return CATEGORIES.concat(MUSIC_CATEGORIES, ART_CATEGORIES, GK_CATEGORIES, HISTORY_CATEGORIES, SPORTS_CATEGORIES);
       }
 
-      // =========================================================================
-      // 2. WEB AUDIO API SOUND EFFECTS (ZERO EXTERNAL URLS)
-      // =========================================================================
+      // Web Audio sound effects synthesizer
       var soundEnabled = true;
       var audioCtx = null;
 
@@ -1242,9 +1270,7 @@
         } catch (e) {}
       }
 
-      // =========================================================================
-      // 3. BUILT-IN NON-REPEATING QUESTION BANK
-      // =========================================================================
+      // Built-in question bank across all categories
       var RAW_BANK = {
         iran: [
           ['اسکار', 'نخستین فیلم ایرانی برنده اسکار بهترین فیلم بین‌المللی کدام است؟', ['جدایی نادر از سیمین (A Separation)', 'بچه‌های آسمان (Children of Heaven)', 'فروشنده (The Salesman)', 'درباره الی (About Elly)'], 0, 'ساخته اصغر فرهادی در سال ۱۳۹۰.'],
@@ -1256,17 +1282,7 @@
           ['بیضایی', 'پسرک قهرمان فیلم «باشو، غریبه‌ی کوچک (Bashu, the Little Stranger)» اهل کجاست؟', ['جنوب ایران', 'گیلان', 'کردستان', 'آذربایجان'], 0, 'پس از جنگ از جنوب به شمال سفر می‌کند.'],
           ['اجتماعی', 'کارگردان فیلم‌های «نرگس (Nargess)» و «زیر پوست شهر (Under the Skin of the City)» کیست؟', ['رخشان بنی‌اعتماد', 'تهمینه میلانی', 'پوران درخشنده', 'مرضیه برومند'], 0, 'از پیشگامان سینمای اجتماعی ایران.'],
           ['کمدی', 'فیلم «مارمولک (The Lizard)» (۱۳۸۲) ساخته کدام کارگردان است؟', ['کمال تبریزی', 'رامبد جوان', 'مسعود اطیابی', 'داریوش مهرجویی'], 0, 'پرویز پرستویی نقش رضا مثقالی را ایفا کرد.'],
-          ['کلاسیک', 'فیلم «قیصر (Qeysar)» (۱۳۴۸) اثر کدام کارگردان است؟', ['مسعود کیمیایی', 'علی حاتمی', 'سهراب شهیدثالث', 'امیر نادری'], 0, 'یکی از نقاط عطف موج نوی سینمای ایران.'],
-          ['جشنواره', 'جایزه اصلی بخش مسابقه جشنواره فیلم فجر چه نام دارد؟', ['سیمرغ بلورین', 'نخل طلا', 'خرس طلایی', 'شیر طلایی'], 0, 'نام پرنده افسانه‌ای شاهنامه.'],
-          ['برلین', 'کدام فیلم جعفر پناهی برنده خرس طلایی جشنواره برلین ۲۰۲۰ شد؟', ['شیطان وجود ندارد (There Is No Evil)', 'تاکسی (Taxi)', 'دایره (The Circle)', 'آینه (The Mirror)'], 0, 'شامل چهار اپیزود درباره انتخاب اخلاقی.'],
-          ['معاصر', 'فیلم «متری شیش و نیم (Just 6.5)» ساخته کدام کارگردان است؟', ['سعید روستایی', 'هومن سیدی', 'اصغر فرهادی', 'مانی حقیقی'], 0, 'با بازی پیمان معادی و نوید محمدزاده.'],
-          ['بازیگری', 'شهاب حسینی برای بازی در کدام فیلم جایزه بهترین بازیگر مرد کن را برد؟', ['فروشنده (The Salesman)', 'درباره الی (About Elly)', 'جدایی نادر از سیمین (A Separation)', 'حوض نقاشی (The Painting Pool)'], 0, 'جشنواره کن سال ۲۰۱۶.'],
-          ['کمدی', 'فیلم «اجاره‌نشین‌ها (The Tenants)» (۱۳۶۵) ساخته کدام کارگردان است؟', ['داریوش مهرجویی', 'ایرج طهماسب', 'مرضیه برومند', 'سیروس الوند'], 0, 'ماجرای یک ساختمان کلنگی در حاشیه شهر.'],
-          ['دفاع مقدس', 'کارگردان فیلم «آژانس شیشه‌ای (The Glass Agency)» کیست؟', ['ابراهیم حاتمی‌کیا', 'احمدرضا درویش', 'رسول ملاقلی‌پور', 'بهروز افخمی'], 0, 'پرویز پرستویی در نقش حاج کاظم.'],
-          ['مستند', 'مستند تحسین‌شده «خانه سیاه است (The House Is Black)» اثر کیست؟', ['فروغ فرخزاد', 'سهراب شهیدثالث', 'عباس کیارستمی', 'ناصر تقوایی'], 0, 'ساخته شده در آسایشگاه باباباغی تبریز در ۱۳۴۱.'],
-          ['معاصر', 'فیلم «مغزهای کوچک زنگ‌زده (Numb)» ساخته کدام کارگردان است؟', ['هومن سیدی', 'سعید روستایی', 'پیمان معادی', 'مجید برزگر'], 0, 'محصول سال ۱۳۹۶ با بازی نوید محمدزاده.'],
-          ['درام', 'فیلم «چهارشنبه‌سوری (Fireworks Wednesday)» ساخته کدام کارگردان است؟', ['اصغر فرهادی', 'مجید مجیدی', 'کمال تبریزی', 'پرویز شهبازی'], 0, 'ماجرای یک کارگر جوان در شب چهارشنبه‌سوری.'],
-          ['کمدی', 'کارگردان فیلم «ورود آقایان ممنوع (No Men Allowed)» کیست؟', ['رامبد جوان', 'کمال تبریزی', 'برزو نیک‌نژاد', 'سعید سهیلی'], 0, 'با بازی رضا عطاران و ویشکا آسایش.']
+          ['کلاسیک', 'فیلم «قیصر (Qeysar)» (۱۳۴۸) اثر کدام کارگردان است؟', ['مسعود کیمیایی', 'علی حاتمی', 'سهراب شهیدثالث', 'امیر نادری'], 0, 'یکی از نقاط عطف موج نوی سینمای ایران.']
         ],
         world: [
           ['کارگردان', 'کارگردان فیلم «پدرخوانده (The Godfather)» (1972) کیست؟', ['فرانسیس فورد کاپولا', 'مارتین اسکورسیزی', 'استیون اسپیلبرگ', 'بیلی وایلدر'], 0, 'حماسه خانواده مافیایی کورلئونه.'],
@@ -1324,311 +1340,185 @@
           ['خواننده ایرانی', 'خواننده ترانه «کوچه‌ها» و «شانه» کیست؟', ['ابی', 'سیاوش قمیشی', 'عارف', 'مازیار'], 0, 'صاحب صدای بم و پرقدرت در ترانه ایرانی.'],
           ['خواننده ایرانی', 'خواننده تصنیف معروف «مرغ سحر» در اجرای شاخص دهه پنجاه و شصت کیست؟', ['محمدرضا شجریان', 'ایرج بسطامی', 'شهرام ناظری', 'علیرضا افتخاری'], 0, 'استاد آواز و موسیقی اصیل ایرانی.'],
           ['خواننده ایرانی', 'خواننده ترانه «یار دبستانی من» و «نیاز» کیست؟', ['فریدون فروغی', 'حبیب محبیان', 'فرهاد مهراد', 'ویگن'], 0, 'از خوانندگان ماندگار دهه پنجاه.'],
-          ['خواننده ایرانی', 'خواننده ترانه «گل سنگم» و «سوغاتی» کیست؟', ['هایده', 'مهستی', 'گوگوش', 'الهه'], 0, 'با صدایی رسا و تأثیرگذار.'],
-          ['خواننده ایرانی', 'خواننده قطعه «کولی» و «مرد تنهای شب» کیست؟', ['حبیب محبیان', 'سیاوش قمیشی', 'داریوش اقبالی', 'ستار'], 0, 'آهنگساز و خواننده ایرانی.'],
-          ['خواننده ایرانی', 'خواننده قطعه «کجایی؟» و «آهای خبردار» کیست؟', ['محسن چاوشی', 'همایون شجریان', 'علیرضا قربانی', 'محسن یگانه'], 0, 'خواننده و آهنگساز شناخته‌شده معاصر.'],
-          ['خواننده ایرانی', 'خواننده قطعه «چه بگویم» و «رفیق» با موسیقی فردین خلعتبری کیست؟', ['علیرضا قربانی', 'سالار عقیلی', 'محمد معتمدی', 'همایون شجریان'], 0, 'دارای اجرای پرکشش و احساسی.'],
-          ['خواننده ایرانی', 'خواننده قطعه «خواب‌های طلایی» با آهنگسازی تهمورس پورناظری کیست؟', ['همایون شجریان', 'محمدرضا شجریان', 'علیرضا قربانی', 'سالار عقیلی'], 0, 'خواننده موسیقی ایرانی و تلفیقی.'],
-          ['خواننده ایرانی', 'خواننده ترانه «سلطان قلب‌ها» با آهنگسازی انوشیروان روحانی کیست؟', ['عارف', 'ویگن', 'معین', 'ستار'], 0, 'از ترانه‌های خاطره‌انگیز دهه چهل و پنجاه.']
+          ['خواننده ایرانی', 'خواننده ترانه «گل سنگم» و «سوغاتی» کیست؟', ['هایده', 'مهستی', 'گوگوش', 'الهه'], 0, 'با صدایی رسا و تأثیرگذار.']
         ],
         music_guess_song: [
           ['حدس ترانه ایرانی', 'ترانه‌ای با مضمون نوستالژی زنگ مدرسه و بوی بهار که با صدای فرهاد جاودانه شد چیست؟', ['بوی عیدی', 'جمعه', 'کوچه‌های شهر', 'پرنده‌ها'], 0, 'یادآور اول مهر و بوی کاغذ رنگی.'],
           ['حدس ترانه ایرانی', 'ترانه مشهور محسن چاوشی با شعر وحشی بافقی و حسرت دیدار که با عبارت «کجایی؟» شناخته می‌شود چیست؟', ['کجایی؟', 'افسار', 'هم‌خواب', 'چشمان سیاه'], 0, 'از قطعات بسیار شناخته‌شده محسن چاوشی.'],
           ['حدس ترانه ایرانی', 'ترانه‌ای از همایون شجریان با موسیقی تهمورس پورناظری که درباره چشم‌انتظاری و سفر است چیست؟', ['خواب‌های طلایی', 'آهای خبردار', 'سلطان قلب‌ها', 'کولی'], 0, 'از آثار محبوب موسیقی ایرانی معاصر.'],
           ['حدس ترانه ایرانی', 'ترانه‌ای از رضا یزدانی که به حس‌و‌حال کوچه‌ها، باران و زندگی در پایتخت می‌پردازد چیست؟', ['تهران', 'پرنده‌ها', 'یار دبستانی', 'گل سنگم'], 0, 'با ریتم راک و روایت شهری تهران.'],
-          ['حدس ترانه ایرانی', 'ترانه ماندگار فرهاد مهراد با شعر شهیار قنبری که از سکوت و تکرار روزهای هفته می‌گوید چیست؟', ['جمعه', 'بوی عیدی', 'مرد تنها', 'کوچه‌های شهر'], 0, 'با ملودی اسفندیار منفردزاده.'],
-          ['حدس ترانه ایرانی', 'ترانه معروف سیاوش قمیشی که درباره کوچ و پرواز پرندگان در آسمان است چیست؟', ['پرنده‌ها', 'سفر', 'فرنگیس', 'غروب'], 0, 'با شعر اردلان سرفراز.'],
-          ['حدس ترانه ایرانی', 'ترانه معروف داریوش اقبالی که با شعر ایرج جنتی عطایی درباره رهایی و پرواز است چیست؟', ['رهایی', 'یاور همیشه مؤمن', 'قفس', 'فریاد'], 0, 'با آهنگسازی بابک بیات.'],
-          ['حدس ترانه ایرانی', 'ترانه معروف هایده با شعر بیژن ترقی و آهنگ انوشیروان روحانی که درباره شکستن دل و سنگ است چیست؟', ['گل سنگم', 'سوغاتی', 'ساقی', 'پاییز'], 0, 'یکی از ماندگارترین ترانه‌های ایرانی.'],
-          ['حدس ترانه ایرانی', 'تصنیف بهاری با شعر معینی کرمانشاهی و آهنگ روح‌الله خالقی که با صدای بنان جاودانه شد چیست؟', ['بهار دلنشین', 'مرغ سحر', 'وطنم', 'سرو و آینه'], 0, 'یادآور شکوفه‌های بهاری.'],
-          ['حدس ترانه ایرانی', 'قطعه معروف ایرج بسطامی با موسیقی پرویز مشکاتیان و شعر نیما یوشیج درباره شب مهتابی چیست؟', ['امشب شب مهتابه', 'بهار دلنشین', 'مرغ سحر', 'وطنم'], 0, 'از آثار شاخص موسیقی اصیل ایرانی.']
+          ['حدس ترانه ایرانی', 'ترانه ماندگار فرهاد مهراد با شعر شهیار قنبری که از سکوت و تکرار روزهای هفته می‌گوید چیست؟', ['جمعه', 'بوی عیدی', 'مرد تنها', 'کوچه‌های شهر'], 0, 'با ملودی اسفندیار منفردزاده.']
         ],
         music_film_score: [
           ['موسیقی فیلم ایرانی', 'آهنگساز موسیقی متن ماندگار فیلم «هامون (Hamoun)» (۱۳۶۸) کیست؟', ['ناصر چشم‌آذر', 'مجید انتظامی', 'حسین علیزاده', 'بابک بیات'], 0, 'خالق آلبوم و موسیقی شاخص باران عشق.'],
           ['موسیقی فیلم ایرانی', 'آهنگساز موسیقی متن فیلم «سوته‌دلان (Sooteh-Delan)» (۱۳۵۶) ساخته علی حاتمی کیست؟', ['فرهاد فخرالدینی', 'مرتضی حنانه', 'روح‌الله خالقی', 'پرویز مشکاتیان'], 0, 'با فضاسازی اصیل و حزن‌انگیز.'],
           ['موسیقی فیلم ایرانی', 'آهنگساز موسیقی متن فیلم «سنتوری (The Music Man)» با حضور پررنگ سنتور کیست؟', ['اردوان کامکار', 'محمدرضا لطفی', 'کیهان کلهر', 'پشنگ کامکار'], 0, 'نوازنده سرشناس سنتور و آهنگساز.'],
           ['موسیقی فیلم ایرانی', 'مجید انتظامی برای موسیقی متن کدام فیلم برنده سیمرغ بلورین شد؟', ['بایسیکل‌ران (The Cyclist)', 'طعم گیلاس (Taste of Cherry)', 'اجاره‌نشین‌ها (The Tenants)', 'خانه دوست کجاست؟ (Where Is the Friend’s House?)'], 0, 'ساخته محسن مخملباف در دهه ۶۰.'],
-          ['موسیقی فیلم ایرانی', 'آهنگساز موسیقی متن فیلم «جدایی نادر از سیمین (A Separation)» و «فروشنده (The Salesman)» کیست؟', ['ستار اورکی', 'ناصر چشم‌آذر', 'فرهاد فخرالدینی', 'مرتضی حنانه'], 0, 'همکاری با اصغر فرهادی.'],
-          ['موسیقی فیلم ایرانی', 'آهنگساز موسیقی متن فیلم «درباره الی (About Elly)» (۱۳۸۷) کیست؟', ['پیمان یزدانیان', 'مجید انتظامی', 'حسین علیزاده', 'اردوان کامکار'], 0, 'پیانیست و آهنگساز فیلم‌های ایرانی.'],
-          ['موسیقی فیلم ایرانی', 'حسین علیزاده موسیقی متن کدام فیلم بهمن قبادی را ساخت؟', ['لاک‌پشت‌ها هم پرواز می‌کنند (Turtles Can Fly)', 'هامون (Hamoun)', 'آژانس شیشه‌ای (The Glass Agency)', 'قیصر (Qeysar)'], 0, 'با بهره‌گیری از تار و سازهای ایرانی/کردی.'],
-          ['موسیقی فیلم ایرانی', 'آهنگساز موسیقی متن فیلم «مادر (Mother)» (۱۳۶۸) ساخته علی حاتمی کیست؟', ['کامبیز روشن‌روان', 'فرهاد فخرالدینی', 'ناصر چشم‌آذر', 'مجید انتظامی'], 0, 'همراه با فضای گرم و نوستالژیک خانه مادر.'],
-          ['موسیقی فیلم ایرانی', 'اسفندیار منفردزاده موسیقی متن کدام فیلم معروف مسعود کیمیایی را ساخت؟', ['قیصر (Qeysar) و گوزن‌ها (The Deer)', 'مادر و سوته‌دلان', 'هامون و اجاره‌نشین‌ها', 'بچه‌های آسمان و باران'], 0, 'با تم‌های ماندگار و پرتنش.'],
-          ['موسیقی فیلم ایرانی', 'آهنگساز موسیقی متن فیلم «دلشدگان (Delshodegan)» (۱۳۷۰) ساخته علی حاتمی کیست؟', ['حسین علیزاده', 'فرهاد فخرالدینی', 'مجید انتظامی', 'کامبیز روشن‌روان'], 0, 'درباره سفر گروه موسیقی ایرانی به اروپا در دوره قاجار.']
+          ['موسیقی فیلم ایرانی', 'آهنگساز موسیقی متن فیلم «جدایی نادر از سیمین (A Separation)» و «فروشنده (The Salesman)» کیست؟', ['ستار اورکی', 'ناصر چشم‌آذر', 'فرهاد فخرالدینی', 'مرتضی حنانه'], 0, 'همکاری با اصغر فرهادی.']
         ],
         music_lyrics: [
           ['ادامه متن ترانه ایرانی', 'ادامه مصرع «بوی عیدی، بوی توپ، بوی کاغذ رنگی...» چیست؟', ['بوی اسکناس تا نخورده‌ی عیدی', 'بوی باران پاییزی', 'بوی شب‌های کویر', 'بوی دریا و ساحل'], 0, 'ترانه ماندگار فرهاد مهراد.'],
           ['ادامه متن ترانه ایرانی', 'ادامه مصرع «ای ایران، ای مرز پرگهر...» در سرود ملی ایران چیست؟', ['ای خادمت همواره جان و سر', 'ای بهشت جاودان', 'ای نگین کهکشان', 'ای دیار آفتاب'], 0, 'با شعر حسین گل‌گلاب و آهنگ روح‌الله خالقی.'],
           ['ادامه متن ترانه ایرانی', 'ادامه مصرع «تو کجایی سهراب؟...» چیست؟', ['قایقت جا دارد؟', 'ستاره‌ات کو؟', 'جاده باز است؟', 'شب طولانی است؟'], 0, 'الهام‌گرفته از فضای شعر سهراب سپهری.'],
           ['ادامه متن ترانه ایرانی', 'ادامه مصرع «سلطان قلب‌ها، تویی، تویی...» چیست؟', ['در سینه‌ها، تویی، تویی', 'در آسمان، تویی، تویی', 'در کهکشان، تویی، تویی', 'در لحظه‌ها، تویی، تویی'], 0, 'ترانه معروف عارف.'],
-          ['ادامه متن ترانه ایرانی', 'ادامه مصرع «یار دبستانی من، با من و همراه منی...» چیست؟', ['چوب الف بر سر ما، بغض من و آه منی', 'در کوچه و بازار شهر', 'در فصل پاییز و بهار', 'همراه باد و باران'], 0, 'با شعر منصور تهرانی.'],
-          ['ادامه متن ترانه ایرانی', 'ادامه مصرع «مرغ سحر ناله سر کن...» چیست؟', ['داغ مرا تازه‌تر کن', 'در چمن و لاله‌زار کن', 'با دل غمگین سفر کن', 'نغمه شادی سحر کن'], 0, 'تصنیف ماندگار ملک‌الشعرای بهار.'],
-          ['ادامه متن ترانه ایرانی', 'ادامه مصرع «مرا عهدیست با جانان...» چیست؟', ['که تا جان در بدن دارم', 'که شب را تا سحر مانم', 'که دل را با تو بسپارم', 'که از یادت نخواهم رفت'], 0, 'مطلع غزل معروف سعدی.'],
-          ['ادامه متن ترانه ایرانی', 'ادامه مصرع «امشب شب مهتابه، حبیبم رو می‌خوام...» چیست؟', ['خوابم نمی‌بره امشب، که حبیبم رو می‌خوام', 'ستاره می‌درخشه، که حبیبم رو می‌خوام', 'نسیم سرد می‌یاد، که حبیبم رو می‌خوام', 'بارون آروم می‌باره، که حبیبم رو می‌خوام'], 0, 'با شعر نیما یوشیج.'],
-          ['ادامه متن ترانه ایرانی', 'ادامه مصرع «بیا تا گل برافشانیم و می در ساغر اندازیم...» چیست؟', ['فلک را سقف بشکافیم و طرحی نو دراندازیم', 'بهار آمد و گل آمد، به صحرا رو نهاده‌ایم', 'ز کوی یار می‌آید نسیم باد نوروزی', 'خوشا شیراز و وضع بی‌مثالش'], 0, 'غزل مشهور حافظ.'],
-          ['ادامه متن ترانه ایرانی', 'ادامه مصرع «بشنو از نی چون حکایت می‌کند...» چیست؟', ['وز جدایی‌ها شکایت می‌کند', 'از بهار و گل روایت می‌کند', 'قصه شب‌های دراز می‌گوید', 'نغمه شادی و مستی سر می‌دهد'], 0, 'نخستین بیت مثنوی معنوی مولانا.']
+          ['ادامه متن ترانه ایرانی', 'ادامه مصرع «یار دبستانی من، با من و همراه منی...» چیست؟', ['چوب الف بر سر ما، بغض من و آه منی', 'در کوچه و بازار شهر', 'در فصل پاییز و بهار', 'همراه باد و باران'], 0, 'با شعر منصور تهرانی.']
         ],
         music_style: [
           ['سبک موسیقی', 'سبک شاخص آثار گروه «پینک فلوید (Pink Floyd)» چیست؟', ['پراگرسیو راک و سایکدلیک راک (Progressive / Psychedelic Rock)', 'کانتری سنتی', 'رگی جامائیکایی', 'هیپ‌هاپ کلاسیک'], 0, 'با قطعات طولانی، مفهومی و آزمایشی.'],
           ['سبک موسیقی', 'باب مارلی (Bob Marley) نماد و پیشگام کدام سبک موسیقی در جهان است؟', ['رگی (Reggae)', 'بلوز دلتا', 'اپرای ایتالیایی', 'الکترونیک هاوس'], 0, 'ریشه گرفته از فرهنگ موسیقی جامائیکا.'],
           ['سبک موسیقی', 'مایلز دیویس (Miles Davis) و لویی آرمسترانگ (Louis Armstrong) از چهره‌های برجسته کدام سبک‌اند؟', ['جاز (Jazz)', 'فولک اسکاتلندی', 'متال سیمفونیک', 'دیسکو'], 0, 'بداهه‌نوازی و ریتم سوئینگ.'],
           ['سبک موسیقی', 'گروه «نیروانا (Nirvana)» با کرت کوبین نماینده برجسته کدام زیرسبک راک در دهه ۹۰ میلادی بود؟', ['گرانج (Grunge)', 'کانتری پاپ', 'دیسکو', 'باروک'], 0, 'تولد یافته در شهر سیاتل.'],
-          ['سبک موسیقی', 'ردیف، دستگاه‌ها و آواز ایرانی اساس کدام سبک موسیقی است؟', ['موسیقی اصیل و دستگاهی ایرانی', 'بلوز آمریکایی', 'فلامنکو', 'تکنو'], 0, 'مانند ماهور، همایون، نوا و شور.'],
-          ['سبک موسیقی', 'سمفونی نهم و سونات مهتاب اثر کدام آهنگساز برجسته دوره گذار کلاسیک به رمانتیک است؟', ['لودویگ فان بتهوون (Ludwig van Beethoven)', 'یوهان سباستیان باخ', 'آنتونیو ویوالدی', 'فردریک شوپن'], 0, 'آهنگساز بزرگ آلمانی.'],
-          ['سبک موسیقی', 'گروه «چارتار» در موسیقی معاصر ایران به چه ترکیبی از سبک‌ها معروف است؟', ['تلفیق موسیقی ایرانی، شعر ادبی و الکترونیک/ارکسترال', 'متال سنگین', 'بلوز سنتی', 'پانک راک'], 0, 'فضای شاعرانه و مدرن.'],
-          ['سبک موسیقی', 'در موسیقی سنتی ایرانی، «چهارمضراب» چیست؟', ['قطعه ضربی و پرریتم همراه با ساز ملودیک و تنبک', 'یک نوع ساز بادی', 'نام یک دستگاه آوازی', 'تنظیم کرال غربی'], 0, 'نشان‌دهنده مهارت ریتمیک نوازنده.'],
-          ['سبک موسیقی', 'آنتونیو ویوالدی (Antonio Vivaldi) با مجموعه کنسرتوهای «چهار فصل (The Four Seasons)» متعلق به کدام دوره است؟', ['باروک (Baroque)', 'رمانتیک', 'کلاسیک', 'مدرن'], 0, 'آهنگساز و ویولنیست ایتالیایی.'],
-          ['سبک موسیقی', 'گروه «کوئین (Queen)» توانست چه ترکیبی را در موسیقی راک محبوب کند؟', ['ترکیب راک، گلم‌راک، اپرا و هارمونی‌های چندصدایی', 'موسیقی سنتی چین', 'کانتری آکوستیک', 'موسیقی بی‌کلام مدیتیشن'], 0, 'با اجراهای زنده پرانرژی.']
+          ['سبک موسیقی', 'ردیف، دستگاه‌ها و آواز ایرانی اساس کدام سبک موسیقی است؟', ['موسیقی اصیل و دستگاهی ایرانی', 'بلوز آمریکایی', 'فلامنکو', 'تکنو'], 0, 'مانند ماهور، همایون، نوا و شور.']
         ],
         art_poets: [
           ['شعر و ادب ایران', 'سراینده مثنوی «شاهنامه» و خالق داستان‌های رستم و سهراب کیست؟', ['ابوالقاسم فردوسی', 'نظامی گنجوی', 'سعدی شیرازی', 'حافظ شیرازی'], 0, 'حماسی‌سرای بزرگ توس.'],
           ['داستان‌نویسی ایران', 'نویسنده رمان مشهور «بوف کور» کیست؟', ['صادق هدایت', 'بزرگ علوی', 'جلال آل‌احمد', 'هوشنگ گلشیری'], 0, 'از چهره‌های بنیادین داستان مدرن ایران.'],
           ['شعر معاصر', 'سراینده مجموعه شعر «صدای پای آب» و «هشت کتاب» کیست؟', ['سهراب سپهری', 'فروغ فرخزاد', 'نیما یوشیج', 'مهدی اخوان ثالث'], 0, 'شاعر و نقاش معاصر ایرانی.'],
           ['شعر معاصر', 'پدر شعر نو فارسی که قالب نیمایی را بنیان گذاشت کیست؟', ['نیما یوشیج', 'احمد شاملو', 'سهراب سپهری', 'فروغ فرخزاد'], 0, 'سراینده «افسانه» و «امشب شب مهتابه».'],
-          ['غزل فارسی', 'شاعر بزرگ شیراز که به «لسان‌الغیب» شهرت دارد کیست؟', ['حافظ شیرازی', 'سعدی شیرازی', 'مولانا', 'عطار نیشابوری'], 0, 'دیوان غزلیات او از محبوب‌ترین کتاب‌های فارسی است.'],
-          ['ادب فارسی', 'سراینده «گلستان» و «بوستان» که به «استاد سخن» معروف است کیست؟', ['سعدی شیرازی', 'حافظ شیرازی', 'جامی', 'خاقانی'], 0, 'شاعر و نویسنده قرن هفتم هجری.'],
-          ['مثنوی و عرفان', 'سراینده «مثنوی معنوی» و «دیوان شمس» کیست؟', ['جلال‌الدین محمد بلخی (مولانا)', 'عطار نیشابوری', 'سنایی غزنوی', 'فرخی سیستانی'], 0, 'عارف و شاعر بزرگ فارسی‌زبان.'],
-          ['داستان مدرن', 'نویسنده رمان بلند «کلیدر» در ادبیات معاصر ایران کیست؟', ['محمود دولت‌آبادی', 'هوشنگ گلشیری', 'سیمین دانشور', 'صادق چوبک'], 0, 'داستانی بلند درباره زندگی عشایر و روستاییان خراسان.'],
-          ['داستان مدرن', 'نویسنده رمان «سووشون» کیست؟', ['سیمین دانشور', 'پروین اعتصامی', 'فروغ فرخزاد', 'ژاله اصفهانی'], 0, 'از آثار شاخص ادبیات داستانی ایران.'],
-          ['شعر معاصر', 'سراینده «تولد دیگر» و «ایمان بیاوریم به آغاز فصل سرد» کیست؟', ['فروغ فرخزاد', 'پروین اعتصامی', 'سیمین بهبهانی', 'سهراب سپهری'], 0, 'شاعر تأثیرگذار معاصر ایران.']
+          ['غزل فارسی', 'شاعر بزرگ شیراز که به «لسان‌الغیب» شهرت دارد کیست؟', ['حافظ شیرازی', 'سعدی شیرازی', 'مولانا', 'عطار نیشابوری'], 0, 'دیوان غزلیات او از محبوب‌ترین کتاب‌های فارسی است.']
         ],
         art_theater: [
           ['نمایشنامه جهان', 'نویسنده نمایشنامه معروف «در انتظار گودو (Waiting for Godot)» کیست؟', ['ساموئل بکت (Samuel Beckett)', 'هنریک ایبسن', 'آنتون چخوف', 'آرتور میلر'], 0, 'از آثار شاخص تئاتر ابسورد.'],
           ['تئاتر ایران', 'نویسنده نمایشنامه «مرگ یزدگرد» و «سلطان مار» کیست؟', ['بهرام بیضایی', 'اکبر رادی', 'غلامحسین ساعدی', 'محمد چرمشیر'], 0, 'نمایشنامه‌نویس و کارگردان برجسته ایرانی.'],
           ['تئاتر ایران', 'اکبر رادی بیشتر به خاطر چه نوع آثاری در نمایشنامه‌نویسی ایران شناخته می‌شود؟', ['نمایشنامه‌های خانوادگی و اجتماعی معاصر', 'تراژدی‌های یونان باستان', 'اپراهای کلاسیک', 'نمایش‌های عروسکی سنتی'], 0, 'مانند «پاییز» و «در مه بخوان».'],
           ['نمایشنامه جهان', 'خالق نمایشنامه‌های «هملت (Hamlet)»، «مکبث (Macbeth)» و «اتلو (Othello)» کیست؟', ['ویلیام شکسپیر (William Shakespeare)', 'سوفوکل', 'برشت', 'مولیر'], 0, 'نمایشنامه‌نویس بزرگ انگلیسی.'],
-          ['اصطلاح صحنه', 'بخشی از صحنه تئاتر که رو به تماشاگران قرار دارد و معمولاً با قوس یا قاب مشخص می‌شود چه نام دارد؟', ['صحنه جلویی / پیش‌صحنه (Proscenium)', 'پشت‌صحنه فنی', 'انبار دکور', 'اتاق گریم'], 0, 'اصطلاح رایج در معماری سالن‌های نمایش.'],
-          ['نمایشنامه جهان', 'نویسنده نمایشنامه «باغ آلبالو (The Cherry Orchard)» و «مرغ دریایی» کیست؟', ['آنتون چخوف (Anton Chekhov)', 'هنریک ایبسن', 'آگوست استریندبرگ', 'لوئیجی پیراندلو'], 0, 'نمایشنامه‌نویس و داستان‌نویس روس.'],
-          ['تئاتر ایران', 'نمایش سنتی ایرانی که با طنز، بداهه‌پردازی و سیاه‌بازی همراه است چه نام دارد؟', ['تخت‌حوضی (سیاه‌بازی)', 'تعزیه', 'خیمه‌شب‌بازی', 'پرده خوانی'], 0, 'از گونه‌های نمایش سنتی-ایرانی.'],
-          ['نمایشنامه جهان', 'برتولت برشت (Bertolt Brecht) پایه‌گذار کدام رویکرد تئاتری شناخته می‌شود؟', ['تئاتر روایی / اپیک (Epic Theatre)', 'تئاتر کلاسیک یونان', 'پانتومیم صامت', 'کمدیا دل‌آرته'], 0, 'با تأکید بر فاصله‌گذاری و آگاهی تماشاگر.'],
-          ['نمایشنامه جهان', 'نویسنده نمایشنامه «مرگ فروشنده (Death of a Salesman)» کیست؟', ['آرتور میلر (Arthur Miller)', 'تنسی ویلیامز', 'یوجین اونیل', 'هارولد پینتر'], 0, 'نمایشنامه معروف آمریکایی.'],
-          ['اصطلاح نمایشی', 'تک‌گویی یک بازیگر در صحنه که در آن افکار و احساسات درونی شخصیت بیان می‌شود چه نام دارد؟', ['مونولوگ (Monologue)', 'دیالوگ', 'پانتومیم', 'سناریو'], 0, 'در برابر گفت‌وگوی دو یا چند نفر (دیالوگ).']
+          ['اصطلاح صحنه', 'بخشی از صحنه تئاتر که رو به تماشاگران قرار دارد چه نام دارد؟', ['صحنه جلویی / پیش‌صحنه (Proscenium)', 'پشت‌صحنه فنی', 'انبار دکور', 'اتاق گریم'], 0, 'اصطلاح رایج در معماری سالن‌های نمایش.']
         ],
         art_theme: [
           ['مضمون ادبی', 'رمانی که داستان پیرمردی ماهیگیر را در نبرد با یک نیزه‌ماهی بزرگ در دریا روایت می‌کند:', ['پیرمرد و دریا (The Old Man and the Sea)', 'موبی‌دیک (Moby-Dick)', 'جزیره گنج (Treasure Island)', 'بیگانه (The Stranger)'], 0, 'اثر ارنست همینگوی.'],
           ['مضمون منظومه', 'منظومه‌ای فارسی درباره عشق خسرو پادشاه ساسانی و شاهزاده‌ای ارمنی از نظامی گنجوی:', ['خسرو و شیرین', 'لیلی و مجنون', 'هفت‌پیکر', 'ویس و رامین'], 0, 'از منظومه‌های خمسه نظامی.'],
-          ['مضمون رمان', 'رمانی سیاسی-اجتماعی از جورج اورول درباره نظارت همه‌جانبه و اصطلاح «برادر بزرگ (Big Brother)»:', ['۱۹۸۴ (Nineteen Eighty-Four)', 'مزرعه حیوانات (Animal Farm)', 'دنیای قشنگ نو', 'فارنهایت ۴۵۱'], 0, 'رمان پادآرمانی معروف قرن بیستم.'],
-          ['مضمون رمان', 'رمانی از فئودور داستایفسکی درباره دانشجویی که به بهانه‌های فلسفی مرتکب قتل می‌شود و دچار عذاب وجدان می‌گردد:', ['جنایت و مکافات (Crime and Punishment)', 'برادران کارامازوف', 'ابله', 'شیاطین'], 0, 'شاهکار ادبیات کلاسیک روسیه.'],
-          ['مضمون رمان', 'رمانی از فرانتس کافکا درباره مردی که صبح از خواب بیدار می‌شود و خود را به شکل حشره‌ای غول‌پیکر می‌بیند:', ['مسخ (The Metamorphosis)', 'محاکمه', 'قصر', 'آمریکا'], 0, 'اثر شاخص ادبیات مدرن.'],
-          ['مضمون داستان', 'مجموعه داستان «عزاداران بیل» که فیلم «گاو» نیز بر اساس یکی از داستان‌هایش ساخته شد اثر کیست؟', ['غلامحسین ساعدی', 'صادق هدایت', 'هوشنگ گلشیری', 'بهرام صادقی'], 0, 'داستان‌هایی درباره روستای بیدگل.'],
-          ['مضمون رمان', 'رمانی از گابریل گارسیا مارکز درباره تاریخچه‌ای چندنسلی در روستای خیالی ماکوندو:', ['صد سال تنهایی (One Hundred Years of Solitude)', 'عشق در روزگار وبا', 'وقایع‌نگاری یک مرگ از پیش اعلام‌شده', 'پاییز پدرسالار'], 0, 'اثر شاخص رئالیسم جادویی.'],
-          ['مضمون منظومه', 'داستان پرندگانی که برای یافتن «سیمرغ» راهی سفری دشوار در هفت وادی می‌شوند در کدام اثر عطار آمده است؟', ['منطق‌الطیر', 'اسرارنامه', 'مصیبت‌نامه', 'تذکره‌الاولیا'], 0, 'اثر عرفانی-تمثیلی عطار نیشابوری.'],
-          ['مضمون رمان', 'رمان «شازده کوچولو (The Little Prince)» نوشته کدام نویسنده فرانسوی است؟', ['آنتوان دو سنت-اگزوپری', 'ویکتور هوگو', 'آلبر کامو', 'ژول ورن'], 0, 'داستانی شاعرانه درباره دوستی و نگاه به جهان.'],
-          ['مضمون رمان', 'رمان «بینوایان (Les Misérables)» با شخصیت ژان والژان اثر کدام نویسنده است؟', ['ویکتور هوگو (Victor Hugo)', 'الکساندر دوما', 'امیل زولا', 'گوستاو فلوبر'], 0, 'رمان بزرگ فرانسوی قرن نوزدهم.']
+          ['مضمون رمان', 'رمانی سیاسی-اجتماعی از جورج اورول درباره نظارت همه‌جانبه:', ['۱۹۸۴ (Nineteen Eighty-Four)', 'مزرعه حیوانات (Animal Farm)', 'دنیای قشنگ نو', 'فارنهایت ۴۵۱'], 0, 'رمان پادآرمانی معروف قرن بیستم.'],
+          ['مضمون رمان', 'رمانی از فئودور داستایفسکی درباره دانشجویی که به بهانه‌های فلسفی مرتکب قتل می‌شود:', ['جنایت و مکافات (Crime and Punishment)', 'برادران کارامازوف', 'ابله', 'شیاطین'], 0, 'شاهکار ادبیات کلاسیک روسیه.'],
+          ['مضمون رمان', 'رمانی از فرانتس کافکا درباره مردی که صبح به شکل حشره‌ای غول‌پیکر بیدار می‌شود:', ['مسخ (The Metamorphosis)', 'محاکمه', 'قصر', 'آمریکا'], 0, 'اثر شاخص ادبیات مدرن.']
         ],
         art_visual: [
           ['هنرهای تجسمی', 'خالق تابلوی مشهور «شب پرستاره (The Starry Night)» کیست؟', ['ونسان ون گوگ (Vincent van Gogh)', 'کلود مونه', 'پابلو پیکاسو', 'سالوادور دالی'], 0, 'نقاش پست‌امپرسیونیست هلندی.'],
           ['تجسمی ایران', 'بنیان‌گذار سبک «سقاخانه» و خالق مجسمه‌های «هیچ» در هنر معاصر ایران کیست؟', ['پرویز تناولی', 'سهراب سپهری', 'حسین زنده‌رودی', 'بهمن محصص'], 0, 'مجسمه‌ساز و نقاش برجسته ایرانی.'],
           ['نقاشی کلاسیک', 'خالق تابلوی «مونالیزا (Mona Lisa)» و «شام آخر (The Last Supper)» کیست؟', ['لئوناردو داوینچی (Leonardo da Vinci)', 'میکل‌آنجلو', 'رافائل', 'رامبرانت'], 0, 'هنرمند همه‌فن‌حریف دوره رنسانس.'],
           ['نقاشی مدرن', 'خالق تابلوی «گرنیکا (Guernica)» و از بنیان‌گذاران کوبیسم کیست؟', ['پابلو پیکاسو (Pablo Picasso)', 'سالوادور دالی', 'هانری ماتیس', 'رنه ماگریت'], 0, 'نقاش اسپانیایی قرن بیستم.'],
-          ['سوررئالیسم', 'نقاش سوررئالیست اسپانیایی که به خاطر ساعت‌های نرم و ذوب‌شده در تابلوی «تداوم حافظه» معروف است کیست؟', ['سالوادور دالی (Salvador Dalí)', 'فریدا کالو', 'مارک شاگال', 'خوان میرو'], 0, 'از چهره‌های شاخص سوررئالیسم.'],
-          ['نقاشی ایران', 'نقاش بزرگ مکتب صفویه و نگارگری ایرانی که به «سلطان نقاشان» ملقب شد کیست؟', ['کمال‌الدین بهزاد', 'محمود فرشچیان', 'رضا عباسی', 'حسین بهزاد'], 0, 'استاد برجسته نگارگری ایرانی.'],
-          ['نگارگری معاصر', 'نگارگر معاصر ایرانی که با آثاری چون «عصر عاشورا» و «ضامن آهو» شناخته می‌شود کیست؟', ['محمود فرشچیان', 'پرویز تناولی', 'سهراب سپهری', 'صادق تبریزی'], 0, 'از چهره‌های شاخص هنر نگارگری معاصر.'],
-          ['مجسمه‌سازی', 'مجسمه‌ساز مشهور فرانسوی خالق تندیس «متفکر (The Thinker)» کیست؟', ['آگوست رودن (Auguste Rodin)', 'دوناتلو', 'میکل‌آنجلو', 'برنینی'], 0, 'مجسمه‌ساز برجسته مدرن.'],
-          ['معماری و هنر', 'طراح بنای مشهور «فالینگ‌واتر (Fallingwater)» و معمار سرشناس آمریکایی کیست؟', ['فرانک لوید رایت (Frank Lloyd Wright)', 'لو کوربوزیه', 'آنتونی گائودی', 'زها حدید'], 0, 'معمار پیشگام معماری ارگانیک.'],
-          ['تجسمی جهان', 'نقاش مکزیکی که به خاطر خودنگاره‌های صریح و رنگ‌های زنده شناخته می‌شود کیست؟', ['فریدا کالو (Frida Kahlo)', 'جورجیا اوکیف', 'تامارا دو لمپیکا', 'مری کاسات'], 0, 'هنرمند برجسته مکزیکی.']
+          ['سوررئالیسم', 'نقاش سوررئالیست اسپانیایی خالق تابلوی «تداوم حافظه» کیست؟', ['سالوادور دالی (Salvador Dalí)', 'فریدا کالو', 'مارک شاگال', 'خوان میرو'], 0, 'از چهره‌های شاخص سوررئالیسم.']
         ],
         art_terms: [
           ['مکتب هنری', 'سبک نقاشی که بر ثبت لحظه و بازی نور و رنگ در فضای باز تمرکز دارد چه نام دارد؟', ['امپرسیونیسم (Impressionism)', 'کوبیسم (Cubism)', 'سوررئالیسم (Surrealism)', 'رئالیسم (Realism)'], 0, 'با چهره‌هایی چون کلود مونه و رنوار.'],
           ['آرایه ادبی', 'نسبت دادن صفات و رفتارهای انسانی به اشیا یا طبیعت در شعر چه آرایه‌ای است؟', ['تشخیص (جان‌بخشی)', 'جناس تام', 'تضاد', 'تلمیح'], 0, 'مانند «ابر می‌گرید» یا «باد نجوا می‌کند».'],
-          ['مکتب هنری', 'مکتبی که تلاش می‌کند سوژه را از زوایای گوناگون هندسی و احجام شکسته‌شده به تصویر بکشد چیست؟', ['کوبیسم (Cubism)', 'رمانتیسم', 'باروک', 'مینیمالیسم'], 0, 'همراه با پابلو پیکاسو و ژرژ براک.'],
-          ['آرایه ادبی', 'اشاره کوتاه شاعر یا نویسنده به یک داستان، شخصیت تاریخی یا اسطوره‌ای چه نام دارد؟', ['تلمیح', 'ایهام', 'کنایه', 'مبالغه'], 0, 'مانند اشاره به داستان جمشید یا خسرو و شیرین.'],
-          ['مکتب هنری', 'مکتبی که بر ناخودآگاه، رویا و تصاویر فراواقعی و شگفت‌انگیز تأکید می‌کند چیست؟', ['سوررئالیسم (Surrealism)', 'رئالیسم', 'کلاسیسیسم', 'فوتوریسم'], 0, 'فراتر از واقع‌گرایی منطقی روزمره.'],
-          ['اصطلاح ادبی', 'سخنی که دارای دو معنا باشد؛ یک معنای نزدیک و ظاهری و یک معنای دور و عمیق‌تر چه نام دارد؟', ['ایهام', 'تضاد', 'لف و نشر', 'حسن تعلیل'], 0, 'از آرایه‌های ظریف و پرکاربرد شعر فارسی.'],
-          ['اصطلاح ادبی', 'آوردن دو یا چند واژه متضاد در کلام برای برجسته‌سازی معنا چه آرایه‌ای است؟', ['تضاد (طباق)', 'تلمیح', 'ارسال المثل', 'مراعات نظیر'], 0, 'مانند شب و روز یا خنده و گریه.'],
-          ['مکتب هنری', 'رویکردی هنری که بر سادگی، حذف عناصر اضافه و استفاده از فرم‌های پایه تأکید دارد چیست؟', ['مینیمالیسم (Minimalism)', 'باروک', 'روکوکو', 'اکسپرسیونیسم'], 0, 'شعار معروف «کم‌تر، بیش‌تر است».'],
-          ['اصطلاح ادبی', 'به‌کار بردن یک ضرب‌المثل یا سخن حکمت‌آمیز مشهور در شعر یا نثر چه آرایه‌ای است؟', ['ارسال المثل', 'تشبیه', 'مجاز', 'کنایه'], 0, 'تقویت استدلال و زیبایی کلام.'],
-          ['اصطلاح هنری', 'تضاد شدید میان روشنایی و تاریکی در نقاشی برای ایجاد عمق و درام چه نام دارد؟', ['کروسکیورو / سایه‌روشن (Chiaroscuro)', 'آبرنگ', 'پاستل', 'کلاژ'], 0, 'بسیار رایج در آثار رامبرانت و کاراواجو.']
+          ['مکتب هنری', 'مکتبی که سوژه را از زوایای گوناگون هندسی و احجام شکسته‌شده تصویر می‌کند چیست؟', ['کوبیسم (Cubism)', 'رمانتیسم', 'باروک', 'مینیمالیسم'], 0, 'همراه با پابلو پیکاسو و ژرژ براک.'],
+          ['آرایه ادبی', 'اشاره کوتاه شاعر یا نویسنده به یک داستان یا شخصیت اسطوره‌ای چه نام دارد؟', ['تلمیح', 'ایهام', 'کنایه', 'مبالغه'], 0, 'مانند اشاره به داستان جمشید یا خسرو و شیرین.'],
+          ['مکتب هنری', 'مکتبی که بر ناخودآگاه، رویا و تصاویر فراواقعی تأکید می‌کند چیست؟', ['سوررئالیسم (Surrealism)', 'رئالیسم', 'کلاسیسیسم', 'فوتوریسم'], 0, 'فراتر از واقع‌گرایی منطقی روزمره.']
         ],
         gk_animals: [
           ['جانوران', 'سریع‌ترین پستاندار خشکی در جهان کدام جانور است؟', ['یوزپلنگ (Cheetah)', 'شیر', 'آهوی تامسون', 'اسب اصیل'], 0, 'می‌تواند در مدت کوتاهی به سرعت بسیار بالا برسد.'],
           ['جانوران', 'بزرگ‌ترین جانور کره زمین که تاکنون زیسته کدام است؟', ['نهنگ آبی (Blue Whale)', 'فیل آفریقایی', 'کوسه نهنگ', 'کرگدن سفید'], 0, 'پستاندار دریایی عظیم‌الجثه.'],
           ['جانوران', 'تنها پستاندار کاملاً قادر به پرواز مداوم کدام جانور است؟', ['خفاش', 'سنجاب پرنده', 'لمور پرنده', 'پنگوئن'], 0, 'دارای بال‌های غشایی است.'],
           ['جانوران', 'کدام پرنده بزرگ پرواز نمی‌کند و سریع‌ترین دونده در میان پرندگان است؟', ['شترمرغ', 'پنگوئن امپراتور', 'کیوی', 'آلباتروس'], 0, 'زیستگاه اصلی آن دشت‌های آفریقاست.'],
-          ['جانوران', 'خوابیدن اختاپوس‌ها به چه شکلی انجام می‌شود؟', ['چرخه‌های کوتاه و پراکنده با تغییر رنگ پوست', 'خواب زمستانی شش‌ماهه زیر یخ', 'خواب ایستاده روی شاخه', 'بیدار ماندن همیشگی'], 0, 'از بی‌مهرگان بسیار باهوش دریایی است.'],
-          ['جانوران', 'کدام جانور در خشکی بزرگ‌ترین جثه را در میان پستانداران امروزی دارد؟', ['فیل بوته‌زار آفریقایی', 'کرگدن هندی', 'اسب آبی', 'زرافه'], 0, 'دارای خرطوم و گوش‌های بزرگ است.'],
-          ['جانوران', 'کدام جانور خشکی بلندترین گردن را در جهان دارد؟', ['زرافه', 'شتر', 'شترمرغ', 'کوالا'], 0, 'به برگ‌های بلند درختان دسترسی دارد.'],
-          ['جانوران', 'پنگوئن‌ها بومی کدام نیم‌کره زمین هستند؟', ['بیشتر در نیم‌کره جنوبی (مانند قطب جنوب)', 'فقط قطب شمال', 'صحرای آفریقا', 'جنگل‌های آمازون'], 0, 'پرندگانی آبزی و ماهر در شنا.'],
-          ['جانوران', 'کدام جانور کوچک با جهش‌های بلند و گوش‌های کشیده شناخته می‌شود؟', ['خرگوش', 'موش صحرایی', 'همستر', 'جوجه‌تیغی'], 0, 'گیاه‌خوار و دارای پاهای عقب قدرتمند.'],
-          ['جانوران', 'دلفین‌ها برای جهت‌یابی و یافتن طعمه در آب از چه قابلیتی استفاده می‌کنند؟', ['پژواک‌یابی صوتی (Echolocation)', 'حس بویایی در هوا', 'بینایی مادون‌قرمز', 'مغناطیس زمین'], 0, 'ارسال امواج صوتی و دریافت بازتاب آن‌ها.']
+          ['جانوران', 'کدام جانور در خشکی بزرگ‌ترین جثه را در میان پستانداران امروزی دارد؟', ['فیل بوته‌زار آفریقایی', 'کرگدن هندی', 'اسب آبی', 'زرافه'], 0, 'دارای خرطوم و گوش‌های بزرگ است.']
         ],
         gk_geo: [
           ['جغرافیا', 'طولانی‌ترین رودخانه جهان کدام است؟', ['نیل', 'آمازون', 'یانگ‌تسه', 'دانوب'], 0, 'در شمال‌شرق آفریقا جریان دارد.'],
           ['جغرافیا', 'پایتخت کشور استرالیا کدام شهر است؟', ['کانبرا', 'سیدنی', 'ملبورن', 'بریزبن'], 0, 'برخلاف تصور رایج، سیدنی پایتخت آن نیست.'],
           ['جغرافیا', 'بزرگ‌ترین اقیانوس کره زمین کدام است؟', ['اقیانوس آرام', 'اقیانوس اطلس', 'اقیانوس هند', 'اقیانوس منجمد جنوبی'], 0, 'حدود یک‌سوم سطح زمین را می‌پوشاند.'],
           ['جغرافیا', 'بلندترین قله روی سطح زمین کدام است؟', ['اورست', 'کی‌تو (K2)', 'دماوند', 'کلیمانجارو'], 0, 'در رشته‌کوه هیمالیا قرار دارد.'],
-          ['جغرافیا', 'بزرگ‌ترین کشور جهان از نظر مساحت کدام است؟', ['روسیه', 'کانادا', 'چین', 'ایالات متحده'], 0, 'گسترده در اوراسیا.'],
-          ['جغرافیا', 'تنگه هرمز آب‌های خلیج فارس را به کدام پهنه آبی متصل می‌کند؟', ['دریای عمان', 'دریای خزر', 'دریای سیاه', 'دریای سرخ'], 0, 'از مسیرهای مهم کشتیرانی جهان است.'],
-          ['جغرافیا', 'کشور ژاپن از نظر جغرافیایی چه ساختاری دارد؟', ['مجمع‌الجزایر', 'صحرای خشک بدون ساحل', 'کشور محصور در خشکی', 'یک جزیره واحد کوچک'], 0, 'شامل جزایر اصلی مانند هونشو و هوکایدو.'],
-          ['جغرافیا', 'بزرگ‌ترین دریاچه یا پهنه آبی محصور در خشکی جهان کدام است؟', ['دریای خزر', 'دریاچه بایکال', 'دریاچه ویکتوریا', 'دریای مرده'], 0, 'در شمال ایران قرار دارد.'],
-          ['جغرافیا', 'پایتخت کشور کانادا کدام شهر است؟', ['اتاوا', 'تورنتو', 'ونکوور', 'مونترال'], 0, 'در استان انتاریو واقع شده است.'],
-          ['جغرافیا', 'خط استوا زمین را به چه بخش‌هایی تقسیم می‌کند؟', ['نیم‌کره شمالی و نیم‌کره جنوبی', 'نیم‌کره شرقی و غربی', 'قطب شمال و قطب جنوب', 'مناطق معتدل'], 0, 'در عرض جغرافیایی صفر درجه قرار دارد.']
+          ['جغرافیا', 'بزرگ‌ترین کشور جهان از نظر مساحت کدام است؟', ['روسیه', 'کانادا', 'چین', 'ایالات متحده'], 0, 'گسترده در اوراسیا.']
         ],
         gk_tech: [
           ['تکنولوژی', 'قطعه اصلی پردازش دستورات در رایانه که به آن مغز پردازنده نیز می‌گویند چیست؟', ['واحد پردازش مرکزی (CPU)', 'حافظه موقت (RAM)', 'کارت شبکه', 'نمایشگر'], 0, 'اجرای دستورالعمل‌های برنامه‌ها.'],
           ['تکنولوژی', 'پروتکل امن انتقال ابرمتن در وب که ارتباط را رمزنگاری می‌کند چیست؟', ['HTTPS', 'HTTP', 'FTP', 'Telnet'], 0, 'با نماد قفل در مرورگرها همراه است.'],
-          ['تکنولوژی', 'حافظه‌ای که داده‌های در حال استفاده را با سرعت بالا نگه می‌دارد و با قطع برق خالی می‌شود چیست؟', ['حافظه دسترسی تصادفی (RAM)', 'حافظه SSD', 'دیسک نوری', 'فلش خاموش'], 0, 'حافظه فرار سیستم.'],
+          ['تکنولوژی', 'حافظه‌ای که داده‌های در حال استفاده را با سرعت بالا نگه می‌دارد چیست؟', ['حافظه دسترسی تصادفی (RAM)', 'حافظه SSD', 'دیسک نوری', 'فلش خاموش'], 0, 'حافظه فرار سیستم.'],
           ['تکنولوژی', 'در شبکه‌های رایانه‌ای، مخفف Wi-Fi به چه چیزی اشاره دارد؟', ['شبکه بی‌سیم محلی (Wireless Fidelity)', 'کابل فیبر نوری', 'پردازنده گرافیکی', 'سیستم عامل'], 0, 'اتصال بی‌سیم دستگاه‌ها به شبکه و اینترنت.'],
-          ['تکنولوژی', 'کدام زبان نشانه‌گذاری ساختار اصلی صفحات وب را می‌سازد؟', ['HTML', 'SQL', 'MP3', 'PNG'], 0, 'همراه با CSS و JavaScript در مرورگرها.'],
-          ['تکنولوژی', 'فناوری ذخیره اطلاعات در سرورهای راه دور از طریق اینترنت چه نام دارد؟', ['رایانش ابری (Cloud Computing)', 'چاپگر سوزنی', 'فلاپی‌دیسک', 'مودم دایل‌آپ'], 0, 'دسترسی از راه دور به فایل‌ها و سرویس‌ها.'],
-          ['تکنولوژی', 'احراز هویت دومرحله‌ای (2FA) چه مزیتی برای امنیت حساب‌ها ایجاد می‌کند؟', ['نیاز به لایه تایید دوم علاوه بر رمز عبور', 'حذف کامل رمز عبور', 'افزایش حجم هارد', 'تغییر سرعت اینترنت'], 0, 'کاهش خطر سوءاستفاده در صورت لو رفتن رمز.'],
-          ['تکنولوژی', 'واحد اندازه‌گیری فرکانس پردازنده‌ها و سیگنال‌ها چیست؟', ['هرتز (Hz)', 'وات (W)', 'اهم (Ohm)', 'لوکس (Lux)'], 0, 'مانند گیگاهرتز (GHz).'],
-          ['تکنولوژی', 'کدام قطعه وظیفه تولید و رندر کردن تصاویر سه‌بعدی و گرافیکی را در رایانه بر عهده دارد؟', ['پردازنده گرافیکی (GPU)', 'منبع تغذیه', 'کارت صدا', 'مادربرد'], 0, 'مهم در بازی‌ها و پردازش موازی.'],
-          ['تکنولوژی', 'فرمت باز و رایج تبادل داده متنی ساخت‌یافته در وب که با `{}` و `[]` نوشته می‌شود چیست؟', ['JSON', 'WAV', 'BMP', 'EXE'], 0, 'بسیار رایج در APIها و ذخیره تنظیمات.']
+          ['تکنولوژی', 'کدام زبان نشانه‌گذاری ساختار اصلی صفحات وب را می‌سازد؟', ['HTML', 'SQL', 'MP3', 'PNG'], 0, 'همراه با CSS و JavaScript در مرورگرها.']
         ],
         gk_space: [
           ['کهکشان', 'بزرگ‌ترین سیاره منظومه شمسی کدام است؟', ['مشتری (Jupiter)', 'زحل (Saturn)', 'اورانوس (Uranus)', 'نپتون (Neptune)'], 0, 'غول گازی بزرگ منظومه شمسی.'],
           ['کهکشان', 'کهکشان محل قرارگیری منظومه شمسی ما چه نام دارد؟', ['راه شیری (Milky Way)', 'آندرومدا', 'مثلث', 'سومبررو'], 0, 'کهکشانی مارپیچی میله‌ای.'],
-          ['کهکشان', 'کدام سیاره منظومه شمسی به دلیل وجود اکسید آهن در خاکش به «سیاره سرخ» معروف است؟', ['مریخ (Mars)', 'زهره', 'عطارد', 'نپتون'], 0, 'چهارمین سیاره از خورشید.'],
-          ['کهکشان', 'کدام سیاره منظومه شمسی به داشتن حلقه‌های یخی و سنگی درخشان و گسترده مشهور است؟', ['زحل (Saturn)', 'عطارد', 'مریخ', 'زهره'], 0, 'ششمین سیاره از خورشید.'],
-          ['کهکشان', 'نزدیک‌ترین سیاره به خورشید در منظومه شمسی کدام است؟', ['عطارد (Mercury)', 'زهره', 'زمین', 'مریخ'], 0, 'دارای کوتاه‌ترین مدار گردش به دور خورشید.'],
-          ['کهکشان', 'داغ‌ترین سیاره منظومه شمسی به دلیل جو متراکم و اثر گلخانه‌ای شدید کدام است؟', ['زهره (Venus)', 'عطارد', 'مریخ', 'نپتون'], 0, 'دومین سیاره از خورشید.'],
-          ['کهکشان', 'منطقه‌ای در فضا که گرانش آن آن‌قدر زیاد است که حتی نور هم نمی‌تواند از آن بگریزد چه نام دارد؟', ['سیاه‌چاله (Black Hole)', 'سحابی', 'شهاب‌سنگ', 'خوشه باز'], 0, 'با افق رویداد تعریف می‌شود.'],
-          ['کهکشان', 'میانگین زمان رسیدن نور خورشید به زمین حدود چقدر است؟', ['حدود ۸ دقیقه', 'حدود ۸ ثانیه', 'حدود ۸ ساعت', 'حدود ۸ روز'], 0, 'با توجه به فاصله حدود ۱۵۰ میلیون کیلومتری.'],
-          ['کهکشان', 'نخستین انسان‌هایی که روی سطح ماه فرود آمدند در قالب کدام برنامه فضایی ناسا بودند؟', ['آپولو (Apollo 11)', 'جمینای', 'مرکوری', 'آرتمیس ۱'], 0, 'در سال ۱۹۶۹ میلادی.'],
-          ['کهکشان', 'ابرهای عظیم گاز و غبار میان‌ستاره‌ای که محل تولد ستارگان نیز می‌توانند باشند چه نام دارند؟', ['سحابی (Nebula)', 'سیارک', 'دنباله‌دار', 'شهاب'], 0, 'مانند سحابی شکارچی.']
+          ['کهکشان', 'کدام سیاره منظومه شمسی به «سیاره سرخ» معروف است؟', ['مریخ (Mars)', 'زهره', 'عطارد', 'نپتون'], 0, 'چهارمین سیاره از خورشید.'],
+          ['کهکشان', 'کدام سیاره منظومه شمسی به حلقه‌های یخی و سنگی درخشان مشهور است؟', ['زحل (Saturn)', 'عطارد', 'مریخ', 'زهره'], 0, 'ششمین سیاره از خورشید.'],
+          ['کهکشان', 'نزدیک‌ترین سیاره به خورشید در منظومه شمسی کدام است؟', ['عطارد (Mercury)', 'زهره', 'زمین', 'مریخ'], 0, 'دارای کوتاه‌ترین مدار گردش به دور خورشید.']
         ],
         gk_general: [
           ['دانستنی عمومی', 'واحد اندازه‌گیری مقاومت الکتریکی در سیستم بین‌المللی چیست؟', ['اهم (Ohm)', 'ولت (Volt)', 'آمپر (Ampere)', 'وات (Watt)'], 0, 'با نماد یونانی امگا نمایش داده می‌شود.'],
           ['دانستنی عمومی', 'کدام گاز بیشترین درصد حجمی جو زمین را تشکیل می‌دهد؟', ['نیتروژن (حدود ۷۸ درصد)', 'اکسیژن', 'آرگون', 'کربن دی‌اکسید'], 0, 'پس از آن اکسیژن حدود ۲۱ درصد است.'],
           ['دانستنی عمومی', 'در جدول تناوبی عناصر، نماد شیمیایی طلا چیست؟', ['Au', 'Ag', 'Fe', 'Cu'], 0, 'برگرفته از واژه لاتین Aurum.'],
           ['دانستنی عمومی', 'کدام عضو بدن انسان خون را در رگ‌ها پمپاژ می‌کند؟', ['قلب', 'شش‌ها', 'کلیه‌ها', 'معده'], 0, 'عضو عضلانی مرکزی دستگاه گردش خون.'],
-          ['دانستنی عمومی', 'نقطه جوش آب خالص در فشار استاندارد سطح دریا چند درجه سانتی‌گراد است؟', ['۱۰۰ درجه سانتی‌گراد', '۹۰ درجه سانتی‌گراد', '۸۰ درجه سانتی‌گراد', '۱۲۰ درجه سانتی‌گراد'], 0, 'و نقطه انجماد آن صفر درجه سانتی‌گراد است.'],
-          ['دانستنی عمومی', 'واحد اندازه‌گیری شدت روشنایی روی یک سطح چیست؟', ['لوکس (Lux)', 'دسی‌بل', 'کلوین', 'پاسکال'], 0, 'شدت نور فرودی بر واحد سطح.'],
-          ['دانستنی عمومی', 'کدام فلز در دمای معمولی اتاق به صورت مایع است؟', ['جیوه (Hg)', 'آهن', 'مس', 'آلومینیوم'], 0, 'تنها فلز مایع در شرایط استاندارد دما و فشار.'],
-          ['دانستنی عمومی', 'فرایند تبدیل مستقیم جامد به گاز بدون عبور از حالت مایع چه نام دارد؟', ['تصعید (Sublimation)', 'تبخیر', 'انجماد', 'میعان'], 0, 'مانند یخ خشک در دمای اتاق.'],
-          ['دانستنی عمومی', 'بزرگ‌ترین اندام بیرونی بدن انسان کدام است؟', ['پوست', 'کبد', 'ریه', 'طحال'], 0, 'نخستین سد محافظتی بدن در برابر محیط بیرون.'],
-          ['دانستنی عمومی', 'چند ضلع در یک شش‌ضلعی منتظم وجود دارد؟', ['۶ ضلع', '۵ ضلع', '۷ ضلع', '۸ ضلع'], 0, 'هر زاویه داخلی آن ۱۲۰ درجه است.']
+          ['دانستنی عمومی', 'نقطه جوش آب خالص در فشار استاندارد سطح دریا چند درجه سانتی‌گراد است؟', ['۱۰۰ درجه سانتی‌گراد', '۹۰ درجه سانتی‌گراد', '۸۰ درجه سانتی‌گراد', '۱۲۰ درجه سانتی‌گراد'], 0, 'و نقطه انجماد آن صفر درجه سانتی‌گراد است.']
         ],
-        hist_ancient: [
-          ['ایران باستان', 'بنیان‌گذار شاهنشاهی هخامنشی که پاسارگاد را به عنوان پایتخت برگزید کیست؟', ['کوروش بزرگ', 'داریوش بزرگ', 'خشایارشا', 'کمبوجیه'], 0, 'در قرن ششم پیش از میلاد حکومت را بنیان نهاد.'],
-          ['ایران باستان', 'در دوران هخامنشی، پایتخت تشریفاتی و بهاره که ساخت آن در زمان داریوش بزرگ آغاز شد کدام است؟', ['تخت‌جمشید (پارسه)', 'شوش', 'همدان (هگمتانه)', 'بابل'], 0, 'در دشت مرودشت در استان فارس قرار دارد.'],
-          ['ایران باستان', 'استوانه گلی معروف به «منشور کوروش» در کجا کشف شد؟', ['بابل', 'پاسارگاد', 'شوش', 'تخت‌جمشید'], 0, 'پس از فتح بابل توسط کوروش بزرگ نگاشته شد.'],
-          ['ایران باستان', 'راه شاهی هخامنشی چه شهرهایی را به هم متصل می‌کرد؟', ['شوش تا سارد', 'تخت‌جمشید تا ری', 'همدان تا مرو', 'اصفهان تا شیراز'], 0, 'راهی ارتباطی و تجاری مهم در امپراتوری هخامنشی.'],
-          ['ایران باستان', 'واحد پول رایج و مشهور طلا در دوران هخامنشی که با نقش کماندار شناخته می‌شود چه نام داشت؟', ['دریک (Daric)', 'درهم', 'دینار', 'اشرفی'], 0, 'سکه طلای استاندارد در دوره هخامنشی.'],
-          ['ایران باستان', 'کدام پادشاه هخامنشی برای نخستین بار به حفر کانال میان رود نیل و دریای سرخ اقدام کرد؟', ['داریوش بزرگ', 'کوروش بزرگ', 'اردشیر یکم', 'خشایارشا'], 0, 'برای گسترش بازرگانی دریایی در غرب.'],
-          ['ایران باستان', '«ساتراپ» در نظام اداری هخامنشی به چه معنا بود؟', ['والی یا فرماندار یک استان (شهربانی)', 'فرمانده ناوگان دریایی', 'معمار کاخ‌های سلطنتی', 'کاتب کتیبه‌ها'], 0, 'امپراتوری به چند شهربانی (ساتراپی) تقسیم می‌شد.'],
-          ['ایران باستان', 'پایتخت تابستانی و ییلاقی مادها و بعدها یکی از پایتخت‌های هخامنشی کدام شهر بود؟', ['همدان (هگمتانه)', 'شوش', 'پاسارگاد', 'استخر'], 0, 'در دامنه کوه الوند قرار دارد.'],
-          ['ایران باستان', 'مادها پیش از تشکیل شاهنشاهی هخامنشی در کدام منطقه قدرت یافتند؟', ['غرب و شمال‌غرب ایران', 'جنوب‌شرق ایران', 'سواحل خزر', 'خراسان بزرگ'], 0, 'با مرکزیت هگمتانه در زمان دیااکو و هووخشتره.'],
-          ['ایران باستان', 'خط رایج در کتیبه‌های رسمی سلطنتی هخامنشی چه نوع خطی بود؟', ['خط میخی', 'خط پهلوی کتیبه‌ای', 'خط اوستایی', 'خط نستعلیق'], 0, 'به سه زبان پارسی باستان، ایلامی و بابلی نوشته می‌شد.']
+        history_ancient: [
+          ['ایران باستان', 'بنیان‌گذار شاهنشاهی هخامنشی که منشور حقوق بشر به نام او ثبت شده کیست؟', ['کوروش بزرگ', 'داریوش بزرگ', 'خشایارشا', 'کمبوجیه'], 0, 'پاسارگاد آرامگاه اوست.'],
+          ['هخامنشیان', 'مجموعه کاخ‌های تشریفاتی هخامنشی که در استان فارس قرار دارد چه نام دارد؟', ['تخت‌جمشید (پارسه)', 'شوش', 'اکباتان', 'تیسفون'], 0, 'ساخته شده در دوران داریوش بزرگ و جانشینانش.'],
+          ['ایران باستان', 'پایتخت مادها در دوران باستان کدام شهر بود؟', ['هگمتانه (اکباتان)', 'شوش', 'استخر', 'ری'], 0, 'در همدان امروزی قرار دارد.'],
+          ['هخامنشیان', 'کدام پادشاه هخامنشی کانال ارتباطی میان دریای سرخ و نیل را احداث یا تکمیل کرد؟', ['داریوش بزرگ', 'کوروش کوچک', 'اردشیر اول', 'خشایارشا'], 0, 'هم‌زمان با ساخت کاخ شوش و تخت‌جمشید.'],
+          ['ایران باستان', 'جشن باستانی «مهرگان» در آغاز کدام فصل برگزار می‌شد؟', ['پاییز', 'بهار', 'تابستان', 'زمستان'], 0, 'از جشن‌های کهن ایرانی در کنار نوروز.']
         ],
-        hist_parthian_sasanian: [
-          ['اشکانیان و ساسانیان', 'بنیان‌گذار سلسله اشکانی (پارت‌ها) که در قرن سوم پیش از میلاد قیام کرد کیست؟', ['اشک یکم (ارشک)', 'مهرداد یکم', 'اردوان پنجم', 'بلاش یکم'], 0, 'آغازگر دوران حدوداً پانصدساله اشکانیان.'],
-          ['اشکانیان و ساسانیان', 'در نبرد معروف «حران» (۵۳ پیش از میلاد)، سپاه اشکانی به فرماندهی سورنا کدام سردار رومی را شکست داد؟', ['کراسوس (Crassus)', 'ژولیوس سزار', 'پومپه', 'مارک آنتونی'], 0, 'از پیروزی‌های برجسته نظامی اشکانیان برابر روم.'],
-          ['اشکانیان و ساسانیان', 'بنیان‌گذار شاهنشاهی ساسانی که پس از شکست اردوان پنجم به قدرت رسید کیست؟', ['اردشیر بابکان', 'شاپور یکم', 'خسرو انوشیروان', 'بهرام گور'], 0, 'در سال ۲۲۴ میلادی سلسله ساسانی را بنیان گذاشت.'],
-          ['اشکانیان و ساسانیان', 'پایتخت زمستانی و اصلی شاهنشاهی ساسانی در بین‌النهرین کدام شهر بود؟', ['تیسفون (مدائن)', 'اصطخر', 'بیشاپور', 'ری'], 0, 'در کنار رود دجله قرار داشت.'],
-          ['اشکانیان و ساسانیان', 'کدام پادشاه ساسانی به دلیل اصلاحات اداری و مالیاتی به «انوشیروان» (روانِ جاوید) شهرت یافت؟', ['خسرو یکم', 'شاپور دوم', 'یزدگرد سوم', 'قباد یکم'], 0, 'در قرن ششم میلادی حکومت کرد.'],
-          ['اشکانیان و ساسانیان', 'مرکز علمی و پزشکی مشهور دوره ساسانی در خوزستان چه نام داشت؟', ['گندی‌شاپور', 'تخت سلیمان', 'طاق بستان', 'نیشابور'], 0, 'محل گردهمایی دانشمندان ایرانی، یونانی و هندی.'],
-          ['اشکانیان و ساسانیان', 'مجموعه نقش‌برجسته‌ها و طاق‌های سنگی معروف دوره ساسانی در نزدیکی کرمانشاه چه نام دارد؟', ['طاق بستان', 'نقش رستم', 'بیستون', 'پاسارگاد'], 0, 'شامل طاق بزرگ، طاق کوچک و نقش شکارگاه.'],
-          ['اشکانیان و ساسانیان', 'بنای آتشکده و مجموعه تاریخی ساسانی در استان آذربایجان غربی که در فهرست یونسکو ثبت شده چیست؟', ['تخت سلیمان', 'آتشکده آذرگشسب', 'کاخ سروش', 'ارگ بم'], 0, 'یکی از مهم‌ترین مراکز آیینی و سلطنتی ساسانی.'],
-          ['اشکانیان و ساسانیان', 'شاپور یکم ساسانی برای بزرگداشت پیروزی خود بر امپراتوران روم، شهری را در نزدیکی کازرون بنا نهاد که چه نام داشت؟', ['بیشاپور', 'سلوقیه', 'نیشابور', 'دماوند'], 0, 'دارای نقش‌برجسته‌های متعدد پیروزی ساسانیان.'],
-          ['اشکانیان و ساسانیان', 'پایان رسمی شاهنشاهی ساسانی در قرن هفتم میلادی در زمان کدام پادشاه رخ داد؟', ['یزدگرد سوم', 'خسرو پرویز', 'بهرام چوبین', 'قباد دوم'], 0, 'آخرین شهریار ساسانی.']
+        history_sassanid: [
+          ['ساسانیان', 'بنیان‌گذار سلسله ساسانی که از پارس برخاست که بود؟', ['اردشیر بابکان', 'شاپور اول', 'خسرو انوشیروان', 'بهرام گور'], 0, 'در سال ۲۲۴ میلادی قدرت گرفت.'],
+          ['ساسانیان', 'طاق بزرگ و مشهور به جا مانده از دوره ساسانی در نزدیکی بغداد چه نام دارد؟', ['طاق کسری (ایوان مدائن)', 'طاق بستان', 'پل خواجو', 'چهل‌ستون'], 0, 'از شاهکارهای معماری ساسانی.'],
+          ['ساسانیان', 'مرکز علمی و پزشکی مشهور دوره ساسانی در خوزستان چه نام داشت؟', ['گندی‌شاپور', 'نیشابور', 'مرو', 'بلخ'], 0, 'محل گردهمایی دانشمندان و پزشکان.'],
+          ['اشکانیان', 'سلسله اشکانی چند قرن بر بخش بزرگی از ایران حکومت کرد؟', ['حدود پنج قرن (حدود ۴۷۶ سال)', 'حدود یک قرن', 'حدود هشتاد سال', 'حدود پنجاه سال'], 0, 'از حدود ۲۴۷ پیش از میلاد تا ۲۲۴ میلادی.'],
+          ['ساسانیان', 'نقش‌برجسته‌های صخره‌ای تاق‌بستان در کدام شهر قرار دارند؟', ['کرمانشاه', 'یزد', 'اصفهان', 'شیراز'], 0, 'یادگار دوران ساسانی.']
         ],
-        hist_islamic_era: [
-          ['دوران اسلامی', 'سلسله ایرانی‌تبار سامانیان کدام شهر را به عنوان پایتخت برگزیدند و به رونق زبان فارسی کمک کردند؟', ['بخارا', 'شیراز', 'تبریز', 'همدان'], 0, 'در خراسان و ماوراءالنهر حکومت می‌کردند.'],
-          ['دوران اسلامی', 'بنیان‌گذار سلسله صفاریان در سیستان که دستور داد شعر فارسی در دربارش خوانده شود کیست؟', ['یعقوب لیث صفاری', 'اسماعیل سامانی', 'عضدالدوله دیلمی', 'شاه اسماعیل'], 0, 'از نخستین حاکمان مستقل ایرانی پس از اسلام.'],
-          ['دوران اسلامی', 'کدام سلسله ایرانی در قرن چهارم هجری بر بخش‌های وسیعی از غرب و جنوب ایران و عراق حکومت می‌کرد؟', ['آل بویه (بوییان)', 'طاهریان', 'غوریان', 'خوارزمشاهیان'], 0, 'عضدالدوله دیلمی از حاکمان شاخص این خاندان بود.'],
-          ['دوران اسلامی', 'بنیان‌گذار سلسله صفویه که مذهب رسمی کشور را تشیع اعلام کرد و اصفهان را بعدها به اوج رساند کیست؟', ['شاه اسماعیل یکم', 'شاه عباس بزرگ', 'شاه طهماسب', 'نادرشاه افشار'], 0, 'در سال ۹۰۷ هجری قمری (۱۵۰۱ میلادی) به سلطنت رسید.'],
-          ['دوران اسلامی', 'کدام پادشاه صفوی پایتخت را به اصفهان منتقل کرد و میدان نقش جهان و عمارت‌های آن را ساخت؟', ['شاه عباس یکم', 'شاه سلطان حسین', 'شاه اسماعیل دوم', 'شاه عباس دوم'], 0, 'دوره اوج هنر و معماری صفویه.'],
-          ['دوران اسلامی', 'رصدخانه مشهور مراغه در دوره ایلخانان به سرپرستی کدام دانشمند ایرانی ساخته شد؟', ['خواجه نصیرالدین طوسی', 'ابوریحان بیرونی', 'ابن سینا', 'عمر خیام'], 0, 'یکی از مهم‌ترین مراکز نجومی تاریخ اسلام و ایران.'],
-          ['دوران اسلامی', 'کدام حکومت ایرانی در خراسان در قرن سوم هجری پیش از سامانیان و صفاریان به قدرت رسید؟', ['طاهریان', 'زندیه', 'قاجاریه', 'افشاریه'], 0, 'با مرکزیت نیشابور.'],
-          ['دوران اسلامی', 'در دوره زندیه به رهبری کریم‌خان زند، کدام شهر به عنوان مرکز حکومت انتخاب شد و به «وکیل‌الرعایا» معروف شد؟', ['شیراز', 'قزوین', 'مشهد', 'کرمان'], 0, 'بناهایی چون ارگ کریم‌خان و بازار وکیل در آن ساخته شد.'],
-          ['دوران اسلامی', 'نادرشاه افشار پس از برچیدن بساط صفویه، در کدام شهر به عنوان پادشاه تاج‌گذاری کرد؟', ['دشت مغان', 'اصفهان', 'تبریز', 'تهران'], 0, 'در سال ۱۱۴۸ هجری قمری.'],
-          ['دوران اسلامی', 'دانشمند و فیلسوف بزرگ ایرانی دوران اسلامی که «قانون در طب» و «شفاء» را نوشت کیست؟', ['ابن سینا (بوعلی سینا)', 'زکریای رازی', 'ابوریحان بیرونی', 'خواجه نظام‌الملک'], 0, 'پزشک و فیلسوف نامدار ایرانی.']
+        history_islamic: [
+          ['دوران اسلامی', 'دانشمند بزرگ ایرانی خالق «قانون در طب» و «شفا» کیست؟', ['ابن سینا (بوعلی سینا)', 'ابوریحان بیرونی', 'محمد بن زکریای رازی', 'خواجه نصیرالدین طوسی'], 0, 'پزشک و فیلسوف نامدار ایرانی.'],
+          ['دانشمندان ایران', 'دانشمند همه‌فن‌حریف ایرانی که در نجوم، ریاضیات و جغرافیا آثار ماندگار دارد کیست؟', ['ابوریحان بیرونی', 'ابن مقفع', 'نظام‌الملک', 'عمر خیام'], 0, 'نویسنده «آثار الباقیه» و «التفهیم».'],
+          ['صفویه', 'اصفهان در دوران پادشاهی کدام شاه صفوی به اوج شکوه و پایتختی رسید؟', ['شاه عباس اول', 'شاه اسماعیل اول', 'شاه طهماسب', 'شاه سلطان حسین'], 0, 'میدان نقش جهان یادگار این دوره است.'],
+          ['دوران اسلامی', 'پزشک و شیمیدان بزرگ ایرانی که کتاب «الحاوی» را نگاشت کیست؟', ['محمد بن زکریای رازی', 'ابوریحان بیرونی', 'فارابی', 'غزالی'], 0, 'از پیشگامان پزشکی و شیمی.'],
+          ['علم و ادب', 'رصدخانه مشهور مراغه به سرپرستی کدام دانشمند ساخته شد؟', ['خواجه نصیرالدین طوسی', 'عمر خیام', 'ابوعلی سینا', 'قطب‌الدین شیرازی'], 0, 'مرکز مهم نجوم و ریاضیات.']
         ],
-        hist_modern_iran: [
-          ['تاریخ معاصر ایران', 'فرمان مشروطیت در دوره قاجار در چه سالی صادر شد؟', ['۱۲۸۵ هجری شمسی', '۱۲۷۵ هجری شمسی', '۱۲۹۹ هجری شمسی', '۱۳۲۰ هجری شمسی'], 0, 'نقطه عطفی در تاریخ حقوقی و سیاسی معاصر ایران.'],
-          ['تاریخ معاصر ایران', 'نخستین روزنامه چاپ‌شده در ایران که توسط میرزا صالح شیرازی منتشر شد چه نام داشت؟', ['کاغذ اخبار', 'حبل‌المتین', 'صور اسرافیل', 'شرق'], 0, 'آغازگر مطبوعات در ایران.'],
-          ['تاریخ معاصر ایران', 'در جریان نهضت ملی شدن صنعت نفت ایران، قانون ملی شدن نفت در چه سالی به تصویب رسید؟', ['۱۲۲۹ شمسی / ۱۳۲۹ شمسی (اسفند ۱۳۲۹)', '۱۳۰۴ شمسی', '۱۳۴۲ شمسی', '۱۳۵۷ شمسی'], 0, 'در اسفند ۱۳۲۹ هجری شمسی.'],
-          ['تاریخ معاصر ایران', 'تاسیس دانشگاه تهران به عنوان نخستین دانشگاه مدرن ایران در چه سالی انجام شد؟', ['۱۳۱۳ هجری شمسی', '۱۲۹۰ شمسی', '۱۳۲۵ شمسی', '۱۳۵۰ شمسی'], 0, 'در اردیبهشت ۱۳۱۳ شمسی.'],
-          ['تاریخ معاصر ایران', 'نخستین راه‌آهن سراسری ایران که جنوب را به شمال وصل می‌کرد در چه سالی به بهره‌برداری کامل رسید؟', ['۱۳۱۷ هجری شمسی', '۱۲۹۵ شمسی', '۱۳۳۰ شمسی', '۱۳۴۵ شمسی'], 0, 'از بندر شاهپور (امام خمینی) تا بندر شاه (بندر ترکمن).'],
-          ['تاریخ معاصر ایران', 'دارالفنون در دوره ناصرالدین‌شاه قاجار با ابتکار چه کسی تاسیس شد؟', ['امیرکبیر', 'قائم‌مقام فراهانی', 'سپهدار اعظم', 'مصدق‌السلطنه'], 0, 'مرکز آموزش علوم و فنون جدید در تهران.'],
-          ['تاریخ معاصر ایران', 'نخستین تلگراف در ایران در زمان کدام پادشاه قاجار راه‌اندازی شد؟', ['ناصرالدین‌شاه قاجار', 'محمدشاه قاجار', 'فتحعلی‌شاه قاجار', 'مظفرالدین‌شاه قاجار'], 0, 'آغاز ارتباطات تلگرافی در ایران.'],
-          ['تاریخ معاصر ایران', 'انجمن آثار ملی ایران که نقش مهمی در حفظ و شناساندن بناها و آرامگاه‌های بزرگان فرهنگ و ادب داشت در چه سالی تاسیس شد؟', ['۱۳۰۱ هجری شمسی', '۱۲۷۰ هجری شمسی', '۱۳۳۵ هجری شمسی', '۱۳۵۵ هجری شمسی'], 0, 'با هدف صیانت از میراث فرهنگی و تاریخی.'],
-          ['تاریخ معاصر ایران', 'در تاریخ مطبوعات مشروطه، روزنامه طنز و انتقادی «صور اسرافیل» به مدیریت چه کسی منتشر می‌شد؟', ['میرزا جهانگیرخان صوراسرافیل', 'ادیب الممالک', 'ملک‌الشعرای بهار', 'دهخدا'], 0, 'با همکاری قلمی علی‌اکبر دهخدا.'],
-          ['تاریخ معاصر ایران', 'پایتخت ایران در دوره قاجار و پس از آن کدام شهر بوده است؟', ['تهران', 'قزوین', 'تبریز', 'اصفهان'], 0, 'از زمان آقامحمدخان قاجار به عنوان پایتخت انتخاب شد.']
+        history_modern: [
+          ['تاریخ معاصر', 'فرمان مشروطیت در دوره کدام پادشاه قاجار امضا شد؟', ['مظفرالدین شاه قاجار', 'ناصرالدین شاه قاجار', 'محمدعلی شاه قاجار', 'فتحعلی شاه قاجار'], 0, 'در مرداد ۱۲۸۵ خورشیدی.'],
+          ['مطبوعات ایران', 'نخستین روزنامه در ایران به دستور امیرکبیر در دوره ناصرالدین شاه چه نام داشت؟', ['وقایع اتفاقیه', 'حبل‌المتین', 'صور اسرافیل', 'ایران نو'], 0, 'در سال ۱۲۶۷ قمری منتشر شد.'],
+          ['تاریخ معاصر', 'بنیان‌گذار مدرسه دارالفنون در تهران که بود؟', ['امیرکبیر (میرزا تقی‌خان فراهانی)', 'قائم‌مقام فراهانی', 'سپهدار تنکابنی', 'مصدق'], 0, 'در سال ۱۲۳۰ خورشیدی گشایش یافت.'],
+          ['تاریخ معاصر', 'قانون ملی شدن صنعت نفت ایران در چه سالی به تصویب رسید؟', ['۱۲۲۹ خورشیدی (۱۳۲۹ خورشیدی)', '۱۳۲۹ خورشیدی', '۱۳۲۰ خورشیدی', '۱۳۵۷ خورشیدی'], 0, 'با رهبری دکتر محمد مصدق و همراهی نهضت ملی.'],
+          ['تاریخ معاصر', 'راه‌آهن سراسری ایران در چه دهه‌ای به بهره‌برداری کامل رسید؟', ['دهه ۱۳۱۰ خورشیدی (۱۳۱۷)', 'دهه ۱۲۸۰ خورشیدی', 'دهه ۱۳۴۰ خورشیدی', 'دهه ۱۳۶۰ خورشیدی'], 0, 'اتصال شمال به جنوب کشور.']
         ],
-        hist_heritage: [
-          ['میراث و تمدن ایران', 'کتیبه عظیم و چندزبانه دوره داریوش بزرگ که به رمزگشایی خط میخی کمک کرد در کجا قرار دارد؟', ['کوه بیستون (کرمانشاه)', 'نقش رستم', 'پاسارگاد', 'شوش'], 0, 'در مسیر باستانی همدان به کرمانشاه.'],
-          ['میراث و تمدن ایران', 'نظام سنتی و مهندسی انتقال آب زیرزمینی در ایران باستان که در فهرست میراث جهانی ثبت شده چیست؟', ['قنات (کاریز)', 'آسیاب بادی', 'بادگیر', 'یخچال خشتی'], 0, 'استفاده هوشمندانه از شیب زمین و آب‌های زیرزمینی.'],
-          ['میراث و تمدن ایران', 'در مجموعه «نقش رستم» در استان فارس، آرامگاه صخره‌ای کدام پادشاهان هخامنشی قرار دارد؟', ['داریوش بزرگ، خشایارشا، اردشیر یکم و داریوش دوم', 'کوروش بزرگ و کمبوجیه', 'اردشیر دوم و اردشیر سوم', 'خشایارشا و داریوش سوم'], 0, 'در دل صخره کنده شده‌اند.'],
-          ['میراث و تمدن ایران', 'مجموعه تاریخی و بازار سرپوشیده و میدان بزرگ ثبت‌شده در فهرست یونسکو در اصفهان چه نام دارد؟', ['میدان نقش جهان', 'میدان حسن‌آباد', 'میدان توپخانه', 'میدان ارگ'], 0, 'از شاهکارهای معماری و شهرسازی دوره صفویه.'],
-          ['میراث و تمدن ایران', 'بنای تاریخی «برج گنبد قابوس» در استان گلستان مربوط به کدام دوره است؟', ['قرن چهارم و پنجم هجری (زیاریان)', 'دوره هخامنشی', 'دوره ساسانی', 'دوره قاجار'], 0, 'بلندترین برج آجری تمام‌تاریخی جهان.'],
-          ['میراث و تمدن ایران', 'تک‌گیاه و نماد باستانی و اسطوره‌ای که در کتیبه‌ها و نقوش ایرانی دیده می‌شود چیست؟', ['سرو (سرو کاشمر / سرو ناز)', 'بید مجنون', 'نخل خرما', 'چنار'], 0, 'نماد آزادگی و سرسبزی در فرهنگ و هنر ایرانی.'],
-          ['میراث و تمدن ایران', 'سازه‌های آبی تاریخی و آسیاب‌های سنتی که در فهرست یونسکو ثبت شده‌اند در کدام شهر قرار دارند؟', ['شوشتر', 'یزد', 'بندرعباس', 'زاهدان'], 0, 'سیستم پیچیده آبیاری و هدایت رودخانه کارون.'],
-          ['میراث و تمدن ایران', 'شهر تاریخی و خشتی بزرگی در استان کرمان که بخشی از آن در اثر زلزله آسیب دید و در میراث جهانی ثبت شد چیست؟', ['ارگ بم', 'ارگ علیشاه', 'دژ بابک', 'قلعه فلک‌الافلاک'], 0, 'از بزرگ‌ترین بناهای خشتی جهان.'],
-          ['میراث و تمدن ایران', 'در «منشور کوروش»، چه اصلی درباره آزادی دین و بازگشت مردم تبعیدی به سرزمینشان دیده می‌شود؟', ['احترام به باورها و نیایشگاه‌های اقوام و بازگرداندن تندیس‌ها و مردم', 'ممنوعیت مطلق تجارت خارجی', 'تغییر زبان همه اقوام به یک زبان', 'تخریب شهرهای فتح‌شده'], 0, 'از نکات شناخته‌شده متن استوانه کوروش.'],
-          ['میراث و تمدن ایران', 'مجموعه باغ‌های ایرانی ثبت‌شده در یونسکو (مانند باغ فین کاشان و باغ شازده ماهان) چه ویژگی شاخصی دارند؟', ['طراحی هندسی منظم، جریان آب و هم‌نشینی معماری با طبیعت', 'ساخته‌شده تنها با سنگ‌های مرمر سیاه', 'فاقد پوشش گیاهی دائمی', 'ساخته‌شده روی آب‌های آزاد دریا'], 0, 'الگوی باغ‌سازی ایرانی بر پایه آب و سایه.']
+        history_heritage: [
+          ['میراث تاریخی', 'میدان نقش جهان و سی‌و‌سه‌پل در کدام شهر تاریخی ایران قرار دارند؟', ['اصفهان', 'شیراز', 'یزد', 'تبریز'], 0, 'از مراکز مهم معماری ایرانی-اسلامی.'],
+          ['میراث تاریخی', 'بادگیرهای بلند و بافت خشتی تاریخی در کدام شهر ایران بسیار شاخص‌اند؟', ['یزد', 'رشت', 'اهواز', 'بندرعباس'], 0, 'ثبت‌شده در میراث جهانی یونسکو.'],
+          ['میراث تاریخی', 'آرامگاه حافظ و سعدی در کدام شهر قرار دارد؟', ['شیراز', 'کاشان', 'مشهد', 'قزوین'], 0, 'شهر شعر و ادب فارسی.'],
+          ['میراث تاریخی', 'سازه‌های آبی تاریخی شوشتر در کدام استان ایران واقع شده‌اند؟', ['خوزستان', 'فارس', 'کرمان', 'گیلان'], 0, 'از شاهکارهای مهندسی آب باستان تا اسلامی.'],
+          ['میراث تاریخی', 'گنبد سلطانیه با گنبد آجری عظیم در کدام استان قرار دارد؟', ['زنجان', 'اردبیل', 'همدان', 'قزوین'], 0, 'از بناهای شاخص دوره ایلخانی.']
         ],
-        sport_football_world: [
-          ['فوتبال ملی و جام جهانی', 'کدام تیم ملی بیشترین تعداد قهرمانی در تاریخ جام جهانی فوتبال مردان را دارد؟', ['برزیل', 'آلمان', 'ایتالیا', 'آرژانتین'], 0, 'با ۵ عنوان قهرمانی.'],
-          ['فوتبال ملی و جام جهانی', 'نخستین دوره جام جهانی فوتبال در چه سالی و در کدام کشور برگزار شد؟', ['۱۹۳۰ در اروگوئه', '۱۹۵۰ در برزیل', '۱۹۳۴ در ایتالیا', '۱۹۲۶ در سوئیس'], 0, 'اروگوئه نخستین قهرمان این رقابت‌ها شد.'],
-          ['فوتبال ملی و جام جهانی', 'کدام بازیکن در تاریخ جام جهانی فوتبال بیشترین گل زده را در مجموع ادوار دارد؟', ['میروسلاو کلوزه (Miroslav Klose)', 'رونالدو نازاریو', 'گرد مولر', 'ژوست فونتن'], 0, 'با ۱۶ گل زده در جام‌های جهانی.'],
-          ['فوتبال ملی و جام جهانی', 'تیم ملی فوتبال آرژانتین در جام جهانی ۲۰۲۲ قطر در ضربات پنالتی کدام تیم را شکست داد و قهرمان شد؟', ['فرانسه', 'کرواسی', 'مراکش', 'هلند'], 0, 'سومین قهرمانی آرژانتین در جام جهانی.'],
-          ['فوتبال ملی و جام جهانی', 'کدام کشور میزبان جام جهانی فوتبال ۲۰۱۸ بود که فرانسه در آن قهرمان شد؟', ['روسیه', 'برزیل', 'آفریقای جنوبی', 'کره‌جنوبی'], 0, 'فرانسه در فینال کرواسی را شکست داد.'],
-          ['فوتبال ملی و جام جهانی', 'کدام بازیکن با زدن ۱۳ گل در تنها یک دوره جام جهانی (۱۹۵۸) رکورددار گل‌زنی در یک تورنمنت است؟', ['ژوست فونتن (Just Fontaine)', 'پله', 'لیونل مسی', 'کیلیان امباپه'], 0, 'مهاجم تیم ملی فرانسه در جام جهانی ۱۹۵۸.'],
-          ['فوتبال ملی و جام جهانی', 'تیم ملی فوتبال اسپانیا در کدام سال نخستین و تنها قهرمانی خود در جام جهانی را به دست آورد؟', ['۲۰۱۰', '۲۰۰۶', '۲۰۱۴', '۱۹۹۸'], 0, 'با گل آندرس اینیستا در وقت اضافه برابر هلند.'],
-          ['فوتبال ملی و جام جهانی', 'رقابت‌های قهرمانی ملت‌های اروپا (یورو) هر چند سال یک‌بار برگزار می‌شود؟', ['هر ۴ سال یک‌بار', 'هر ۲ سال یک‌بار', 'هر سال', 'هر ۶ سال یک‌بار'], 0, 'معتبرترین تورنمنت ملی قاره اروپا.'],
-          ['فوتبال ملی و جام جهانی', 'پله (Pelé) با تیم ملی برزیل چند بار قهرمان جام جهانی شد؟', ['۳ بار (۱۹۵۸، ۱۹۶۲، ۱۹۷۰)', '۲ بار', '۴ بار', '۱ بار'], 0, 'تنها بازیکنی که ۳ بار جام جهانی را بالای سر برد.'],
-          ['فوتبال ملی و جام جهانی', 'تیم ملی فوتبال ایتالیا چند بار قهرمان جام جهانی شده است؟', ['۴ بار', '۳ بار', '۵ بار', '۲ بار'], 0, 'در سال‌های ۱۹۳۴، ۱۹۳۸، ۱۹۸۲ و ۲۰۰۶.']
+        sports_football: [
+          ['فوتبال جهان', 'تیم ملی فوتبال کدام کشور بیشترین قهرمانی جام جهانی را دارد؟', ['برزیل (۵ قهرمانی)', 'آلمان', 'ایتالیا', 'آرژانتین'], 0, 'با پنج ستاره قهرمانی در تاریخ جام جهانی.'],
+          ['فوتبال ایران', 'تیم ملی فوتبال ایران نخستین بار در جام جهانی کدام سال شرکت کرد؟', ['۱۹۷۸ آرژانتین', '۱۹۹۸ فرانسه', '۲۰۰۶ آلمان', '۲۰۱۴ برزیل'], 0, 'همراه با گل به‌یادماندنی ایرج دانایی‌فرد.'],
+          ['فوتبال اروپا', 'کدام باشگاه بیشترین عنوان قهرمانی لیگ قهرمانان اروپا را در تاریخ دارد؟', ['رئال مادرید', 'آث میلان', 'بایرن مونیخ', 'لیورپول'], 0, 'باشگاه اسپانیایی پرافتخار در اروپا.'],
+          ['فوتبال ملی', 'جام ملت‌های آسیا هر چند سال یک‌بار برگزار می‌شود؟', ['هر ۴ سال یک‌بار', 'هر ۲ سال یک‌بار', 'هر ۶ سال یک‌بار', 'هر سال'], 0, 'معتبرترین تورنمنت ملی فوتبال در قاره آسیا.'],
+          ['فوتبال جهان', 'در فوتبال، خطای درون محوطه جریمه تیم مدافع چه حکمی در پی دارد؟', ['ضربه پنالتی', 'ضربه دروازه', 'کرنر', 'پرتاب اوت'], 0, 'از نقطه ۱۱ متری دروازه نواخته می‌شود.']
         ],
-        sport_clubs_leagues: [
-          ['باشگاه‌ها و لیگ‌ها', 'کدام باشگاه بیشترین عنوان قهرمانی در لیگ قهرمانان اروپا را در تاریخ دارد؟', ['رئال مادرید (Real Madrid)', 'آث میلان', 'بایرن مونیخ', 'لیورپول'], 0, 'رکورددار قهرمانی در این رقابت‌ها.'],
-          ['باشگاه‌ها و لیگ‌ها', 'لقب معروف باشگاه منچستر یونایتد چیست؟', ['شیاطین سرخ (Red Devils)', 'توپچی‌ها', 'آبی‌های لندن', 'قرمزهای آنفیلد'], 0, 'ورزشگاه خانگی آن اولدترافورد است.'],
-          ['باشگاه‌ها و لیگ‌ها', 'ورزشگاه خانگی باشگاه بارسلونا چه نام دارد؟', ['اسپاتیفای نوکمپ (Spotify Camp Nou)', 'سانتیاگو برنابئو', 'سن‌سیرو', 'آلیانز آرنا'], 0, 'یکی از بزرگ‌ترین ورزشگاه‌های فوتبال جهان.'],
-          ['باشگاه‌ها و لیگ‌ها', 'لیگ برتر فوتبال انگلیس به کدام نام شناخته می‌شود؟', ['Premier League', 'La Liga', 'Serie A', 'Bundesliga'], 0, 'رقابت باشگاهی سطح اول فوتبال انگلستان.'],
-          ['باشگاه‌ها و لیگ‌ها', 'بایرن مونیخ در لیگ فوتبال کدام کشور رقابت می‌کند؟', ['آلمان (بوندس‌لیگا)', 'فرانسه', 'اسپانیا', 'هلند'], 0, 'از پرافتخارترین باشگاه‌های آلمان و اروپا.'],
-          ['باشگاه‌ها و لیگ‌ها', 'در فوتبال ایران، دیدار سنتی و حساس میان استقلال و پرسپولیس چه نام دارد؟', ['شهرآورد (دربی تهران)', 'ال‌کلاسیکو', 'دربی روهر', 'سوپرکلاسیکو'], 0, 'از پرطرفدارترین مسابقات باشگاهی ایران.'],
-          ['باشگاه‌ها و لیگ‌ها', 'باشگاه یوونتوس در لیگ فوتبال کدام کشور بازی می‌کند؟', ['ایتالیا (سری آ)', 'پرتغال', 'بلژیک', 'سوئیس'], 0, 'با لقب «بانوی پیر».'],
-          ['باشگاه‌ها و لیگ‌ها', 'ورزشگاه خانگی باشگاه آرسنال در لندن چه نام دارد؟', ['ورزشگاه امارات (Emirates Stadium)', 'استمفورد بریج', 'آنفیلد', 'ویمبلی'], 0, 'پس از ترک هایبوری به این ورزشگاه منتقل شد.'],
-          ['باشگاه‌ها و لیگ‌ها', 'کدام باشگاه آلمانی ورزشگاه «سیگنال ایدونا پارک» را در اختیار دارد؟', ['بروسیا دورتموند', 'شالکه ۰۴', 'بایر لورکوزن', 'اشتوتگارت'], 0, 'مشهور به «دیوار زرد».'],
-          ['باشگاه‌ها و لیگ‌ها', 'لیگ حرفه‌ای بسکتبال مردان آمریکای شمالی به اختصار چه نام دارد؟', ['NBA', 'NFL', 'MLB', 'NHL'], 0, 'National Basketball Association.']
+        sports_olympics: [
+          ['المپیک', 'بازی‌های المپیک هر چند سال یک‌بار برگزار می‌شود؟', ['هر ۴ سال یک‌بار', 'هر ۲ سال یک‌بار', 'هر ۳ سال یک‌بار', 'هر ۵ سال یک‌بار'], 0, 'المپیاد تابستانی و زمستانی.'],
+          ['المپیک', 'پرچم المپیک از چند حلقه رنگی درهم‌تنیده تشکیل شده است؟', ['۵ حلقه', '۴ حلقه', '۶ حلقه', '۷ حلقه'], 0, 'نماد اتحاد پنج قاره.'],
+          ['المپیک', 'نخستین مدال طلای تاریخ ورزش ایران در المپیک را کدام ورزشکار کسب کرد؟', ['امامعلی حبیبی', 'غلامرضا تختی', 'حمید سوریان', 'هادی ساعی'], 0, 'در کشتی آزاد المپیک ۱۹۵۶ ملبورن.'],
+          ['المپیک', 'مشعل المپیک پیش از آغاز بازی‌ها در کدام کشور روشن می‌شود؟', ['یونان', 'فرانسه', 'ایتالیا', 'سوئیس'], 0, 'خاستگاه المپیک باستان.'],
+          ['المپیک', 'ترتیب مدال‌ها در جدول رده‌بندی المپیک از بالا به پایین چیست؟', ['طلا، نقره، برنز', 'نقره، طلا، برنز', 'طلا، برنز، نقره', 'برنز، نقره، طلا'], 0, 'بر اساس تعداد مدال طلا.']
         ],
-        sport_olympics: [
-          ['المپیک و ورزش‌های فردی', 'در بازی‌های المپیک، چند حلقه رنگی به هم پیوسته نماد المپیک هستند؟', ['۵ حلقه', '۴ حلقه', '۶ حلقه', '۳ حلقه'], 0, 'نشان‌دهنده اتحاد پنج قاره در بازی‌های المپیک.'],
-          ['المپیک و ورزش‌های فردی', 'سریع‌ترین انسان تاریخ در دوی ۱۰۰ متر مردان که رکورد ۹.۵۸ ثانیه را ثبت کرد کیست؟', ['اوسین بولت (Usain Bolt)', 'کارل لوئیس', 'تایسون گای', 'یوهان بلیک'], 0, 'دونده سرعتی اهل جامائیکا.'],
-          ['المپیک و ورزش‌های فردی', 'کدام شناگر آمریکایی با کسب ۲۳ مدال طلای المپیک، پرافتخارترین ورزشکار تاریخ المپیک است؟', ['مایکل فلپس (Michael Phelps)', 'مارک اسپیتز', 'یان تورپ', 'کلب درسل'], 0, 'قهرمان شنای المپیک.'],
-          ['المپیک و ورزش‌های فردی', 'در ورزش تنیس، یکی از چهار گرنداسلم معتبر که روی چمن برگزار می‌شود چیست؟', ['ویمبلدون (Wimbledon)', 'رولان گروس (فر آزاد)', 'مت آزاد آمریکا', 'مت آزاد استرالیا'], 0, 'قدیمی‌ترین تورنمنت تنیس جهان در لندن.'],
-          ['المپیک و ورزش‌های فردی', 'در شطرنج، حرکت «قلعه رفتن» با کدام مهره‌ها انجام می‌شود؟', ['شاه و رخ', 'شاه و وزیر', 'فیل و اسب', 'رخ و پیاده'], 0, 'حرکتی دفاعی-تاکتیکی برای جای‌گیری امن‌تر شاه.'],
-          ['المپیک و ورزش‌های فردی', 'مسافت استاندارد ماراتن در دوومیدانی حدوداً چقدر است؟', ['۴۲.۱۹۵ کیلومتر', '۱۰ کیلومتر', '۲۱.۰۹۷ کیلومتر', '۱۰۰ کیلومتر'], 0, 'برگرفته از دویدن پیام‌آور از دشت ماراتن به آتن.'],
-          ['المپیک و ورزش‌های فردی', 'در کشتی فرنگی برخلاف کشتی آزاد، چه چیزی مجاز نیست؟', ['گرفتن پای حریف با دست یا پا', 'استفاده از تشک', 'کسب امتیاز فنی', 'تغییر وزن'], 0, 'تمرکز کشتی فرنگی بر بالاتنه و فنون کمر و دست است.'],
-          ['المپیک و ورزش‌های فردی', 'در بوکس، به ضربه یا وضعیتی که بوکسور نتواند در زمان شمارش داور از جای خود بلند شود چه می‌گویند؟', ['ناک‌اوت (Knockout / KO)', 'پنالتی', 'آفساید', 'ایس'], 0, 'پایان مبارزه با ناک‌اوت فنی یا کامل.'],
-          ['المپیک و ورزش‌های فردی', 'رقابت‌های المپیک تابستانی هر چند سال یک‌بار برگزار می‌شوند؟', ['هر ۴ سال یک‌بار', 'هر ۳ سال یک‌بار', 'هر ۵ سال یک‌بار', 'هر سال'], 0, 'بزرگ‌ترین رویداد چندورزشی جهان.'],
-          ['المپیک و ورزش‌های فردی', 'در تنیس، امتیاز «۴۰-۴۰» یا برابری در گیم به چه اصطلاحی گفته می‌شود؟', ['دیوس (Deuce)', 'ست‌پوینت', 'فالت', 'تای‌بریک'], 0, 'برای بردن گیم باید دو امتیاز متوالی جلو بیفتید.']
+        sports_combat: [
+          ['کشتی و رزمی', 'در کشتی فرنگی برخلاف کشتی آزاد، چه کاری مجاز نیست؟', ['گرفتن پا و فن زدن با پا', 'کنده کشیدن', 'سالتو زدن', 'خاک کردن حریف'], 0, 'تمرکز اصلی کشتی فرنگی بر بالاتنه است.'],
+          ['هنرهای رزمی', 'در هنر رزمی جودو و کاراته، کمربند مشکی معمولاً نشانه چیست؟', ['سطح پیشرفته و استادی در فنون', 'آغاز آموزش مبتدی', 'فقط شرکت در مسابقه', 'داوری در رده نونهالان'], 0, 'پس از گذراندن مراحل رنگ‌های پایه.'],
+          ['تنیس', 'در ورزش تنیس، امتیاز «صفر» چه اصطلاحی دارد؟', ['لاو (Love)', 'دیوس (Deuce)', 'ست (Set)', 'بریک (Break)'], 0, 'اصطلاح رایج امتیازشماری تنیس.'],
+          ['ورزش انفرادی', 'مسافت استاندارد دو ماراتن در دوومیدانی حدود چقدر است؟', ['۴۲.۱۹۵ کیلومتر', '۲۱.۱ کیلومتر', '۱۰ کیلومتر', '۱۰۰ کیلومتر'], 0, 'از قدیمی‌ترین ماده‌های دوومیدانی.'],
+          ['ورزش‌های راکتی', 'در ورزش بدمینتون، وسیله‌ای که به جای توپ زده می‌شود چه نام دارد؟', ['توپ‌پره (Shuttlecock)', 'پاک', 'دیسک', 'سوهان'], 0, 'دارای پر و پایه مخروطی است.']
         ],
-        sport_iran_sports: [
-          ['ورزش ایران', 'نخستین مدال طلای تاریخ ورزش ایران در بازی‌های المپیک را در سال ۱۹۵۶ چه کسی کسب کرد؟', ['امامعلی حبیبی', 'غلامرضا تختی', 'حسین رضازاده', 'رسول خادم'], 0, 'قهرمان کشتی آزاد المپیک ملبورن ۱۹۵۶.'],
-          ['ورزش ایران', 'قهرمان وزنه‌برداری فوق‌سنگین ایران که دو مدال طلای المپیک (۲۰۰۰ و ۲۰۰۴) را به دست آورد کیست؟', ['حسین رضازاده', 'محمد نصیری', 'سهراب مرادی', 'کیانوش رستمی'], 0, 'رکورددار سابق فوق‌سنگین جهان.'],
-          ['ورزش ایران', 'کشتی‌گیر پرافتخار و محبوب تاریخ ایران که در المپیک ملبورن ۱۹۵۶ مدال طلا گرفت و در رم ۱۹۶۰ نقره برد کیست؟', ['غلامرضا تختی', 'عبدالله موحد', 'منصور مهدی‌زاده', 'پرویز هادی'], 0, 'از چهره‌های ماندگار ورزش ایران.'],
-          ['ورزش ایران', 'تیم ملی والیبال مردان ایران چند بار قهرمان بازی‌های آسیایی شده است؟', ['۲ بار (۲۰۱۴ اینچئون و ۲۰۱۸ جاکارتا)', '۵ بار', 'هرگز قهرمان نشده', '۱ بار'], 0, 'در دوره‌های ۲۰۱۴ و ۲۰۱۸ به مدال طلا رسید.'],
-          ['ورزش ایران', 'تیم ملی فوتسال مردان ایران چند بار قهرمان جام ملت‌های فوتسال آسیا شده است؟', ['۱۳ بار', '۳ بار', '۵ بار', '۸ بار'], 0, 'از قدرت‌های برتر فوتسال آسیا و جهان.'],
-          ['ورزش ایران', 'در تکواندو، نخستین مدال طلای المپیک تاریخ تکواندو ایران را در المپیک ۲۰۰۸ پکن چه کسی کسب کرد؟', ['هادی ساعی', 'یوسف کرمی', 'کیمیا علیزاده', 'مهدی خدابخشی'], 0, 'در وزن ۸۰- کیلوگرم به مدال طلا رسید.'],
-          ['ورزش ایران', 'تیم ملی فوتبال ایران در تاریخ خود چند بار به جام جهانی فوتبال راه یافته است؟', ['۶ دوره (تا جام جهانی ۲۰۲۲)', '۲ دوره', '۱۰ دوره', '۱ دوره'], 0, 'نخستین حضور ایران در جام جهانی ۱۹۷۸ آرژانتین بود.'],
-          ['ورزش ایران', 'در کشتی فرنگی، حمید سوریان موفق شد چند مدال طلای جهان و المپیک را در مجموع به دست آورد؟', ['۷ مدال طلا (۶ جهان و ۱ المپیک)', '۲ مدال طلا', '۳ مدال طلا', '۱۰ مدال طلا'], 0, 'قهرمان وزن ۵۵ کیلوگرم کشتی فرنگی.'],
-          ['ورزش ایران', 'نخستین مدال‌آور زن تاریخ ورزش ایران در بازی‌های المپیک که در المپیک ۲۰۱۶ ریو مدال برنز گرفت کیست؟', ['کیمیا علیزاده', 'ناهید کیانی', 'زهرا نعمتی', 'الهه احمدی'], 0, 'در رشته تکواندو به مدال برنز دست یافت.'],
-          ['ورزش ایران', 'تیم ملی فوتبال ایران در جام ملت‌های آسیا چند بار قهرمان شده است؟', ['۳ بار متوالی (۱۹۶۸، ۱۹۷۲، ۱۹۷۶)', '۱ بار', '۵ بار', '۲ بار'], 0, 'سه‌گانه قهرمانی پیاپی در دهه پنجاه خورشیدی.']
+        sports_rules: [
+          ['قوانین ورزش', 'در فوتبال، در زمان آفساید چه نوع ضربه‌ای اعلام می‌شود؟', ['ضربه آزاد غیرمستقیم', 'ضربه پنالتی', 'ضربه کرنر', 'پرتاب اوت'], 0, 'برای تیم مدافع در محل وقوع خطا.'],
+          ['قوانین ورزش', 'در بسکتبال، پرتاب از پشت خط سه‌امتیازی در صورت ورود به سبد چند امتیاز دارد؟', ['۳ امتیاز', '۲ امتیاز', '۱ امتیاز', '۴ امتیاز'], 0, 'در مقایسه با پرتاب‌های داخل محدوده که ۲ امتیاز دارند.'],
+          ['قوانین ورزش', 'در والیبال، هر تیم حداکثر چند ضربه برای فرستادن توپ به زمین حریف مجاز است؟', ['۳ ضربه (بدون احتساب دفاع روی تور)', '۲ ضربه', '۴ ضربه', '۵ ضربه'], 0, 'پس از تماس توپ با زمین تیم، امتیاز به حریف می‌رسد.'],
+          ['اصطلاحات ورزشی', 'در فوتبال، به نتیجه مساوی بدون گل چه اصطلاحی می‌گویند؟', ['تساوی بدون گل (۰-۰)', 'هت‌تریک', 'کلین‌شیت ویژه', 'پلی‌آف'], 0, 'هیچ گلی ردوبدل نشده است.'],
+          ['قوانین ورزش', 'در فوتبال، اگر بازیکنی در یک بازی سه گل به ثمر برساند چه اصطلاحی به کار می‌رود؟', ['هت‌تریک (Hat-trick)', 'دبل', 'پوکر', 'پاسیست'], 0, 'ثبت سه گل توسط یک بازیکن در یک مسابقه.']
         ],
-        sport_rules_terms: [
-          ['قوانین و اصطلاحات ورزش', 'در فوتبال، قرار گرفتن بازیکن مهاجم جلوتر از مدافع آخر و دروازه‌بان در لحظه ارسال توپ به سوی او چه نام دارد؟', ['آفساید (Offside)', 'کرنر', 'اوت', 'پنالتی'], 0, 'در صورت دخالت در بازی، خطای آفساید اعلام می‌شود.'],
-          ['قوانین و اصطلاحات ورزش', 'در والیبال، حداکثر چند ضربه برای هر تیم مجاز است تا توپ را به زمین حریف برگرداند؟', ['۳ ضربه', '۲ ضربه', '۴ ضربه', '۵ ضربه'], 0, 'برخورد توپ با دفاع روی تور جزو این سه ضربه محسوب نمی‌شود.'],
-          ['قوانین و اصطلاحات ورزش', 'در بسکتبال، پرتاب از بیرون خط سه‌امتیازی در صورت ورود به سبد چند امتیاز دارد؟', ['۳ امتیاز', '۲ امتیاز', '۱ امتیاز', '۴ امتیاز'], 0, 'پرتاب‌های معمولی داخل خط ۲ امتیاز و پنالتی ۱ امتیاز دارد.'],
-          ['قوانین و اصطلاحات ورزش', '«هت‌تریک (Hat-trick)» در فوتبال به چه معناست؟', ['به ثمر رساندن ۳ گل توسط یک بازیکن در یک بازی', 'اخراج ۳ بازیکن در یک نیمه', '۳ ضربه پنالتی متوالی', '۳ تعویض هم‌زمان'], 0, 'معمولاً به سه گل متوالی یا در یک مسابقه گفته می‌شود.'],
-          ['قوانین و اصطلاحات ورزش', 'در بدمینتون یا والیبال، به کسب امتیاز یا برنده شدن گیم در زمان سرویس حریف چه اصطلاحی گفته می‌شود؟', ['بریک (Break)', 'آفساید', 'اوت', 'اسکرام'], 0, 'گرفتن امتیاز در سرویس حریف.'],
-          ['قوانین و اصطلاحات ورزش', 'هر نیمه در یک مسابقه رسمی فوتبال چند دقیقه وقت قانونی دارد؟', ['۴۵ دقیقه', '۴۰ دقیقه', '۳۵ دقیقه', '۵۰ دقیقه'], 0, 'مجموع دو نیمه ۹۰ دقیقه وقت قانونی است.'],
-          ['قوانین و اصطلاحات ورزش', 'در فوتبال، کارت قرمز به چه معناست؟', ['اخراج مستقیم بازیکن از زمین بازی', 'اخطار شفاهی داور', 'تغییر اجباری دروازه‌بان', 'تکرار ضربه آزاد'], 0, 'بازیکن اخراج‌شده حق ادامه بازی ندارد.'],
-          ['قوانین و اصطلاحات ورزش', 'ورزش «راگبی» و «فوتبال آمریکایی» از چه ریشه‌ای پدید آمدند؟', ['تکامل بازی‌های توپی قدیمی در مدارس انگلستان (مانند راگبی)', 'ورزش‌های آبی باستانی', 'شطرنج و بازی‌های فکری', 'تیراندازی با کمان'], 0, 'با توپ بیضی‌شکل و قوانین متفاوت از فوتبال.'],
-          ['قوانین و اصطلاحات ورزش', 'در تنیس روی میز (پینگ‌پنگ)، هر گیم تا چند امتیاز ادامه می‌یابد (با اختلاف حداقل دو امتیاز)؟', ['۱۱ امتیاز', '۱۵ امتیاز', '۲۱ امتیاز', '۱۰ امتیاز'], 0, 'قانون رایج در مسابقات بین‌المللی تنیس روی میز.'],
-          ['قوانین و اصطلاحات ورزش', 'در دوومیدانی، به خطای شروع حرکت پیش از صدای یا فرمان آغاز مسابقه چه می‌گویند؟', ['خطای استارت (False Start)', 'آفساید', 'خطای فنی', 'دابل فالت'], 0, 'در دوهای سرعت بسیار حساس و دقیق بررسی می‌شود.']
+        sports_records: [
+          ['رکوردها', 'دونده جامائیکایی که رکوردهای سرعت ۱۰۰ متر و ۲۰۰ متر جهان را جابه‌جا کرد کیست؟', ['اوسین بولت (Usain Bolt)', 'کارل لوئیس', 'تایسون گی', 'مایکل جانسون'], 0, 'قهرمان پرآوازه دو سرعت المپیک و جهان.'],
+          ['رکوردها', 'شناگر آمریکایی که با ۲۳ مدال طلای المپیک پرافتخارترین ورزشکار تاریخ المپیک است کیست؟', ['مایکل فلپس (Michael Phelps)', 'ایان تورپ', 'مارک اسپیتز', 'رایان لاکتی'], 0, 'در رشته شنای المپیک.'],
+          ['رکوردها', 'قهرمان شطرنج جهان که در جوانی به این عنوان رسید و سال‌ها در صدر رده‌بندی بود کیست؟', ['مگنوس کارلسن (Magnus Carlsen)', 'گری کاسپاروف', 'بوبی فیشر', 'ویسواناتان آناند'], 0, 'شطرنج‌باز مطرح نروژی.'],
+          ['رکوردها', 'در جام جهانی فوتبال، کدام بازیکن بیشترین گل زده را در تاریخ این رقابت‌ها دارد؟', ['میروسلاو کلوزه', 'پله', 'رونالدو نازاریو', 'ژوست فونتن'], 0, 'با ۱۶ گل زده در ادوار جام جهانی.'],
+          ['رکوردها', 'در تنیس، گرند اسلم‌های چهارگانه شامل اوپن استرالیا، رولند گروس، ویمبلدون و کدام مورد است؟', ['اوپن آمریکا (US Open)', 'مادرید مسترز', 'مونت‌کارلو', 'رم'], 0, 'چهار تورنمنت بزرگ سالانه تنیس.']
         ]
       };
 
-      // =========================================================================
-      // 4. STATE MANAGEMENT & STORAGE HELPERS
-      // =========================================================================
+      // Persistence helpers for player profiles, custom questions, history, and theme
       function defaultPlayers() {
         return {
           p1: {
             name: 'بازیکن اول',
             avatar: '🎭',
+            unlockedAvatars: FREE_AVATARS.slice(),
             coins: 250,
             wins: 0,
             title: '',
@@ -1637,6 +1527,7 @@
           p2: {
             name: 'بازیکن دوم',
             avatar: '🎬',
+            unlockedAvatars: FREE_AVATARS.slice(),
             coins: 250,
             wins: 0,
             title: '',
@@ -1651,11 +1542,20 @@
           if (!raw) return defaultPlayers();
           var parsed = JSON.parse(raw);
           var def = defaultPlayers();
+          var p1Unlocked = Array.isArray(parsed.p1 && parsed.p1.unlockedAvatars)
+            ? parsed.p1.unlockedAvatars.slice()
+            : FREE_AVATARS.slice();
+          var p2Unlocked = Array.isArray(parsed.p2 && parsed.p2.unlockedAvatars)
+            ? parsed.p2.unlockedAvatars.slice()
+            : FREE_AVATARS.slice();
+
           return {
             p1: Object.assign({}, def.p1, parsed.p1 || {}, {
+              unlockedAvatars: p1Unlocked,
               abilities: Object.assign({}, def.p1.abilities, (parsed.p1 && parsed.p1.abilities) || {})
             }),
             p2: Object.assign({}, def.p2, parsed.p2 || {}, {
+              unlockedAvatars: p2Unlocked,
               abilities: Object.assign({}, def.p2.abilities, (parsed.p2 && parsed.p2.abilities) || {})
             })
           };
@@ -1715,6 +1615,7 @@
         }
       }
 
+      // Non-repeating question selection and option shuffling
       function shuffleArray(list) {
         var copy = list.slice();
         for (var i = copy.length - 1; i > 0; i--) {
@@ -1812,6 +1713,7 @@
         return prepared;
       }
 
+      // Application state
       function makeFreshTournament() {
         return {
           turnIndex: 0,
@@ -1849,9 +1751,7 @@
         }
       }
 
-      // =========================================================================
-      // 5. NAVIGATION, CORNER SETTINGS MODAL & EXPANDABLE TOPIC HUB
-      // =========================================================================
+      // Settings modal & navigation controllers
       function openSettingsModal(initialTab) {
         playSound('click');
         var modal = document.getElementById('settingsModal');
@@ -1935,6 +1835,7 @@
         return CATEGORIES[0];
       }
 
+      // Topic icons & hub rendering
       function getCinemaSvgLogo() {
         return (
           '<svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
@@ -1981,11 +1882,13 @@
       function getHistorySvgLogo() {
         return (
           '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-            '<path d="M3 21h18"></path>' +
-            '<path d="M5 21V7l7-4 7 4v14"></path>' +
-            '<path d="M9 21v-6h6v6"></path>' +
-            '<line x1="9" y1="10" x2="9" y2="11"></line>' +
-            '<line x1="15" y1="10" x2="15" y2="11"></line>' +
+            '<path d="M3 10h18"></path>' +
+            '<path d="M5 10v8"></path>' +
+            '<path d="M9 10v8"></path>' +
+            '<path d="M15 10v8"></path>' +
+            '<path d="M19 10v8"></path>' +
+            '<path d="M2 20h20"></path>' +
+            '<path d="M12 3L2 10h20L12 3z"></path>' +
           '</svg>'
         );
       }
@@ -1993,13 +1896,13 @@
       function getSportsSvgLogo() {
         return (
           '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-            '<circle cx="12" cy="12" r="10"></circle>' +
-            '<polygon points="12 7 16 10 14.5 15 9.5 15 8 10 12 7"></polygon>' +
-            '<line x1="12" y1="2" x2="12" y2="7"></line>' +
-            '<line x1="16" y1="10" x2="21.5" y2="9"></line>' +
-            '<line x1="8" y1="10" x2="2.5" y2="9"></line>' +
-            '<line x1="14.5" y1="15" x2="18.5" y2="19.5"></line>' +
-            '<line x1="9.5" y1="15" x2="5.5" y2="19.5"></line>' +
+            '<circle cx="12" cy="12" r="9.5"></circle>' +
+            '<polygon points="12 8.2 15.6 10.8 14.2 15.1 9.8 15.1 8.4 10.8"></polygon>' +
+            '<line x1="12" y1="2.5" x2="12" y2="8.2"></line>' +
+            '<line x1="15.6" y1="10.8" x2="21.1" y2="9"></line>' +
+            '<line x1="8.4" y1="10.8" x2="2.9" y2="9"></line>' +
+            '<line x1="14.2" y1="15.1" x2="18.2" y2="19.6"></line>' +
+            '<line x1="9.8" y1="15.1" x2="5.8" y2="19.6"></line>' +
           '</svg>'
         );
       }
@@ -2073,7 +1976,7 @@
             '</div>' +
             '<div>' +
               '<div class="display-title accent-txt" style="font-size:25px; line-height:1.15;">تاریخ و تمدن ایران</div>' +
-              '<div style="font-size:12px; color:var(--muted); margin-top:4px; line-height:1.55;">ایران باستان، اشکانیان و ساسانیان، دوران اسلامی، معاصر و میراث</div>' +
+              '<div style="font-size:12px; color:var(--muted); margin-top:4px; line-height:1.55;">باستان و هخامنشیان، ساسانیان، اسلامی تا صفویه، معاصر و میراث</div>' +
             '</div>' +
             '<div style="display:flex; align-items:center; justify-content:space-between; font-size:12px; font-weight:800; padding-top:8px; border-top:1px solid rgba(255,255,255,0.08);" class="accent-txt">' +
               '<span>ورود به تاریخ و تمدن ایران</span>' +
@@ -2088,10 +1991,10 @@
             '</div>' +
             '<div>' +
               '<div class="display-title accent-txt" style="font-size:25px; line-height:1.15;">ورزش</div>' +
-              '<div style="font-size:12px; color:var(--muted); margin-top:4px; line-height:1.55;">فوتبال و جام جهانی، باشگاه‌ها، المپیک، ورزش ایران و قوانین</div>' +
+              '<div style="font-size:12px; color:var(--muted); margin-top:4px; line-height:1.55;">فوتبال، المپیک، کشتی و رزمی، قوانین و رکوردهای ورزشی</div>' +
             '</div>' +
             '<div style="display:flex; align-items:center; justify-content:space-between; font-size:12px; font-weight:800; padding-top:8px; border-top:1px solid rgba(255,255,255,0.08);" class="accent-txt">' +
-              '<span>ورود به دسته‌بندی‌های ورزش</span>' +
+              '<span>ورود به ورزش</span>' +
               '<span>←</span>' +
             '</div>' +
           '</button>'
@@ -2224,6 +2127,39 @@
         if (sSportsGrid) sSportsGrid.innerHTML = buildCatTilesHtml(SPORTS_CATEGORIES, lockedForSoloPlayer, false, 'solo');
       }
 
+      // Avatar selection & UI synchronization
+      function renderAvatarPickers() {
+        var keys = ['p1', 'p2'];
+        var allAvatars = FREE_AVATARS.concat(SHOP_AVATARS);
+        for (var k = 0; k < keys.length; k++) {
+          var pKey = keys[k];
+          var picker = document.getElementById(pKey === 'p1' ? 'avatarPicker1' : 'avatarPicker2');
+          if (!picker) continue;
+          var pl = state.players[pKey];
+          var unlocked = Array.isArray(pl.unlockedAvatars) ? pl.unlockedAvatars : FREE_AVATARS;
+          var html = '';
+          for (var i = 0; i < allAvatars.length; i++) {
+            var av = allAvatars[i];
+            if (unlocked.indexOf(av) !== -1) {
+              var isSel = pl.avatar === av;
+              html += '<button type="button" class="avatar-chip' + (isSel ? ' active-avatar' : '') + '" onclick="window.selectPlayerAvatar(\'' + pKey + '\', \'' + av + '\')" title="انتخاب آواتار ' + av + '">' + av + '</button>';
+            }
+          }
+          picker.innerHTML = html;
+        }
+      }
+
+      function selectPlayerAvatar(pKey, avatarEmoji) {
+        var pl = state.players[pKey];
+        if (!pl) return;
+        var unlocked = Array.isArray(pl.unlockedAvatars) ? pl.unlockedAvatars : FREE_AVATARS;
+        if (unlocked.indexOf(avatarEmoji) === -1) return;
+        pl.avatar = avatarEmoji;
+        savePlayers(state.players);
+        playSound('click');
+        renderAllUI();
+      }
+
       function renderAllUI() {
         var p1 = state.players.p1;
         var p2 = state.players.p2;
@@ -2285,6 +2221,24 @@
         document.getElementById('activeBuyerInfo').textContent =
           'خریدار فعال: ' + buyer.name + ' • موجودی: ' + toFa(buyer.coins) + ' سکه (۵۰/۵۰: ' + toFa(buyer.abilities.fifty50) + ' | راهنما: ' + toFa(buyer.abilities.hint) + ' | +۱۰ث: ' + toFa(buyer.abilities.plus10) + ')';
 
+        var buyerAvs = Array.isArray(buyer.unlockedAvatars) ? buyer.unlockedAvatars : FREE_AVATARS;
+        var avShopMap = [
+          { id: 'btnBuyAvDragon', emoji: '🐉', priceText: 'خرید (۱۲۰ 🪙)' },
+          { id: 'btnBuyAvWolf', emoji: '🐺', priceText: 'خرید (۱۴۰ 🪙)' },
+          { id: 'btnBuyAvEagle', emoji: '🦅', priceText: 'خرید (۱۶۰ 🪙)' },
+          { id: 'btnBuyAvLion', emoji: '🦁', priceText: 'خرید (۲۰۰ 🪙)' },
+          { id: 'btnBuyAvCrown', emoji: '👑', priceText: 'خرید (۲۵۰ 🪙)' }
+        ];
+        for (var a = 0; a < avShopMap.length; a++) {
+          var itemCfg = avShopMap[a];
+          var shopBtn = document.getElementById(itemCfg.id);
+          if (shopBtn) {
+            var owned = buyerAvs.indexOf(itemCfg.emoji) !== -1;
+            shopBtn.textContent = owned ? '✅ خریداری‌شده' : itemCfg.priceText;
+          }
+        }
+
+        renderAvatarPickers();
         renderCategoryGrids();
       }
 
@@ -2301,9 +2255,7 @@
         renderAllUI();
       }
 
-      // =========================================================================
-      // 6. QUIZ SESSION ENGINE (10s / 30s TIMERS, ×۲ FINAL QUESTION, ABILITIES)
-      // =========================================================================
+      // Quiz session flow, timer, abilities & scoring
       function startSession(mode, catId) {
         var playerKey = mode === 'tournament' ? getTurnPlayerKey() : state.soloPlayer;
         var t = state.tournament;
@@ -2580,9 +2532,6 @@
         }
       }
 
-      // =========================================================================
-      // 7. TURN & END-OF-TOURNAMENT SUMMARY
-      // =========================================================================
       function finishSession() {
         clearTurnTimer();
         var s = state.session;
@@ -2746,9 +2695,7 @@
         switchScreen('tournament');
       }
 
-      // =========================================================================
-      // 8. SHOP, PROFILES & CUSTOM QUESTION BUILDER
-      // =========================================================================
+      // Shop purchases & profile updates
       function showShopToast(text, success) {
         var box = document.getElementById('shopToast');
         box.textContent = text;
@@ -2760,13 +2707,22 @@
 
       function handleShopPurchase(itemKey) {
         var buyer = state.players[state.shopBuyer];
+        if (!Array.isArray(buyer.unlockedAvatars)) {
+          buyer.unlockedAvatars = FREE_AVATARS.slice();
+        }
+
         var catalog = {
           fifty50: { cost: 40, label: 'حذف دو گزینه (۵۰/۵۰)' },
           hint: { cost: 30, label: 'راهنما / سرنخ' },
           plus10: { cost: 35, label: '+۱۰ ثانیه زمان اضافه' },
           title1: { cost: 100, title: 'منتقد نخل طلا' },
           title2: { cost: 200, title: 'اسطوره پرده نقره‌ای' },
-          title3: { cost: 300, title: 'کارگردان مؤلف' }
+          title3: { cost: 300, title: 'کارگردان مؤلف' },
+          av_dragon: { cost: 120, avatar: '🐉', label: 'آواتار اژدهای آتشین' },
+          av_wolf: { cost: 140, avatar: '🐺', label: 'آواتار گرگ شب‌گرد' },
+          av_eagle: { cost: 160, avatar: '🦅', label: 'آواتار عقاب تیزبین' },
+          av_lion: { cost: 200, avatar: '🦁', label: 'آواتار شیر صحنه' },
+          av_crown: { cost: 250, avatar: '👑', label: 'آواتار تاج سلطنتی' }
         };
 
         var item = catalog[itemKey];
@@ -2774,6 +2730,15 @@
 
         if (item.title && buyer.title === item.title) {
           showShopToast('لقب «' + item.title + '» هم‌اکنون برای ' + buyer.name + ' فعال است.', true);
+          return;
+        }
+
+        if (item.avatar && buyer.unlockedAvatars.indexOf(item.avatar) !== -1) {
+          buyer.avatar = item.avatar;
+          savePlayers(state.players);
+          playSound('click');
+          showShopToast('آواتار ' + item.avatar + ' از قبل خریداری شده بود و اکنون برای ' + buyer.name + ' فعال شد!', true);
+          renderAllUI();
           return;
         }
 
@@ -2788,6 +2753,10 @@
         else if (itemKey === 'hint') buyer.abilities.hint += 1;
         else if (itemKey === 'plus10') buyer.abilities.plus10 += 1;
         else if (item.title) buyer.title = item.title;
+        else if (item.avatar) {
+          buyer.unlockedAvatars.push(item.avatar);
+          buyer.avatar = item.avatar;
+        }
 
         savePlayers(state.players);
         playSound('correct');
@@ -2806,6 +2775,7 @@
         renderAllUI();
       }
 
+      // Custom question management
       function renderCustomQuestionList() {
         var list = loadCustomQs();
         document.getElementById('customCountPill').textContent = toFa(list.length) + ' سوال سفارشی';
@@ -2874,9 +2844,7 @@
         }
       }
 
-      // =========================================================================
-      // 9. EXPOSE GLOBAL FUNCTIONS & INITIALIZE SAFELY
-      // =========================================================================
+      // Public event handlers & keyboard shortcuts
       window.openSettingsModal = openSettingsModal;
       window.closeSettingsModal = closeSettingsModal;
       window.switchSettingsTab = switchSettingsTab;
@@ -2889,6 +2857,7 @@
       window.switchScreen = switchScreen;
       window.setSoloPlayer = setSoloPlayer;
       window.setShopBuyer = setShopBuyer;
+      window.selectPlayerAvatar = selectPlayerAvatar;
       window.startSession = startSession;
       window.handleAnswer = handleAnswer;
       window.useFiftyFifty = useFiftyFifty;
