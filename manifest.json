@@ -1,0 +1,21 @@
+
+{
+  "name": "چالش بزرگ",
+  "short_name": "چالش بزرگ",
+  "description": "بازی چالش بزرگ",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./index-v2.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#10101b",
+  "theme_color": "#10101b",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
