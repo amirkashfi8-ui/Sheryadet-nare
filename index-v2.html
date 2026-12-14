@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -40,6 +39,16 @@ button:active{transform:scale(.98)}
 .divider{display:flex;align-items:center;gap:12px;color:#777;font-size:11px;margin:18px 0}
 .divider:before,.divider:after{content:"";height:1px;background:#3a3a50;flex:1}
 .local-note{background:#102d2b;border:1px solid #17675e;border-radius:12px;padding:12px;margin-top:12px;color:#a7f3d0;font-size:12px;line-height:2;text-align:center}
+
+/* پنجره نصب */
+.install-card{width:100%;max-width:440px;background:#202035;border:1px solid #7541a5;border-radius:22px;padding:24px;text-align:center;box-shadow:0 18px 60px #000b}
+.install-icon{font-size:48px;margin-bottom:8px}
+.install-card h2{font-size:21px;margin:8px 0 12px}
+.install-card p{font-size:13px;color:#c7c7d7;line-height:2;margin:8px 0}
+.install-actions{display:flex;gap:9px;margin-top:16px}
+.install-actions button{flex:1;margin:0}
+.install-help{font-size:12px;color:#f0c7ff;line-height:2;margin-top:14px}
+#installOverlay{position:fixed;z-index:1000;inset:0;background:#090914eF;display:flex;align-items:center;justify-content:center;padding:18px}
 </style>
 </head>
 <body>
@@ -65,9 +74,26 @@ button:active{transform:scale(.98)}
  </div>
  <iframe id="gameFrame" title="چالش بزرگ"></iframe>
 </div>
+
+<div id="installOverlay" class="hidden" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+ <div class="install-card">
+  <div class="install-icon">🎲</div>
+  <h2 id="installTitle">چالش بزرگ را نصب کن</h2>
+  <p>برای اجرای راحت‌تر بازی، آن را به صفحه اصلی گوشی اضافه کن.</p>
+  <button class="primary" id="installNowBtn" onclick="installGame()">نصب بازی</button>
+  <div class="install-help hidden" id="installHelp">
+   برای نصب دستی، منوی سه‌نقطه Chrome را باز کن و گزینه
+   <b>Install app</b> یا <b>Add to Home screen</b> را انتخاب کن.
+  </div>
+  <div class="install-actions">
+   <button class="secondary" onclick="closeInstallPrompt()">ادامه بدون نصب</button>
+  </div>
+ </div>
+</div>
+
 <script>
 const firebaseConfig = {
- apiKey: "AIzaSyCwwhDOyqTBYZTjqRi9vEUq5Zhy8ebANWI",
+ apiKey: "AIzaSyCwwhDOyqTbyZTjqRi9nEUq5Zhy8ebANWI",
  authDomain: "sheryadet-nare.firebaseapp.com",
  databaseURL: "https://sheryadet-nare-default-rtdb.firebaseio.com",
  projectId: "sheryadet-nare",
@@ -86,6 +112,61 @@ const GAME_KEYS = [
 let currentAccountKey = null;
 let localMode = false;
 let firebaseUser = null;
+let deferredInstallPrompt = null;
+let installPromptShownThisSession = false;
+
+function isAppInstalled(){
+ return window.matchMedia("(display-mode: standalone)").matches ||
+        window.matchMedia("(display-mode: fullscreen)").matches ||
+        window.navigator.standalone === true;
+}
+function showInstallPrompt(){
+ if(isAppInstalled() || installPromptShownThisSession) return;
+ installPromptShownThisSession = true;
+ document.getElementById("installOverlay").classList.remove("hidden");
+ if(!deferredInstallPrompt){
+  document.getElementById("installHelp").classList.remove("hidden");
+ }
+}
+function closeInstallPrompt(){
+ document.getElementById("installOverlay").classList.add("hidden");
+}
+async function installGame(){
+ if(deferredInstallPrompt){
+  deferredInstallPrompt.prompt();
+  const choice = await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+  if(choice && choice.outcome === "accepted"){
+   document.getElementById("installTitle").textContent = "درخواست نصب ثبت شد";
+   document.querySelector("#installOverlay .install-card > p").textContent =
+    "اگر Chrome نصب را کامل کرد، آیکون چالش بزرگ به صفحه اصلی اضافه می‌شود.";
+   document.getElementById("installNowBtn").classList.add("hidden");
+   document.getElementById("installHelp").classList.add("hidden");
+   document.querySelector("#installOverlay .install-actions button").textContent = "باشه";
+  }else{
+   document.getElementById("installHelp").classList.remove("hidden");
+  }
+ }else{
+  document.getElementById("installHelp").classList.remove("hidden");
+  document.getElementById("installTitle").textContent = "نصب از منوی Chrome";
+  document.getElementById("installNowBtn").classList.add("hidden");
+ }
+}
+window.addEventListener("beforeinstallprompt",event=>{
+ event.preventDefault();
+ deferredInstallPrompt = event;
+ const installButton = document.getElementById("installNowBtn");
+ if(installButton) installButton.classList.remove("hidden");
+});
+window.addEventListener("appinstalled",()=>{
+ closeInstallPrompt();
+ deferredInstallPrompt = null;
+});
+window.addEventListener("load",()=>{
+ if(!isAppInstalled()){
+  setTimeout(showInstallPrompt,900);
+ }
+});
 
 function showMessage(text,color="#ddd"){
  const el=document.getElementById("message");
