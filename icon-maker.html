@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سازنده آیکون چالش بزرگ</title>
+<style>
+body {
+  margin:0; padding:25px; background:#10101b;
+  color:white; font-family:Tahoma,Arial; text-align:center;
+}
+h2 {color:#d8a5ff}
+canvas {width:220px;height:220px;border-radius:28px;margin:20px auto}
+button {
+  display:block;width:100%;padding:16px;margin:14px 0;
+  border:0;border-radius:13px;background:#873cff;
+  color:white;font-size:17px;font-weight:bold;
+}
+p {color:#c7bddb;line-height:2}
+</style>
+</head>
+<body>
+<h2>🎲 چالش بزرگ</h2>
+<p>ساخت آیکون‌های استاندارد بازی</p>
+<canvas id="preview" width="512" height="512"></canvas>
+<button onclick="downloadIcon(192)">دریافت آیکون 192×192</button>
+<button onclick="downloadIcon(512)">دریافت آیکون 512×512</button>
+<p>هر دو فایل را در ریشه مخزن GitHub آپلود کن.</p>
+
+<script>
+const canvas=document.getElementById("preview");
+const ctx=canvas.getContext("2d");
+
+function draw(){
+ const g=ctx.createLinearGradient(0,0,512,512);
+ g.addColorStop(0,"#160d38");
+ g.addColorStop(.5,"#5420a5");
+ g.addColorStop(1,"#100c24");
+ ctx.fillStyle=g;
+ ctx.fillRect(0,0,512,512);
+
+ for(let i=0;i<80;i++){
+   const x=(i*97)%512,y=(i*173)%512;
+   ctx.fillStyle="rgba(255,255,255,.55)";
+   ctx.beginPath();ctx.arc(x,y,2+(i%3),0,Math.PI*2);ctx.fill();
+ }
+
+ ctx.save();
+ ctx.translate(256,260);
+ ctx.rotate(-.12);
+ ctx.shadowColor="#bd66ff";
+ ctx.shadowBlur=35;
+ ctx.fillStyle="#fff4e8";
+ ctx.beginPath();
+ ctx.roundRect(-115,-115,230,230,35);
+ ctx.fill();
+ ctx.shadowBlur=0;
+
+ ctx.fillStyle="#6e31d5";
+ const dots=[[-55,-55],[55,55],[-55,55],[55,-55],[0,0]];
+ dots.forEach(([x,y])=>{
+   ctx.beginPath();ctx.arc(x,y,17,0,Math.PI*2);ctx.fill();
+ });
+ ctx.restore();
+
+ ctx.fillStyle="#ffd56a";
+ ctx.shadowColor="#ffae27";ctx.shadowBlur=18;
+ ctx.font="bold 60px Tahoma";
+ ctx.textAlign="center";
+ ctx.fillText("چالش بزرگ",256,455);
+ ctx.shadowBlur=0;
+}
+draw();
+
+function downloadIcon(size){
+ const c=document.createElement("canvas");
+ c.width=size;c.height=size;
+ c.getContext("2d").drawImage(canvas,0,0,size,size);
+ const a=document.createElement("a");
+ a.download="icon-"+size+".png";
+ a.href=c.toDataURL("image/png");
+ a.click();
+}
+</script>
+</body>
+</html>
