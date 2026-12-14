@@ -3,88 +3,237 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10101b">
-<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="چالش بزرگ">
-<title>چالش بزرگ</title>
+<title>چالش بزرگ | بازی دونفره</title>
 <link rel="manifest" href="./manifest.json">
-<link rel="icon" href="./icon-192.png" type="image/png">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#292044,#10101b 55%);color:#fff;font-family:Tahoma,Arial,sans-serif;display:grid;place-items:center;padding:18px}
-.panel{width:min(100%,440px);background:#1b1b2b;border:1px solid #44405f;border-radius:24px;padding:25px;box-shadow:0 18px 60px #0009}
-.logo{text-align:center;font-size:52px}
-h1{text-align:center;margin:8px 0;font-size:26px}
-.sub{text-align:center;color:#bbb;font-size:13px;line-height:2;margin-bottom:20px}
-label{display:block;font-size:13px;margin:12px 2px 5px;color:#ddd}
-input{width:100%;padding:15px;border-radius:12px;border:1px solid #46425f;background:#11111e;color:white;font:16px Tahoma;outline:none}
-input:focus{border-color:#c084fc}
-button{width:100%;padding:15px;margin-top:18px;border:0;border-radius:13px;background:linear-gradient(100deg,#9333ea,#ec4899);color:white;font-size:16px;font-weight:bold}
-.note{text-align:center;color:#999;font-size:11px;line-height:2;margin-top:14px}
-#gameFrame{position:fixed;inset:0;width:100%;height:100%;border:0;background:#08070d;display:none}
+body{margin:0;background:#10101b;color:#fff;font-family:Tahoma,Arial,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px}
+.panel{width:100%;max-width:440px;background:#1b1b2b;border:1px solid #34344d;border-radius:22px;padding:25px;box-shadow:0 15px 55px #0008}
+.logo{text-align:center;font-size:42px;margin-bottom:8px}
+h1{text-align:center;font-size:23px;margin:10px 0}
+.sub{text-align:center;color:#aaa;font-size:13px;line-height:2;margin-bottom:22px}
+input{width:100%;padding:15px;margin:8px 0;border:1px solid #41415d;border-radius:12px;background:#11111e;color:white;font-size:15px;outline:none}
+input:focus{border-color:#a855f7}
+button{width:100%;padding:14px;border:0;border-radius:12px;margin-top:10px;font-size:15px;font-weight:bold;cursor:pointer}
+button:active{transform:scale(.98)}
+.primary{background:linear-gradient(100deg,#9333ea,#ec4899);color:white}
+.secondary{background:#303047;color:white}
+.local{background:linear-gradient(100deg,#047857,#0d9488);color:white}
+.message{text-align:center;font-size:13px;line-height:2;margin-top:14px;min-height:28px;color:#ddd}
+.hidden{display:none!important}
+#gameFrame{position:fixed;inset:0;width:100%;height:100%;border:0;background:#10101b}
+.topbar{position:fixed;z-index:10;top:8px;left:8px;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.topbar span{background:#222238;padding:9px 12px;border-radius:10px;font-size:12px}
+.topbar button{width:auto;margin:0;padding:9px 12px;font-size:12px}
+.note{font-size:11px;color:#999;text-align:center;line-height:2;margin-top:18px}
+.divider{display:flex;align-items:center;gap:12px;color:#777;font-size:11px;margin:18px 0}
+.divider:before,.divider:after{content:"";height:1px;background:#3a3a50;flex:1}
+.local-note{background:#102d2b;border:1px solid #17675e;border-radius:12px;padding:12px;margin-top:12px;color:#a7f3d0;font-size:12px;line-height:2;text-align:center}
 </style>
 </head>
 <body>
-<main class="panel" id="startPanel">
-<div class="logo">🎲</div>
-<h1>چالش بزرگ</h1>
-<div class="sub">بازی دونفره امیر و سمیرا<br>اسم بازیکن‌ها را بررسی کن و مسابقه را شروع کن.</div>
-<label for="p1">بازیکن اول</label>
-<input id="p1" maxlength="24" autocomplete="off">
-<label for="p2">بازیکن دوم</label>
-<input id="p2" maxlength="24" autocomplete="off">
-<button id="startBtn" type="button">شروع بازی ❤️</button>
-<div class="note">اطلاعات قبلی، سکه‌ها، آواتارها، فروشگاه و قابلیت‌ها روی همین دستگاه حفظ می‌شوند.</div>
-</main>
-<iframe id="gameFrame" title="بازی چالش بزرگ"></iframe>
+<div class="panel" id="authPanel">
+ <div class="logo">🎲</div>
+ <h1>چالش بزرگ</h1>
+ <div class="sub">به دنیای مسابقه خوش آمدید<br>روش بازی خود را انتخاب کنید</div>
+ <button class="local" onclick="openLocalGame()">❤️ بازی دونفره امیر و سمیرا<br><small style="font-weight:normal">روی همین گوشی، نوبتی بازی کنید</small></button>
+ <div class="local-note">👫 هر نفر نوبت خودش را بازی می‌کند.<br>امتیاز، سکه و خریدهای بازیکنان در پروفایل جداگانه بازی ذخیره می‌شود.</div>
+ <div class="divider">یا ورود با حساب کاربری</div>
+ <input id="username" type="text" placeholder="نام کاربری" autocomplete="username" maxlength="24">
+ <input id="password" type="password" placeholder="رمز عبور" autocomplete="current-password">
+ <button class="primary" id="loginBtn" onclick="login()">ورود به حساب</button>
+ <button class="secondary" id="registerBtn" onclick="register()">ساخت حساب جدید</button>
+ <div class="message" id="message"></div>
+ <div class="note">نام کاربری فقط شامل حروف انگلیسی، اعداد و زیرخط باشد.<br>رمز عبور حداقل ۶ کاراکتر باشد.</div>
+</div>
+<div id="gameArea" class="hidden">
+ <div class="topbar">
+  <span id="playerLabel">بازیکن</span>
+  <button class="secondary" id="modeBtn" onclick="switchMode()">تغییر حالت</button>
+  <button class="secondary" onclick="logout()">خروج</button>
+ </div>
+ <iframe id="gameFrame" title="چالش بزرگ"></iframe>
+</div>
 <script>
-(function(){
-const KEY='cinema_trivia_players_v5';
-const p1=document.getElementById('p1');
-const p2=document.getElementById('p2');
+const firebaseConfig = {
+ apiKey: "AIzaSyCwwhDOyqTBYZTjqRi9vEUq5Zhy8ebANWI",
+ authDomain: "sheryadet-nare.firebaseapp.com",
+ databaseURL: "https://sheryadet-nare-default-rtdb.firebaseio.com",
+ projectId: "sheryadet-nare",
+ storageBucket: "sheryadet-nare.firebasestorage.app",
+ messagingSenderId: "412182847119",
+ appId: "1:412182847119:web:1f5d0bf353fd2baf4adafa"
+};
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const GAME_KEYS = [
+ "cinema_trivia_players_v5",
+ "cinema_trivia_custom_v5",
+ "cinema_trivia_history_v5",
+ "cinema_trivia_theme_v3"
+];
+let currentAccountKey = null;
+let localMode = false;
+let firebaseUser = null;
 
-try{
-const saved=JSON.parse(localStorage.getItem(KEY)||'null');
-p1.value=(saved&&saved.p1&&saved.p1.name)||'امیر';
-p2.value=(saved&&saved.p2&&saved.p2.name)||'سمیرا';
-}catch(e){
-p1.value='امیر';
-p2.value='سمیرا';
+function showMessage(text,color="#ddd"){
+ const el=document.getElementById("message");
+ el.textContent=text;
+ el.style.color=color;
 }
+function getUsername(){return document.getElementById("username").value.trim().toLowerCase();}
+function getPassword(){return document.getElementById("password").value;}
+function validUsername(name){return /^[a-z0-9_]{3,24}$/.test(name);}
+function accountEmail(name){return name+"@players.sheryadet-nare.com";}
 
-document.getElementById('startBtn').addEventListener('click',function(){
-const n1=p1.value.trim()||'امیر';
-const n2=p2.value.trim()||'سمیرا';
-
-try{
-let data={};
-try{
-data=JSON.parse(localStorage.getItem(KEY)||'{}')||{};
-}catch(e){}
-data.p1=Object.assign({},data.p1||{},{name:n1});
-data.p2=Object.assign({},data.p2||{},{name:n2});
-localStorage.setItem(KEY,JSON.stringify(data));
-}catch(e){
-alert('ذخیره اطلاعات در این مرورگر ممکن نشد.');
-return;
+function saveCurrentGame(){
+ if(!currentAccountKey)return;
+ try{
+  const data={};
+  GAME_KEYS.forEach(key=>{data[key]=localStorage.getItem(key);});
+  localStorage.setItem("sheryadet_snapshot_"+currentAccountKey,JSON.stringify(data));
+ }catch(e){console.warn("ذخیره اطلاعات بازی انجام نشد",e);}
 }
-
-document.getElementById('startPanel').style.display='none';
-const frame=document.getElementById('gameFrame');
-frame.style.display='block';
-frame.src='./index.html';
-});
-
-if('serviceWorker' in navigator){
-window.addEventListener('load',function(){
-navigator.serviceWorker.register('./sw.js').catch(function(e){
-console.error(e);
-});
-});
+function loadAccountGame(uid){
+ const snapshotKey="sheryadet_snapshot_"+uid;
+ const saved=localStorage.getItem(snapshotKey);
+ if(saved){
+  try{
+   const data=JSON.parse(saved);
+   GAME_KEYS.forEach(key=>{
+    if(data[key]===null || data[key]===undefined){localStorage.removeItem(key);}
+    else{localStorage.setItem(key,data[key]);}
+   });
+   return;
+  }catch(e){}
+ }
+ const migrationFlag="sheryadet_migrated_"+uid;
+ if(!localStorage.getItem(migrationFlag)){
+  localStorage.setItem(migrationFlag,"1");
+  saveCurrentGame();
+  return;
+ }
+ GAME_KEYS.forEach(key=>localStorage.removeItem(key));
 }
-})();
+function showGameArea(label,buttonLabel){
+ document.getElementById("authPanel").classList.add("hidden");
+ document.getElementById("gameArea").classList.remove("hidden");
+ document.getElementById("playerLabel").textContent=label;
+ document.getElementById("modeBtn").textContent=buttonLabel;
+ document.getElementById("gameFrame").src="./index.html";
+}
+function openGame(user){
+ if(!user)return;
+ saveCurrentGame();
+ localMode=false;
+ firebaseUser=user;
+ currentAccountKey=user.uid;
+ loadAccountGame(user.uid);
+ const name=user.displayName || user.email.split("@")[0];
+ showGameArea("حساب: "+name,"بازی با سمیرا ❤️");
+}
+function openLocalGame(){
+ saveCurrentGame();
+ localMode=true;
+ currentAccountKey="local_couple";
+ loadAccountGame("local_couple");
+ showGameArea("❤️ بازی محلی امیر و سمیرا","حساب کاربری");
+}
+function switchMode(){
+ saveCurrentGame();
+ if(localMode){
+  if(firebaseUser){openGame(firebaseUser);}
+  else{returnToMenu();}
+ }else{openLocalGame();}
+}
+function returnToMenu(){
+ saveCurrentGame();
+ currentAccountKey=null;
+ localMode=false;
+ document.getElementById("gameFrame").src="about:blank";
+ document.getElementById("gameArea").classList.add("hidden");
+ document.getElementById("authPanel").classList.remove("hidden");
+}
+async function register(){
+ const name=getUsername();
+ const pass=getPassword();
+ if(!validUsername(name)){
+  showMessage("نام کاربری باید ۳ تا ۲۴ حرف انگلیسی، عدد یا زیرخط باشد.","#ff7777");
+  return;
+ }
+ if(pass.length<6){
+  showMessage("رمز عبور باید حداقل ۶ کاراکتر باشد.","#ff7777");
+  return;
+ }
+ try{
+  showMessage("در حال ساخت حساب...");
+  const result=await auth.createUserWithEmailAndPassword(accountEmail(name),pass);
+  await result.user.updateProfile({displayName:name});
+  showMessage("حساب ساخته شد.","#66ee99");
+ }catch(error){showMessage(firebaseError(error.code),"#ff7777");}
+}
+async function login(){
+ const name=getUsername();
+ const pass=getPassword();
+ if(!validUsername(name)){
+  showMessage("نام کاربری معتبر نیست.","#ff7777");
+  return;
+ }
+ if(!pass){
+  showMessage("رمز عبور را وارد کن.","#ff7777");
+  return;
+ }
+ try{
+  showMessage("در حال ورود...");
+  await auth.signInWithEmailAndPassword(accountEmail(name),pass);
+ }catch(error){showMessage(firebaseError(error.code),"#ff7777");}
+}
+async function logout(){
+ saveCurrentGame();
+ if(localMode){returnToMenu();return;}
+ try{await auth.signOut();}
+ catch(e){showMessage("خروج انجام نشد.");}
+}
+function firebaseError(code){
+ const errors={
+  "auth/email-already-in-use":"این نام کاربری قبلاً ثبت شده است.",
+  "auth/invalid-email":"نام کاربری معتبر نیست.",
+  "auth/weak-password":"رمز عبور ضعیف است.",
+  "auth/user-not-found":"حسابی با این نام پیدا نشد.",
+  "auth/wrong-password":"رمز عبور اشتباه است.",
+  "auth/invalid-credential":"نام کاربری یا رمز عبور اشتباه است.",
+  "auth/too-many-requests":"تعداد تلاش‌ها زیاد بوده؛ کمی بعد دوباره امتحان کن.",
+  "auth/network-request-failed":"اتصال اینترنت یا دسترسی به Firebase مشکل دارد.",
+  "auth/operation-not-allowed":"ورود با ایمیل و رمز عبور در Firebase فعال نیست."
+ };
+ return errors[code] || ("خطا: "+code);
+}
+auth.onAuthStateChanged(user=>{
+ firebaseUser=user;
+ if(user){openGame(user);}
+ else if(!localMode){
+  currentAccountKey=null;
+  document.getElementById("gameFrame").src="about:blank";
+  document.getElementById("gameArea").classList.add("hidden");
+  document.getElementById("authPanel").classList.remove("hidden");
+  showMessage("نام کاربری و رمز عبورت را وارد کن.");
+ }
+});
+window.addEventListener("beforeunload",saveCurrentGame);
+window.addEventListener("pagehide",saveCurrentGame);
+if("serviceWorker" in navigator){
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("./sw.js").catch(err=>console.error("Service worker:",err));
+ });
+}
 </script>
 </body>
 </html>
