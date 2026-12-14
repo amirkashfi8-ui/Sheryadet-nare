@@ -1,26 +1,26 @@
 
 {
-  "id": "./",
+  "id": "/Sheryadet-nare/",
   "name": "چالش بزرگ",
   "short_name": "چالش بزرگ",
   "description": "بازی دونفره چالش بزرگ",
   "lang": "fa",
   "dir": "rtl",
-  "start_url": "./index-v2.html",
-  "scope": "./",
+  "start_url": "/Sheryadet-nare/index-v2.html",
+  "scope": "/Sheryadet-nare/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#10101b",
   "theme_color": "#10101b",
   "icons": [
     {
-      "src": "./icon-192.png",
+      "src": "/Sheryadet-nare/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./icon-512.png",
+      "src": "/Sheryadet-nare/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
