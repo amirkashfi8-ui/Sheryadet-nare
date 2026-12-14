@@ -19,11 +19,11 @@ body{
  justify-content:center;padding:18px
 }
 .panel{
- width:100%;max-width:430px;background:#1b1b2b;
+ width:100%;max-width:440px;background:#1b1b2b;
  border:1px solid #34344d;border-radius:22px;
  padding:25px;box-shadow:0 15px 55px #0008
 }
-.logo{text-align:center;font-size:34px;margin-bottom:8px}
+.logo{text-align:center;font-size:42px;margin-bottom:8px}
 h1{text-align:center;font-size:23px;margin:10px 0}
 .sub{text-align:center;color:#aaa;font-size:13px;line-height:2;margin-bottom:22px}
 input{
@@ -36,14 +36,19 @@ button{
  width:100%;padding:14px;border:0;border-radius:12px;
  margin-top:10px;font-size:15px;font-weight:bold;cursor:pointer
 }
+button:active{transform:scale(.98)}
 .primary{background:linear-gradient(100deg,#9333ea,#ec4899);color:white}
 .secondary{background:#303047;color:white}
+.local{
+ background:linear-gradient(100deg,#047857,#0d9488);
+ color:white
+}
 .message{text-align:center;font-size:13px;line-height:2;margin-top:14px;min-height:28px;color:#ddd}
 .hidden{display:none!important}
 #gameFrame{position:fixed;inset:0;width:100%;height:100%;border:0;background:#10101b}
 .topbar{
  position:fixed;z-index:10;top:8px;left:8px;
- display:flex;gap:7px;align-items:center
+ display:flex;gap:7px;align-items:center;flex-wrap:wrap
 }
 .topbar span{
  background:#222238;padding:9px 12px;border-radius:10px;
@@ -51,6 +56,18 @@ button{
 }
 .topbar button{width:auto;margin:0;padding:9px 12px;font-size:12px}
 .note{font-size:11px;color:#999;text-align:center;line-height:2;margin-top:18px}
+.divider{
+ display:flex;align-items:center;gap:12px;
+ color:#777;font-size:11px;margin:18px 0
+}
+.divider:before,.divider:after{
+ content:"";height:1px;background:#3a3a50;flex:1
+}
+.local-note{
+ background:#102d2b;border:1px solid #17675e;
+ border-radius:12px;padding:12px;margin-top:12px;
+ color:#a7f3d0;font-size:12px;line-height:2;text-align:center
+}
 </style>
 </head>
 <body>
@@ -58,24 +75,45 @@ button{
 <div class="panel" id="authPanel">
  <div class="logo">🎲</div>
  <h1>شرطیاته ناره</h1>
- <div class="sub">به دنیای مسابقه خوش آمدی<br>برای ادامه وارد حساب خودت شو</div>
+ <div class="sub">
+  به دنیای مسابقه خوش آمدید<br>
+  روش بازی خود را انتخاب کنید
+ </div>
 
- <input id="username" type="text" placeholder="نام کاربری" autocomplete="username" maxlength="24">
- <input id="password" type="password" placeholder="رمز عبور" autocomplete="current-password">
+ <button class="local" onclick="openLocalGame()">
+  ❤️ بازی دونفره امیر و سمیرا
+  <br>
+  <small style="font-weight:normal">روی همین گوشی، نوبتی بازی کنید</small>
+ </button>
+
+ <div class="local-note">
+  👫 هر نفر نوبت خودش را بازی می‌کند.<br>
+  امتیاز، سکه و خریدهای بازیکنان در پروفایل جداگانه بازی ذخیره می‌شود.
+ </div>
+
+ <div class="divider">یا ورود با حساب کاربری</div>
+
+ <input id="username" type="text" placeholder="نام کاربری"
+  autocomplete="username" maxlength="24">
+
+ <input id="password" type="password" placeholder="رمز عبور"
+  autocomplete="current-password">
 
  <button class="primary" id="loginBtn" onclick="login()">ورود به حساب</button>
  <button class="secondary" id="registerBtn" onclick="register()">ساخت حساب جدید</button>
 
  <div class="message" id="message"></div>
+
  <div class="note">
- نام کاربری فقط شامل حروف انگلیسی، اعداد و زیرخط باشد.<br>
- رمز عبور حداقل ۶ کاراکتر باشد.
+  نام کاربری فقط شامل حروف انگلیسی، اعداد و زیرخط باشد.<br>
+  رمز عبور حداقل ۶ کاراکتر باشد.
  </div>
 </div>
 
 <div id="gameArea" class="hidden">
  <div class="topbar">
   <span id="playerLabel">بازیکن</span>
+  <button class="secondary" id="modeBtn" onclick="switchMode()">تغییر حالت</button>
   <button class="secondary" onclick="logout()">خروج</button>
  </div>
  <iframe id="gameFrame" title="بازی شرطیاته ناره"></iframe>
@@ -103,6 +141,8 @@ const GAME_KEYS = [
 ];
 
 let currentAccountKey = null;
+let localMode = false;
+let firebaseUser = null;
 
 function showMessage(text,color="#ddd"){
  const el=document.getElementById("message");
@@ -126,23 +166,22 @@ function accountEmail(name){
  return name+"@players.sheryadet-nare.com";
 }
 
-function accountStorageKey(uid,key){
- return "sheryadet_account_"+uid+"_"+key;
-}
-
 function saveCurrentGame(){
  if(!currentAccountKey)return;
 
- const data={};
+ try{
+  const data={};
+  GAME_KEYS.forEach(key=>{
+   data[key]=localStorage.getItem(key);
+  });
 
- GAME_KEYS.forEach(key=>{
-  data[key]=localStorage.getItem(key);
- });
-
- localStorage.setItem(
-  "sheryadet_snapshot_"+currentAccountKey,
-  JSON.stringify(data)
- );
+  localStorage.setItem(
+   "sheryadet_snapshot_"+currentAccountKey,
+   JSON.stringify(data)
+  );
+ }catch(e){
+  console.warn("ذخیره اطلاعات بازی انجام نشد",e);
+ }
 }
 
 function loadAccountGame(uid){
@@ -163,7 +202,6 @@ function loadAccountGame(uid){
   }catch(e){}
  }
 
- // انتقال اطلاعات بازی فعلی به اولین حساب روی همین گوشی
  const migrationFlag="sheryadet_migrated_"+uid;
 
  if(!localStorage.getItem(migrationFlag)){
@@ -172,20 +210,65 @@ function loadAccountGame(uid){
   return;
  }
 
- // حساب تازه: اطلاعات محلی حساب قبلی را نمایش نده
  GAME_KEYS.forEach(key=>localStorage.removeItem(key));
 }
 
-function openGame(user){
- currentAccountKey=user.uid;
- loadAccountGame(user.uid);
-
+function showGameArea(label,buttonLabel){
  document.getElementById("authPanel").classList.add("hidden");
  document.getElementById("gameArea").classList.remove("hidden");
- document.getElementById("playerLabel").textContent=
-  "بازیکن: "+(user.displayName || user.email.split("@")[0]);
-
+ document.getElementById("playerLabel").textContent=label;
+ document.getElementById("modeBtn").textContent=buttonLabel;
  document.getElementById("gameFrame").src="./index.html";
+}
+
+function openGame(user){
+ if(!user)return;
+
+ saveCurrentGame();
+
+ localMode=false;
+ firebaseUser=user;
+ currentAccountKey=user.uid;
+
+ loadAccountGame(user.uid);
+
+ const name=user.displayName || user.email.split("@")[0];
+ showGameArea("حساب: "+name,"بازی با سمیرا ❤️");
+}
+
+function openLocalGame(){
+ saveCurrentGame();
+
+ localMode=true;
+ currentAccountKey="local_couple";
+
+ loadAccountGame("local_couple");
+
+ showGameArea("❤️ بازی محلی امیر و سمیرا","حساب کاربری");
+}
+
+function switchMode(){
+ saveCurrentGame();
+
+ if(localMode){
+  if(firebaseUser){
+   openGame(firebaseUser);
+  }else{
+   returnToMenu();
+  }
+ }else{
+  openLocalGame();
+ }
+}
+
+function returnToMenu(){
+ saveCurrentGame();
+ currentAccountKey=null;
+ localMode=false;
+
+ document.getElementById("gameFrame").src="about:blank";
+ document.getElementById("gameArea").classList.add("hidden");
+ document.getElementById("authPanel").classList.remove("hidden");
 }
 
 async function register(){
@@ -208,7 +291,7 @@ async function register(){
   await result.user.updateProfile({displayName:name});
   showMessage("حساب ساخته شد.","#66ee99");
  }catch(error){
-  showMessage(firebaseError(error.code), "#ff7777");
+  showMessage(firebaseError(error.code),"#ff7777");
  }
 }
 
@@ -234,6 +317,21 @@ async function login(){
  }
 }
 
+async function logout(){
+ saveCurrentGame();
+
+ if(localMode){
+  returnToMenu();
+  return;
+ }
+
+ try{
+  await auth.signOut();
+ }catch(e){
+  showMessage("خروج انجام نشد.");
+ }
+}
+
 function firebaseError(code){
  const errors={
   "auth/email-already-in-use":"این نام کاربری قبلاً ثبت شده است.",
@@ -249,20 +347,12 @@ function firebaseError(code){
  return errors[code] || ("خطا: "+code);
 }
 
-async function logout(){
- saveCurrentGame();
-
- try{
-  await auth.signOut();
- }catch(e){
-  showMessage("خروج انجام نشد.");
- }
-}
-
 auth.onAuthStateChanged(user=>{
+ firebaseUser=user;
+
  if(user){
   openGame(user);
- }else{
+ }else if(!localMode){
   currentAccountKey=null;
   document.getElementById("gameFrame").src="about:blank";
   document.getElementById("gameArea").classList.add("hidden");
@@ -272,6 +362,7 @@ auth.onAuthStateChanged(user=>{
 });
 
 window.addEventListener("beforeunload",saveCurrentGame);
+window.addEventListener("pagehide",saveCurrentGame);
 </script>
 </body>
 </html>
