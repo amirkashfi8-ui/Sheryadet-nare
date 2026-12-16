@@ -2977,19 +2977,26 @@
       }
 
       function handleSummaryNext() {
-        if (online.active && !isOnlineMyTurn()) return;
+        if (online.active && !isOnlineMyTurn()) {
+          onlineMessage('هنوز نوبت بازیکن دیگر است؛ بازیکن صاحب نوبت باید ادامه را بزند.', '#fbbf24');
+          return;
+        }
         playSound('click');
         if (!state.session) {
           switchScreen('tournament');
+          publishOnlineState();
           return;
         }
         if (state.session.mode === 'solo') {
           switchScreen('solo');
         } else if (state.tournament.finished || state.tournament.turnIndex >= ROUNDS_PER_PLAYER * 2) {
           startBrandNewTournament();
+          return;
         } else {
           switchScreen('tournament');
         }
+        // مهم: تغییر صفحه پس از پایان هر نوبت باید به دستگاه مقابل هم ارسال شود.
+        publishOnlineState();
       }
 
       function startBrandNewTournament() {
