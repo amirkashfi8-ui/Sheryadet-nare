@@ -80,51 +80,6 @@
       --border: rgba(251, 146, 60, 0.42);
     }
 
-    html[data-theme="midnight"] {
-      --bg: #050b18;
-      --bg-grad1: rgba(14, 116, 214, 0.25);
-      --bg-grad2: rgba(30, 64, 175, 0.18);
-      --card: rgba(12, 25, 48, 0.96);
-      --card-sub: rgba(5, 13, 29, 0.97);
-      --accent: #1687ff;
-      --accent2: #67d5ff;
-      --accent-soft: rgba(22, 135, 255, 0.18);
-      --accent-ink: #03101e;
-      --text: #eff8ff;
-      --muted: #9ab8d5;
-      --border: rgba(76, 180, 255, 0.42);
-    }
-
-    html[data-theme="violet"] {
-      --bg: #10051c;
-      --bg-grad1: rgba(168, 85, 247, 0.24);
-      --bg-grad2: rgba(124, 58, 237, 0.18);
-      --card: rgba(35, 15, 56, 0.96);
-      --card-sub: rgba(17, 7, 29, 0.97);
-      --accent: #a855f7;
-      --accent2: #e0aaff;
-      --accent-soft: rgba(168, 85, 247, 0.2);
-      --accent-ink: #160821;
-      --text: #fbf5ff;
-      --muted: #d0a9ed;
-      --border: rgba(192, 132, 252, 0.43);
-    }
-
-    html[data-theme="monochrome"] {
-      --bg: #080808;
-      --bg-grad1: rgba(180, 180, 180, 0.16);
-      --bg-grad2: rgba(100, 100, 100, 0.12);
-      --card: rgba(28, 28, 28, 0.97);
-      --card-sub: rgba(12, 12, 12, 0.98);
-      --accent: #bdbdbd;
-      --accent2: #ffffff;
-      --accent-soft: rgba(220, 220, 220, 0.14);
-      --accent-ink: #080808;
-      --text: #f5f5f5;
-      --muted: #b0b0b0;
-      --border: rgba(220, 220, 220, 0.34);
-    }
-
     * { box-sizing: border-box; }
 
     html, body {
@@ -1061,9 +1016,6 @@
               <button type="button" class="theme-pill" data-theme-btn="noir" onclick="window.applyTheme('noir', true)">🔴 نوآر قرمز و زغالی</button>
               <button type="button" class="theme-pill" data-theme-btn="emerald" onclick="window.applyTheme('emerald', true)">🟢 زمردی اکران شب</button>
               <button type="button" class="theme-pill" data-theme-btn="amber" onclick="window.applyTheme('amber', true)">🟠 کهربایی کلاسیک</button>
-              <button type="button" class="theme-pill" data-theme-btn="midnight" onclick="window.applyTheme('midnight', true)">🌌 آبی نیمه‌شب سینمایی</button>
-              <button type="button" class="theme-pill" data-theme-btn="violet" onclick="window.applyTheme('violet', true)">💜 بنفش پرمیوم</button>
-              <button type="button" class="theme-pill" data-theme-btn="monochrome" onclick="window.applyTheme('monochrome', true)">🎞️ سیاه‌وسفید نوآر</button>
             </div>
           </div>
         </div>
@@ -1685,7 +1637,7 @@
       }
 
       function applyTheme(themeId, persist) {
-        var valid = ['velvet', 'noir', 'emerald', 'amber', 'midnight', 'violet', 'monochrome'];
+        var valid = ['velvet', 'noir', 'emerald', 'amber'];
         var chosen = valid.indexOf(themeId) !== -1 ? themeId : 'velvet';
         document.documentElement.setAttribute('data-theme', chosen);
 
@@ -1693,10 +1645,7 @@
           velvet: '#08070d',
           noir: '#0c0608',
           emerald: '#050c0a',
-          amber: '#0d0905',
-          midnight: '#050b18',
-          violet: '#10051c',
-          monochrome: '#080808'
+          amber: '#0d0905'
         };
         var metaTheme = document.getElementById('metaThemeColor');
         if (metaTheme) {
@@ -1865,13 +1814,13 @@
         return user.displayName || (user.email ? user.email.split('@')[0] : 'بازیکن');
       }
       function isOnlineMyTurn() {
-        if (!online.active || !online.user) return true;
+        if (!online.active) return true;
+        if (!online.user || !online.roomId || !online.role) return false;
         var expected = getTurnPlayerKey();
-        var hostUid = (online.status && online.status.hostUid) || online.hostUid;
-        var guestUid = (online.status && online.status.guestUid) || online.guestUid;
-        var uid = online.user.uid;
-        return (expected === 'p1' && online.role === 'host' && hostUid === uid) ||
-               (expected === 'p2' && online.role === 'guest' && guestUid === uid);
+        var hostUid = online.hostUid || (online.status && online.status.hostUid);
+        var guestUid = online.guestUid || (online.status && online.status.guestUid);
+        if (expected === 'p1') return online.role === 'host' && !!hostUid && hostUid === online.user.uid;
+        return online.role === 'guest' && !!guestUid && guestUid === online.user.uid;
       }
       function updateOnlineLobbyUI() {
         var label = document.getElementById('onlineConnectionLabel');
@@ -1910,10 +1859,44 @@
         };
       }
       function publishOnlineState() {
-        if (!online.active || !online.ref || online.applying) return;
-        online.ref.child('gameState').set(onlineSnapshot()).catch(function (err) {
+        if (!online.active || !online.ref || online.applying || !online.user) return;
+        var ref = online.ref.child('gameState');
+        var outgoing = onlineSnapshot();
+        var uid = online.user.uid;
+        var role = online.role;
+        var hostUid = online.hostUid;
+        var guestUid = online.guestUid;
+        ref.transaction(function (current) {
+          var localTurn = Number(outgoing.turnIndex) || 0;
+          if (!current) {
+            return (role === 'host' && localTurn === 0) ? outgoing : undefined;
+          }
+          var currentTurn = Number(current.turnIndex);
+          if (!isFinite(currentTurn) || currentTurn < 0) currentTurn = 0;
+          var currentOwner = (currentTurn % 2 === 0) ? hostUid : guestUid;
+          var isNewTournament = role === 'host' && localTurn === 0 &&
+            current.tournament && current.tournament.finished === true;
+          if (isNewTournament) return outgoing;
+          // Only the owner of the current turn may update it. The same owner
+          // may publish exactly one turn-index increment when finishing a turn.
+          if (uid !== currentOwner) return;
+          if (localTurn !== currentTurn && localTurn !== currentTurn + 1) return;
+          return outgoing;
+        }, undefined, false).then(function (result) {
+          if (!result.committed) {
+            onlineMessage('وضعیت بازی تغییر کرده یا نوبت شما نیست. صفحه را تازه‌سازی و دوباره تلاش کن.', '#fbbf24');
+          }
+        }).catch(function (err) {
           onlineMessage('ارسال وضعیت بازی ناموفق بود: ' + (err && err.message ? err.message : 'خطای ارتباط'), '#fda4af');
         });
+      }
+      async function refreshOnlineStateForTurn() {
+        if (!online.active || !online.ref) return;
+        var snap = await online.ref.child('gameState').once('value');
+        var data = snap.val();
+        if (data && data.byUid !== (online.user && online.user.uid)) {
+          applyOnlineState(data);
+        }
       }
       function applyOnlineState(data) {
         if (!data || online.applying || data.byUid === (online.user && online.user.uid)) return;
@@ -1991,13 +1974,7 @@
           if (!code) throw new Error('ساخت کد یکتا ممکن نشد؛ دوباره تلاش کن.');
           var ref = online.db.ref('rooms/' + code);
           await ref.child('hostUid').set(online.user.uid);
-          await ref.child('status').set({
-            state: 'waiting',
-            hostName: onlineName(online.user),
-            guestName: '',
-            hostUid: online.user.uid,
-            guestUid: null
-          });
+          await ref.child('status').set({ state: 'waiting', hostName: onlineName(online.user), guestName: '', hostUid: online.user.uid, guestUid: '' });
           online.ref = ref; online.roomId = code; online.role = 'host'; online.active = true;
           online.hostUid = online.user.uid; online.guestUid = null;
           online.status = { state: 'waiting', hostName: onlineName(online.user), guestName: '', hostUid: online.user.uid };
@@ -2019,10 +1996,7 @@
           if (!joinResult.committed) throw new Error('این اتاق قبلاً پر شده است.');
           var statusSnap = await ref.child('status').once('value');
           var st = statusSnap.val() || {};
-          st.state = 'ready';
-          st.guestName = onlineName(online.user);
-          st.hostUid = hostSnap.val();
-          st.guestUid = online.user.uid;
+          st.state = 'ready'; st.guestName = onlineName(online.user); st.hostUid = hostSnap.val(); st.guestUid = online.user.uid;
           await ref.child('status').set(st);
           online.ref = ref; online.roomId = code; online.role = 'guest'; online.active = true;
           online.hostUid = hostSnap.val(); online.guestUid = online.user.uid;
@@ -2032,7 +2006,7 @@
         } catch (err) { onlineMessage('ورود به اتاق ناموفق بود: ' + (err.message || err), '#fda4af'); }
       }
       async function startOnlineMatch() {
-        if (!online.active || online.role !== 'host' || !online.status || online.status.state !== 'ready') return;
+        if (!online.active || online.role !== 'host' || !online.user || !online.status || online.status.state !== 'ready' || !online.guestUid) { onlineMessage('برای شروع، ورود بازیکن دوم باید کامل شده باشد.', '#fbbf24'); return; }
         state.tournament = makeFreshTournament(); state.session = null; state.history = [];
         state.players.p1.name = online.status.hostName || onlineName(online.user);
         state.players.p2.name = online.status.guestName || 'بازیکن دوم';
@@ -2042,13 +2016,7 @@
         state.players.p2.wins = Number(state.players.p2.wins) || 0;
         renderAllUI(); switchScreen('tournament');
         try {
-          await online.ref.child('status').set({
-            state: 'playing',
-            hostName: state.players.p1.name,
-            guestName: state.players.p2.name,
-            hostUid: online.hostUid || (online.user && online.user.uid),
-            guestUid: online.guestUid || null
-          });
+          await online.ref.child('status').set({ state: 'playing', hostName: state.players.p1.name, guestName: state.players.p2.name, hostUid: online.hostUid, guestUid: online.guestUid });
           publishOnlineState();
           onlineMessage('مسابقه شروع شد. نوبت اول برای میزبان است.', '#86efac');
         } catch (err) { onlineMessage('شروع مسابقه ناموفق بود: ' + (err.message || err), '#fda4af'); }
@@ -2340,7 +2308,8 @@
         var html = '';
         for (var i = 0; i < catList.length; i++) {
           var cat = catList[i];
-          var isLocked = (mode === 'tournament' && isTourFinished) || lockedList.indexOf(cat.id) !== -1;
+          var onlineTurnBlocked = (mode === 'tournament' && online.active && !isOnlineMyTurn());
+          var isLocked = (mode === 'tournament' && isTourFinished) || lockedList.indexOf(cat.id) !== -1 || onlineTurnBlocked;
           var badgeText = lockedList.indexOf(cat.id) !== -1
             ? '🔒 انتخاب‌شده'
             : ('⏱ ' + toFa(cat.sec) + 'ث' + (cat.risk ? ' • ریسکی' : ''));
@@ -2584,50 +2553,28 @@
 
       // Quiz session flow, timer, abilities & scoring
       async function startSession(mode, catId) {
-        if (online.active && mode !== 'tournament') {
-          onlineMessage('در مسابقه آنلاین فقط نوبت تورنمنت قابل اجراست.', '#fbbf24');
-          return;
-        }
-
-        // قبل از انتخاب دسته، آخرین نوبت ثبت‌شده در Firebase را بخوان تا
-        // تأخیر همگام‌سازی محلی باعث رد شدن کلیک بازیکن بعدی نشود.
-        if (online.active && online.ref) {
+        if (online.active) {
+          if (mode !== 'tournament') { onlineMessage('در مسابقه آنلاین فقط بخش تورنمنت فعال است.', '#fbbf24'); return; }
           try {
-            var latestSnap = await online.ref.child('gameState').once('value');
-            var latest = latestSnap.val();
-            if (latest) {
-              if (latest.tournament) state.tournament = latest.tournament;
-              if (latest.players) state.players = latest.players;
-              if (Array.isArray(latest.history)) state.history = latest.history;
-            }
-          } catch (syncError) {
-            onlineMessage('دریافت وضعیت نوبت ناموفق بود؛ اتصال اینترنت را بررسی کن.', '#fda4af');
+            await refreshOnlineStateForTurn();
+          } catch (err) {
+            onlineMessage('دریافت وضعیت تازه مسابقه ناموفق بود؛ اتصال اینترنت را بررسی کن.', '#fda4af');
             return;
           }
-          if (!isOnlineMyTurn()) {
-            onlineMessage('هنوز نوبت بازیکن دیگر است؛ چند لحظه بعد دوباره تلاش کن.', '#fbbf24');
-            return;
-          }
+          if (!isOnlineMyTurn()) { onlineMessage('این نوبت متعلق به بازیکن دیگر است یا وضعیت هنوز همگام نشده؛ چند لحظه بعد دوباره تلاش کن.', '#fbbf24'); return; }
         }
-
         var playerKey = mode === 'tournament' ? getTurnPlayerKey() : state.soloPlayer;
         var t = state.tournament;
-
         if (mode === 'tournament') {
           if (t.finished || t.turnIndex >= ROUNDS_PER_PLAYER * 2) return;
-          if (!t.lockedCats[playerKey]) t.lockedCats[playerKey] = [];
           if (t.lockedCats[playerKey].indexOf(catId) !== -1) return;
-        } else {
-          if (!t.lockedCats[playerKey]) t.lockedCats[playerKey] = [];
-          if (t.lockedCats[playerKey].indexOf(catId) !== -1) return;
-        }
+        } else if (t.lockedCats[playerKey].indexOf(catId) !== -1) return;
 
         var questions = pickUniqueQuestions(catId, QUESTIONS_PER_TURN);
-        if (!questions || questions.length === 0) {
-          onlineMessage('برای این دسته هنوز سؤال کافی ثبت نشده است.', '#fbbf24');
+        if (questions.length === 0) {
+          onlineMessage('برای این دسته سؤال قابل استفاده پیدا نشد.', '#fbbf24');
           return;
         }
-
         t.lockedCats[playerKey].push(catId);
 
         state.session = {
