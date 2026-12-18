@@ -80,6 +80,51 @@
       --border: rgba(251, 146, 60, 0.42);
     }
 
+    html[data-theme="midnight"] {
+      --bg: #050b18;
+      --bg-grad1: rgba(14, 116, 214, 0.25);
+      --bg-grad2: rgba(30, 64, 175, 0.18);
+      --card: rgba(12, 25, 48, 0.96);
+      --card-sub: rgba(5, 13, 29, 0.97);
+      --accent: #1687ff;
+      --accent2: #67d5ff;
+      --accent-soft: rgba(22, 135, 255, 0.18);
+      --accent-ink: #03101e;
+      --text: #eff8ff;
+      --muted: #9ab8d5;
+      --border: rgba(76, 180, 255, 0.42);
+    }
+
+    html[data-theme="violet"] {
+      --bg: #10051c;
+      --bg-grad1: rgba(168, 85, 247, 0.24);
+      --bg-grad2: rgba(124, 58, 237, 0.18);
+      --card: rgba(35, 15, 56, 0.96);
+      --card-sub: rgba(17, 7, 29, 0.97);
+      --accent: #a855f7;
+      --accent2: #e0aaff;
+      --accent-soft: rgba(168, 85, 247, 0.2);
+      --accent-ink: #160821;
+      --text: #fbf5ff;
+      --muted: #d0a9ed;
+      --border: rgba(192, 132, 252, 0.43);
+    }
+
+    html[data-theme="monochrome"] {
+      --bg: #080808;
+      --bg-grad1: rgba(180, 180, 180, 0.16);
+      --bg-grad2: rgba(100, 100, 100, 0.12);
+      --card: rgba(28, 28, 28, 0.97);
+      --card-sub: rgba(12, 12, 12, 0.98);
+      --accent: #bdbdbd;
+      --accent2: #ffffff;
+      --accent-soft: rgba(220, 220, 220, 0.14);
+      --accent-ink: #080808;
+      --text: #f5f5f5;
+      --muted: #b0b0b0;
+      --border: rgba(220, 220, 220, 0.34);
+    }
+
     * { box-sizing: border-box; }
 
     html, body {
@@ -1016,6 +1061,9 @@
               <button type="button" class="theme-pill" data-theme-btn="noir" onclick="window.applyTheme('noir', true)">🔴 نوآر قرمز و زغالی</button>
               <button type="button" class="theme-pill" data-theme-btn="emerald" onclick="window.applyTheme('emerald', true)">🟢 زمردی اکران شب</button>
               <button type="button" class="theme-pill" data-theme-btn="amber" onclick="window.applyTheme('amber', true)">🟠 کهربایی کلاسیک</button>
+              <button type="button" class="theme-pill" data-theme-btn="midnight" onclick="window.applyTheme('midnight', true)">🌌 آبی نیمه‌شب سینمایی</button>
+              <button type="button" class="theme-pill" data-theme-btn="violet" onclick="window.applyTheme('violet', true)">💜 بنفش پرمیوم</button>
+              <button type="button" class="theme-pill" data-theme-btn="monochrome" onclick="window.applyTheme('monochrome', true)">🎞️ سیاه‌وسفید نوآر</button>
             </div>
           </div>
         </div>
@@ -1637,7 +1685,7 @@
       }
 
       function applyTheme(themeId, persist) {
-        var valid = ['velvet', 'noir', 'emerald', 'amber'];
+        var valid = ['velvet', 'noir', 'emerald', 'amber', 'midnight', 'violet', 'monochrome'];
         var chosen = valid.indexOf(themeId) !== -1 ? themeId : 'velvet';
         document.documentElement.setAttribute('data-theme', chosen);
 
@@ -1645,7 +1693,10 @@
           velvet: '#08070d',
           noir: '#0c0608',
           emerald: '#050c0a',
-          amber: '#0d0905'
+          amber: '#0d0905',
+          midnight: '#050b18',
+          violet: '#10051c',
+          monochrome: '#080808'
         };
         var metaTheme = document.getElementById('metaThemeColor');
         if (metaTheme) {
