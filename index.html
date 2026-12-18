@@ -1802,7 +1802,7 @@
         messagingSenderId: '412182847119',
         appId: '1:412182847119:web:1f5d0bf353fd2baf4adafa'
       };
-      var online = { auth: null, db: null, user: null, ref: null, roomId: null, role: null, active: false, applying: false, status: null, hostUid: null, guestUid: null };
+      var online = { auth: null, db: null, user: null, ref: null, roomId: null, role: null, active: false, applying: false, status: null, hostUid: null, guestUid: null, connectionRef: null, lastAppliedAt: 0, lastLocalUpdatedAt: 0 };
       var ONLINE_SUMMARY_IDS = ['sumTurnScore','sumTurnCorrect','sumTurnCoins','sumIcon','sumSubtitle','sumMainTitle','sumDescription','btnSummaryNext','finalWinnerBanner','finalDiffText','rep1Name','rep1Score','rep1Acc','rep1Streak','rep1Double','rep1Risk','rep1Ab','rep2Name','rep2Score','rep2Acc','rep2Streak','rep2Double','rep2Risk','rep2Ab'];
 
       function onlineMessage(message, color) {
@@ -1855,13 +1855,14 @@
           history: state.history,
           summary: summary,
           turnIndex: state.tournament.turnIndex,
-          updatedAt: Date.now()
+          updatedAt: Math.max(Date.now(), (online.lastAppliedAt || 0) + 1, (online.lastLocalUpdatedAt || 0) + 1)
         };
       }
       function publishOnlineState() {
-        if (!online.active || !online.ref || online.applying || !online.user) return;
+        if (!online.active || !online.ref || online.applying || !online.user) return Promise.resolve(false);
         var ref = online.ref.child('gameState');
         var outgoing = onlineSnapshot();
+        online.lastLocalUpdatedAt = outgoing.updatedAt;
         var uid = online.user.uid;
         var role = online.role;
         var hostUid = online.hostUid;
@@ -1873,6 +1874,7 @@
           }
           var currentTurn = Number(current.turnIndex);
           if (!isFinite(currentTurn) || currentTurn < 0) currentTurn = 0;
+          if (Number(current.updatedAt) >= Number(outgoing.updatedAt)) return;
           var currentOwner = (currentTurn % 2 === 0) ? hostUid : guestUid;
           var isNewTournament = role === 'host' && localTurn === 0 &&
             current.tournament && current.tournament.finished === true;
@@ -1884,10 +1886,13 @@
           return outgoing;
         }, undefined, false).then(function (result) {
           if (!result.committed) {
-            onlineMessage('وضعیت بازی تغییر کرده یا نوبت شما نیست. صفحه را تازه‌سازی و دوباره تلاش کن.', '#fbbf24');
+            onlineMessage('وضعیت بازی تغییر کرده یا نوبت شما نیست. وضعیت تازه دریافت شد؛ دوباره تلاش کن.', '#fbbf24');
+            return false;
           }
+          return true;
         }).catch(function (err) {
           onlineMessage('ارسال وضعیت بازی ناموفق بود: ' + (err && err.message ? err.message : 'خطای ارتباط'), '#fda4af');
+          return false;
         });
       }
       async function refreshOnlineStateForTurn() {
@@ -1900,6 +1905,9 @@
       }
       function applyOnlineState(data) {
         if (!data || online.applying || data.byUid === (online.user && online.user.uid)) return;
+        var incomingAt = Number(data.updatedAt) || 0;
+        if (incomingAt && incomingAt <= online.lastAppliedAt) return;
+        if (incomingAt) online.lastAppliedAt = incomingAt;
         online.applying = true;
         try {
           if (data.players) state.players = data.players;
@@ -1929,6 +1937,20 @@
       }
       function attachOnlineRoomListeners() {
         if (!online.ref) return;
+        if (online.connectionRef) online.connectionRef.off();
+        online.connectionRef = online.db.ref('.info/connected');
+        online.connectionRef.on('value', function (snap) {
+          if (snap.val() === true) {
+            onlineMessage('اتصال آنلاین برقرار است؛ وضعیت بازی همگام‌سازی می‌شود.', '#86efac');
+            refreshOnlineStateForTurn().then(function () {
+              if (online.active && isOnlineMyTurn()) publishOnlineState();
+            }).catch(function (err) {
+              onlineMessage('بازیابی وضعیت پس از اتصال ناموفق بود: ' + (err.message || err), '#fda4af');
+            });
+          } else if (online.active) {
+            onlineMessage('ارتباط با سرور قطع شد؛ پس از وصل‌شدن، بازی همگام می‌شود.', '#fbbf24');
+          }
+        });
         online.ref.child('status').on('value', function (snap) {
           online.status = snap.val() || {};
           if (online.status.hostUid) online.hostUid = online.status.hostUid;
@@ -2017,7 +2039,13 @@
         renderAllUI(); switchScreen('tournament');
         try {
           await online.ref.child('status').set({ state: 'playing', hostName: state.players.p1.name, guestName: state.players.p2.name, hostUid: online.hostUid, guestUid: online.guestUid });
-          publishOnlineState();
+          var started = await publishOnlineState();
+          if (!started) {
+            await online.ref.child('status').update({ state: 'ready' });
+            online.status.state = 'ready';
+            updateOnlineLobbyUI();
+            throw new Error('ذخیره وضعیت اولیه مسابقه تأیید نشد؛ شروع انجام نشد.');
+          }
           onlineMessage('مسابقه شروع شد. نوبت اول برای میزبان است.', '#86efac');
         } catch (err) { onlineMessage('شروع مسابقه ناموفق بود: ' + (err.message || err), '#fda4af'); }
       }
@@ -2025,6 +2053,9 @@
         if (online.ref) {
           online.ref.child('status').off(); online.ref.child('gameState').off();
         }
+        if (online.connectionRef) online.connectionRef.off();
+        online.connectionRef = null;
+        online.lastAppliedAt = 0; online.lastLocalUpdatedAt = 0;
         online.ref = null; online.roomId = null; online.role = null; online.active = false; online.status = null; online.hostUid = null; online.guestUid = null;
         updateOnlineLobbyUI(); onlineMessage('از اتاق خارج شدی.');
       }
