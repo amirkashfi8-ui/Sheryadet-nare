@@ -91,6 +91,7 @@ button:active{transform:scale(.98)}
 </div>
 
 <script>
+const APP_BUILD = "20261218-1";
 const firebaseConfig = {
  apiKey: "AIzaSyCwwhDOyqTBYZTjqRi9vEUq5Zhy8ebANWI",
  authDomain: "sheryadet-nare.firebaseapp.com",
@@ -211,7 +212,7 @@ function showGameArea(label,buttonLabel){
  document.getElementById("gameArea").classList.remove("hidden");
  document.getElementById("playerLabel").textContent=label;
  document.getElementById("modeBtn").textContent=buttonLabel;
- document.getElementById("gameFrame").src="./index.html";
+ document.getElementById("gameFrame").src="./index.html?build="+APP_BUILD;
 }
 function openGame(user){
  if(!user)return;
@@ -313,8 +314,27 @@ auth.onAuthStateChanged(user=>{
 window.addEventListener("beforeunload",saveCurrentGame);
 window.addEventListener("pagehide",saveCurrentGame);
 if("serviceWorker" in navigator){
- window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("./sw.js").catch(err=>console.error("Service worker:",err));
+ let swReloadHandled = false;
+ window.addEventListener("load", async ()=>{
+  try {
+   const registration = await navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });
+   registration.update().catch(err=>console.warn("Service worker update:",err));
+   navigator.serviceWorker.addEventListener("controllerchange",()=>{
+    if(swReloadHandled) return;
+    swReloadHandled = true;
+    const frame = document.getElementById("gameFrame");
+    if(frame && frame.src && frame.src !== "about:blank"){
+     const current = new URL(frame.src);
+     current.searchParams.set("build", APP_BUILD);
+     frame.src = current.toString();
+    }
+   });
+  } catch(err) { console.error("Service worker:",err); }
+ });
+ document.addEventListener("visibilitychange",()=>{
+  if(document.visibilityState === "visible"){
+   navigator.serviceWorker.getRegistration("./").then(reg=>reg && reg.update()).catch(()=>{});
+  }
  });
 }
 </script>
