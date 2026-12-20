@@ -2472,6 +2472,17 @@
       function onlineMessage(message, color) {
         var el = document.getElementById('onlineRoomMessage');
         if (el) { el.textContent = message || ''; el.style.color = color || '#cbd5e1'; }
+        // Keep online diagnostics visible on every screen, including the category hub.
+        var notice = document.getElementById('onlineFloatingNotice');
+        if (!notice) {
+          notice = document.createElement('div');
+          notice.id = 'onlineFloatingNotice';
+          notice.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:99999;display:none;padding:12px 14px;border:1px solid rgba(125,211,252,.55);border-radius:14px;background:rgba(7,15,31,.97);color:#e2e8f0;font-size:12px;line-height:1.8;text-align:center;box-shadow:0 10px 35px rgba(0,0,0,.45);direction:rtl;pointer-events:none';
+          document.body.appendChild(notice);
+        }
+        notice.textContent = message || '';
+        notice.style.color = color || '#cbd5e1';
+        notice.style.display = message ? 'block' : 'none';
       }
       function onlineName(user) {
         if (!user) return 'بازیکن';
