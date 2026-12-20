@@ -652,6 +652,109 @@
       #ticketedMatchesPanel .sub-box{min-height:unset}
     }
 
+
+    /* Cinematic topic hall — visual-only refresh */
+    .hub-grid{
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:14px;
+      align-items:stretch;
+    }
+    .topic-hub-card{
+      min-height:224px;
+      padding:17px!important;
+      border-radius:20px!important;
+      text-align:right;
+      isolation:isolate;
+      background:
+        radial-gradient(ellipse at 82% 18%,rgba(56,189,248,.22),transparent 48%),
+        linear-gradient(145deg,rgba(23,35,59,.97),rgba(7,12,25,.98) 72%)!important;
+      border:1px solid rgba(125,211,252,.22)!important;
+      box-shadow:0 15px 34px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.07);
+      overflow:hidden;
+      position:relative;
+      justify-content:space-between;
+      gap:14px;
+      transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+    }
+    .topic-hub-card:before{
+      content:"";
+      position:absolute;
+      z-index:-1;
+      width:150px;height:150px;
+      left:-48px;top:35px;
+      border-radius:50%;
+      border:1px solid rgba(125,211,252,.14);
+      box-shadow:0 0 0 17px rgba(125,211,252,.025),0 0 0 36px rgba(167,139,250,.025);
+      pointer-events:none;
+    }
+    .topic-hub-card:after{
+      content:"";
+      position:absolute;
+      z-index:-1;
+      inset:auto 0 0;
+      height:3px;
+      background:linear-gradient(90deg,transparent,#38bdf8,#a78bfa,transparent);
+      opacity:.8;
+      pointer-events:none;
+    }
+    .topic-hub-card:nth-child(3n+2){
+      background:
+        radial-gradient(ellipse at 82% 18%,rgba(167,139,250,.25),transparent 48%),
+        linear-gradient(145deg,rgba(35,28,61,.97),rgba(9,12,27,.98) 72%)!important;
+      border-color:rgba(167,139,250,.24)!important;
+    }
+    .topic-hub-card:nth-child(3n){
+      background:
+        radial-gradient(ellipse at 82% 18%,rgba(45,212,191,.18),transparent 48%),
+        linear-gradient(145deg,rgba(19,43,51,.97),rgba(7,15,27,.98) 72%)!important;
+      border-color:rgba(94,234,212,.2)!important;
+    }
+    .topic-hub-card .cinema-logo-box{
+      width:62px;height:62px;border-radius:19px;
+      color:#e7f5ff;
+      background:linear-gradient(145deg,rgba(56,189,248,.2),rgba(139,92,246,.16));
+      border:1px solid rgba(191,219,254,.24);
+      box-shadow:0 8px 26px rgba(0,0,0,.25),0 0 24px rgba(56,189,248,.12);
+    }
+    .topic-hub-card .cinema-logo-box svg{width:31px;height:31px}
+    .topic-hub-card .display-title{
+      font-size:clamp(17px,2.1vw,23px)!important;
+      line-height:1.35!important;
+      text-shadow:0 2px 18px rgba(56,189,248,.16);
+    }
+    .topic-hub-card > div:nth-child(2) > div:nth-child(2){
+      max-width:32ch;
+      font-size:11px!important;
+      line-height:1.8!important;
+      color:#aabbd2!important;
+    }
+    .topic-hub-card > div:nth-child(3){
+      padding-top:11px!important;
+      border-top:1px solid rgba(255,255,255,.1)!important;
+      color:#b9e8ff!important;
+    }
+    .topic-hub-card:hover:not(:disabled),.topic-hub-card:focus-visible{
+      transform:translateY(-4px);
+      border-color:rgba(125,211,252,.7)!important;
+      box-shadow:0 20px 42px rgba(0,0,0,.4),0 0 25px rgba(56,189,248,.12);
+      outline:none;
+    }
+    @media(max-width:520px){
+      .hub-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+      .topic-hub-card{min-height:196px;padding:12px!important;border-radius:16px!important;gap:10px}
+      .topic-hub-card .cinema-logo-box{width:48px;height:48px;border-radius:15px}
+      .topic-hub-card .cinema-logo-box svg{width:25px;height:25px}
+      .topic-hub-card .pill-badge{font-size:10px;padding:5px 7px}
+      .topic-hub-card .display-title{font-size:16px!important}
+      .topic-hub-card > div:nth-child(2) > div:nth-child(2){font-size:10px!important;line-height:1.65!important}
+      .topic-hub-card > div:nth-child(3){font-size:10px!important;gap:5px}
+    }
+    @media(max-width:360px){
+      .hub-grid{gap:7px}
+      .topic-hub-card{min-height:188px;padding:10px!important}
+      .topic-hub-card .display-title{font-size:14px!important}
+    }
+
 </style>
 </head>
 <body>
