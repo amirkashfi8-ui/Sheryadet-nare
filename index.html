@@ -797,6 +797,7 @@
           </div>
           <div style="font-size:11px;color:var(--muted)">هر بلیت فقط برای یک مسابقه مصرف می‌شود.</div>
         </div>
+        <button type="button" class="btn-ghost" style="border-color:#38bdf8;color:#7dd3fc" onclick="window.grantAmirTestCoins()">🧪 شارژ آزمایشی امیر: +۱۰٬۰۰۰ سکه</button>
         <div id="ticketMatchStatus" style="font-size:11px;color:var(--muted)">بلیت فقط برای همان نوبت مصرف می‌شود و برای ورود بعدی باید دوباره خریداری شود.</div>
       </div>
       <div id="soloTopicHubView" class="hub-grid"></div>
@@ -1886,6 +1887,23 @@
 
       function savePlayers(players) {
         try { localStorage.setItem(KEY_PLAYERS, JSON.stringify(players)); } catch (e) {}
+      }
+
+      function grantAmirTestCoins() {
+        var flag = "amir_test_coins_10000_v1";
+        if (localStorage.getItem(flag)) {
+          alert("شارژ آزمایشی قبلاً روی این دستگاه اعمال شده است.");
+          return;
+        }
+        if (!state || !state.players || !state.players.p1) {
+          alert("حساب بازیکن اول پیدا نشد.");
+          return;
+        }
+        state.players.p1.coins = (Number(state.players.p1.coins) || 0) + 10000;
+        savePlayers(state.players);
+        localStorage.setItem(flag, "1");
+        renderAllUI();
+        alert("۱۰٬۰۰۰ سکه آزمایشی به حساب بازیکن اول (امیر) اضافه شد.");
       }
 
       function loadCustomQs() {
@@ -3859,6 +3877,7 @@
       window.confirmTicketChallenge = confirmTicketChallenge;
       window.cancelTicketChallenge = cancelTicketChallenge;
       window.openChallengeModes = openChallengeModes;
+      window.grantAmirTestCoins = grantAmirTestCoins;
       window.handleAnswer = handleAnswer;
       window.useFiftyFifty = useFiftyFifty;
       window.useHintAbility = useHintAbility;
