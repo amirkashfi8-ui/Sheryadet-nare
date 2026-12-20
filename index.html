@@ -125,6 +125,36 @@
       --border: rgba(220, 220, 220, 0.34);
     }
 
+    html[data-theme="obsidian-ice"] {
+      --bg: #070b12;
+      --bg-grad1: rgba(125, 211, 252, 0.16);
+      --bg-grad2: rgba(148, 163, 184, 0.12);
+      --card: rgba(20, 29, 42, 0.97);
+      --card-sub: rgba(9, 15, 25, 0.98);
+      --accent: #7dd3fc;
+      --accent2: #dbeafe;
+      --accent-soft: rgba(125, 211, 252, 0.15);
+      --accent-ink: #07111b;
+      --text: #f1f5f9;
+      --muted: #a7b7c9;
+      --border: rgba(125, 211, 252, 0.36);
+    }
+
+    html[data-theme="emerald-pulse"] {
+      --bg: #04100f;
+      --bg-grad1: rgba(45, 212, 191, 0.17);
+      --bg-grad2: rgba(16, 185, 129, 0.12);
+      --card: rgba(10, 34, 32, 0.97);
+      --card-sub: rgba(4, 18, 18, 0.98);
+      --accent: #0d9488;
+      --accent2: #5eead4;
+      --accent-soft: rgba(45, 212, 191, 0.15);
+      --accent-ink: #031513;
+      --text: #ecfeff;
+      --muted: #8ddbd2;
+      --border: rgba(45, 212, 191, 0.38);
+    }
+
     * { box-sizing: border-box; }
 
     html, body {
@@ -1074,6 +1104,8 @@
               <button type="button" class="theme-pill" data-theme-btn="midnight" onclick="window.applyTheme('midnight', true)">🌌 آبی نیمه‌شب سینمایی</button>
               <button type="button" class="theme-pill" data-theme-btn="violet" onclick="window.applyTheme('violet', true)">💜 بنفش پرمیوم</button>
               <button type="button" class="theme-pill" data-theme-btn="monochrome" onclick="window.applyTheme('monochrome', true)">🎞️ سیاه‌وسفید نوآر</button>
+              <button type="button" class="theme-pill" data-theme-btn="obsidian-ice" onclick="window.applyTheme('obsidian-ice', true)">🧊 آبسیدین یخی</button>
+              <button type="button" class="theme-pill" data-theme-btn="emerald-pulse" onclick="window.applyTheme('emerald-pulse', true)">💠 زمرد فیروزه‌ای</button>
             </div>
           </div>
         </div>
@@ -1823,7 +1855,7 @@
       }
 
       function applyTheme(themeId, persist) {
-        var valid = ['velvet', 'noir', 'emerald', 'amber', 'midnight', 'violet', 'monochrome'];
+        var valid = ['velvet', 'noir', 'emerald', 'amber', 'midnight', 'violet', 'monochrome', 'obsidian-ice', 'emerald-pulse'];
         var chosen = valid.indexOf(themeId) !== -1 ? themeId : 'velvet';
         document.documentElement.setAttribute('data-theme', chosen);
 
@@ -1834,7 +1866,9 @@
           amber: '#0d0905',
           midnight: '#050b18',
           violet: '#10051c',
-          monochrome: '#080808'
+          monochrome: '#080808',
+          'obsidian-ice': '#070b12',
+          'emerald-pulse': '#04100f'
         };
         var metaTheme = document.getElementById('metaThemeColor');
         if (metaTheme) {
