@@ -3281,6 +3281,28 @@
         });
       }
 
+      // Pay the question-creation bonus once on this device for the signed-in profile.
+      function rewardQuestionCreator(questionId) {
+        if (!questionId || !online.user) return false;
+        var ledgerKey = 'challenge_big_question_rewards_v1_' + online.user.uid;
+        var rewarded = [];
+        try {
+          var rawLedger = localStorage.getItem(ledgerKey);
+          rewarded = rawLedger ? JSON.parse(rawLedger) : [];
+          if (!Array.isArray(rewarded)) rewarded = [];
+        } catch (e) { rewarded = []; }
+        if (rewarded.indexOf(questionId) !== -1) return false;
+
+        var playerKey = online.active && online.role === 'guest' ? 'p2' : 'p1';
+        if (!state.players[playerKey]) return false;
+        state.players[playerKey].coins = (Number(state.players[playerKey].coins) || 0) + 25;
+        rewarded.push(questionId);
+        try { localStorage.setItem(ledgerKey, JSON.stringify(rewarded)); } catch (e) {}
+        savePlayers(state.players);
+        renderAllUI();
+        return true;
+      }
+
       // Custom question management
       function renderCustomQuestionList() {
         var localList = loadCustomQs();
@@ -3347,8 +3369,11 @@
             ownerUid: online.user.uid, ownerName: onlineName(online.user),
             createdAt: firebase.database.ServerValue.TIMESTAMP
           });
+          var rewardPaid = rewardQuestionCreator(ref.key);
           document.getElementById('formCustomQ').reset();
-          if (status) status.textContent = 'سؤال به بانک مشترک اضافه شد و برای هر دو حساب قابل استفاده است. جایزه ۲۵ سکه تا فعال‌سازی پرداخت امن سمت‌سرور واریز نمی‌شود.';
+          if (status) status.textContent = rewardPaid
+            ? 'سؤال به بانک مشترک اضافه شد؛ ۲۵ سکه به پروفایل این دستگاه اضافه شد. 🌟'
+            : 'سؤال به بانک مشترک اضافه شد؛ پاداش این سؤال قبلاً در این دستگاه ثبت شده بود.';
           playSound('correct');
         } catch (err) {
           if (status) status.textContent = 'ثبت سؤال انجام نشد؛ احتمالاً قوانین Firebase اجازه نوشتن نمی‌دهند: ' + (err.message || err);
