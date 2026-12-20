@@ -742,6 +742,27 @@
         </div>
       </div>
 
+      <div class="panel" id="ticketedMatchesPanel" style="padding:14px;display:flex;flex-direction:column;gap:10px;border-color:rgba(125,211,252,.35)">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <div><strong class="accent-txt" style="font-size:16px">🎟️ مسابقات بلیت‌دار</strong><div style="font-size:11px;color:var(--muted)">برای هر بار شرکت، بلیت همان مسابقه با سکه خریداری می‌شود.</div></div>
+          <span class="pill-badge">کیف پول: <b id="ticketWalletBalance">۰</b> 🪙</span>
+        </div>
+        <label for="ticketMatchCategory" style="font-size:12px;color:var(--muted)">موضوع مسابقه را انتخاب کن</label>
+        <select id="ticketMatchCategory" class="sel"></select>
+        <div class="grid-2 grid-2-mobile-1">
+          <div class="sub-box" style="padding:12px;display:flex;flex-direction:column;gap:8px">
+            <strong>🏆 مسابقات اختصاصی</strong><div style="font-size:12px;color:var(--muted)">۱۵ سؤال • چالش طولانی‌تر با امتیاز و سکه بیشتر</div>
+            <strong class="accent-txt">بلیت هر بار ورود: ۱۵۰ 🪙</strong>
+            <button type="button" class="btn-primary" onclick="window.startTicketedMatch('exclusive')">خرید بلیت و شرکت</button>
+          </div>
+          <div class="sub-box" style="padding:12px;display:flex;flex-direction:column;gap:8px">
+            <strong>⭐ مسابقات ویژه</strong><div style="font-size:12px;color:var(--muted)">۱۰ سؤال • رقابت فشرده با امتیاز نهایی دوبرابر</div>
+            <strong class="accent-txt">بلیت هر بار ورود: ۱۰۰ 🪙</strong>
+            <button type="button" class="btn-primary" onclick="window.startTicketedMatch('special')">خرید بلیت و شرکت</button>
+          </div>
+        </div>
+        <div id="ticketMatchStatus" style="font-size:11px;color:var(--muted)">بلیت فقط برای همان نوبت مصرف می‌شود و برای ورود بعدی باید دوباره خریداری شود.</div>
+      </div>
       <div id="soloTopicHubView" class="hub-grid"></div>
 
       <div id="soloCinemaSubView" class="hidden" style="display: flex; flex-direction: column; gap: 10px;">
@@ -2826,6 +2847,16 @@
         totalQuestions += loadCustomQs().length;
         document.getElementById('bankSizeIndicator').textContent = toFa(totalQuestions) + ' سوال بدون تکرار';
 
+        var ticketWallet = document.getElementById('ticketWalletBalance');
+        if (ticketWallet) ticketWallet.textContent = toFa(state.players[state.soloPlayer].coins);
+        var ticketCat = document.getElementById('ticketMatchCategory');
+        if (ticketCat) {
+          var currentCat = ticketCat.value;
+          var catList = getAllCategories();
+          ticketCat.innerHTML = catList.map(function (c) { return '<option value="' + c.id + '">' + escapeQuestionHtml(c.title) + '</option>'; }).join('');
+          if (catList.some(function (c) { return c.id === currentCat; })) ticketCat.value = currentCat;
+        }
+
         var bS1 = document.getElementById('btnSoloPlayer1');
         var bS2 = document.getElementById('btnSoloPlayer2');
         bS1.textContent = p1.avatar + ' ' + p1.name + ' (' + toFa(p1.coins) + ' 🪙)';
@@ -2882,6 +2913,40 @@
         renderAllUI();
       }
 
+      async function startTicketedMatch(ticketType) {
+        if (online.active) {
+          var onlineStatus = document.getElementById('ticketMatchStatus');
+          if (onlineStatus) onlineStatus.textContent = 'مسابقات بلیت‌دار فقط در حالت تک‌نفره در دسترس هستند.';
+          return;
+        }
+        var config = ticketType === 'exclusive'
+          ? { cost: 150, count: 15, label: 'مسابقات اختصاصی' }
+          : { cost: 100, count: 10, label: 'مسابقات ویژه' };
+        var player = state.players[state.soloPlayer];
+        var catEl = document.getElementById('ticketMatchCategory');
+        var catId = catEl ? catEl.value : '';
+        if (!catId) return;
+        if (player.coins < config.cost) {
+          var low = document.getElementById('ticketMatchStatus');
+          if (low) low.textContent = 'سکه کافی نیست؛ برای خرید این بلیت به ' + toFa(config.cost) + ' سکه نیاز داری.';
+          playSound('wrong');
+          return;
+        }
+        var questions = pickUniqueQuestions(catId, config.count);
+        if (questions.length < config.count) {
+          var shortBank = document.getElementById('ticketMatchStatus');
+          if (shortBank) shortBank.textContent = 'برای این مسابقه هنوز سؤال کافی در این دسته وجود ندارد. سکه‌ای کم نشد.';
+          return;
+        }
+        questions.forEach(function (q) { delete usedQuestionIds[q.id]; });
+        player.coins -= config.cost;
+        savePlayers(state.players);
+        renderAllUI();
+        var status = document.getElementById('ticketMatchStatus');
+        if (status) status.textContent = 'بلیت ' + config.label + ' خریداری شد؛ مسابقه آغاز می‌شود.';
+        await startSession('solo', catId, { ticketed: true, ticketType: ticketType, questionCount: config.count });
+      }
+
       function setShopBuyer(pKey) {
         state.shopBuyer = pKey;
         document.getElementById('shopToast').classList.add('hidden');
@@ -2890,7 +2955,8 @@
       }
 
       // Quiz session flow, timer, abilities & scoring
-      async function startSession(mode, catId) {
+      async function startSession(mode, catId, sessionOptions) {
+        sessionOptions = sessionOptions || {};
         if (online.active) {
           if (mode !== 'tournament') { onlineMessage('در مسابقه آنلاین فقط بخش تورنمنت فعال است.', '#fbbf24'); return; }
           try {
@@ -2906,17 +2972,19 @@
         if (mode === 'tournament') {
           if (t.finished || t.turnIndex >= ROUNDS_PER_PLAYER * 2) return;
           if (t.lockedCats[playerKey].indexOf(catId) !== -1) return;
-        } else if (t.lockedCats[playerKey].indexOf(catId) !== -1) return;
+        } else if (!sessionOptions.ticketed && t.lockedCats[playerKey].indexOf(catId) !== -1) return;
 
-        var questions = pickUniqueQuestions(catId, QUESTIONS_PER_TURN);
+        var questions = pickUniqueQuestions(catId, sessionOptions.questionCount || QUESTIONS_PER_TURN);
         if (questions.length === 0) {
           onlineMessage('برای این دسته سؤال قابل استفاده پیدا نشد.', '#fbbf24');
           return;
         }
-        t.lockedCats[playerKey].push(catId);
+        if (mode === 'tournament' || !sessionOptions.ticketed) t.lockedCats[playerKey].push(catId);
 
         state.session = {
           mode: mode,
+          ticketed: !!sessionOptions.ticketed,
+          ticketType: sessionOptions.ticketType || '',
           playerKey: playerKey,
           catId: catId,
           questions: questions,
@@ -3171,7 +3239,7 @@
 
           var basePts = meta.risk ? 25 : 15;
           var streakBonus = Math.min(10, (s.streak - 1) * 2);
-          var earned = (basePts + streakBonus) * mult;
+          var earned = (basePts + streakBonus) * mult * (s.ticketType === 'special' ? 2 : 1);
           s.turnScore += earned;
           if (meta.risk) s.riskNet += earned;
 
@@ -3664,6 +3732,7 @@
       window.setShopBuyer = setShopBuyer;
       window.selectPlayerAvatar = selectPlayerAvatar;
       window.startSession = startSession;
+      window.startTicketedMatch = startTicketedMatch;
       window.handleAnswer = handleAnswer;
       window.useFiftyFifty = useFiftyFifty;
       window.useHintAbility = useHintAbility;
