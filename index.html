@@ -4233,6 +4233,24 @@
       window.setShopBuyer = setShopBuyer;
       window.selectPlayerAvatar = selectPlayerAvatar;
       window.startSession = startSession;
+      // Surface failures from category taps instead of silently swallowing them.
+      window.startSession = function(mode, catId, sessionOptions) {
+        try {
+          onlineMessage('در حال باز کردن دسته و دریافت سؤال...', '#7dd3fc');
+          var task = startSession(mode, catId, sessionOptions);
+          return Promise.resolve(task).then(function(result) {
+            if (state.screen !== 'quiz' && online.active) {
+              var turn = getTurnPlayerKey() === 'p1' ? 'میزبان' : 'مهمان';
+              onlineMessage('دسته باز نشد. نوبت ثبت‌شده: ' + turn + '؛ نقش این دستگاه: ' + (online.role || 'نامشخص') + '؛ شماره نوبت: ' + state.tournament.turnIndex, '#fda4af');
+            }
+            return result;
+          }).catch(function(err) {
+            onlineMessage('خطا هنگام باز کردن سؤال: ' + (err && err.message ? err.message : String(err)), '#fda4af');
+          });
+        } catch (err) {
+          onlineMessage('خطا هنگام کلیک دسته: ' + (err && err.message ? err.message : String(err)), '#fda4af');
+        }
+      };
       window.startTicketedMatch = startTicketedMatch;
       window.confirmTicketChallenge = confirmTicketChallenge;
       window.cancelTicketChallenge = cancelTicketChallenge;
