@@ -3078,8 +3078,9 @@
         var html = '';
         for (var i = 0; i < catList.length; i++) {
           var cat = catList[i];
-          var onlineTurnBlocked = (mode === 'tournament' && online.active && !isOnlineMyTurn());
-          var isLocked = (mode === 'tournament' && isTourFinished) || lockedList.indexOf(cat.id) !== -1 || onlineTurnBlocked;
+          // Do not disable category tiles from a possibly stale local turn snapshot.
+          // startSession refreshes Firebase state and performs the authoritative turn check.
+          var isLocked = (mode === 'tournament' && isTourFinished) || lockedList.indexOf(cat.id) !== -1;
           var badgeText = lockedList.indexOf(cat.id) !== -1
             ? '🔒 انتخاب‌شده'
             : ('⏱ ' + toFa(cat.sec) + 'ث' + (cat.risk ? ' • ریسکی' : ''));
