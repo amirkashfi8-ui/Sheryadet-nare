@@ -536,9 +536,31 @@
       .challenge-ladder-fill{height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,#38bdf8,#34d399);transition:width .55s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 12px rgba(56,189,248,.65)}
       .challenge-ladder-fill.pulse{animation:ladderPulse .65s ease}
       @keyframes ladderPulse{0%{filter:brightness(1);transform:scaleY(1)}45%{filter:brightness(1.9);transform:scaleY(1.8)}100%{filter:brightness(1);transform:scaleY(1)}}
+      .ticket-confirm-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(2,6,23,.82);backdrop-filter:blur(8px)}
+      .ticket-confirm-card{width:min(100%,360px);padding:24px 20px;text-align:center;border:1px solid rgba(125,211,252,.4);border-radius:22px;background:linear-gradient(145deg,#101d32,#080d19);box-shadow:0 20px 70px rgba(0,0,0,.55),0 0 30px rgba(56,189,248,.12)}
+      .ticket-confirm-count{font-size:76px;line-height:1.2;font-weight:950;color:#7dd3fc;text-shadow:0 0 28px rgba(56,189,248,.7)}
+      .countdown-pop{animation:ticketCountPop .85s ease}
+      @keyframes ticketCountPop{0%{transform:scale(.55);opacity:.25}45%{transform:scale(1.22);opacity:1}100%{transform:scale(1);opacity:1}}
 </style>
 </head>
 <body>
+  <div id="ticketConfirmOverlay" class="ticket-confirm-overlay hidden">
+    <div class="ticket-confirm-card">
+      <div style="font-size:34px;margin-bottom:8px">🏆</div>
+      <h2 id="ticketConfirmTitle" style="margin:0 0 10px;font-size:21px;color:#e0f2fe">آماده‌ای برای رقابت؟</h2>
+      <p id="ticketConfirmInfo" style="font-size:13px;line-height:1.9;color:#cbd5e1;margin:0 0 14px"></p>
+      <div id="ticketConfirmCountdownWrap" class="hidden">
+        <div style="font-size:12px;color:#bae6fd;font-weight:800">شروع مسابقه تا...</div>
+        <div id="ticketConfirmCountdown" class="ticket-confirm-count">۵</div>
+        <div style="font-size:11px;color:#94a3b8">آماده شو!</div>
+      </div>
+      <div id="ticketConfirmStart">
+        <p style="font-size:12px;color:#94a3b8;margin:0 0 16px">تا وقتی شروع را نزنی، هیچ سکه‌ای کم نمی‌شود.</p>
+        <button type="button" class="btn-primary" style="width:100%;margin-bottom:8px" onclick="window.confirmTicketChallenge()">🚀 شروع مسابقه</button>
+      </div>
+      <button type="button" class="btn-ghost" style="width:100%" onclick="window.cancelTicketChallenge()">✕ انصراف / لغو</button>
+    </div>
+  </div>
   <div class="app-wrap">
     <!-- Top Header & Navigation -->
     <header class="panel" style="padding: 11px 14px; display: flex; flex-direction: column; gap: 10px;">
@@ -2957,7 +2979,8 @@
         return score;
       }
 
-      async function startTicketedMatch(ticketType) {
+      var pendingTicketChallenge=null, challengeCountdownTimer=null;
+      function startTicketedMatch(ticketType) {
         if(online.active){var onlineStatus=document.getElementById('ticketMatchStatus');if(onlineStatus)onlineStatus.textContent='مسابقات بلیت‌دار فقط در حالت تک‌نفره در دسترس هستند.';return;}
         var cfg={
           special:{cost:100,count:10,label:'مسابقات ویژه'},
@@ -2978,9 +3001,44 @@
           mixed.forEach(function(x,i){opts.push(x.text);if(x.isCorrect)ans=i;});
           return{id:q.id,topic:q.topic,q:q.q,opts:opts,ans:ans,hint:q.hint};
         });
-        player.coins-=cfg.cost;savePlayers(state.players);renderAllUI();
-        var status=document.getElementById('ticketMatchStatus');if(status)status.textContent='بلیت '+cfg.label+' خریداری شد؛ مسابقه آغاز می‌شود.';
-        await startSession('solo',catId,{ticketed:true,ticketType:ticketType,questionCount:cfg.count,preparedQuestions:prepared,untimed:!!cfg.untimed,survival:!!cfg.survival,challengeLabel:cfg.label});
+        pendingTicketChallenge={type:ticketType,cfg:cfg,playerKey:state.soloPlayer,catId:catId,questions:prepared};
+        document.getElementById('ticketConfirmTitle').textContent='آماده‌ای برای رقابت؟';
+        document.getElementById('ticketConfirmInfo').textContent=cfg.label+' • '+toFa(cfg.count)+' سؤال • هزینه ورود '+toFa(cfg.cost)+' سکه';
+        document.getElementById('ticketConfirmCountdown').textContent='۵';
+        document.getElementById('ticketConfirmStart').classList.remove('hidden');
+        document.getElementById('ticketConfirmCountdownWrap').classList.add('hidden');
+        document.getElementById('ticketConfirmOverlay').classList.remove('hidden');
+        playSound('click');
+      }
+      function cancelTicketChallenge(){
+        if(challengeCountdownTimer){clearInterval(challengeCountdownTimer);challengeCountdownTimer=null;}
+        pendingTicketChallenge=null;
+        var overlay=document.getElementById('ticketConfirmOverlay');if(overlay)overlay.classList.add('hidden');
+        var status=document.getElementById('ticketMatchStatus');if(status)status.textContent='ورود به مسابقه لغو شد؛ هیچ سکه‌ای کم نشد.';
+      }
+      function confirmTicketChallenge(){
+        if(!pendingTicketChallenge||challengeCountdownTimer)return;
+        document.getElementById('ticketConfirmStart').classList.add('hidden');
+        document.getElementById('ticketConfirmCountdownWrap').classList.remove('hidden');
+        var count=5, number=document.getElementById('ticketConfirmCountdown');
+        number.textContent=toFa(count);number.classList.remove('countdown-pop');void number.offsetWidth;number.classList.add('countdown-pop');
+        challengeCountdownTimer=setInterval(async function(){
+          count--;
+          if(count>0){number.textContent=toFa(count);number.classList.remove('countdown-pop');void number.offsetWidth;number.classList.add('countdown-pop');return;}
+          clearInterval(challengeCountdownTimer);challengeCountdownTimer=null;
+          var pending=pendingTicketChallenge;pendingTicketChallenge=null;
+          if(!pending){document.getElementById('ticketConfirmOverlay').classList.add('hidden');return;}
+          var player=state.players[pending.playerKey];
+          if(!player||player.coins<pending.cfg.cost){
+            document.getElementById('ticketConfirmOverlay').classList.add('hidden');
+            var status=document.getElementById('ticketMatchStatus');if(status)status.textContent='موجودی سکه تغییر کرده و برای این مسابقه کافی نیست؛ سکه‌ای کم نشد.';
+            return;
+          }
+          player.coins-=pending.cfg.cost;savePlayers(state.players);renderAllUI();
+          document.getElementById('ticketConfirmOverlay').classList.add('hidden');
+          var status=document.getElementById('ticketMatchStatus');if(status)status.textContent='مسابقه شروع شد؛ موفق باشی!';
+          await startSession('solo',pending.catId,{ticketed:true,ticketType:pending.type,questionCount:pending.cfg.count,preparedQuestions:pending.questions,untimed:!!pending.cfg.untimed,survival:!!pending.cfg.survival,challengeLabel:pending.cfg.label});
+        },1000);
       }
 
       function setShopBuyer(pKey) {
@@ -3798,6 +3856,8 @@
       window.selectPlayerAvatar = selectPlayerAvatar;
       window.startSession = startSession;
       window.startTicketedMatch = startTicketedMatch;
+      window.confirmTicketChallenge = confirmTicketChallenge;
+      window.cancelTicketChallenge = cancelTicketChallenge;
       window.openChallengeModes = openChallengeModes;
       window.handleAnswer = handleAnswer;
       window.useFiftyFifty = useFiftyFifty;
