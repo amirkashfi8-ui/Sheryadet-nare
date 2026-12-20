@@ -1732,7 +1732,7 @@
       var usedQuestionIds = {};
 
       function getCategoryPool(catId) {
-        var customQs = loadCustomQs();
+        var customQs = loadCustomQs().concat(sharedCustomQs);
         var mappedCustom = [];
         for (var c = 0; c < customQs.length; c++) {
           var cq = customQs[c];
@@ -1854,6 +1854,8 @@
         appId: '1:412182847119:web:1f5d0bf353fd2baf4adafa'
       };
       var online = { auth: null, db: null, user: null, ref: null, roomId: null, role: null, active: false, applying: false, status: null, hostUid: null, guestUid: null, connectionRef: null, lastAppliedAt: 0, lastLocalUpdatedAt: 0 };
+      var sharedCustomQs = [];
+      var sharedQuestionsRef = null;
       var ONLINE_SUMMARY_IDS = ['sumTurnScore','sumTurnCorrect','sumTurnCoins','sumIcon','sumSubtitle','sumMainTitle','sumDescription','btnSummaryNext','finalWinnerBanner','finalDiffText','rep1Name','rep1Score','rep1Acc','rep1Streak','rep1Double','rep1Risk','rep1Ab','rep2Name','rep2Score','rep2Acc','rep2Streak','rep2Double','rep2Risk','rep2Ab'];
 
       function onlineMessage(message, color) {
@@ -2024,6 +2026,7 @@
           online.db = firebase.database();
           online.auth.onAuthStateChanged(function (user) {
             online.user = user || null;
+            attachSharedQuestionBank();
             updateOnlineLobbyUI();
             if (!user) onlineMessage('برای ساخت یا ورود به اتاق، ابتدا از صفحه ورود حساب کاربری وارد شو.', '#fbbf24');
             else onlineMessage('آماده اتصال آنلاین با حساب ' + onlineName(user) + '.', '#86efac');
@@ -2439,7 +2442,7 @@
         for (var b = 0; b < bankKeys.length; b++) {
           totalQuestions += RAW_BANK[bankKeys[b]].length;
         }
-        totalQuestions += loadCustomQs().length;
+        totalQuestions += loadCustomQs().length + sharedCustomQs.length;
 
         var sections = ['cinema', 'music', 'art', 'gk', 'history', 'sports'];
 
@@ -3238,15 +3241,57 @@
         renderAllUI();
       }
 
+      // Shared question bank (Firebase Realtime Database)
+      function attachSharedQuestionBank() {
+        if (sharedQuestionsRef) {
+          sharedQuestionsRef.off();
+          sharedQuestionsRef = null;
+        }
+        sharedCustomQs = [];
+        if (!online.db || !online.user) {
+          renderCustomQuestionList();
+          renderAllUI();
+          return;
+        }
+        sharedQuestionsRef = online.db.ref('publicQuestions');
+        sharedQuestionsRef.on('value', function (snap) {
+          var raw = snap.val() || {};
+          var next = [];
+          Object.keys(raw).forEach(function (id) {
+            var q = raw[id];
+            if (!q || typeof q.q !== 'string' || !Array.isArray(q.opts) || q.opts.length !== 4) return;
+            if (typeof q.ans !== 'number' || q.ans < 0 || q.ans > 3 || !q.cat) return;
+            next.push({ id: id, cat: q.cat, q: q.q, opts: q.opts, ans: q.ans,
+              hint: q.hint || '', ownerUid: q.ownerUid || '', ownerName: q.ownerName || 'بازیکن',
+              shared: true });
+          });
+          next.sort(function (a,b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+          sharedCustomQs = next;
+          renderCustomQuestionList();
+          renderAllUI();
+        }, function (err) {
+          var status = document.getElementById('customFormStatus');
+          if (status) status.textContent = 'دریافت بانک مشترک ناموفق بود: ' + (err.message || err);
+        });
+      }
+
+      function escapeQuestionHtml(value) {
+        return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+          return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch];
+        });
+      }
+
       // Custom question management
       function renderCustomQuestionList() {
-        var list = loadCustomQs();
-        document.getElementById('customCountPill').textContent = toFa(list.length) + ' سوال سفارشی';
+        var localList = loadCustomQs();
+        var list = localList.concat(sharedCustomQs);
+        var pill = document.getElementById('customCountPill');
+        if (pill) pill.textContent = toFa(list.length) + ' سوال سفارشی و مشترک';
         var container = document.getElementById('customQuestionsList');
         if (!container) return;
 
         if (list.length === 0) {
-          container.innerHTML = '<div style="font-size:12px; color:var(--muted);">هنوز سوال اختصاصی اضافه نکرده‌اید.</div>';
+          container.innerHTML = '<div style="font-size:12px; color:var(--muted);">هنوز سوالی ثبت نشده است. برای بانک مشترک وارد حساب کاربری شو.</div>';
           return;
         }
 
@@ -3254,16 +3299,16 @@
         for (var i = 0; i < list.length; i++) {
           var item = list[i];
           var meta = getCategoryMeta(item.cat);
-          html +=
-            '<div class="sub-box" style="padding:8px 11px; display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:12px;">' +
-              '<div><strong class="accent-txt">[' + meta.title + ']</strong> ' + item.q + '</div>' +
-              '<button type="button" class="btn-ghost" style="color:#fda4af; border-color:rgba(251,113,133,0.4);" onclick="window.deleteCustomQuestion(' + i + ')">حذف</button>' +
+          var owner = item.shared ? ('<div style="font-size:10px;color:var(--muted);margin-top:3px">ثبت‌کننده: ' + escapeQuestionHtml(item.ownerName) + ' • مشترک</div>') : '<div style="font-size:10px;color:var(--muted);margin-top:3px">ذخیره‌شده روی همین دستگاه</div>';
+          html += '<div class="sub-box" style="padding:8px 11px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;">' +
+            '<div style="min-width:0"><strong class="accent-txt">[' + escapeQuestionHtml(meta.title) + ']</strong> ' + escapeQuestionHtml(item.q) + owner + '</div>' +
+            (item.shared ? '<span class="pill-badge">🌐 مشترک</span>' : '<button type="button" class="btn-ghost" style="color:#fda4af;border-color:rgba(251,113,133,0.4);" onclick="window.deleteCustomQuestion(' + i + ')">حذف</button>') +
             '</div>';
         }
         container.innerHTML = html;
       }
 
-      function submitCustomQuestion(ev) {
+      async function submitCustomQuestion(ev) {
         if (ev) ev.preventDefault();
         var cat = document.getElementById('selCustomCat').value;
         var ans = Number(document.getElementById('selCustomAns').value) || 0;
@@ -3275,25 +3320,32 @@
           (document.getElementById('inpCustomOpt3').value || '').trim()
         ];
         var hint = (document.getElementById('inpCustomHint').value || '').trim();
-
-        if (!qText || !opts[0] || !opts[1] || !opts[2] || !opts[3]) return;
-
-        var list = loadCustomQs();
-        list.unshift({
-          id: 'custom_' + Date.now() + '_' + Math.floor(Math.random() * 10000),
-          cat: cat,
-          q: qText,
-          opts: opts,
-          ans: ans,
-          hint: hint
-        });
-        saveCustomQs(list);
-
-        document.getElementById('formCustomQ').reset();
-        document.getElementById('customFormStatus').textContent = 'سوال با موفقیت ذخیره شد و به دسته انتخابی اضافه گردید!';
-        playSound('correct');
-        renderCustomQuestionList();
-        renderAllUI();
+        var status = document.getElementById('customFormStatus');
+        if (!qText || opts.some(function (v) { return !v; })) {
+          if (status) status.textContent = 'صورت سؤال و هر چهار گزینه را کامل کن.';
+          return;
+        }
+        if (!online.user || !online.db) {
+          if (status) status.textContent = 'برای ثبت در بانک مشترک، ابتدا با حساب کاربری وارد شو.';
+          return;
+        }
+        if (qText.length > 500 || opts.some(function (v) { return v.length > 180; }) || hint.length > 300) {
+          if (status) status.textContent = 'متن سؤال یا گزینه‌ها بیش از حد طولانی است.';
+          return;
+        }
+        try {
+          var ref = online.db.ref('publicQuestions').push();
+          await ref.set({
+            cat: cat, q: qText, opts: opts, ans: ans, hint: hint,
+            ownerUid: online.user.uid, ownerName: onlineName(online.user),
+            createdAt: firebase.database.ServerValue.TIMESTAMP
+          });
+          document.getElementById('formCustomQ').reset();
+          if (status) status.textContent = 'سؤال به بانک مشترک اضافه شد و برای هر دو حساب قابل استفاده است. جایزه ۲۵ سکه تا فعال‌سازی پرداخت امن سمت‌سرور واریز نمی‌شود.';
+          playSound('correct');
+        } catch (err) {
+          if (status) status.textContent = 'ثبت سؤال انجام نشد؛ احتمالاً قوانین Firebase اجازه نوشتن نمی‌دهند: ' + (err.message || err);
+        }
       }
 
       function deleteCustomQuestion(index) {
