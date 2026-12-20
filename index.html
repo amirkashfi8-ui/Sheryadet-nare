@@ -755,6 +755,111 @@
       .topic-hub-card .display-title{font-size:14px!important}
     }
 
+
+    /* Ticketed matches — cinematic card treatment */
+    #ticketedMatchesPanel{
+      padding:16px!important;
+      gap:14px!important;
+      border:1px solid rgba(125,211,252,.28)!important;
+      border-radius:22px!important;
+      background:
+        radial-gradient(ellipse at 92% 0%,rgba(56,189,248,.13),transparent 42%),
+        linear-gradient(145deg,rgba(18,28,49,.97),rgba(7,12,25,.98))!important;
+      box-shadow:0 18px 42px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.06);
+    }
+    #ticketedMatchesPanel > div:nth-child(2){
+      display:grid!important;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:12px!important;
+    }
+    #ticketedMatchesPanel > div:nth-child(2) > .sub-box{
+      min-height:205px;
+      padding:15px!important;
+      border-radius:19px!important;
+      border:1px solid rgba(125,211,252,.2)!important;
+      background:
+        radial-gradient(ellipse at 85% 10%,rgba(56,189,248,.18),transparent 50%),
+        linear-gradient(145deg,rgba(22,35,59,.96),rgba(8,14,28,.98))!important;
+      box-shadow:0 12px 28px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.05);
+      position:relative;overflow:hidden;
+      justify-content:space-between;
+    }
+    #ticketedMatchesPanel > div:nth-child(2) > .sub-box:nth-child(2){
+      background:
+        radial-gradient(ellipse at 85% 10%,rgba(167,139,250,.2),transparent 50%),
+        linear-gradient(145deg,rgba(35,28,61,.96),rgba(9,12,27,.98))!important;
+      border-color:rgba(167,139,250,.24)!important;
+    }
+    #ticketedMatchesPanel > div:nth-child(2) > .sub-box:before{
+      content:"";
+      position:absolute;left:-42px;top:44px;width:125px;height:125px;
+      border:1px solid rgba(125,211,252,.15);border-radius:50%;
+      box-shadow:0 0 0 15px rgba(125,211,252,.025),0 0 0 32px rgba(167,139,250,.025);
+      pointer-events:none;
+    }
+    #ticketedMatchesPanel > div:nth-child(2) > .sub-box > strong:first-child{
+      font-size:17px;color:#e5f3ff;position:relative;
+    }
+    #ticketedMatchesPanel > div:nth-child(2) > .sub-box > div{
+      position:relative;line-height:1.85;
+    }
+    #ticketedMatchesPanel > div:nth-child(2) > .sub-box > .btn-primary{
+      width:100%;margin-top:5px;
+      border-radius:13px;
+      box-shadow:0 8px 22px rgba(56,189,248,.12);
+    }
+    #challengeModes{
+      padding:14px!important;
+      border-radius:18px!important;
+      border:1px solid rgba(167,139,250,.24)!important;
+      background:linear-gradient(145deg,rgba(24,25,48,.96),rgba(8,12,25,.98))!important;
+    }
+    #challengeModes > .grid-2{
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:10px!important;
+    }
+    #challengeModes > .grid-2 > button{
+      min-height:74px;
+      padding:12px 13px!important;
+      border-radius:15px!important;
+      border:1px solid rgba(167,139,250,.24)!important;
+      background:
+        radial-gradient(ellipse at 90% 0%,rgba(139,92,246,.18),transparent 58%),
+        linear-gradient(145deg,rgba(27,30,55,.98),rgba(9,13,28,.98))!important;
+      color:#e4e9ff!important;
+      text-align:right;
+      font-weight:850;
+      box-shadow:0 8px 20px rgba(0,0,0,.2);
+      white-space:normal;
+      line-height:1.7;
+      transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+    }
+    #challengeModes > .grid-2 > button:before{
+      content:"◆";
+      display:inline-block;
+      margin-left:8px;
+      color:#a78bfa;
+      text-shadow:0 0 12px rgba(167,139,250,.65);
+    }
+    #challengeModes > .grid-2 > button:hover{
+      transform:translateY(-3px);
+      border-color:rgba(196,181,253,.7)!important;
+      box-shadow:0 12px 26px rgba(0,0,0,.32),0 0 18px rgba(139,92,246,.12);
+    }
+    #ticketMatchStatus{
+      padding:9px 11px;
+      border-radius:11px;
+      background:rgba(125,211,252,.055);
+      border:1px solid rgba(125,211,252,.1);
+      line-height:1.8;
+    }
+    @media(max-width:520px){
+      #ticketedMatchesPanel > div:nth-child(2){grid-template-columns:1fr!important}
+      #ticketedMatchesPanel > div:nth-child(2) > .sub-box{min-height:176px;padding:13px!important}
+      #challengeModes > .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+      #challengeModes > .grid-2 > button{min-height:82px;padding:10px!important;font-size:12px}
+    }
+
 </style>
 </head>
 <body>
