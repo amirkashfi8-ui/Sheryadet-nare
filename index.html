@@ -599,6 +599,59 @@
     }
     @media(min-width:760px){.app-wrap{padding-top:22px}#screen-quiz .options-grid{gap:12px}#screen-quiz .opt-btn{min-height:66px}}
 
+
+    /* Full visual restructure: Challenge Big dashboard */
+    .game-hero{position:relative;min-height:218px;overflow:hidden;isolation:isolate;padding:23px 22px 14px!important;display:flex;align-items:center;justify-content:space-between;gap:14px;background:linear-gradient(112deg,#0b172b 0%,#10152c 54%,#21153a 100%);border:1px solid rgba(103,190,255,.32);box-shadow:0 22px 65px rgba(0,0,0,.4),inset 0 1px rgba(255,255,255,.08)}
+    .game-hero:before{content:"";position:absolute;z-index:-1;width:310px;height:230px;right:5%;top:-150px;background:rgba(56,189,248,.19);filter:blur(55px);border-radius:50%}
+    .game-hero:after{content:"";position:absolute;z-index:-1;width:260px;height:220px;left:-100px;bottom:-170px;background:rgba(167,139,250,.22);filter:blur(48px);border-radius:50%}
+    .game-hero-copy{position:relative;z-index:2;max-width:65%}
+    .game-eyebrow{display:inline-flex;align-items:center;gap:7px;color:#7dd3fc;font-size:11px;font-weight:800;letter-spacing:.2px}
+    .game-eyebrow i{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 12px #34d399}
+    .game-hero h1{font-size:clamp(29px,5vw,43px);line-height:1.25;margin:9px 0 3px;color:#f5f8ff;text-shadow:0 0 28px rgba(56,189,248,.25)}
+    .game-hero p{margin:0;color:#aabbd4;font-size:13px}
+    .game-hero-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+    .game-hero-actions button{min-height:42px}
+    .game-hero-art{position:relative;width:190px;height:170px;flex:0 0 190px;display:grid;place-items:center}
+    .hero-orbit{position:absolute;border:1px solid rgba(125,211,252,.32);border-radius:50%;transform:rotate(-25deg)}
+    .orbit-a{width:160px;height:88px;box-shadow:0 0 24px rgba(56,189,248,.09)}
+    .orbit-b{width:112px;height:150px;transform:rotate(42deg);border-color:rgba(167,139,250,.38)}
+    .hero-core{width:76px;height:76px;border-radius:25px;display:grid;place-items:center;font-size:40px;color:#dff7ff;background:linear-gradient(145deg,rgba(56,189,248,.28),rgba(139,92,246,.24));border:1px solid rgba(186,230,253,.5);box-shadow:0 0 35px rgba(56,189,248,.22),inset 0 0 25px rgba(167,139,250,.14);transform:rotate(12deg)}
+    .hero-spark{position:absolute;color:#c4b5fd;text-shadow:0 0 15px #a78bfa;font-size:22px}.spark-a{top:12px;right:26px}.spark-b{bottom:15px;left:25px;color:#7dd3fc}
+    .hero-foot{position:absolute;bottom:0;right:0;left:0;display:flex;gap:8px;justify-content:flex-start;padding:8px 18px;background:rgba(4,9,22,.35);border-top:1px solid rgba(148,163,184,.12);color:#9fb1ca;font-size:10px}
+    .hero-foot span+span:before{content:"•";margin:0 9px;color:#38bdf8}
+    .app-wrap>header.panel{padding:12px 15px!important;gap:8px!important}
+    .app-wrap>header.panel .display-title{font-size:20px!important}
+    .app-wrap>header.panel nav{border-top:0!important;padding-top:5px!important}
+    .app-wrap>header.panel nav button{border-radius:999px;padding:9px 15px}
+    #onlineRoomPanel{padding:16px!important;border-radius:18px}
+    #screen-tournament>.panel:not(#onlineRoomPanel){padding:17px!important}
+    #screen-tournament .hub-grid{gap:13px}
+    .topic-hub-card{min-height:148px;padding:17px!important}
+    .cat-tile{min-height:126px}
+    #screen-solo>.panel{border-radius:19px}
+    #ticketedMatchesPanel{padding:17px!important}
+    #ticketedMatchesPanel .sub-box{padding:15px!important;min-height:170px;justify-content:space-between}
+    #screen-quiz .panel{border-radius:20px}
+    #screen-quiz .opt-btn{font-size:14px;line-height:1.6}
+    #screen-summary>.panel{padding:22px!important}
+    #screen-creator>.panel{padding:18px!important}
+    @media(max-width:600px){
+      .game-hero{min-height:205px;padding:19px 15px 40px!important;align-items:flex-start}
+      .game-hero-copy{max-width:74%}
+      .game-hero h1{font-size:29px}
+      .game-hero p{font-size:11px}
+      .game-hero-actions{margin-top:13px;gap:6px}
+      .game-hero-actions button{font-size:11px;padding:9px 11px;min-height:38px}
+      .game-hero-art{position:absolute;left:-32px;top:15px;width:135px;height:145px;opacity:.78;transform:scale(.88)}
+      .hero-foot{padding:8px 12px;justify-content:center;font-size:9px}
+      .hero-foot span+span:before{margin:0 5px}
+      .app-wrap>header.panel nav{justify-content:space-between}
+      .app-wrap>header.panel nav button{font-size:10px;padding:8px 10px}
+      #onlineLobbyControls{grid-template-columns:1fr!important}
+      #ticketedMatchesPanel .grid-2{grid-template-columns:1fr}
+      #ticketedMatchesPanel .sub-box{min-height:unset}
+    }
+
 </style>
 </head>
 <body>
@@ -656,6 +709,19 @@
 
     <!-- Screen 1: Two-Player Tournament Mode -->
     <section id="screen-tournament" style="display: flex; flex-direction: column; gap: 12px;">
+      <div class="game-hero panel">
+        <div class="game-hero-copy">
+          <span class="game-eyebrow"><i></i> دنیای رقابت و دانایی</span>
+          <h1>چالش بزرگ</h1>
+          <p>فکر کن، رقابت کن، قهرمان شو.</p>
+          <div class="game-hero-actions">
+            <button type="button" class="btn-primary" onclick="window.switchScreen('solo')">🎯 ورود به چالش‌ها</button>
+            <button type="button" class="btn-ghost" onclick="window.openSettingsModal('general')">شخصی‌سازی بازی</button>
+          </div>
+        </div>
+        <div class="game-hero-art" aria-hidden="true"><div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div><div class="hero-core">✦</div><span class="hero-spark spark-a">✧</span><span class="hero-spark spark-b">✦</span></div>
+        <div class="hero-foot"><span>مسابقه دونفره</span><span>آنلاین و آفلاین</span><span>چالش‌های ویژه</span></div>
+      </div>
       <div class="panel" id="onlineRoomPanel" style="padding:13px;display:flex;flex-direction:column;gap:9px;border-color:rgba(56,189,248,.45)">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
           <strong style="font-size:14px;color:#7dd3fc">🌐 بازی آنلاین دونفره</strong>
