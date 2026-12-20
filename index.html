@@ -3146,7 +3146,7 @@
         var hudTimer = document.getElementById('hudTimer');
         fill.style.width = pct + '%';
         fill.classList.toggle('low', s.timeLeft <= 3.5);
-        hudTimer.textContent = toFa(s.timeLeft.toFixed(1)) + 'ث';
+        hudTimer.textContent = s.untimed ? 'بدون زمان' : (toFa(s.timeLeft.toFixed(1)) + 'ث');
         if (s.timeLeft > 0 && Math.abs(s.timeLeft - Math.round(s.timeLeft)) < 0.05 && s.timeLeft <= 5) {
           playSound('tick');
         }
