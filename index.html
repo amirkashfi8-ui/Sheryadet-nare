@@ -3326,7 +3326,14 @@
           return;
         }
         if (!online.user || !online.db) {
-          if (status) status.textContent = 'برای ثبت در بانک مشترک، ابتدا با حساب کاربری وارد شو.';
+          var offlineList = loadCustomQs();
+          offlineList.unshift({ id: 'local_' + Date.now() + '_' + Math.floor(Math.random() * 10000),
+            cat: cat, q: qText, opts: opts, ans: ans, hint: hint });
+          saveCustomQs(offlineList);
+          document.getElementById('formCustomQ').reset();
+          if (status) status.textContent = 'سؤال فقط روی همین دستگاه ذخیره شد. برای اشتراک با حساب دیگر وارد حساب کاربری شو.';
+          renderCustomQuestionList();
+          renderAllUI();
           return;
         }
         if (qText.length > 500 || opts.some(function (v) { return v.length > 180; }) || hint.length > 300) {
