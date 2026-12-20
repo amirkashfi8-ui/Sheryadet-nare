@@ -1918,26 +1918,27 @@
         var role = online.role;
         var hostUid = online.hostUid;
         var guestUid = online.guestUid;
-        ref.transaction(function (current) {
+        return ref.transaction(function (current) {
           var localTurn = Number(outgoing.turnIndex) || 0;
           if (!current) {
             return (role === 'host' && localTurn === 0) ? outgoing : undefined;
           }
           var currentTurn = Number(current.turnIndex);
           if (!isFinite(currentTurn) || currentTurn < 0) currentTurn = 0;
-          if (Number(current.updatedAt) >= Number(outgoing.updatedAt)) return;
           var currentOwner = (currentTurn % 2 === 0) ? hostUid : guestUid;
           var isNewTournament = role === 'host' && localTurn === 0 &&
             current.tournament && current.tournament.finished === true;
           if (isNewTournament) return outgoing;
-          // Only the owner of the current turn may update it. The same owner
-          // may publish exactly one turn-index increment when finishing a turn.
-          if (uid !== currentOwner) return;
+          // Do not compare device clocks: phones can have different clock settings.
+          // Firebase serializes this transaction; only the owner of the current turn
+          // can publish updates for that turn or advance it by exactly one.
+          if (!uid || uid !== currentOwner) return;
           if (localTurn !== currentTurn && localTurn !== currentTurn + 1) return;
           return outgoing;
         }, undefined, false).then(function (result) {
           if (!result.committed) {
             onlineMessage('وضعیت بازی تغییر کرده یا نوبت شما نیست. وضعیت تازه دریافت شد؛ دوباره تلاش کن.', '#fbbf24');
+            refreshOnlineStateForTurn().catch(function () {});
             return false;
           }
           return true;
@@ -2035,48 +2036,66 @@
       }
       async function createOnlineRoom() {
         if (!online.user || !online.db) { onlineMessage('ابتدا با حساب کاربری وارد شو.', '#fda4af'); return; }
+        if (online.active) { onlineMessage('ابتدا از اتاق فعلی خارج شو.', '#fbbf24'); return; }
         try {
           onlineMessage('در حال ساخت اتاق...');
           var code = '';
-          for (var attempt = 0; attempt < 8; attempt++) {
-            code = String(Math.floor(100000 + Math.random() * 900000));
-            var check = await online.db.ref('rooms/' + code + '/hostUid').once('value');
-            if (!check.exists()) break;
-            code = '';
+          var ref = null;
+          var roomData = { hostUid: online.user.uid, guestUid: null,
+            status: { state: 'waiting', hostName: onlineName(online.user), guestName: '',
+              hostUid: online.user.uid, guestUid: null } };
+          for (var attempt = 0; attempt < 12; attempt++) {
+            var candidate = String(Math.floor(100000 + Math.random() * 900000));
+            var candidateRef = online.db.ref('rooms/' + candidate);
+            var result = await candidateRef.transaction(function (current) {
+              return current === null ? roomData : undefined;
+            }, undefined, false);
+            if (result.committed) { code = candidate; ref = candidateRef; break; }
           }
-          if (!code) throw new Error('ساخت کد یکتا ممکن نشد؛ دوباره تلاش کن.');
-          var ref = online.db.ref('rooms/' + code);
-          await ref.child('hostUid').set(online.user.uid);
-          await ref.child('status').set({ state: 'waiting', hostName: onlineName(online.user), guestName: '', hostUid: online.user.uid, guestUid: '' });
+          if (!code || !ref) throw new Error('ساخت کد یکتا ممکن نشد؛ دوباره تلاش کن.');
           online.ref = ref; online.roomId = code; online.role = 'host'; online.active = true;
           online.hostUid = online.user.uid; online.guestUid = null;
-          online.status = { state: 'waiting', hostName: onlineName(online.user), guestName: '', hostUid: online.user.uid };
+          online.status = roomData.status;
           attachOnlineRoomListeners(); updateOnlineLobbyUI();
           onlineMessage('اتاق ساخته شد. کد را برای بازیکن دوم بفرست.', '#86efac');
         } catch (err) { onlineMessage('ساخت اتاق ناموفق بود: ' + (err.message || err), '#fda4af'); }
       }
       async function joinOnlineRoom() {
         if (!online.user || !online.db) { onlineMessage('ابتدا با حساب کاربری وارد شو.', '#fda4af'); return; }
+        if (online.active) { onlineMessage('ابتدا از اتاق فعلی خارج شو.', '#fbbf24'); return; }
         var code = (document.getElementById('onlineRoomCodeInput').value || '').replace(/\D/g, '');
         if (!/^\d{6}$/.test(code)) { onlineMessage('کد اتاق باید دقیقاً ۶ رقم باشد.', '#fda4af'); return; }
+        var ref = online.db.ref('rooms/' + code);
+        var claimed = false;
         try {
           onlineMessage('در حال پیوستن به اتاق...');
-          var ref = online.db.ref('rooms/' + code);
-          var hostSnap = await ref.child('hostUid').once('value');
-          if (!hostSnap.exists()) throw new Error('اتاقی با این کد پیدا نشد.');
-          if (hostSnap.val() === online.user.uid) throw new Error('با همان حساب میزبان نمی‌توانی وارد شوی؛ از حساب دوم استفاده کن.');
-          var joinResult = await ref.child('guestUid').transaction(function (current) { return current === null ? online.user.uid : undefined; });
+          var roomSnap = await ref.once('value');
+          var room = roomSnap.val();
+          if (!room || !room.hostUid) throw new Error('اتاقی با این کد پیدا نشد.');
+          if (room.hostUid === online.user.uid) throw new Error('با همان حساب میزبان نمی‌توانی وارد شوی؛ از حساب دوم استفاده کن.');
+          if (!room.status || room.status.state !== 'waiting' || room.guestUid) throw new Error('این اتاق دیگر آماده ورود نیست یا قبلاً پر شده است.');
+          var hostUid = room.hostUid;
+          var joinResult = await ref.child('guestUid').transaction(function (current) {
+            return current === null ? online.user.uid : undefined;
+          }, undefined, false);
           if (!joinResult.committed) throw new Error('این اتاق قبلاً پر شده است.');
-          var statusSnap = await ref.child('status').once('value');
-          var st = statusSnap.val() || {};
-          st.state = 'ready'; st.guestName = onlineName(online.user); st.hostUid = hostSnap.val(); st.guestUid = online.user.uid;
+          claimed = true;
+          var st = { state: 'ready', hostName: room.status.hostName || 'میزبان',
+            guestName: onlineName(online.user), hostUid: hostUid, guestUid: online.user.uid };
           await ref.child('status').set(st);
           online.ref = ref; online.roomId = code; online.role = 'guest'; online.active = true;
-          online.hostUid = hostSnap.val(); online.guestUid = online.user.uid;
-          online.status = st; online.status.hostUid = online.hostUid; online.status.guestUid = online.guestUid;
+          online.hostUid = hostUid; online.guestUid = online.user.uid;
+          online.status = st;
           attachOnlineRoomListeners(); updateOnlineLobbyUI();
           onlineMessage('با موفقیت وارد اتاق شدی. منتظر شروع میزبان بمان.', '#86efac');
-        } catch (err) { onlineMessage('ورود به اتاق ناموفق بود: ' + (err.message || err), '#fda4af'); }
+        } catch (err) {
+          if (claimed) {
+            try { await ref.child('guestUid').transaction(function (current) {
+              return current === online.user.uid ? null : undefined;
+            }, undefined, false); } catch (rollbackError) {}
+          }
+          onlineMessage('ورود به اتاق ناموفق بود: ' + (err.message || err), '#fda4af');
+        }
       }
       async function startOnlineMatch() {
         if (!online.active || online.role !== 'host' || !online.user || !online.status || online.status.state !== 'ready' || !online.guestUid) { onlineMessage('برای شروع، ورود بازیکن دوم باید کامل شده باشد.', '#fbbf24'); return; }
