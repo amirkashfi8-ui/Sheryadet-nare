@@ -2444,6 +2444,16 @@
         );
       }
 
+      function getTravelSvgLogo() {
+        return (
+          '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<rect x="3" y="7" width="18" height="14" rx="2.5"></rect>' +
+            '<path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>' +
+            '<path d="M3 12h18M9 12v2m6-2v2"></path>' +
+          '</svg>'
+        );
+      }
+
       function buildTopicHubMarkup(mode, totalQuestions) {
         return (
           '<button type="button" class="panel topic-hub-card" onclick="window.toggleTopicHub(\'' + mode + '\', true, \'cinema\')">' +
@@ -2536,9 +2546,50 @@
             '</div>' +
           '</button>' +
 
-          '<button type="button" class="panel topic-hub-card" onclick="window.toggleTopicHub(\'' + mode + '\', true, \'geo\')"><div style="font-size:38px">🧭</div><span class="pill-badge">۵ دسته</span><div><div class="display-title accent-txt" style="font-size:25px">جغرافیا و کشورهای جهان</div><div style="font-size:12px;color:var(--muted)">مرزها، آبراه‌ها، کوه‌ها، پایتخت‌ها و اقلیم</div></div><strong class="accent-txt">ورود به جغرافیا ←</strong></button>' +
-          '<button type="button" class="panel topic-hub-card" onclick="window.toggleTopicHub(\'' + mode + '\', true, \'arch\')"><div style="font-size:38px">🏺</div><span class="pill-badge">۵ دسته</span><div><div class="display-title accent-txt" style="font-size:25px">باستان‌شناسی</div><div style="font-size:12px;color:var(--muted)">تمدن‌ها، کاوش، کتیبه‌ها، ایران و موزه‌ها</div></div><strong class="accent-txt">ورود به باستان‌شناسی ←</strong></button>' +
-          '<button type="button" class="panel topic-hub-card" onclick="window.toggleTopicHub(\'' + mode + '\', true, \'travel\')"><div style="font-size:38px">🧳</div><span class="pill-badge">۵ دسته</span><div><div class="display-title accent-txt" style="font-size:25px">گردشگری و سفر</div><div style="font-size:12px;color:var(--muted)">مقصدها، ایران، فرهنگ، مسیرها و هتلداری</div></div><strong class="accent-txt">ورود به گردشگری ←</strong></button>'
+          '<button type="button" class="panel topic-hub-card" onclick="window.toggleTopicHub(\'' + mode + '\', true, \'geo\')">' +
+            '<div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">' +
+              '<div class="cinema-logo-box">' + getGlobeSvgLogo() + '</div>' +
+              '<span class="pill-badge">۵ دسته</span>' +
+            '</div>' +
+            '<div>' +
+              '<div class="display-title accent-txt" style="font-size:25px; line-height:1.15;">جغرافیا و کشورهای جهان</div>' +
+              '<div style="font-size:12px; color:var(--muted); margin-top:4px; line-height:1.55;">مرزها، آبراه‌ها، کوه‌ها، پایتخت‌ها و اقلیم</div>' +
+            '</div>' +
+            '<div style="display:flex; align-items:center; justify-content:space-between; font-size:12px; font-weight:800; padding-top:8px; border-top:1px solid rgba(255,255,255,0.08);" class="accent-txt">' +
+              '<span>ورود به جغرافیا</span>' +
+              '<span>←</span>' +
+            '</div>' +
+          '</button>' +
+
+          '<button type="button" class="panel topic-hub-card" onclick="window.toggleTopicHub(\'' + mode + '\', true, \'arch\')">' +
+            '<div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">' +
+              '<div class="cinema-logo-box">' + getHistorySvgLogo() + '</div>' +
+              '<span class="pill-badge">۵ دسته</span>' +
+            '</div>' +
+            '<div>' +
+              '<div class="display-title accent-txt" style="font-size:25px; line-height:1.15;">باستان‌شناسی</div>' +
+              '<div style="font-size:12px; color:var(--muted); margin-top:4px; line-height:1.55;">تمدن‌ها، کاوش، کتیبه‌ها، ایران و موزه‌ها</div>' +
+            '</div>' +
+            '<div style="display:flex; align-items:center; justify-content:space-between; font-size:12px; font-weight:800; padding-top:8px; border-top:1px solid rgba(255,255,255,0.08);" class="accent-txt">' +
+              '<span>ورود به باستان‌شناسی</span>' +
+              '<span>←</span>' +
+            '</div>' +
+          '</button>' +
+
+          '<button type="button" class="panel topic-hub-card" onclick="window.toggleTopicHub(\'' + mode + '\', true, \'travel\')">' +
+            '<div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">' +
+              '<div class="cinema-logo-box">' + getTravelSvgLogo() + '</div>' +
+              '<span class="pill-badge">۵ دسته</span>' +
+            '</div>' +
+            '<div>' +
+              '<div class="display-title accent-txt" style="font-size:25px; line-height:1.15;">گردشگری و سفر</div>' +
+              '<div style="font-size:12px; color:var(--muted); margin-top:4px; line-height:1.55;">مقصدها، ایران، فرهنگ، مسیرها و هتلداری</div>' +
+            '</div>' +
+            '<div style="display:flex; align-items:center; justify-content:space-between; font-size:12px; font-weight:800; padding-top:8px; border-top:1px solid rgba(255,255,255,0.08);" class="accent-txt">' +
+              '<span>ورود به گردشگری</span>' +
+              '<span>←</span>' +
+            '</div>' +
+          '</button>'
         );
       }
 
