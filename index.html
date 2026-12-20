@@ -541,6 +541,64 @@
       .ticket-confirm-count{font-size:76px;line-height:1.2;font-weight:950;color:#7dd3fc;text-shadow:0 0 28px rgba(56,189,248,.7)}
       .countdown-pop{animation:ticketCountPop .85s ease}
       @keyframes ticketCountPop{0%{transform:scale(.55);opacity:.25}45%{transform:scale(1.22);opacity:1}100%{transform:scale(1);opacity:1}}
+
+    /* CHALLENGE BIG — unified neon-cinematic interface */
+    html[data-theme="velvet"] {
+      --bg:#070a14;--bg-grad1:rgba(56,189,248,.20);--bg-grad2:rgba(139,92,246,.16);
+      --card:rgba(16,24,43,.96);--card-sub:rgba(8,14,29,.97);--accent:#38bdf8;--accent2:#a78bfa;
+      --accent-soft:rgba(56,189,248,.13);--accent-ink:#07111f;--text:#f3f7ff;--muted:#9eacc4;--border:rgba(125,160,220,.27);
+    }
+    html,body{background-image:radial-gradient(ellipse 75% 38% at 50% -8%,rgba(56,189,248,.16),transparent 72%),radial-gradient(ellipse 55% 40% at 100% 55%,rgba(139,92,246,.11),transparent 72%),radial-gradient(ellipse 55% 40% at 0% 90%,rgba(45,212,191,.07),transparent 72%)}
+    .app-wrap{max-width:1080px;gap:16px;padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+    .app-wrap>header.panel{position:relative;overflow:hidden;isolation:isolate;padding:15px 17px!important;border-color:rgba(125,160,220,.25);background:linear-gradient(125deg,rgba(17,27,49,.97),rgba(11,14,30,.97) 62%,rgba(32,20,55,.94));box-shadow:0 18px 55px rgba(0,0,0,.42),0 0 32px rgba(56,189,248,.07),inset 0 1px rgba(255,255,255,.07)}
+    .app-wrap>header.panel:before{content:"";position:absolute;z-index:-1;width:240px;height:140px;left:-70px;top:-90px;background:rgba(56,189,248,.15);filter:blur(42px);border-radius:50%}
+    .app-wrap>header.panel .display-title{text-shadow:0 0 22px rgba(56,189,248,.22)}
+    .app-wrap>header.panel nav{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;padding:11px 1px 2px!important;gap:8px!important}
+    .app-wrap>header.panel nav::-webkit-scrollbar{display:none}
+    .app-wrap>header.panel nav button{flex:0 0 auto;min-height:39px;border-radius:12px}
+    .panel{border-radius:20px;border-color:color-mix(in srgb,var(--border) 78%,transparent);box-shadow:0 15px 38px rgba(0,0,0,.30),0 0 24px color-mix(in srgb,var(--accent) 5%,transparent),inset 0 1px rgba(255,255,255,.055)}
+    .sub-box{border-radius:15px;background:linear-gradient(145deg,rgba(20,29,49,.78),rgba(8,14,28,.86))}
+    .btn-primary{border-radius:13px;min-height:40px;padding:10px 16px;background:linear-gradient(110deg,var(--accent),var(--accent2));box-shadow:0 7px 22px color-mix(in srgb,var(--accent) 19%,transparent),inset 0 1px rgba(255,255,255,.25)}
+    .btn-ghost{border-radius:12px;min-height:37px;background:rgba(12,20,38,.78);border-color:rgba(148,163,184,.19)}
+    .btn-ghost.active-tab{box-shadow:0 0 18px color-mix(in srgb,var(--accent) 13%,transparent)}
+    .topic-hub-card,.cat-tile{border-radius:17px;background:linear-gradient(145deg,rgba(20,31,53,.9),rgba(8,14,29,.95))}
+    .opt-btn{min-height:58px;border-radius:15px;padding:12px 14px;background:linear-gradient(145deg,rgba(20,31,52,.96),rgba(9,16,32,.98));border-color:rgba(148,163,184,.20)}
+    .opt-btn:hover:not(:disabled){box-shadow:0 0 18px rgba(56,189,248,.10)}
+    .opt-tag{width:30px;height:30px;border-radius:10px}
+    #screen-tournament,#screen-solo,#screen-quiz,#screen-summary,#screen-creator{gap:14px!important}
+    #screen-tournament>.panel,#screen-solo>.panel,#screen-creator>.panel{position:relative;overflow:hidden}
+    #onlineRoomPanel{border-color:rgba(56,189,248,.27);background:linear-gradient(135deg,rgba(10,30,51,.96),rgba(10,15,31,.97) 70%,rgba(29,19,51,.93))}
+    #cardP1,#cardP2{min-height:76px;transition:border-color .2s,box-shadow .2s,transform .2s}
+    #cardP1.player-card-active,#cardP2.player-card-active{box-shadow:0 0 0 1px var(--accent2),0 0 22px color-mix(in srgb,var(--accent) 13%,transparent)}
+    #screen-quiz>.panel:first-child{border-color:rgba(56,189,248,.32);background:linear-gradient(125deg,rgba(9,25,46,.98),rgba(13,17,36,.98))}
+    #screen-quiz>.panel:nth-child(2){padding:clamp(16px,3vw,25px)!important;background:linear-gradient(150deg,rgba(19,28,49,.98),rgba(8,14,29,.99))}
+    #qPrompt{font-size:clamp(17px,2.2vw,22px)!important;line-height:1.85!important}
+    #screen-summary .panel{background:linear-gradient(145deg,rgba(18,28,49,.98),rgba(8,13,27,.99))}
+    #finalWinnerBanner{text-shadow:0 0 22px color-mix(in srgb,var(--accent) 25%,transparent)}
+    #settingsModal .modal-box{border-color:rgba(125,160,220,.28);background:linear-gradient(145deg,rgba(17,26,46,.99),rgba(7,12,25,.99))}
+    #settingsModal .theme-pill{min-height:43px;border-radius:13px}
+    .inp,.sel{min-height:41px;border-radius:12px;background:rgba(4,10,23,.9)}
+    .timer-bar{height:8px;background:rgba(148,163,184,.15)}
+    .timer-fill{box-shadow:0 0 12px color-mix(in srgb,var(--accent) 55%,transparent)}
+    .ticket-confirm-card{border-color:rgba(125,211,252,.38);background:linear-gradient(145deg,#111e35,#080d1b);box-shadow:0 24px 80px rgba(0,0,0,.65),0 0 42px rgba(56,189,248,.13)}
+    button,.topic-hub-card,.cat-tile{-webkit-tap-highlight-color:transparent}
+    button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
+    @media(max-width:560px){
+      .app-wrap{padding-top:calc(9px + env(safe-area-inset-top));gap:12px}
+      .app-wrap>header.panel{border-radius:18px;padding:13px!important}
+      .app-wrap>header.panel nav button{font-size:11px;padding:8px 11px}
+      #screen-tournament>.panel,#screen-solo>.panel,#screen-creator>.panel{padding:13px!important}
+      #screen-quiz>.panel:first-child{padding:12px!important}
+      #screen-quiz>.panel:first-child>div:first-child{align-items:flex-start!important}
+      #screen-quiz .options-grid{grid-template-columns:1fr;gap:8px}
+      #screen-quiz .opt-btn{min-height:55px}
+      #screen-quiz>.panel:first-child .num{gap:7px!important;flex-wrap:wrap}
+      #screen-summary #turnSummaryBox{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px!important}
+      #screen-summary #turnSummaryBox .sub-box{padding:8px 5px!important}
+      #settingsModal .modal-box{padding:13px;border-radius:18px}
+    }
+    @media(min-width:760px){.app-wrap{padding-top:22px}#screen-quiz .options-grid{gap:12px}#screen-quiz .opt-btn{min-height:66px}}
+
 </style>
 </head>
 <body>
@@ -1160,7 +1218,7 @@
               <div style="font-size: 11px; color: var(--muted);">تغییر رنگ‌بندی بلافاصله اعمال و ذخیره می‌شود:</div>
             </div>
             <div class="grid-2 grid-2-mobile-1">
-              <button type="button" class="theme-pill active-theme" data-theme-btn="velvet" onclick="window.applyTheme('velvet', true)">🟡 مخملی طلایی (پیش‌فرض)</button>
+              <button type="button" class="theme-pill active-theme" data-theme-btn="velvet" onclick="window.applyTheme('velvet', true)">🧊 مخملی نئونی (پیش‌فرض)</button>
               <button type="button" class="theme-pill" data-theme-btn="noir" onclick="window.applyTheme('noir', true)">🔴 نوآر قرمز و زغالی</button>
               <button type="button" class="theme-pill" data-theme-btn="emerald" onclick="window.applyTheme('emerald', true)">🟢 زمردی اکران شب</button>
               <button type="button" class="theme-pill" data-theme-btn="amber" onclick="window.applyTheme('amber', true)">🟠 کهربایی کلاسیک</button>
