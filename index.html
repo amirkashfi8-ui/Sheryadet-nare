@@ -3111,8 +3111,9 @@
       function renderCategoryGrids() {
         var t = state.tournament;
         var activePKey = getTurnPlayerKey();
-        var lockedForTourPlayer = t.lockedCats[activePKey] || [];
-        var lockedForSoloPlayer = t.lockedCats[state.soloPlayer] || [];
+        if (!t.lockedCats || typeof t.lockedCats !== 'object') t.lockedCats = {};
+        var lockedForTourPlayer = Array.isArray(t.lockedCats[activePKey]) ? t.lockedCats[activePKey] : [];
+        var lockedForSoloPlayer = Array.isArray(t.lockedCats[state.soloPlayer]) ? t.lockedCats[state.soloPlayer] : [];
         if (!state.hubSection) state.hubSection = { tournament: 'cinema', solo: 'cinema' };
 
         var totalQuestions = 0;
@@ -3452,6 +3453,10 @@
         }
         var playerKey = mode === 'tournament' ? getTurnPlayerKey() : state.soloPlayer;
         var t = state.tournament;
+        // Online snapshots from older/partial game states may omit one player's
+        // locked category list. Normalize it before any indexOf/push operations.
+        if (!t.lockedCats || typeof t.lockedCats !== 'object') t.lockedCats = {};
+        if (!Array.isArray(t.lockedCats[playerKey])) t.lockedCats[playerKey] = [];
         if (mode === 'tournament') {
           if (t.finished || t.turnIndex >= ROUNDS_PER_PLAYER * 2) return;
           if (t.lockedCats[playerKey].indexOf(catId) !== -1) return;
